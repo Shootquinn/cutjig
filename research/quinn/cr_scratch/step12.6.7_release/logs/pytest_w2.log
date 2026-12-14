@@ -1,0 +1,22 @@
+.......................F...........................                      [100%]
+================================== FAILURES ===================================
+__________________________ test_TE_L8_designer_wave2 __________________________
+
+    @te(7)
+    def test_TE_L8_designer_wave2():
+>       fail(te_l8())
+
+tests\test_topend.py:2790: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L8 no Designer Wave 2 PASS']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L8 no Designer Wave 2 PASS
+E       assert not ['TE-L8 no Designer Wave 2 PASS']
+
+tests\test_topend.py:118: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_L8_designer_wave2 - AssertionError: 1 er...
+1 failed, 50 passed, 103 deselected in 36.61s

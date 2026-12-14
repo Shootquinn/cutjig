@@ -12,7 +12,7 @@ SIDE_CARRIER = {"a": -1, "b": -1, "c": -1}   # bracket_anchor_<x> t sign (DN 63 
 SIDE_ARM = {"a": -1, "b": -1, "c": -1}        # descent arm and pad t sign (DN 63 (z); pad azimuths 124 / 4 / 244; Quinn drew 176 / 4 / 296)
 SIDE_SWITCH = {"a": -1, "b": -1, "c": -1}   # home_switch_<x> t sign
 ARM_SIDE = {"a": 1, "b": 1, "c": 1}        # bottom-bracket arm, stabilizer-ring bracket holes and their heads: t sign, opposite the load-cell seat (SIDE_SEAT); ONE table (Step 8.6.4); one value on every leg (DN 63 (z))
-POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group (MEASURED, solids_<pose>.json)
+POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 364.69, "top_stop": 369.69}   # moving group; + park_dz 5.16 gives park 369.85, top_stop 374.85 (1000 bar, params jig2.poses, stroke 869.85)
 
 
 def to_world(x, s, t):

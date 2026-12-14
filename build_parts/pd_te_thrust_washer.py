@@ -1,4 +1,4 @@
-"""te_thrust_washer: planet thrust washers, 1.0 thick, on the planet pins (BC C1 bands; IDs on the m6 dowel pins): output lower Ø40 and upper Ø28 on the Ø20 pins, input upper Ø30 and lower Ø22 on the Ø16 pins. The BC 1.0 sun thrust washer is deleted (cone seat, DN 32 (g); PSRU C2).
+"""te_thrust_washer: planet thrust washers, PTFE cut from Quinn's sheet on hand (12.7 NEXT (2); was sintered bronze, bought), 1.0 thick, on the planet pins (BC C1 bands; IDs on the m6 dowel pins): output lower Ø40 and upper Ø28 on the Ø20 pins, input upper Ø30 and lower Ø22 on the Ø16 pins. The BC 1.0 sun thrust washer is deleted (cone seat, DN 32 (g); PSRU C2).
 
 Run: freecadcmd build_parts/pd_te_thrust_washer.py from the repo root. Sentinels STEP8_PD_OK, TE_B2_RECORD_OK. Written by research/quinn/cr_scratch/step12.6.4_b2/gen_scripts.py."""
 
@@ -26,7 +26,7 @@ PART = "te_thrust_washer"
 
 
 
-ROWS = (   # tag, stage, OD, z0 (BC member table; ASSUMED bronze, key proposal te_psru.thrust_washers)
+ROWS = (   # tag, stage, OD, z0 (BC member table; key te_psru.thrust_washers; PTFE from sheet, 12.7)
 
     ("out_lo", "out", 40.0, -102.30), ("out_hi", "out", 28.0, -72.30), ("in_hi", "in", 30.0, -27.20), ("in_lo", "in", 22.0, -57.20))
 
@@ -52,11 +52,12 @@ def spec(p):
 
                         "ops": [{"label": "washer", "kind": "pad", "off": {"n": z0}, "circles": [(0.0, 0.0, od, "od"), (0.0, 0.0, d, "id")], "len": T}]})
 
-    return out, {"make": "bought", "material": "sintered bronze", "rotates": True,
+    return out, {"make": "cut", "material": "PTFE", "rotates": True,
 
                  "record": {"rows": [list(r) for r in ROWS], "t": T, "sun_thrust_washer": "deleted (cone seat)"},
 
-                 "purchase": "16 bronze washers, sizes not catalogue: Ø40/20, Ø28/20 x 3 each, Ø30/16, Ø22/16 x 5 each, 1.0 thick"}
+                 "stock": "PTFE sheet on hand (Quinn), no purchase; sheet thickness not on file (model t 1.0)",
+                 "make_detail": "16 discs cut from PTFE sheet (knife or punch): Ø40/20, Ø28/20 x 3 each, Ø30/16, Ø22/16 x 5 each"}
 
 
 

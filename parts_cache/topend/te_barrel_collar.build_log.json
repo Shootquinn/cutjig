@@ -1,0 +1,76 @@
+[
+ {
+  "stage": "collar_body",
+  "ok": true,
+  "t": 0.9,
+  "vol": 447784.3,
+  "ref": 447784.3
+ },
+ {
+  "stage": "split_tool_form",
+  "ok": true,
+  "t": 1.0,
+  "form": "compound",
+  "removed": 224720.57,
+  "expect": 224720.58
+ },
+ {
+  "stage": "split",
+  "ok": true,
+  "t": 1.0,
+  "vol": 223063.7,
+  "ref": 223063.7
+ },
+ {
+  "stage": "clamp_screw_holes_tool_form",
+  "ok": true,
+  "t": 1.2,
+  "form": "compound",
+  "removed": 9914.66,
+  "expect": 9907.0
+ },
+ {
+  "stage": "clamp_screw_holes",
+  "ok": true,
+  "t": 1.3,
+  "vol": 213149.1,
+  "ref": 213149.1
+ },
+ {
+  "stage": "collar_body",
+  "ok": true,
+  "t": 1.3,
+  "vol": 447784.3,
+  "ref": 447784.3
+ },
+ {
+  "stage": "split_tool_form",
+  "ok": true,
+  "t": 1.4,
+  "form": "compound",
+  "removed": 224720.57,
+  "expect": 224720.58
+ },
+ {
+  "stage": "split",
+  "ok": true,
+  "t": 1.4,
+  "vol": 223063.7,
+  "ref": 223063.7
+ },
+ {
+  "stage": "clamp_nut_pockets_tool_form",
+  "ok": true,
+  "t": 1.6,
+  "form": "compound",
+  "removed": 8022.37,
+  "expect": 8022.37
+ },
+ {
+  "stage": "clamp_nut_pockets",
+  "ok": true,
+  "t": 1.6,
+  "vol": 215041.4,
+  "ref": 215041.4
+ }
+]

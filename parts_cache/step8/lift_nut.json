@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/pd_cage_hardware.py",
+ "make": "bought: supplied with the RZ028-1000 screws (on hand)",
+ "material": "brass",
+ "moves": true,
+ "features": [
+  "ReliaBot RZ028 Tr10x8 brass flange nut: body D16, flange D32 x 4, L 19, 4 x D3.5 on PCD 24 (4 x M3 from below into the ring), bore drawn D10",
+  "flange in the ring recess z_S 982.39..986.39 at start (flush with the ring bottom), body top 1001.39 (1 under the ring top; the ring top lands on the top guide stop face 1377.25 at top_stop)"
+ ],
+ "part": "lift_nut",
+ "step": "output/step8/lift_nut.step",
+ "instances": [
+  {
+   "id": "lift_nut_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 4586.725,
+   "bbox": [
+    -320.334,
+    78.878,
+    982.39,
+    -288.334,
+    110.878,
+    1001.39
+   ]
+  },
+  {
+   "id": "lift_nut_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 4586.725,
+   "bbox": [
+    218.334,
+    200.122,
+    982.39,
+    250.334,
+    232.122,
+    1001.39
+   ]
+  },
+  {
+   "id": "lift_nut_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 4586.725,
+   "bbox": [
+    54.0,
+    -327.0,
+    982.39,
+    86.0,
+    -295.0,
+    1001.39
+   ]
+  }
+ ]
+}

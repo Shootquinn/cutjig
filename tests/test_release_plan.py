@@ -64,7 +64,7 @@ def test_R13_every_non_printed_built_part_states_why():
 @pytest.mark.green_at_4
 def test_control_R13_blanked_reason_fires():
     t = (ROOT / "release" / "bom.md").read_text(encoding="utf-8")
-    ln = next(x for x in t.split("\n") if x.startswith("| anchor_block |"))
+    ln = next(x for x in t.split("\n") if x.startswith("| stabilizer_ring |"))
     cells = ln.split("|")
     cells[7] = " "
-    assert r13_problems(t.replace(ln, "|".join(cells), 1)) == ["anchor_block: no 'Why not printed' reason"]
+    assert r13_problems(t.replace(ln, "|".join(cells), 1)) == ["stabilizer_ring: no 'Why not printed' reason"]

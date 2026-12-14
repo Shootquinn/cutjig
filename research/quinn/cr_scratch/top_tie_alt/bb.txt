@@ -1,0 +1,7 @@
+tie_cap_030 radial 199.1..300.0 tang -150.0..150.0  => 100.9 x 300.1, vol 345
+tie_cap_150 radial 199.1..300.0 tang -150.0..150.0  => 100.9 x 300.1, vol 345
+tie_cap_270 radial 199.1..300.0 tang -150.0..150.0  => 100.9 x 300.1, vol 345
+tie_bridge_090 radial 199.1..397.8 tang -150.0..150.0  => 198.7 x 300.1, vol 471
+tie_bridge_210 radial 199.1..397.8 tang -150.0..150.0  => 198.7 x 300.1, vol 471
+tie_bridge_330 radial 199.1..397.8 tang -150.0..150.0  => 198.7 x 300.1, vol 471
+BB_OK

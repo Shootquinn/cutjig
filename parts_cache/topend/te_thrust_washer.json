@@ -1,15 +1,15 @@
 {
  "module": "build_parts/pd_te_thrust_washer.py",
  "part": "te_thrust_washer",
- "make": "bought",
- "material": "sintered bronze",
+ "make": "cut",
+ "material": "PTFE",
  "moves": true,
  "rotates": true,
  "frame": "z_F",
  "features": [
   "washer"
  ],
- "mass_kg": 0.0501,
+ "mass_kg": 0.0157,
  "volume_mm3": 7156.548,
  "bbox": [
   -91.085,
@@ -19,7 +19,7 @@
   95.0,
   -26.2
  ],
- "density_g_cm3": 7.0,
+ "density_g_cm3": 2.2,
  "step": "output/topend/te_thrust_washer.step",
  "record": {
   "rows": [
@@ -289,5 +289,6 @@
    1.0
   ]
  ],
- "purchase": "16 bronze washers, sizes not catalogue: \u00d840/20, \u00d828/20 x 3 each, \u00d830/16, \u00d822/16 x 5 each, 1.0 thick"
+ "stock": "PTFE sheet on hand (Quinn), no purchase; sheet thickness not on file (model t 1.0)",
+ "make_detail": "16 discs cut from PTFE sheet (knife or punch): \u00d840/20, \u00d828/20 x 3 each, \u00d830/16, \u00d822/16 x 5 each"
 }

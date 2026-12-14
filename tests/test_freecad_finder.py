@@ -36,12 +36,20 @@ def _find(roots, local, version=(1, 1, 4), env=None, which=None, table=None):
 
 
 @pytest.fixture
-def tree(tmp_path):
+def tree(tmp_path, monkeypatch):
+    _isolate_candidates(tmp_path, monkeypatch)
     root = tmp_path / "drive"
     local = tmp_path / "local"
     root.mkdir()
     local.mkdir()
     return root, local
+
+
+def _isolate_candidates(tmp_path, monkeypatch):
+    """The fixed candidates (common._FC_CANDIDATES) expand %LOCALAPPDATA% of the real machine at import, so a real install there (FreeCAD 1.1 under
+    LOCALAPPDATA/Programs since 2026-12) answered every fake-tree test. Point them under tmp_path, same layout, absent."""
+    fake = [str(tmp_path / "cand" / c.replace(":", "").lstrip("/\\")) for c in common._FC_CANDIDATES]
+    monkeypatch.setattr(common, "_FC_CANDIDATES", fake)
 
 
 def _same(a, b):
@@ -106,7 +114,8 @@ def test_F3_layout_found(tree, layout):
 
 @pytest.mark.discriminator
 @pytest.mark.green_at_8
-def test_F3_every_root_scanned(tmp_path):
+def test_F3_every_root_scanned(tmp_path, monkeypatch):
+    _isolate_candidates(tmp_path, monkeypatch)
     r1, r2, local = tmp_path / "c", tmp_path / "d", tmp_path / "local"
     for p in (r1, r2, local):
         p.mkdir()

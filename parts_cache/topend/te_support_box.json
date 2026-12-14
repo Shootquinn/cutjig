@@ -16,7 +16,9 @@
   "Bushing tubes",
   "Stub ribs",
   "Tube bores",
+  "Iris tube bore",
   "Bore lead-ins",
+  "Iris bore lead-in",
   "Bore roofs",
   "Pilot bore n23",
   "N23 bolt pattern",
@@ -28,16 +30,16 @@
   "Bolt holes",
   "Nut pockets"
  ],
- "mass_kg": 1.3305,
- "mass_basis": "volume x te_mass.density CF_PC 1.2 g/cm3 (ASSUMED); material per the 12.6.6a ruling A, record-only edit (merge 10, was PETG)",
- "volume_mm3": 1108735.803,
+ "mass_kg": 1.3296,
+ "mass_basis": "volume x 1.2 g/cm3 (ASSUMED)",
+ "volume_mm3": 1108003.842,
  "step": "output/topend/te_support_box.step",
  "instances": [
   {
    "id": "te_support_box_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 369578.601,
+   "volume_mm3": 369334.614,
    "bbox": [
     -36.0,
     178.83,
@@ -46,14 +48,14 @@
     262.0,
     84.06
    ],
-   "mass_kg": 0.4435,
+   "mass_kg": 0.4432,
    "lobe_deg": 90.0
   },
   {
    "id": "te_support_box_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 369578.601,
+   "volume_mm3": 369334.614,
    "bbox": [
     -244.899,
     -162.177,
@@ -62,14 +64,14 @@
     -58.238,
     84.06
    ],
-   "mass_kg": 0.4435,
+   "mass_kg": 0.4432,
    "lobe_deg": 210.0
   },
   {
    "id": "te_support_box_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 369578.601,
+   "volume_mm3": 369334.614,
    "bbox": [
     136.871,
     -162.177,
@@ -78,7 +80,7 @@
     -58.238,
     84.06
    ],
-   "mass_kg": 0.4435,
+   "mass_kg": 0.4432,
    "lobe_deg": 330.0
   }
  ],
@@ -87,5 +89,5 @@
   "drill_ring"
  ],
  "print_orientation": "on the t = -36 side wall (te_box.print_orientation, te_box.print_bed_face): build Z = +t; layers are r-z planes; bore and pilot roofs toward +t",
- "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris"
+ "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill (OD 28, bore D16) / apex_z_iris (OD 22, bore D10, 12.7 lane 10)"
 }

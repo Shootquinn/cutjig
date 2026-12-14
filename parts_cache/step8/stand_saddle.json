@@ -1,23 +1,24 @@
 {
- "module": "build_parts/stand_saddle.py",
+ "module": "build_parts/pd_stand_saddle.py",
  "make": "printed PLA, one half per stem side face, minus half = mirror print",
  "material": "printed",
+ "print": "cheek inner face (x = 30) on the bed, bar channel vertical, 85.5 tall",
  "print_placement": {
   "stand_saddle_plus": [
    [
     [
-     1,
      0,
+     1,
      0
     ],
-    90.0
+    -90.0
    ]
   ],
   "stand_saddle_minus": [
    [
     [
-     1,
      0,
+     1,
      0
     ],
     90.0
@@ -44,15 +45,14 @@
   ]
  },
  "features": [
-  "cheek 7 thick on the stem side face with a top rail that stops 0.5 short of the corner bracket leg end",
-  "two lightening windows",
-  "3 x D6.6 bolt holes along x into the lower side slot",
-  "two gusset ribs carry the tower",
+  "cheek 8 thick on the stem side face y -78..-12.5, 2.0 south of the T bracket leg end; 3 x D6.6 on the lower slot z_S 36.05 (M6 x 16 + ISO 7092 small washer OD 11 into roll-in T-nuts)",
+  "hollow tray z_S 44..79.5 from the cheek to the tower, edge on y = x - 50.5 (2.18 off the bracket hypotenuse), 6 walls, 7.5 roof, r 5 / r 10 plan arcs",
   "tower with side walls, guide floor and roof; inner faces follow the plinth arc r 98.3",
   "13.8 wide bar guide z 95.1 to 103.0",
   "roof slot for the M4 retaining screw",
   "detent bump on the guide floor",
-  "key peg D5 on the +x half only"
+  "key peg D5 on the +x half only, on the tray wall",
+  "r 5 cheek-tray junction, r 1 edge breaks"
  ],
  "part": "stand_saddle",
  "step": "output/step8/stand_saddle.step",
@@ -61,13 +61,13 @@
    "id": "stand_saddle_plus",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 53405.185,
+   "volume_mm3": 112017.416,
    "bbox": [
     30.005,
-    -30.0,
-    28.0,
+    -78.0,
+    26.0,
     115.5,
-    67.65,
+    12.9,
     108.5
    ]
   },
@@ -75,13 +75,13 @@
    "id": "stand_saddle_minus",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 53295.229,
+   "volume_mm3": 111917.277,
    "bbox": [
     -115.5,
-    -30.0,
-    28.0,
+    -78.0,
+    26.0,
     -30.005,
-    67.65,
+    12.9,
     108.5
    ]
   }

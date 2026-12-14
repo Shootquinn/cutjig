@@ -1,0 +1,156 @@
+# FreeCAD GUI renders of the top tie ring on the guide caps (build_parts/pd_top_tie.py). Run from the repo root after the build and tests/probes/probe_top_tie.py:
+#   "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" tests/probes/render_top_tie_gui.FCMacro
+# Per piece: output/step8/renders/top_tie/<id>_{iso,under,top}.png (1600 x 1000, white) and <id>.png (side by side).
+# Joined model at top_stop: output/topend/jig_with_topend.FCStd opened read-only, Poses.B1 = 4 in memory (never saved), Sean's tie_seg_* and the M6 x 55
+# cap-bolt heads left out (replaced), ring pieces, spacers and the new hardware (tt_* from output/step8/top_tie_check.step) added; views framed on the ring:
+# top_tie_top_stop_{iso,top}.png and top_tie_top_stop_close_iso.png (one cap piece and its spacer). Log: output/step8/renders/top_tie/render_log.txt,
+# sentinel TOP_TIE_GUI_RENDER_OK.
+import os
+import pathlib
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = pathlib.Path("C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig")
+OUTD = ROOT / "output" / "step8" / "renders" / "top_tie"
+W, H = 1600, 1000
+COLS = {"top_tie_cap": (0.10, 0.45, 0.90), "top_tie_bridge": (0.98, 0.72, 0.05), "top_tie_spacer": (0.85, 0.25, 0.20), "tt_": (0.20, 0.20, 0.22)}
+OUTD.mkdir(parents=True, exist_ok=True)
+LOG = open(OUTD / "render_log.txt", "w")
+
+
+def log(s):
+    LOG.write(s + "\n")
+    LOG.flush()
+
+
+def colfor(n):
+    for k, c in COLS.items():
+        if n.startswith(k):
+            return c
+    if n.startswith("te_motor"):
+        return (0.55, 0.20, 0.20)
+    if n.startswith("te_"):
+        return (0.62, 0.64, 0.68)
+    if n.startswith(("tower", "top_guide")):
+        return (0.30, 0.65, 0.35)
+    if n.startswith(("rail", "jackscrew")):
+        return (0.35, 0.35, 0.38)
+    return (0.80, 0.80, 0.82)
+
+
+def show(doc, name, sh, col):
+    o = doc.addObject("Part::Feature", name)
+    o.Label = name
+    o.Shape = sh
+    v = o.ViewObject
+    v.ShapeColor = col
+    try:
+        v.DisplayMode = "Flat Lines"
+    except Exception:  # noqa: BLE001
+        pass
+    return o
+
+
+def frame(view, kind, objs, doc):
+    if kind == "iso":
+        view.viewIsometric()
+    elif kind == "under":
+        view.viewIsometric()
+        view.setCameraOrientation(App.Rotation(App.Vector(1, 0, 0), 180).multiply(view.getCameraOrientation()))
+    elif kind == "top":
+        view.viewTop()
+    Gui.updateGui()
+    Gui.Selection.clearSelection()
+    for o in objs:
+        Gui.Selection.addSelection(doc.Name, o.Name)
+    Gui.SendMsgToActiveView("ViewSelection")
+    Gui.Selection.clearSelection()
+    Gui.updateGui()
+
+
+def snap(view, path):
+    view.saveImage(str(path), W, H, "White")
+    return path
+
+
+def compose(paths, out):
+    from PySide import QtGui
+    imgs = [QtGui.QImage(str(p)) for p in paths]
+    canvas = QtGui.QImage(W * len(imgs), H, QtGui.QImage.Format_RGB32)
+    canvas.fill(QtGui.QColor("white"))
+    qp = QtGui.QPainter(canvas)
+    for i, im in enumerate(imgs):
+        qp.drawImage(i * W, 0, im)
+    qp.end()
+    canvas.save(str(out))
+
+
+try:
+    pieces = {}
+    for part in ("top_tie_cap", "top_tie_bridge", "top_tie_spacer"):
+        d = App.openDocument(str(ROOT / "parts_cache" / "step8" / f"{part}.FCStd"))
+        for o in d.Objects:
+            if o.TypeId == "PartDesign::Body":
+                pieces[o.Label] = o.Shape.copy()
+        App.closeDocument(d.Name)
+    n = 0
+    for pid, sh in pieces.items():
+        doc = App.newDocument("tt_" + pid)
+        o = show(doc, pid, sh, colfor(pid))
+        doc.recompute()
+        view = Gui.getDocument(doc.Name).ActiveView
+        shots = []
+        for k in ("iso", "under", "top"):
+            frame(view, k, [o], doc)
+            shots.append(snap(view, OUTD / f"{pid}_{k}.png"))
+        compose(shots, OUTD / f"{pid}.png")
+        App.closeDocument(doc.Name)
+        n += 1
+        log(f"TOP_TIE_GUI_RENDER {pid}")
+    import Import
+    hw = App.newDocument("tt_hw")
+    Import.insert(str(ROOT / "output" / "step8" / "top_tie_check.step"), hw.Name)
+    hws = {o.Label: o.Shape.copy() for o in hw.Objects if o.Label.startswith("tt_") and hasattr(o, "Shape") and o.Shape.Solids}
+    App.closeDocument(hw.Name)
+    j = App.openDocument(str(ROOT / "output" / "topend" / "jig_with_topend.FCStd"))
+    P = j.getObject("Poses")
+    P.set("B1", "4")
+    j.recompute()
+    log("pose B1 4: dz %s, drill_ring top %.2f" % (P.get("B2"), j.getObject("drill_ring").Shape.BoundBox.ZMax))
+    shapes = []
+    for o in j.Objects:
+        if o.TypeId != "App::Link" or o.Label.startswith(("head_topguide", "tie_seg", "top_ring")):
+            continue
+        try:
+            sh = o.Shape
+        except Exception:  # noqa: BLE001
+            continue
+        if sh.isNull() or sh.BoundBox.ZMax < 1560:
+            continue
+        shapes.append((o.Label, sh.copy()))
+    App.closeDocument(j.Name)
+    r = App.newDocument("top_tie_top_stop")
+    for nm, sh in shapes:
+        show(r, nm.replace(" ", "_"), sh, colfor(nm))
+    ring = [show(r, k, v, colfor(k)) for k, v in pieces.items()]
+    for k, v in hws.items():
+        show(r, k, v, colfor(k))
+    r.recompute()
+    log("shown %d jig shapes, %d pieces, %d hardware" % (len(shapes), len(ring), len(hws)))
+    view = Gui.getDocument(r.Name).ActiveView
+    for k in ("iso", "top"):
+        frame(view, k, [o for o in ring if not o.Label.startswith("top_tie_spacer")], r)
+        snap(view, OUTD / f"top_tie_top_stop_{k}.png")
+        log(f"saved top_stop {k}")
+    frame(view, "iso", [o for o in ring if o.Label in ("top_tie_cap_b", "top_tie_spacer_b")], r)
+    snap(view, OUTD / "top_tie_top_stop_close_iso.png")
+    log("saved top_stop close iso")
+    App.closeDocument(r.Name)
+    log(f"TOP_TIE_GUI_RENDER_OK {n} pieces + joined model")
+except Exception:  # noqa: BLE001
+    log(traceback.format_exc())
+    log("TOP_TIE_GUI_RENDER_FAIL")
+LOG.close()
+os._exit(0)

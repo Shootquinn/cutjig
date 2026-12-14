@@ -1,0 +1,146 @@
+{
+ "module": "build_parts/pd_top_tie.py",
+ "make": "printed PLA (top tie on the guide caps, Quinn 2026-12-13)",
+ "material": "PLA",
+ "print_placement": {
+  "top_tie_spacer_a": {
+   "spin_deg": 30.0,
+   "x": 30.0,
+   "y": 56.0,
+   "z": 47.16,
+   "fits": true,
+   "face_on_bed": "bottom (stop-face side)"
+  },
+  "top_tie_spacer_b": {
+   "spin_deg": 60.0,
+   "x": 56.0,
+   "y": 30.0,
+   "z": 47.16,
+   "fits": true,
+   "face_on_bed": "bottom (stop-face side)"
+  },
+  "top_tie_spacer_c": {
+   "spin_deg": 90.0,
+   "x": 30.0,
+   "y": 56.0,
+   "z": 47.16,
+   "fits": true,
+   "face_on_bed": "bottom (stop-face side)"
+  }
+ },
+ "features": [
+  "block s 311 to 341, t +-28, z_S 1902.55 to 1949.71 (tower stop face to the plate underside, = tower.guide_cap 47.16)",
+  "2 x D9.0 through at s 326, t +-15 for the M8 column rods (over the stop-face lock-nut pockets)",
+  "r 1 breaks on the vertical and top edges, 0.6 x 45 on the bottom (bed) outline; bore mouths sharp",
+  "print: PLA; spin and extents per instance in print_placement"
+ ],
+ "hardware": [
+  "12 x M6 x 70 ISO 4762 + 12 x ISO 7089 M6 washer: cap bolts through plate and cap into the tower-head inserts (replace the 12 x M6 x 55); tip at z_S 1896.31, 6.2 engaged in the s 255 inserts (bore bottom 1894.5), 7.8 before the washer",
+  "6 joints x 2 = 12 x M6 x 35 ISO 4762 + 12 x ISO 7089 washer + 12 x ISO 4032 M6 nut (captive in the cap-piece underside)",
+  "6 x M8 threaded rod (4.8) 375 long (was 300, +75): 20 into the column cell bore (bottom z_S 1601.05), through the stop-face lock nut, spacer and plate, top 1976.0; 6 x ISO 7093 M8 washer + 6 x ISO 4032 M8 nut on the plate top (the stop-face lock nut and washer stay)"
+ ],
+ "fbd": [
+  "Tie loads are in the ring plane (tower tops held together). Cap pieces take them into the cap through the 4 cap bolts and into the column through the 2 M8 rods and the spacer; the plate is 47.16 above the stop face on both paths. The rod path closes the moment of that height in rod tension and spacer compression; the cap-bolt path adds it to the head inserts. Spacer: compression block under the rod preload, layers across the load, no print-added arm, PLA.",
+  "Bridge U round the lobe: the tie force line (r about 265) is offset up to about 130 from the U legs: in-plane bending of a 15 x 40 band, plate in its stiff plane. A vertical gusset adds nothing in that plane; the outer rib adds handling stiffness out of plane. No gussets.",
+  "Stacked laps: shear through 2 x M6 per joint, bridge plate clamped on the cap-piece plate; no print-added arm."
+ ],
+ "build_info": {
+  "top_tie_spacer_a": {
+   "z": [
+    1902.55,
+    1949.71
+   ],
+   "fillets": {
+    "break_edges": 8,
+    "break_log": [],
+    "chamfer_edges": 8,
+    "chamfer_log": [],
+    "sharp": {
+     "concave_sharp": 0,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 0
+    }
+   }
+  },
+  "top_tie_spacer_b": {
+   "z": [
+    1902.55,
+    1949.71
+   ],
+   "fillets": {
+    "break_edges": 8,
+    "break_log": [],
+    "chamfer_edges": 8,
+    "chamfer_log": [],
+    "sharp": {
+     "concave_sharp": 0,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 0
+    }
+   }
+  },
+  "top_tie_spacer_c": {
+   "z": [
+    1902.55,
+    1949.71
+   ],
+   "fillets": {
+    "break_edges": 8,
+    "break_log": [],
+    "chamfer_edges": 8,
+    "chamfer_log": [],
+    "sharp": {
+     "concave_sharp": 0,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 0
+    }
+   }
+  }
+ },
+ "part": "top_tie_spacer",
+ "step": "output/step8/top_tie_spacer.step",
+ "instances": [
+  {
+   "id": "top_tie_spacer_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 73121.272,
+   "bbox": [
+    -308.949,
+    131.617,
+    1902.55,
+    -255.7,
+    194.383,
+    1949.71
+   ]
+  },
+  {
+   "id": "top_tie_spacer_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 73121.272,
+   "bbox": [
+    255.7,
+    131.617,
+    1902.55,
+    308.949,
+    194.383,
+    1949.71
+   ]
+  },
+  {
+   "id": "top_tie_spacer_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 73121.272,
+   "bbox": [
+    -28.0,
+    -341.0,
+    1902.55,
+    28.0,
+    -311.0,
+    1949.71
+   ]
+  }
+ ]
+}

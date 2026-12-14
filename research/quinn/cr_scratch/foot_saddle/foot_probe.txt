@@ -1,0 +1,15 @@
+Foot Saddle.stl bottom area 18066 centroid (col frame, rel centre) 0.00 0.29  principal axis -0.00 deg  ixx 3788 iyy 1171 ixy -0
+  z 82 loops 10 x 191.5..430.5 y -64.5..64.5
+  z 90 loops 10 x 191.0..431.0 y -65.0..65.0
+  z 120 loops 2 x 213.4..408.6 y -61.4..61.4
+  z 150 loops 2 x 258.4..363.6 y -54.0..54.0
+  z 200 loops 2 x 268.7..353.3 y -42.3..42.3
+  z 210 loops 2 x 269.4..352.6 y -41.6..41.6
+Foot Saddle AB.stl bottom area 19365 centroid (col frame, rel centre) 0.00 -0.00  principal axis 30.00 deg  ixx 3316 iyy 1911 ixy 1216
+  z 82 loops 10 x 197.2..424.8 y -81.5..81.5
+  z 90 loops 10 x 197.2..424.8 y -81.5..81.5
+  z 120 loops 2 x 224.8..397.2 y -56.2..56.2
+  z 150 loops 2 x 262.1..359.9 y -48.9..48.9
+  z 200 loops 2 x 268.7..353.3 y -42.3..42.3
+  z 210 loops 2 x 268.7..353.3 y -42.3..42.3
+FOOT_PROBE_OK

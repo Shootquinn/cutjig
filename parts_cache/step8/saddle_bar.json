@@ -1,5 +1,5 @@
 {
- "module": "build_parts/stand_saddle.py",
+ "module": "build_parts/pd_saddle_bar.py",
  "make": "printed PLA, lying on the y face, hand-slid",
  "material": "printed",
  "print_placement": {
@@ -45,9 +45,9 @@
  },
  "features": [
   "7.6 x 13.4 bar, tip chamfered 1.5, enters the stand drain pocket above the flange",
-  "knob 28 x 23 outside the tower",
+  "knob 28 x 23 outside the tower, r 1 edge breaks",
   "two detent dimples 9 mm apart",
-  "M4 tap bore for the retaining screw (self-cut in the CF-PC, fitted once)"
+  "M4 tap bore for the retaining screw (self-cut in the PLA, fitted once)"
  ],
  "part": "saddle_bar",
  "step": "output/step8/saddle_bar.step",
@@ -56,7 +56,7 @@
    "id": "saddle_bar_plus",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 6573.842,
+   "volume_mm3": 6552.336,
    "bbox": [
     90.0,
     -14.0,
@@ -70,7 +70,7 @@
    "id": "saddle_bar_minus",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 6573.842,
+   "volume_mm3": 6552.336,
    "bbox": [
     -123.5,
     -14.0,

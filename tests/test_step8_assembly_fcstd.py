@@ -35,10 +35,11 @@ LEDGER = pathlib.Path(os.environ["STEP8_ASM_LEDGER"]) if os.environ.get("STEP8_A
 SCRIPT = ROOT / "build_parts" / "step8_assemble.py"
 SENTINEL = "STEP8_ASSEMBLY_PROBE_OK"
 POSES = ("load", "start", "capture_end", "park", "top_stop")
-POSE_DZ_Q = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # Quinn's ring offsets (DECLARED, solids_<pose>.json)
+import build_parts.step8col as _C8  # noqa: E402
+POSE_DZ_Q = {k: v for k, v in _C8.POSE_DZ.items()}   # moving-group offsets before park_dz (step8col, 12.7 layout: park 403.86, top_stop 408.86)
 QUINN_PARK_Z = 947.84                                                                              # Quinn's upper.park_z, z_A (DECLARED, step8lib.QUINN_PARK_Z)
 TOL_MM, TOL_DEG, STEP_VOL_TOL = 0.01, 0.01, 1e-3
-PROXIES = ("fastener_heads", "fastener_heads_mov")      # Part::Feature compounds (no Body); motor_keepout is a Body since B3b
+PROXIES = ("cage_block", "lift_nut", "foot_saddle", "vwheel", "t_joint", "motor_bracket")   # Part::Feature: head compounds, bought-part proxies, Quinn's imported STEPs (12.7)
 
 
 def load_meta(path):
@@ -284,7 +285,7 @@ def test_F11_five_poses_from_params():
 
 @H.label("invariant", 4)
 def test_F11_park_dz_is_params_value():
-    assert abs(WANT["park"] - 125.0 - PARK_DZ) < 1e-9 and abs(WANT["top_stop"] - 130.0 - PARK_DZ) < 1e-9
+    assert abs(WANT["park"] - POSE_DZ_Q["park"] - PARK_DZ) < 1e-9 and abs(WANT["top_stop"] - POSE_DZ_Q["top_stop"] - PARK_DZ) < 1e-9
 
 
 @H.label("discriminator", 8)

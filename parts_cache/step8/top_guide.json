@@ -1,13 +1,15 @@
 {
- "module": "build_parts/lift_stack.py",
- "make": "machined 6061",
- "material": "aluminium",
+ "module": "build_parts/pd_top_guide.py",
+ "make": "printed, CF-PC (screw shaft support block; carries the hanging screw and the stall thrust at top_stop)",
+ "material": "CF-PC",
+ "print": "underside (stop face) on the bed, bore vertical",
  "features": [
-  "guide cap on the tower head, s 180 to 281, z_S 1902.55 to 1949.71; |t| 25 at the screw, 30 over the head",
-  "6000-2RS seat D26 x 8, mid-plane z_S 1934.71 (jackscrew.guide_bearing_z 1853.66 + datum 81.05); D28 relief above; D18 through below",
-  "underside is the stop face z_S 1902.55 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
-  "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts",
-  "2 x M2.5 tapped (D2.1, no insert in aluminium) for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"
+  "block on the column +t face, s 281 to 341, t 30 to 92, z_S 1377.25 to 1414.25",
+  "underside = stop face: the stabilizer-ring top lands on it at top_stop (1002.39 + 374.85 = 1377.24); the Tr10x8 nut sits 1 under the ring top",
+  "6000-2RS seat D26 x 8 from the top face, z_S 1406.25 to 1414.25; D18 x 2 inner-race relief under it; D12 screw bore",
+  "screw hangs in tension: DIN 705 A 10 set collar D20 x 10 on a DIN 988 10 x 16 x 1 shim on the inner race, z_S 1415.25 to 1425.25",
+  "4 x M6 x 16 ISO 4762 into roll-in T-nuts, side-face slots s 296 / 326 at z_S 1385.83 / 1397.83; D6.6 through the t 30 to 40 floor, D11 counterbores from the outer face",
+  "r 12 / 10 lobe arcs round the screw boss, r 1 edge breaks top and bottom"
  ],
  "part": "top_guide",
  "step": "output/step8/top_guide.step",
@@ -16,42 +18,42 @@
    "id": "top_guide_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 201866.217,
+   "volume_mm3": 93350.342,
    "bbox": [
-    -258.353,
-    73.632,
-    1902.55,
-    -145.485,
-    158.513,
-    1949.71
+    -328.675,
+    69.67,
+    1377.25,
+    -258.719,
+    144.153,
+    1414.25
    ]
   },
   {
    "id": "top_guide_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 201866.217,
+   "volume_mm3": 93350.342,
    "bbox": [
-    152.535,
-    71.987,
-    1902.55,
-    253.753,
-    166.481,
-    1949.71
+    209.993,
+    166.847,
+    1377.25,
+    279.949,
+    241.33,
+    1414.25
    ]
   },
   {
    "id": "top_guide_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 201866.217,
+   "volume_mm3": 93350.342,
    "bbox": [
-    -20.8,
-    -281.0,
-    1902.55,
     30.0,
-    -180.0,
-    1949.71
+    -341.0,
+    1377.25,
+    92.0,
+    -281.0,
+    1414.25
    ]
   }
  ]

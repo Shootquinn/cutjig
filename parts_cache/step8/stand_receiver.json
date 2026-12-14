@@ -1,5 +1,5 @@
 {
- "module": "build_parts/receiver.py",
+ "module": "build_parts/pd_stand_receiver.py",
  "make": "printed PLA",
  "material": "printed",
  "print_placement": {
@@ -49,8 +49,10 @@
   "4 drain pockets 14 x 8",
   "receiver.floor_hole_dia 80 floor hole (driver reach)",
   "register bore, key slot 37 deg, collet torque-key slot -53 deg",
-  "external thread: 6-turn helical groove (cadlib.thread_ridge_stud, BSpline faces)"
+  "external thread: 6-turn helical groove (cadlib.thread_ridge_stud, BSpline faces)",
+  "envelope 12.7: r 1.5 plinth top round, r 5 plinth / cup junction, 45 deg chamfer under the thread shoulder"
  ],
+ "print": "flange face on the bed, axis vertical (stand.print_orientation)",
  "part": "stand_receiver",
  "step": "output/step8/stand_receiver.step",
  "instances": [
@@ -58,7 +60,7 @@
    "id": "stand_receiver",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1208698.44,
+   "volume_mm3": 1213197.463,
    "bbox": [
     -98.0,
     -98.0,

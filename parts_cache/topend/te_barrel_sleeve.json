@@ -1,0 +1,69 @@
+{
+ "module": "build_parts/pd_te_barrels.py",
+ "part": "te_barrel_sleeve",
+ "make": "cut",
+ "material": "PTFE",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "tube"
+ ],
+ "mass_kg": 1.7915,
+ "volume_mm3": 814321.55,
+ "bbox": [
+  -73.025,
+  -73.025,
+  -820.0,
+  73.025,
+  73.025,
+  -216.0
+ ],
+ "density_g_cm3": 2.2,
+ "step": "output/topend/te_barrel_sleeve.step",
+ "record": {
+  "t": 3.0,
+  "r": [
+   70.025,
+   73.025
+  ],
+  "z": [
+   -820.0,
+   -216.0
+  ],
+  "length": 604.0,
+  "wrap": 456.3,
+  "seam_gap": 1.0,
+  "clearance_to_inner_barrel": 0.175
+ },
+ "instances": [
+  {
+   "id": "te_barrel_sleeve",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 814321.55,
+   "bbox": [
+    -73.025,
+    -73.025,
+    -820.0,
+    73.025,
+    73.025,
+    -216.0
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "PTFE sheet 3.0 thick, etched (bondable) one side; cut 604.0 x 456.3, roll and bond inside the outer barrel with the seam butted (gap 1.0)",
+ "make_detail": "cut the blank, abrade the barrel bore, slow epoxy on the etched face, roll in, hold with an inflated bag or a foam mandrel until cured"
+}

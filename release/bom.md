@@ -1,194 +1,123 @@
 # Bill of materials
 
-This file lists every part the build uses: the parts made in the shop, the parts bought or already owned, the stock to buy and the fasteners.
+Every part the jig uses: the parts built or printed, the bought and on-hand parts, stock, and the fasteners and small hardware.
 
-## How to read the Basis column
-
-Counts of built parts come from the model. Fastener counts come from the screw heads in the model and from the bolt callouts of the design. Lengths that the design does not give are working values, each with a row in the Open items table. Spares are 0 on rails and 2 on rail blocks (HGH15CA); fasteners follow the rule under Fasteners and inserts.
-
-Status on every Bought row: owned (in the shop now), ordered (paid, not yet arrived), buy (not yet ordered) or user's (supplied by the user of the jig, such as the load cells). A row that is part owned and part ordered reads 'owned 4, ordered 2'. A row marked 'bought on the Bought row' in another table is the same purchase, not a second one. The Basis cell says where a value comes from:
-
-- DECLARED: set by the design (a standard, a part number or a decision).
-- DERIVED: worked out from the model.
-- ASSUMED: a working value; confirm at the bench. Each one names its row in the Open items table.
-- MEASURED: read from the model or a file when the table was written.
-- user's: supplied by the user and not bought here.
+Counts come from parts_cache/step8 records and params.yaml (Basis column). Buy rule (Quinn 2026-12-13): fasteners and small hardware are BOM rows and are never purchases; lead screws and nuts, PTFE sheet, both drill tubes, the CR-10 S5 V-wheels, NEMA 17 motors, extrusion, rails and blocks are on hand. The purchases are the rows with a number in the Buy column of the Bought table; bom_purchased.md is the same list. Electrics (drivers, supply, wiring) are not modelled and not in this BOM.
 
 ## Built parts
 
-Part and Cache part hold the model file name (output/step8/<name>.step); the anchor cover shares the anchor block's model file.
+Part and Cache part are the model file name (output/step8/<name>.step).
 
 | Part | Cache part | Class | Qty | Stock or SKU | Note | Why not printed | Name |
 |---|---|---|---|---|---|---|---|
-| anchor_block | anchor_block | machined | 3 | 6061 flat 50 x 25 | blank = envelope 56 x 42 x 23 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries the lift screw stall force of 402.61 N through its bearing seat; a printed seat fails | anchor block |
-| anchor_cover | anchor_block | machined | 3 | 6061 flat 50 x 8 | cover 56 x 42 x 7, blank cut 59 long | holds the bearing seat of the anchor block closed under the same 402.61 N stall force | anchor cover |
-| bottom_bracket | bottom_bracket | printed | 3 | Prusament PLA | 10.7 h planned | n.a. (printed) | bottom bracket |
-| cleat_block | cleat_block | sawn-drilled | 3 | S235 flat 110 x 35 | cut 42 long from the bar, mill to 110 x 42 x 32.5; keeper hole and pocket 20.2 x 17.5 | bolted through the column wall, carries the arm load of 1832.41 N | cleat block |
-| collet | collet | printed | 7 | Prusament PLA | 64.1 h planned | n.a. (printed) | collet |
-| column | column | whole-8020 | 3 | 30-6060 on hand, 1540 whole | no cut | n.a. (30-6060 stock on hand) | column |
-| descent_arm | descent_arm | machined | 3 | S235 flat 70 x 20 | plate 20 only: blank = outline envelope 156 x 66 x 20 plus saw kerf; mill the outline and the tongue; 3 D6.6 holes (keeper, 2 post bolts); the post is a separate part | the load at the pad, 1832.41 N, fails a printed arm | arm |
-| descent_pad | descent_pad | sawn-drilled | 3 | S235 flat 40 x 12 | 40 x 15 x 12; 2 x D6.6 with D11 x 6.5 counterbore | the ring lands on it at the rated load at every capture; it is the wear face | descent pad |
-| descent_post | descent_post | sawn-drilled | 3 | S235 flat 40 x 15 | 40 x 15 x 96.86: saw 99 from the bar, face both ends square to 96.86 on the mill; 2 x D5.0 tap 14 deep in the bottom, 2 x D5.0 tap 12 deep in the top | carries the pad load as a tip moment of 29.92 N m on tapped threads | arm post |
-| drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12 x 500 x 500 | annular plate cut with a jigsaw and the drill press | carries the drill and the stall force of 402.61 N per screw on tapped threads; the diameter is over the 300 mm bed | drill ring |
-| foot_saddle | foot_saddle | printed | 3 | Prusament PLA | 66.3 h planned | n.a. (printed) | foot saddle |
-| holder | holder | printed | 1 | Prusament PLA | 17.4 h planned | n.a. (printed) | holder |
-| jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | bar bought plain, cut to 841.72, ends turned in the shop on the lathe (8 mm diameter x 11 long, 10 mm diameter x 30 long) | carries the thread and the bearing journals | lead screw |
-| liftmotor | liftmotor | bought | 3 | StepperOnline 17HS19-2004S1 (NEMA 17) | on hand | n.a. (bought) | lift motor |
-| link_pipe | link_pipe | bought | 6 | 3/4 in Sch 40 PVC, ASTM D1785, cut 722.0 | on hand; hacksaw cut | n.a. (bought) | link pipe |
-| link_socket | link_socket | printed | 6 | Prusament PLA | 18.7 h planned | n.a. (printed) | link socket |
-| loadcell_box | loadcell_box | bought | 1 | enclosure 80 x 50 x 40 with M20 gland and 16 mm lamp | 4 wood screws to the plywood | n.a. (bought) | cell box |
-| loadcell_carrier | loadcell_carrier | machined | 3 | S235 flat 60 x 50 | blank = envelope 82 x 59 x 48 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries one third of the 1832.41 N through the load cell; a printed carrier fails | load-cell carrier |
-| loadcell_seat | loadcell_seat | machined | 3 | S235 flat 80 x 35 | blank = envelope 90 x 75 x 32 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries one third of the 1832.41 N through the load cell; a printed seat fails | load-cell seat |
-| rail | rail | bought | 6 | HIWIN HGR15, 1200 mm, uncut | two per column; no cut, no spare | n.a. (bought) | rail |
-| roller_carrier | roller_carrier | machined | 3 | S235 flat 30 x 12 | blank = envelope 56 x 28 x 11 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | the track roller stud bearing fails in a printed part | roller carrier |
-| saddle_bar | saddle_bar | printed | 2 | Prusament PLA | 0.8 h planned | n.a. (printed) | saddle bar |
-| stabilizer_ring | stabilizer_ring | plate-jigsaw | 1 | 6061-T6 plate 20 x 340 x 340 | annular plate cut with a jigsaw and the drill press | carries the track roller studs and the link pipes; the diameter is over the 300 mm bed | stabilizer ring |
-| stand_receiver | stand_receiver | printed | 1 | Prusament PLA | 25.4 h planned | n.a. (printed) | stand receiver |
-| stand_saddle | stand_saddle | printed | 2 | Prusament PLA | 5.3 h planned | n.a. (printed) | stand saddle half |
-| t_crossbar | t_crossbar | whole-8020 | 1 | 30-6060 on hand, 952 whole | no cut | n.a. (30-6060 stock on hand) | crossbar |
-| t_joint | t_joint | bought | 2 | 80/20 8020-14089 corner bracket | 16 M6 T-nuts | n.a. (bought) | corner bracket |
-| t_stem | t_stem | whole-8020 | 1 | 30-6060 on hand, 644 whole | no cut | n.a. (30-6060 stock on hand) | stem |
-| tie_segment | tie_segment | printed | 9 | Prusament PLA | 24.0 h planned | n.a. (printed) | tie arc |
-| top_bracket | top_bracket | printed | 3 | Prusament PLA | 10.9 h planned | n.a. (printed) | top bracket |
-| top_guide | top_guide | machined | 3 | 6061 flat 60 x 50 | blank = envelope 101 x 51 x 47 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | takes the stall force of 402.61 N at the nut stop face; a printed guide fails | top guide |
-| tower | tower | printed | 3 | Prusament PLA | 41.7 h planned | n.a. (printed) | tower |
-| washer | washer | sheet | 1 | PTFE sheet 1.3 mm, 180 x 180 | cut outer diameter 172.1, bore as in drilling_templates.md; knife or circle cutter | PTFE sheet; the printer prints PLA only | PTFE washer |
-| wingnut | wingnut | printed | 1 | Prusament PLA | 13.0 h planned | n.a. (printed) | wingnut |
+| cage_block | cage_block | bought | 6 | HIWIN HGH15CA (on hand) | on hand | n.a. (bought) | rail block |
+| cage_bracket | cage_bracket | printed | 6 | Prusament PLA | PLA; 61.0 h planned | n.a. (printed) | carriage bracket |
+| collet | collet | printed | 7 | Prusament PLA | PLA; 89.6 h planned | n.a. (printed) | collet |
+| column | column | whole-8020 | 3 | 30-6060 on hand, 1540 whole | whole, no cut, no drilling | n.a. (30-6060 stock on hand) | column |
+| drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12, blank 505 x 465 x 12 | envelope 493.4 x 451.0 (MEASURED), blank 505 x 465 x 12; jigsaw to output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1); holes in drilling_templates.md | carries the top end on the link pipes; 6061 plate, envelope over the bed | drill ring |
+| foot_saddle | foot_saddle | printed | 6 | Prusament PLA | PLA; 74.7 h planned | n.a. (printed) | foot saddle |
+| holder | holder | printed | 1 | Prusament PLA | PLA; 28.4 h planned | n.a. (printed) | holder |
+| jackscrew | jackscrew | bought | 3 | ReliaBot RZ028-1000 Tr10x8 x 1000, plain (on hand) | on hand | n.a. (bought) | lead screw |
+| lift_nut | lift_nut | bought | 3 | RZ028 brass flange nut (on hand, with the screws) | on hand | n.a. (bought) | lead nut |
+| liftmotor | liftmotor | bought | 6 | StepperOnline 17HS19-2004S1 (on hand) + uxcell 5-to-10 coupling L25 x D19 (Quinn's cart) | 3 motors + 3 couplings (record ids liftmotor_x, lift_coupling_x) | n.a. (bought) | lift motor + coupling |
+| link_pipe | link_pipe | bought | 6 | 3/4 in Sch 40 PVC (on hand), cut 722.0 | on hand | n.a. (bought) | link pipe |
+| link_socket | link_socket | printed | 6 | Prusament PLA | PLA; 10.4 h planned | n.a. (printed) | link socket |
+| motor_bracket | motor_bracket | bought | 3 | Anndason steel NEMA 17 L-bracket (bought) | bought | n.a. (bought) | motor bracket |
+| rail | rail | bought | 6 | HIWIN HGR15 1200 (on hand) | 3 upper 1200 whole + 3 lower 200 cut from one 1200 (cut_list.md) | n.a. (bought) | rail |
+| rail_stop | rail_stop | printed | 3 | Prusament PLA | PLA; 10.4 h planned | n.a. (printed) | rail stop |
+| saddle_bar | saddle_bar | printed | 2 | Prusament PLA | PLA; 0.2 h planned | n.a. (printed) | saddle bar |
+| screw_support | screw_support | printed | 3 | CF-PC | CF-PC; 6.3 h planned | n.a. (printed) | screw support |
+| stabilizer_ring | stabilizer_ring | plate-jigsaw | 1 | 6061-T6 plate 20, blank 610 x 600 x 20 | envelope 598.7 x 587.1 (MEASURED), blank 610 x 600 x 20; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1); holes in drilling_templates.md | carries both carriages, the three lead nuts and the V-wheels; 6061 plate, envelope over the bed | stabilizer ring |
+| stand_receiver | stand_receiver | printed | 1 | Prusament PLA | PLA; 20.7 h planned | n.a. (printed) | stand receiver |
+| stand_saddle | stand_saddle | printed | 2 | Prusament PLA | PLA; 3.8 h planned | n.a. (printed) | stand saddle half |
+| t_crossbar | t_crossbar | whole-8020 | 1 | 30-6060 on hand, 952 whole | whole, no cut, no drilling | n.a. (30-6060 stock on hand) | crossbar |
+| t_joint | t_joint | printed | 2 | Prusament PLA | PLA; 6.9 h planned | n.a. (printed) | base T bracket |
+| t_stem | t_stem | whole-8020 | 1 | 30-6060 on hand, 644 whole | whole, no cut, no drilling | n.a. (30-6060 stock on hand) | stem |
+| top_bar | top_bar | whole-8020 | 3 | 30-6060 on hand, 980 whole | whole, no cut, no drilling | n.a. (30-6060 stock on hand) | top bar |
+| top_guide | top_guide | printed | 3 | CF-PC | CF-PC; 4.8 h planned | n.a. (printed) | top guide |
+| top_gusset | top_gusset | printed | 6 | Prusament PLA | PLA; 14.3 h planned | n.a. (printed) | top gusset |
+| vwheel | vwheel | bought | 3 | CR-10 S5 eccentric V-wheel kit (on hand) | on hand | n.a. (bought) | V-wheel |
+| washer | washer | sheet | 1 | PTFE sheet 1.3 (on hand) | cut OD 172.1 / ID 165.7 with tab notch from 1.3 sheet | PTFE bearing face; cut from Quinn's sheet | PTFE washer |
+| wingnut | wingnut | printed | 1 | Prusament PLA | PLA; 6.6 h planned | n.a. (printed) | wingnut |
 
-Pieces 100; printed 41; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) 77. Printed share by part count: 41 of 77 shop-made pieces = 53.2 %; 41 of 100 all pieces = 41.0 %.
+Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by part count: 49 of 52 shop-made pieces = 94.2 % printed; 49 of 96 all pieces = 51.0 %.
 
 ## Bought
 
 | Item | SKU or standard | Qty | Spares | Owned | Status | Buy | Basis | Note |
 |---|---|---|---|---|---|---|---|---|
-| Linear rail | HIWIN HGR15, 1200 mm, uncut | 6 | 0 | 6 owned (4 kit + 2 ordered 2026-12-08) | owned 4, ordered 2 (ordered 2026-12-08) | 0 | DECLARED | two per column on the inboard face; no cut, no spare |
-| Rail block | HIWIN HGH15CA | 6 | 2 | 8 owned (4 kit blocks x 2 kits) | owned | 0 | DECLARED | one per carriage, 6 used, 2 spare, none bought |
-| Lift motor | StepperOnline 17HS19-2004S1, NEMA 17 | 3 | 0 | on hand (at least 6 NEMA 17) | owned | 0 | DECLARED | one per column |
-| Step-stick driver | step-stick motor driver, Vref 0.75 V (Sean's own; model named at the bench) | 3 | 0 | on hand | owned | 0 | user's, ASSUMED model (OI-3) | one per lift motor; screwed to the electrics board; the drivers are not bought |
-| Step/direction controller | Sean's own STEP/DIR controller (not modelled; model named at the bench) | 1 | 0 | on hand | owned | 0 | user's, not modelled | sends STEP, DIR and EN to the three drivers and reads the three home switches; used in assembly steps 24 and 25 |
-| Power supply | 24 V DC supply sized for 3 x 2.0 A = 6.0 A | 1 | 0 | buy | buy | 1 | DECLARED | feeds the three drivers through the isolator; screwed to the electrics board; Sean and Quinn choose it, not modelled |
-| Isolator | 2-pole DC isolator rated for 24 V DC and at least 6.0 A, with a lockout hasp | 1 | 0 | buy | buy | 1 | DECLARED | cuts both supply poles; screwed to the electrics board; the padlock and the lockout tag hang on the hasp |
-| Wire, cable and connectors | motor, home-switch, load-cell and 24 V wiring with connectors | 1 | 0 | on hand | owned | 0 | DECLARED (owned) | one set; wired at assembly step 23; not modelled |
-| Padlock | padlock that fits the isolator hasp | 1 | 0 | on hand | owned | 0 | DECLARED (owned) | locks the isolator open while the drivers are locked out |
-| Lockout tag | lockout tag for the isolator hasp | 1 | 0 | buy | buy | 1 | DECLARED | hung on the isolator hasp while the drivers are locked out |
-| Lift nut | Dold Mechatronik EBFM14x3 item 25465 RH, gunmetal flange nut DIN 103 | 3 | 0 | buy | buy | 3 | DECLARED | lubricate with the KP2K-30 grease below |
-| Lead screw bar | Tr14x3 RH, 1000 mm lengths | 3 | 0 | buy | buy | 3 | DECLARED | bar bought plain, cut to 841.72 mm, ends turned in the shop |
-| Track roller | Schaeffler KRE32-PP-A, stud M12x1.5, collar de 15 | 3 | 0 | buy | buy | 3 | DECLARED | the M12x1.5 nut comes with the roller; tighten it to 22 N m |
-| Ratchet strap or spring clamps | ordinary shop item | 3 | 0 | on hand | owned | 0 | DECLARED (owned) | hold each column plumb in its saddle until the tie ring is on (assembly step 12) |
-| Corner bracket | 80/20 8020-14089 | 2 | 0 | buy | buy | 2 | DECLARED | 8 holes, 57 mm legs |
-| Roll-in T-nut | PZRT 3030 M6 spring-ball, 12-pack | 106 | 14 | buy 10 packs | buy | 10 packs of 12 | DECLARED, fit by use | see Fasteners for the split |
-| PVC pipe | 3/4 in Sch 40, ASTM D1785, OD 26.67 wall 2.87 | 6 | 0 | on hand | owned | 0 | DECLARED | 6 cuts of 722.0 = 4332 mm |
-| Load cell | beam cell, user's (cells, electronics and signal processing are the user's) | 3 | 0 | 3 owned (the user's) | user's | 0 | user's | one under each anchor; fillers if running without cells |
-| Cell box | enclosure 80 x 50 x 40, M20 gland, 16 mm enable lamp | 1 | 0 | buy | buy | 1 | DECLARED | 3 cell leads and 1 supply lead enter through the gland; the lamp is wired at assembly step 23; screwed to the plywood beside the electrics board |
-| Anchor and guide bearings | ID 10 x OD 26 deep groove or angular contact (26 mm seats in the anchor block and top guide) | 9 | 0 | buy | buy | 9 | ASSUMED (OI-1) | 2 per anchor block and 1 per top guide, from the 20, 26 and 18 mm bores |
-| Shaft coupling | 5 mm to 8 mm flexible, 20 long | 3 | 0 | buy | buy | 3 | ASSUMED (OI-2) | joins each lift motor shaft to its lead screw |
-| Jackscrew locknut | M10 x 0.75 | 3 | 0 | buy | buy | 3 | DECLARED | one per lead screw |
-| Home switch | microswitch, 2 x M2.5 | 3 | 0 | on hand | owned | 0 | DECLARED (owned) | mounts on the top guide with 2 M2.5 screws |
-| Grease | KP2K-30 (DIN 51502, NLGI 2 EP) | 1 | 0 | buy | buy | 1 | DECLARED | for the lift nuts and lead screws |
-| Steel shim set | steel shim stock 0.1, 0.2 and 0.5 mm | 1 | 0 | buy | buy | 1 | DECLARED | goes under the three descent pads, set coplanar to 0.05 mm |
-| Filament | Prusament PLA, 1000 g spool | 8 | 1 | buy | buy | 9 | DERIVED | 7.4 kg from the print plan; 8 spools = 8.0 kg, one more for reprints |
+| Deep groove bearing | 6000-2RS 10 x 26 x 8 | 6 | 4 | bought (10-pack) | bought | 0 | record (top_guide, screw_support) | one in each top guide and screw support |
+| NEMA 17 motor bracket | Anndason steel NEMA 17 L-bracket | 3 | 3 | bought (6) | bought | 0 | record (motor_bracket) | motor-centre offset 26 from the base-leg back face, slot spacing 30 (model values, final) |
+| Flexible coupling 5 to 10 | uxcell 5-to-10 flexible coupling L25 x D19, 4-pack | 3 | 1 | Quinn's cart | buy | 1 pack of 4 | record (liftmotor) | motor shaft D5 to the plain Tr10x8 end D10 |
+| Flanged sintered bronze bushing | uxcell 12 x 16 x 15 flanged | 6 | 0 | bought | bought | 0 | gameplan F status | drill pinion stub shafts (2 per box) |
+| Flanged sintered bronze bushing, iris | 8 x 10 x 12 flanged | 6 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | iris pinion stub shafts (2 per box) |
+| Flanged sintered bronze bushing (sun) | SpinCo SAE 841 1 x 1-1/4 x 1 in, 2-pack | 1 | 1 | bought (2-pack) | bought | 0 | record (te_sun_bushing_upper) | cut to overall 11.8 (flange 3.175 + sleeve 8.625) |
+| Flexible coupling 12 to 6 (drill motors) | uxcell 12-to-6 flexible coupling L30 x D25 | 3 | 0 | Quinn's cart | buy | 3 | gameplan NEXT (4) | NEMA 23 shaft 6.00 (Quinn 2026-12-13: ran on 6 mm couplers); order now |
+| Flexible coupling 5 to 8 (iris motors) | 5-to-8 coupler | 3 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | NEMA 17 shaft D5 to the D8 iris stub |
+| Hardened chrome rod 12 | 12 mm x 300 case-hardened chrome rod, 2-pack | 2 | 0 | Quinn's cart | buy | 1 pack of 2 | gameplan NEXT (4) | drill pinion stub shafts, 3 cuts |
+| Hardened chrome rod 8 | 8 mm case-hardened chrome rod | 1 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | iris pinion stub shafts, 3 cuts |
+| 6061-T6 plate 20 | stabilizer ring blank 610 x 600 x 20 (cut to size) | 1 | 0 | Quinn's cart | buy | 1 | record (stabilizer_ring) + jig2.plates.shop blank_margin | part envelope 598.7 x 587.1; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
+| 6061-T6 plate 12 | drill ring blank 505 x 465 x 12 (cut to size) | 1 | 0 | Quinn's cart | buy | 1 | record (drill_ring) + jig2.plates.shop blank_margin | part envelope 493.4 x 451.0; jigsaw to output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) |
+| Lead screw | ReliaBot RZ028-1000 Tr10x8, 1000, 304 stainless, plain | 3 | 0 | on hand | on hand | 0 | record (jackscrew) | used as supplied, no machining |
+| Lead nut | RZ028 brass flange nut (D32 flange, D16 body, L 19) | 3 | 0 | on hand (with the screws) | on hand | 0 | record (lift_nut) | 4 x M3 into the stabilizer ring |
+| Lift motor | StepperOnline 17HS19-2004S1, NEMA 17 | 3 | 0 | on hand (at least 6 NEMA 17) | on hand | 0 | record (liftmotor) | Tr10x8 back-drives: on power loss the moving group descends onto the rail stops |
+| Linear rail | HIWIN HGR15, 1200 | 4 | 2 | 6 on hand | on hand | 0 | record (rail) | 3 whole + 1 cut into 3 x 200; 2 spare |
+| Rail block | HIWIN HGH15CA | 6 | 2 | 8 on hand | on hand | 0 | record (cage_block) | 2 per column on the one rail line |
+| V-wheel kit | CR-10 S5 eccentric V-wheel (POM, 2 x 625ZZ, eccentric spacer) | 3 | 0 | on hand | on hand | 0 | record (vwheel) | ride the drill-tube collar groove |
+| Drill tube, outer | 6061-T6 6.000 OD x 0.125 wall | 1 | 0 | on hand | on hand | 0 | te_barrel.out | saw 790.5 |
+| Drill tube, inner | 6061-T6 5.500 OD x 0.125 wall | 1 | 0 | on hand | on hand | 0 | te_barrel.in | saw 732.41 |
+| PTFE sheet | PTFE 1.3 and 3.0 etched | 1 | 0 | on hand | on hand | 0 | record (washer), te_barrel.sleeve | PTFE washer, barrel sleeve, planet thrust washers |
+| 30-6060 extrusion | on-hand lengths (bom_stock_allocation.md) | 8 | 0 | on hand | on hand | 0 | bom_stock_allocation.md | all whole, no cuts |
+| PVC pipe | 3/4 in Sch 40, ASTM D1785 | 6 | 0 | on hand | on hand | 0 | record (link_pipe) | 6 cuts of 722.0 |
 
-## Stock to buy
+## Stock
 
-| Stock | Size | Qty | Feeds | Note |
+| Stock | Size | Qty | Feeds | Status |
 |---|---|---|---|---|
-| S235 flat 110 x 35 | 200 mm | 1 | cleat block | 3 cuts of 42 + kerf |
-| S235 flat 70 x 20 | 500 mm | 1 | arm | 3 plate blanks of 160 + kerf |
-| S235 flat 40 x 15 | 320 mm | 1 | arm post | 3 posts, cut 99 + kerf, faced to 96.86 |
-| S235 flat 40 x 12 | 100 mm | 1 | descent pad | 3 cuts of 15 |
-| S235 flat 80 x 35 | 300 mm | 1 | load-cell seat | 3 cuts of 93 |
-| S235 flat 60 x 50 | 300 mm | 1 | load-cell carrier | 3 cuts of 85 |
-| S235 flat 30 x 12 | 200 mm | 1 | roller carrier | 3 cuts of 59 |
-| 6061 flat 50 x 25 | 200 mm | 1 | anchor block | 3 cuts of 59 |
-| 6061 flat 50 x 8 | 200 mm | 1 | anchor cover | 3 cuts of 59 |
-| 6061 flat 60 x 50 | 350 mm | 1 | top guide | 3 cuts of 104 |
-| S235 flat 25 x 3 | 1000 mm | 1 | spreader strips | 3 x 110 (cleat), 3 x 90 (seat clamp), 3 x 110 (ring-top strips under the top bracket screws) |
-| S235 flat 40 x 3 | 300 mm | 1 | washer plates | 6 plates 40 x 40 x 3 in the bracket flange pockets under the rail block bolts |
-| S235 flat 60 x 2 | 1700 mm | 1 | floor strips | 952 and 644 under the bars |
-| 6061-T6 plate 12 x 500 x 500 | 1 sheet | 1 | drill ring | ring outline 493.8 x 492 |
-| 6061-T6 plate 20 x 340 x 340 | 1 sheet | 1 | stabilizer ring | ring OD 330 |
-| PTFE sheet 1.3 | 180 x 180 | 1 | PTFE washer |  |
-| Tr14x3 RH bar | 3 x 1000 mm | 3 | lead screw | bought on the Bought row (Lead screw bar), not an extra purchase |
-| M8 threaded rod | 2 x 1000 mm | 2 | tower rods | 6 cuts of 300, 3 per bar (DIN 975 is sold in 1000 mm lengths) |
-| Plywood 3/4 in (19.05) | 914.4 x 914.4 | 1 | plywood base | 3 ft x 3 ft panel; trim if bought larger |
-| Wood 60 x 60 | 3 x 470 mm | 3 | wood blocks | shop stock (scrap lumber or on hand), not bought; cut 470 and trim in place (assembly step 15) |
-| Electrics board, 12 mm plywood or MDF | 220 x 220 mm at most | 1 | electrics board | shop stock (on hand), not bought; cut to the parts on it (open item OI-4) |
+| 6061-T6 plate 20 | 610 x 600 x 20 | 1 | stabilizer ring | buy (Bought table) |
+| 6061-T6 plate 12 | 505 x 465 x 12 | 1 | drill ring | buy (Bought table) |
+| S235 flat 40 x 3 | 300 | 1 | 6 washer plates 40 x 40 x 3 (carriage brackets) | shop stock; not on the buy list |
+| S235 flat 60 x 2 | 952 + 644 | 1 | floor strips under the crossbar and stem (2 mm, datum A) | shop stock; not on the buy list |
+| Plywood 3/4 in (19.05) | 914.4 x 914.4 | 1 | base sheet (base.plywood) | shop stock; not on the buy list |
 
-Blank sizes follow the rule: smallest standard flat bar over the two smaller dimensions, cut = longest dimension + 3 mm (a working value, OI-5).
+## Fasteners and hardware
 
-## Fasteners and inserts
+None of these is a purchase (Quinn's stock). Spares are Quinn's call.
 
-| Item | Standard | Qty | Spares | Where | Basis |
-|---|---|---|---|---|---|
-| M8 x 110 socket head cap screw 10.9 | ISO 4762 | 12 | 2 | cleat block to column, 4 per column | 12 screw heads counted in the model; length leaves 6.1 mm past the nut |
-| M8 hex nut | ISO 4032 | 12 | 2 | cleat nuts on the far flank | 12 nuts counted in the model |
-| M8 washer D16 x 1.6 | ISO 7089 | 12 | 2 | under each cleat nut | one per bolt |
-| M8 x 80 socket head cap screw 8.8 | ISO 4762 | 6 | 0 | load-cell seat clamp, 2 per column, snug 2 N m | 6 screw heads counted in the model |
-| M8 washer 24 x 2 (fender) | ISO 7093-1 | 6 | 0 | under the seat clamp heads on the strip | ASSUMED thickness 2.5 mm in the model, standard 2 mm (OI-7) |
-| M6 x 100 socket head cap screw | ISO 4762 | 3 | 0 | keeper through the arm tongue into the cleat block | set by the cleat block design |
-| M6 x 16 socket head cap screw | ISO 4762 | 6 | 0 | descent pad to arm post, 2 per pad | 6 screw heads counted in the model |
-| M6 x 30 socket head cap screw 8.8 | ISO 4762 | 6 | 0 | arm post to arm plate, 2 per post from under the plate into the post bottom taps (10 engaged in the 14 deep tap) | 6 screw heads counted in the model |
-| M6 x 55 socket head cap screw | ISO 4762 | 12 | 2 | top guide cap to tower inserts, 4 per column | set by the tower design |
-| M6 x 25 socket head cap screw | ISO 4762 | 6 | 0 | tower skirt to roll-in T-nuts, 2 per tower | set by the tower design |
-| M6 x 22 socket head cap screw | ISO 4762 | 36 | 4 | foot saddles 36 | 12 per saddle, set by the base design |
-| M6 x 16 socket head cap screw | ISO 4762 | 6 | 0 | stand saddle halves, 3 per half into roll-in T-nuts in the lower side slot of the stem | 6 screw heads counted in the model |
-| M6 washer 12 OD x 1.6 | ISO 7089 | 6 | 0 | under each stand saddle bolt head | one per bolt; washer and head are one proxy in the model |
-| M4 x 12 socket head cap screw | ISO 4762 | 2 | 0 | saddle bar retaining screws, 1 per bar through the roof slot | 2 screw heads counted in the model; the screw taps itself once into the bar bore D3.3 and stays in |
-| M6 x 25 socket head cap screw | ISO 4762 | 42 | 5 | plywood to bottom-slot T-nuts from below | 42 holes in the plywood, set by the base design |
-| M6 x 16 socket head cap screw | ISO 4762 | 16 | 2 | corner brackets, 8 holes each | 8 holes per bracket, 2 brackets |
-| M6 fender washer 18 OD | ISO 7093-1 class | 78 | 8 | under saddle (36) and plywood (42) heads | one per bolt |
-| M6 roll-in T-nut, spring ball | PZRT 3030 M6 | 106 | 14 | 36 saddle + 42 plywood + 6 stand saddle halves + 16 corner bracket + 6 tower skirt | sum of the five counts; T-nuts go in before any part covers a slot; bought on the Bought row, not an extra purchase |
-| M4 drop-in T-nut, 30 series | M4 drop-in, 30 series slot | 96 | 10 | rails: 16 per rail on the column face | 6 rails x 16 holes over the column |
-| M4 x 16 socket head cap screw | ISO 4762 / DIN 7984 | 144 | 15 | rails 96 + 24 into tower inserts, rail block flanges 24 | rail and rail block hole counts from the design; tower insert depth ASSUMED (OI-8) |
-| M4 x 20 socket head cap screw | ISO 4762 | 12 | 2 | load-cell carrier to anchor flank, 4 per column | ASSUMED length: wall 12 + 8 thread (OI-9) |
-| M4 x 12 socket head cap screw | ISO 4762 | 12 | 2 | anchor cover, 4 per column | ASSUMED length (OI-10) |
-| 5 x 12 shoulder screw, M4 thread | ISO 7379 | 9 | 1 | lift nut flange to drill ring, 3 per column | 38 mm bolt circle; 9 screw heads counted in the model; shoulder length ASSUMED from the 12 mm nut flange thickness (OI-11) |
-| M3 x 36 standoff | DIN 7984 class, female-female | 12 | 2 | motor face to anchor underside, 4 per column | 36 mm, the coupling length |
-| M3 x 8 socket head cap screw | ISO 4762 | 24 | 3 | standoff ends, motor and anchor side | ASSUMED length (OI-12) |
-| M2.5 x 8 screw | ISO 4762 | 6 | 0 | home switch on the top guide, 2 per column | tapped 2.1 mm in the top guide |
-| M5 x 20 socket head cap screw | ISO 4762 | 12 | 2 | tie arc laps, 6 laps (nut under lower tongue) and 6 tower wing tongues | the model has 18 holes of 5.5 mm and 6 of 6.4 mm |
-| M5 hex nut | ISO 4032 | 6 | 0 | tie arc laps | one per lap |
-| M5 x 20 socket head cap screw | ISO 4762 | 12 | 2 | link socket to drill ring, 4 per socket | 12 of the 24 screw heads counted in the model; length ASSUMED: ring 12 + insert 8 (OI-13) |
-| 5 x 20 shoulder screw, M4 thread | ISO 7379 | 6 | 0 | roller carrier to stabilizer ring, 2 per carrier, from below through the D5 H7 ring holes | 6 holes D5 H7 in the stabilizer ring and 6 M4 taps in the roller carriers in the model; 6 screw heads counted in the model; shoulder length 20 ASSUMED from the 20 mm ring thickness (OI-14) |
-| M5 x 30 socket head cap screw | ISO 4762 | 12 | 2 | link socket to stabilizer ring, 4 per socket | length ASSUMED: ring 20 + insert 8 (OI-15) |
-| M5 x 25 socket head cap screw | ISO 4762 | 12 | 2 | top bracket feet to drill ring, 4 per column, on the ring-top strips | 12 screw heads counted in the model; length ASSUMED (OI-16) |
-| M5 x 30 socket head cap screw | ISO 4762 | 18 | 2 | bottom bracket arm to stabilizer ring from below, 6 per column | 18 screw heads counted in the model; length ASSUMED (OI-17) |
-| M5 x 50 screw with nylock nut | ISO 4762 + ISO 10511 | 12 | 2 | link pipe cross pins, 1 per pipe end | one cross pin per pipe end; length ASSUMED (pipe 26.67 + 2 socket walls) (OI-18) |
-| M8 threaded rod x 300 | DIN 975 | 6 | 0 | tower tie-down rods, 2 per tower, M8 tapped 20 deep in the column cell bores | set by the tower design |
-| M8 nut + washer | ISO 4032 / ISO 7089 | 6 | 0 | rod nuts in the D16 pockets | one per rod |
-| M6 bolt, length to suit the cell | ISO 4762 | 12 | 2 | load cell to seat 6 and carrier 6 | ASSUMED: the load cell is the user's; length fixed at the bench (OI-19) |
-| M6 x 16 screw (holder to stand) | ISO 4762 | 4 | 0 | holder to stand receiver, 4 x M6 tapped D5.0 x 12 deep cut directly in the printed holder (no insert) | ASSUMED length (OI-20) |
-| M4 heat-set insert | brass, D5.6 bore | 24 | 3 | tower rail inserts, 8 per tower | 24 holes of 5.6 mm in the model |
-| M5 heat-set insert | brass, D6.4 bore | 60 | 6 | tower 6, link sockets 24, top bracket 12, bottom bracket 18 | 60 holes of 6.4 mm in the model |
-| M6 heat-set insert | brass, D8.0 bore | 12 | 2 | tower cap, 4 per tower | 12 holes of 8.0 mm in the model |
-| wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | cell box to the plywood | cell box mounting |
-| wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | electrics board to the plywood, 4 corners, 17 mm outboard of the cell box | board mounting; the plywood is 19.05 thick |
-| wood screw #6 x 1/2 | ASME B18.6.1 | 12 | 2 | isolator 2, 24 V supply 4 and the 3 drivers 6 (2 each) to the electrics board | ASSUMED count: the mounting holes of the owned parts are counted at the bench (OI-21) |
-
-Spares are 10 % of any count above 6 (a working value, OI-6); the roll-in T-nuts take the remainder of their packs (14), as on the Bought row.
-
-## Open items
-
-| Open item | Value | Where | What closes it | When |
+| Item | Standard | Qty | Where | Basis |
 |---|---|---|---|---|
-| OI-1 | Anchor and guide bearing bore and seat sizes (ID 10 x OD 26) | Bought: Anchor and guide bearings | Confirm the bearing size against the lift-stack note in the top-end release before ordering | before the bearings are ordered |
-| OI-2 | Shaft coupling bore sizes (motor shaft 5 mm, screw end D8) | Bought: Shaft coupling | Measure the motor shaft in hand and the turned screw end; order the coupling bores to match | before the couplings are ordered |
-| OI-3 | Step-stick driver model and Vref setting | Bought: step-stick drivers | Name the driver model at the bench, set Vref 0.75 V with a meter and confirm from the driver datasheet that this Vref gives the motor rated current of 2.0 A (the stall force 402.61 N assumes it) before the first powered check | assembly step 23 |
-| OI-4 | Electrics board and power supply: Sean and Quinn choose and lay them out; the block reserved for them is 220 x 220 mm (x 227 to 447, y -390 to -170) | Bought: Power supply, Isolator; Stock to buy: electrics board | Sean and Quinn pick the supply, isolator and board and check their footprints against the reserved block | before the supply is bought |
-| OI-5 | Blank sizes in Stock to buy | Stock to buy | Check each blank against the supplier's bar sizes (rule: smallest standard flat bar over the two smaller dimensions, cut = longest dimension + 3 mm) | before the stock is ordered |
-| OI-6 | Fastener spares of 10 % | Fasteners and inserts | Confirm the spares count when the packs are chosen | when the fasteners are ordered |
-| OI-7 | M8 washer 24 x 2 (fender) length or value | Fasteners: under the seat clamp heads on the strip | Measure the fender washer in hand (standard 2 mm; the model uses 2.5 mm) and confirm the seat clamp stack | at fit-up |
-| OI-8 | M4 x 16 socket head cap screw length or value | Fasteners: rails 96 + 24 into tower inserts, rail block flanges 24 | Measure the tower insert depth after heat-setting and confirm the 16 mm screw leaves the thread engaged | at fit-up |
-| OI-9 | M4 x 20 socket head cap screw length or value | Fasteners: load-cell carrier to anchor flank, 4 per column | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-10 | M4 x 12 socket head cap screw length or value | Fasteners: anchor cover, 4 per column | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-11 | 5 x 12 shoulder screw, M4 thread length or value | Fasteners: lift nut flange to drill ring, 3 per column | Measure the lift nut flange thickness in hand and confirm the shoulder length before ordering | at fit-up |
-| OI-12 | M3 x 8 socket head cap screw length or value | Fasteners: standoff ends, motor and anchor side | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-13 | M5 x 20 socket head cap screw length or value | Fasteners: link socket to drill ring, 4 per socket | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-14 | 5 x 20 shoulder screw, M4 thread length or value | Fasteners: roller carrier to stabilizer ring, 2 per carrier, from below through the D5 H7 ring holes | Measure the roller carrier tap depth in hand and confirm the 20 mm shoulder (the stabilizer ring thickness) before ordering | at fit-up |
-| OI-15 | M5 x 30 socket head cap screw length or value | Fasteners: link socket to stabilizer ring, 4 per socket | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-16 | M5 x 25 socket head cap screw length or value | Fasteners: top bracket feet to drill ring, 4 per column, on the ring-top strips | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-17 | M5 x 30 socket head cap screw length or value | Fasteners: bottom bracket arm to stabilizer ring from below, 6 per column | Measure the stack named in Where at the bench when the part is fitted and buy the next standard length | at fit-up |
-| OI-18 | M5 x 50 screw with nylock nut length or value | Fasteners: link pipe cross pins, 1 per pipe end | Measure the pipe end plus the two socket walls at the bench and buy the next standard length | at fit-up |
-| OI-19 | M6 bolt, length to suit the cell length or value | Fasteners: load cell to seat 6 and carrier 6 | Cut the bolt to the load cell in hand at the bench (seat 6 and carrier 6) | at fit-up |
-| OI-20 | M6 x 16 screw (holder to stand) length or value | Fasteners: holder to stand receiver, 4 x M6 tapped D5.0 x 12 deep cut directly in the printed holder (no insert) | Measure the engaged tap depth in the printed holder after tapping and confirm the 16 mm screw bottoms in the 12 deep tap | at fit-up |
-| OI-21 | wood screw #6 x 1/2 length or value | Fasteners: isolator 2, 24 V supply 4 and the 3 drivers 6 (2 each) to the electrics board | Count the mounting holes of the owned isolator, supply and drivers at the bench and buy screws to match | at fit-up |
+| M6 x 16 socket head cap screw | ISO 4762 | 24 | base T brackets: 2 x 12 | DECLARED count (record); length DERIVED: bracket leg 9 MEASURED (lane 6), 7 past the slot face >= slot lip 2.2 + T-nut 4 |
+| M6 x 16 socket head cap screw | ISO 4762 | 24 | top gussets: 6 x 4 | record |
+| M6 x 16 socket head cap screw | ISO 4762 | 24 | rail stops: 8 per stop, heads on the leg outer faces | record |
+| M6 x 16 socket head cap screw | ISO 4762 | 12 | top guides: 4 per guide, D11 counterbores | record |
+| M6 x 16 socket head cap screw | ISO 4762 | 6 | screw supports: z 385 row, 2 per support in D11 counterbores | record |
+| M6 x 25 socket head cap screw | ISO 4762 | 6 | screw supports: z 420 row through the motor-bracket base leg, 2 per support | DERIVED: grip 17 (flange 14 + bracket leg 3) + slot lip 2.2 + T-nut 4 = 23.2 (lane 11 C2) |
+| M6 x 16 socket head cap screw | ISO 4762 | 6 | stand saddle halves, 3 per half, lower stem side slot | record |
+| M6 washer 11 OD (small series) | ISO 7092 | 6 | under the stand saddle bolt heads (OD 11 clears the r 5 cheek-tray fillet) | record + lane 16 neighbour check |
+| M6 x 22 socket head cap screw | ISO 4762 | 48 | foot saddles (3 feet into the bar top slots, 3 top C up into the top bar bottom slots), 8 per saddle in the D12 counterbores | DECLARED (Quinn's saddle STEP) |
+| M6 x 25 socket head cap screw | ISO 4762 | 42 | plywood to the bar bottom slots, from below | params base.plywood_bolts |
+| M6 fender washer 18 OD | ISO 7093-1 | 42 | under the plywood bolt heads | params base.plywood_bolt |
+| M6 x 16 socket head cap screw | ISO 4762 | 4 | holder to stand receiver (holder tapped D5.0 x 12) | record (holder) |
+| M6 roll-in T-nut, spring ball | PZRT 3030 Series Roll-in Spring M6 T Nut | 192 | frame 96 + base 96; per face in assembly_order.md | DERIVED from the bolt counts above |
+| M4 drop-in T-nut, 30 series | M4 drop-in | 69 | rails: 23 per column line (3 lower + 20 upper) | DERIVED (rail holes) |
+| M4 x 16 socket head cap screw | ISO 4762 | 69 | rail to drop-in T-nuts | record (rail) |
+| M4 x 16 socket head cap screw | ISO 4762 | 24 | rail block to carriage bracket, 4 per block (26 x 26) | record (cage_bracket) |
+| steel washer plate 40 x 40 x 3 | S235 flat 40 x 3, 4 x D4.5 on 26 x 26 | 6 | in the carriage-bracket flange pocket under the block bolts | record (cage_bracket) |
+| M5 x 55 socket head cap screw | ISO 4762 | 18 | carriage brackets: through both feet and the ring tongue, 6 per column | record (cage_bracket) |
+| M5 nylock nut | ISO 10511 | 18 | carriage bracket through bolts | DECLARED: nylock for through bolts in a printed part under vibration; same as the V-wheel nuts |
+| M3 x 8 socket head cap screw | ISO 4762 | 12 | lead nut flange to the stabilizer ring, 4 per nut from below | record (lift_nut) |
+| M3 x 6 socket head cap screw | ISO 4762 | 12 | NEMA 17 face to the motor-bracket leg, 4 per motor | record (liftmotor) |
+| M4 x 8 low head cap screw + M4 washer | DIN 7984 + ISO 7089 | 9 | screw-support bearing retainers, 3 per support, from below | record (screw_support) |
+| Shaft collar 10 mm | DIN 705 A 10, D20 x 10 | 6 | lead screw axial retention: one on the top guide, one under the screw support, per screw | record (jackscrew); lane 7 |
+| Shim ring 10 x 16 x 1 | DIN 988 | 6 | under each collar on the 6000-2RS inner race | record (jackscrew); lane 7 |
+| M5 x 45 socket head cap screw | ISO 4762 | 3 | V-wheel axles through the eccentric spacers | record (vwheel) |
+| M5 washer | ISO 7089 | 6 | V-wheel bolt head and nut side | record (vwheel) |
+| M5 nylock nut | ISO 10511 | 3 | V-wheel bolts, under the ring | record (vwheel) |
+| M5 heat-set insert | brass, D6.4 bore | 24 | link sockets, 4 per socket | record (link_socket) |
+| M5 x 25 socket head cap screw | ISO 4762 | 12 | link sockets to the stabilizer ring (20 plate), 4 per socket | DERIVED: plate 20 + 5 into the insert, 3 short of the D6.4 x 8 bore floor (lane 11 C3); recheck if Quinn's plate thickness changes |
+| M5 x 16 socket head cap screw | ISO 4762 | 12 | link sockets to the drill ring (12 plate), 4 per socket | DERIVED: plate 12 + 4 into the insert, 4 short of the D6.4 x 8 bore floor (lane 11 C3); recheck if Quinn's plate thickness changes |
+| M5 x 50 screw + M5 nylock | ISO 4762 + ISO 10511 | 12 | link pipe cross pins, 1 per pipe end, drilled at fit-up | record (link_socket) |
+| M5 x 35 socket head cap screw + M5 nut | ISO 4762 + ISO 4032 | 4 | drill-tube collar clamp (te_barrel_collar) | record (te_barrel_collar) |
+| M4 x 12 socket head cap screw | ISO 4762 | 2 | saddle bar retaining screws, 1 per bar | record (saddle_bar) |
+
+763 pieces in 33 rows.

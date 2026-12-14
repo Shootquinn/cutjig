@@ -1,0 +1,58 @@
+{
+ "module": "build_parts/pd_vwheel.py",
+ "make": "on hand: CR-10 S5 eccentric V-wheel kit (fasteners in release/bom.md)",
+ "material": "POM",
+ "moves": true,
+ "features": [
+  "Creality-pattern solid POM V-wheel OD 23.9 x 10.23 with 2 x 625ZZ, z_S 1008.39..1018.62 at start, axis r 108.0 at the column azimuth",
+  "eccentric spacer hex 10 x 6 on the ring top, shank D7.12 in the ring D7.2 hole (centre t +0.75), throw +-0.75 radial",
+  "ISO 4762 M5 x 45 + 2 x ISO 7089 5 + ISO 10511 M5 nylock under the ring",
+  "rides the te_barrel_collar V groove (bottom r 95.95, z_F -818.885 = z_S 1013.505 at start), tip gap 0.1 at mid throw"
+ ],
+ "part": "vwheel",
+ "step": "output/step8/vwheel.step",
+ "instances": [
+  {
+   "id": "vwheel_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 5090.17,
+   "bbox": [
+    -105.481,
+    42.05,
+    974.62,
+    -81.581,
+    65.95,
+    1024.62
+   ]
+  },
+  {
+   "id": "vwheel_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 5090.17,
+   "bbox": [
+    81.581,
+    42.05,
+    974.62,
+    105.481,
+    65.95,
+    1024.62
+   ]
+  },
+  {
+   "id": "vwheel_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 5090.17,
+   "bbox": [
+    -11.95,
+    -119.95,
+    974.62,
+    11.95,
+    -96.05,
+    1024.62
+   ]
+  }
+ ]
+}

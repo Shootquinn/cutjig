@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/pd_top_bar.py",
+ "make": "30-6060 980 whole from stock, square factory ends, no cut, no drilling",
+ "material": "aluminium",
+ "features": [
+  "one across each column top along its t axis, z_S 1621.05 to 1681.05, t -485.0 to 495.0 (shift 5.0 toward +t, pinwheel)",
+  "centrelines: equilateral triangle inradius 311, vertices azimuth 90 / 210 / 330 r 622",
+  "joined to the column by 2 of Quinn's printed brackets (frame_bracket) and at the vertices by top and bottom printed gusset plates (top_gusset), all M6 roll-in T-nuts"
+ ],
+ "part": "top_bar",
+ "step": "output/step8/top_bar.step",
+ "instances": [
+  {
+   "id": "top_bar_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 897608.895,
+   "bbox": [
+    -542.815,
+    -288.183,
+    1621.05,
+    -0.853,
+    590.522,
+    1681.05
+   ]
+  },
+  {
+   "id": "top_bar_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 897608.895,
+   "bbox": [
+    -4.147,
+    -279.522,
+    1621.05,
+    537.815,
+    599.183,
+    1681.05
+   ]
+  },
+  {
+   "id": "top_bar_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 897608.895,
+   "bbox": [
+    -485.0,
+    -341.0,
+    1621.05,
+    495.0,
+    -281.0,
+    1681.05
+   ]
+  }
+ ]
+}

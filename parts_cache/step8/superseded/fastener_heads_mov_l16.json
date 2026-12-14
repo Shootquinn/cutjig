@@ -1,0 +1,1240 @@
+{
+ "module": "build_parts/step8_heads.py",
+ "make": "bought fasteners (proxies at the standard head size)",
+ "material": "none",
+ "moves": true,
+ "seats": {
+  "head_cagebracket_a_0": [
+   "cage_bracket_up_a"
+  ],
+  "nut_cagebracket_a_0": [
+   "cage_bracket_low_a"
+  ],
+  "head_cagebracket_a_1": [
+   "cage_bracket_up_a"
+  ],
+  "nut_cagebracket_a_1": [
+   "cage_bracket_low_a"
+  ],
+  "head_cagebracket_a_2": [
+   "cage_bracket_up_a"
+  ],
+  "nut_cagebracket_a_2": [
+   "cage_bracket_low_a"
+  ],
+  "head_cagebracket_a_3": [
+   "cage_bracket_up_a"
+  ],
+  "nut_cagebracket_a_3": [
+   "cage_bracket_low_a"
+  ],
+  "head_cagebracket_a_4": [
+   "cage_bracket_up_a"
+  ],
+  "nut_cagebracket_a_4": [
+   "cage_bracket_low_a"
+  ],
+  "head_cagebracket_a_5": [
+   "cage_bracket_up_a"
+  ],
+  "nut_cagebracket_a_5": [
+   "cage_bracket_low_a"
+  ],
+  "head_liftnut_a_0": [
+   "lift_nut_a"
+  ],
+  "head_liftnut_a_1": [
+   "lift_nut_a"
+  ],
+  "head_liftnut_a_2": [
+   "lift_nut_a"
+  ],
+  "head_liftnut_a_3": [
+   "lift_nut_a"
+  ],
+  "head_cagebracket_b_0": [
+   "cage_bracket_up_b"
+  ],
+  "nut_cagebracket_b_0": [
+   "cage_bracket_low_b"
+  ],
+  "head_cagebracket_b_1": [
+   "cage_bracket_up_b"
+  ],
+  "nut_cagebracket_b_1": [
+   "cage_bracket_low_b"
+  ],
+  "head_cagebracket_b_2": [
+   "cage_bracket_up_b"
+  ],
+  "nut_cagebracket_b_2": [
+   "cage_bracket_low_b"
+  ],
+  "head_cagebracket_b_3": [
+   "cage_bracket_up_b"
+  ],
+  "nut_cagebracket_b_3": [
+   "cage_bracket_low_b"
+  ],
+  "head_cagebracket_b_4": [
+   "cage_bracket_up_b"
+  ],
+  "nut_cagebracket_b_4": [
+   "cage_bracket_low_b"
+  ],
+  "head_cagebracket_b_5": [
+   "cage_bracket_up_b"
+  ],
+  "nut_cagebracket_b_5": [
+   "cage_bracket_low_b"
+  ],
+  "head_liftnut_b_0": [
+   "lift_nut_b"
+  ],
+  "head_liftnut_b_1": [
+   "lift_nut_b"
+  ],
+  "head_liftnut_b_2": [
+   "lift_nut_b"
+  ],
+  "head_liftnut_b_3": [
+   "lift_nut_b"
+  ],
+  "head_cagebracket_c_0": [
+   "cage_bracket_up_c"
+  ],
+  "nut_cagebracket_c_0": [
+   "cage_bracket_low_c"
+  ],
+  "head_cagebracket_c_1": [
+   "cage_bracket_up_c"
+  ],
+  "nut_cagebracket_c_1": [
+   "cage_bracket_low_c"
+  ],
+  "head_cagebracket_c_2": [
+   "cage_bracket_up_c"
+  ],
+  "nut_cagebracket_c_2": [
+   "cage_bracket_low_c"
+  ],
+  "head_cagebracket_c_3": [
+   "cage_bracket_up_c"
+  ],
+  "nut_cagebracket_c_3": [
+   "cage_bracket_low_c"
+  ],
+  "head_cagebracket_c_4": [
+   "cage_bracket_up_c"
+  ],
+  "nut_cagebracket_c_4": [
+   "cage_bracket_low_c"
+  ],
+  "head_cagebracket_c_5": [
+   "cage_bracket_up_c"
+  ],
+  "nut_cagebracket_c_5": [
+   "cage_bracket_low_c"
+  ],
+  "head_liftnut_c_0": [
+   "lift_nut_c"
+  ],
+  "head_liftnut_c_1": [
+   "lift_nut_c"
+  ],
+  "head_liftnut_c_2": [
+   "lift_nut_c"
+  ],
+  "head_liftnut_c_3": [
+   "lift_nut_c"
+  ],
+  "head_linksocket_90_top_0": [
+   "drill_ring"
+  ],
+  "head_linksocket_90_bot_0": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_90_top_1": [
+   "drill_ring"
+  ],
+  "head_linksocket_90_bot_1": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_90_top_2": [
+   "drill_ring"
+  ],
+  "head_linksocket_90_bot_2": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_90_top_3": [
+   "drill_ring"
+  ],
+  "head_linksocket_90_bot_3": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_210_top_0": [
+   "drill_ring"
+  ],
+  "head_linksocket_210_bot_0": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_210_top_1": [
+   "drill_ring"
+  ],
+  "head_linksocket_210_bot_1": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_210_top_2": [
+   "drill_ring"
+  ],
+  "head_linksocket_210_bot_2": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_210_top_3": [
+   "drill_ring"
+  ],
+  "head_linksocket_210_bot_3": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_330_top_0": [
+   "drill_ring"
+  ],
+  "head_linksocket_330_bot_0": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_330_top_1": [
+   "drill_ring"
+  ],
+  "head_linksocket_330_bot_1": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_330_top_2": [
+   "drill_ring"
+  ],
+  "head_linksocket_330_bot_2": [
+   "stabilizer_ring"
+  ],
+  "head_linksocket_330_top_3": [
+   "drill_ring"
+  ],
+  "head_linksocket_330_bot_3": [
+   "stabilizer_ring"
+  ]
+ },
+ "unseated_gap": {},
+ "features": [
+  "ISO 4762 heads dk x k (M3 lift nut, M5 cage bracket / link socket / V-wheel, M6 top guide / screw support z 385 x 16 and z 420 x 25 / rail stop / stand saddle), ISO 4032 M5 nuts, DIN 705 A 10 collars and DIN 988 10 x 16 x 1 shims on the Tr10x8; 72 instances"
+ ],
+ "part": "fastener_heads_mov",
+ "step": "output/step8/fastener_heads_mov.step",
+ "instances": [
+  {
+   "id": "head_cagebracket_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -131.474,
+    115.391,
+    1014.39,
+    -122.974,
+    123.891,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -131.619,
+    115.246,
+    965.69,
+    -122.829,
+    124.036,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -156.474,
+    72.09,
+    1014.39,
+    -147.974,
+    80.59,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -156.619,
+    71.945,
+    965.69,
+    -147.829,
+    80.735,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -157.455,
+    130.391,
+    1014.39,
+    -148.955,
+    138.891,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -157.6,
+    130.246,
+    965.69,
+    -148.81,
+    139.036,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -182.455,
+    87.09,
+    1014.39,
+    -173.955,
+    95.59,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -182.6,
+    86.945,
+    965.69,
+    -173.81,
+    95.735,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_a_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -183.436,
+    145.391,
+    1014.39,
+    -174.936,
+    153.891,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_a_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -183.581,
+    145.246,
+    965.69,
+    -174.791,
+    154.036,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_a_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -208.436,
+    102.09,
+    1014.39,
+    -199.936,
+    110.59,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_a_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -208.581,
+    101.945,
+    965.69,
+    -199.791,
+    110.735,
+    970.39
+   ]
+  },
+  {
+   "id": "head_liftnut_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -317.71,
+    86.553,
+    979.39,
+    -312.21,
+    92.053,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -301.509,
+    81.502,
+    979.39,
+    -296.009,
+    87.002,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -296.458,
+    97.704,
+    979.39,
+    -290.958,
+    103.204,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -312.659,
+    102.754,
+    979.39,
+    -307.159,
+    108.254,
+    982.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    162.974,
+    46.109,
+    1014.39,
+    171.474,
+    54.609,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    162.829,
+    45.964,
+    965.69,
+    171.619,
+    54.754,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    137.974,
+    89.41,
+    1014.39,
+    146.474,
+    97.91,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    137.829,
+    89.265,
+    965.69,
+    146.619,
+    98.055,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    188.955,
+    61.109,
+    1014.39,
+    197.455,
+    69.609,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    188.81,
+    60.964,
+    965.69,
+    197.6,
+    69.754,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    163.955,
+    104.41,
+    1014.39,
+    172.455,
+    112.91,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    163.81,
+    104.265,
+    965.69,
+    172.6,
+    113.055,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_b_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    214.936,
+    76.109,
+    1014.39,
+    223.436,
+    84.609,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_b_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    214.791,
+    75.964,
+    965.69,
+    223.581,
+    84.754,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_b_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    189.936,
+    119.41,
+    1014.39,
+    198.436,
+    127.91,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_b_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    189.791,
+    119.265,
+    965.69,
+    198.581,
+    128.055,
+    970.39
+   ]
+  },
+  {
+   "id": "head_liftnut_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    232.069,
+    225.362,
+    979.39,
+    237.569,
+    230.862,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    219.594,
+    213.857,
+    979.39,
+    225.094,
+    219.357,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    231.099,
+    201.382,
+    979.39,
+    236.599,
+    206.882,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    243.574,
+    212.887,
+    979.39,
+    249.074,
+    218.387,
+    982.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -44.25,
+    -174.25,
+    1014.39,
+    -35.75,
+    -165.75,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -44.395,
+    -174.395,
+    965.69,
+    -35.605,
+    -165.605,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    5.75,
+    -174.25,
+    1014.39,
+    14.25,
+    -165.75,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    5.605,
+    -174.395,
+    965.69,
+    14.395,
+    -165.605,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -44.25,
+    -204.25,
+    1014.39,
+    -35.75,
+    -195.75,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -44.395,
+    -204.395,
+    965.69,
+    -35.605,
+    -195.605,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    5.75,
+    -204.25,
+    1014.39,
+    14.25,
+    -195.75,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    5.605,
+    -204.395,
+    965.69,
+    14.395,
+    -195.605,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_c_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -44.25,
+    -234.25,
+    1014.39,
+    -35.75,
+    -225.75,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_c_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    -44.395,
+    -234.395,
+    965.69,
+    -35.605,
+    -225.605,
+    970.39
+   ]
+  },
+  {
+   "id": "head_cagebracket_c_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    5.75,
+    -234.25,
+    1014.39,
+    14.25,
+    -225.75,
+    1019.39
+   ]
+  },
+  {
+   "id": "nut_cagebracket_c_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.21,
+   "bbox": [
+    5.605,
+    -234.395,
+    965.69,
+    14.395,
+    -225.605,
+    970.39
+   ]
+  },
+  {
+   "id": "head_liftnut_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    77.391,
+    -320.165,
+    979.39,
+    82.891,
+    -314.665,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    73.665,
+    -303.609,
+    979.39,
+    79.165,
+    -298.109,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    57.109,
+    -307.335,
+    979.39,
+    62.609,
+    -301.835,
+    982.39
+   ]
+  },
+  {
+   "id": "head_liftnut_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    60.835,
+    -323.891,
+    979.39,
+    66.335,
+    -318.391,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_top_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    39.75,
+    133.25,
+    1756.39,
+    48.25,
+    141.75,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_bot_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    39.75,
+    133.25,
+    977.39,
+    48.25,
+    141.75,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_top_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -48.25,
+    133.25,
+    1756.39,
+    -39.75,
+    141.75,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_bot_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -48.25,
+    133.25,
+    977.39,
+    -39.75,
+    141.75,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_top_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    39.75,
+    142.25,
+    1756.39,
+    48.25,
+    150.75,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_bot_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    39.75,
+    142.25,
+    977.39,
+    48.25,
+    150.75,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_top_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -48.25,
+    142.25,
+    1756.39,
+    -39.75,
+    150.75,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_90_bot_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -48.25,
+    142.25,
+    977.39,
+    -39.75,
+    150.75,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_top_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -145.328,
+    -34.895,
+    1756.39,
+    -136.828,
+    -26.395,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_bot_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -145.328,
+    -34.895,
+    977.39,
+    -136.828,
+    -26.395,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_top_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -101.328,
+    -111.105,
+    1756.39,
+    -92.828,
+    -102.605,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_bot_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -101.328,
+    -111.105,
+    977.39,
+    -92.828,
+    -102.605,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_top_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -153.123,
+    -39.395,
+    1756.39,
+    -144.623,
+    -30.895,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_bot_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -153.123,
+    -39.395,
+    977.39,
+    -144.623,
+    -30.895,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_top_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -109.123,
+    -115.605,
+    1756.39,
+    -100.623,
+    -107.105,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_210_bot_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -109.123,
+    -115.605,
+    977.39,
+    -100.623,
+    -107.105,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_top_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    92.828,
+    -111.105,
+    1756.39,
+    101.328,
+    -102.605,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_bot_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    92.828,
+    -111.105,
+    977.39,
+    101.328,
+    -102.605,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_top_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    136.828,
+    -34.895,
+    1756.39,
+    145.328,
+    -26.395,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_bot_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    136.828,
+    -34.895,
+    977.39,
+    145.328,
+    -26.395,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_top_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    100.623,
+    -115.605,
+    1756.39,
+    109.123,
+    -107.105,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_bot_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    100.623,
+    -115.605,
+    977.39,
+    109.123,
+    -107.105,
+    982.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_top_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    144.623,
+    -39.395,
+    1756.39,
+    153.123,
+    -30.895,
+    1761.39
+   ]
+  },
+  {
+   "id": "head_linksocket_330_bot_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    144.623,
+    -39.395,
+    977.39,
+    153.123,
+    -30.895,
+    982.39
+   ]
+  }
+ ]
+}

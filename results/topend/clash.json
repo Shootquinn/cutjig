@@ -1,0 +1,4 @@
+{
+ "sentinel": "TOPEND_CLASH_FAIL",
+ "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\tests/probes\\probe_topend_clash.py\", line 536, in <module>\n    main()\n  File \"C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\tests/probes\\probe_topend_clash.py\", line 374, in main\n    s0 = revolved_envelope_about(s, ax) if env else s\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\tests/probes\\probe_topend_clash.py\", line 160, in revolved_envelope_about\n    return revolved_envelope(sh, step)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\tests/probes\\probe_topend_clash.py\", line 135, in revolved_envelope\n    env = solids[0]\n          ~~~~~~^^^\nIndexError: list index out of range\n"
+}

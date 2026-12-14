@@ -1,0 +1,215 @@
+{
+ "module": "build_parts/pd_top_tie.py",
+ "make": "printed PLA (top tie on the guide caps, Quinn 2026-12-13)",
+ "material": "PLA",
+ "print_placement": {
+  "top_tie_cap_a": {
+   "spin_deg": 75.0,
+   "x": 251.86,
+   "y": 251.86,
+   "z": 45.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped), rib up"
+  },
+  "top_tie_cap_b": {
+   "spin_deg": 15.0,
+   "x": 251.86,
+   "y": 251.86,
+   "z": 45.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped), rib up"
+  },
+  "top_tie_cap_c": {
+   "spin_deg": 135.0,
+   "x": 251.86,
+   "y": 251.86,
+   "z": 45.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped), rib up"
+  }
+ },
+ "features": [
+  "plate 15 on the top_guide cap top z_S 1949.71 to 1964.71: band r 230 to 300 over tower azimuth +-34.32, bump over the tower s 280 to 355, t +-42",
+  "outer rib 6 x 30 under the outer outline (z_S 1919.71 to 1949.71); plan rounds r 15 concave / r 12 convex",
+  "4 x D6.6 at the cap holes (s 255 / 276, t +-15): M6 x 70 + washer through plate and cap into the tower-head inserts",
+  "2 x D9.0 at s 326, t +-15 for the M8 column rods (nut + ISO 7093 washer on the plate top), spacer below",
+  "lap ends at tower azimuth +-30: 2 x D6.6 at r 245 / 280 per end, captive M6 nut hex pockets AF 10.2 x 5.5 in the underside; bridges stack on top",
+  "fillets: r 5 rib / plate junctions (FilletJoinA), r 1 free underside outline (PlateBreak), 0.6 x 45 bed-face chamfer, r 1 breaks per face loop (0.8 x 45 where refused); hole and nut-pocket mouths sharp",
+  "print: PLA; spin and extents per instance in print_placement"
+ ],
+ "hardware": [
+  "12 x M6 x 70 ISO 4762 + 12 x ISO 7089 M6 washer: cap bolts through plate and cap into the tower-head inserts (replace the 12 x M6 x 55); tip at z_S 1896.31, 6.2 engaged in the s 255 inserts (bore bottom 1894.5), 7.8 before the washer",
+  "6 joints x 2 = 12 x M6 x 35 ISO 4762 + 12 x ISO 7089 washer + 12 x ISO 4032 M6 nut (captive in the cap-piece underside)",
+  "6 x M8 threaded rod (4.8) 375 long (was 300, +75): 20 into the column cell bore (bottom z_S 1601.05), through the stop-face lock nut, spacer and plate, top 1976.0; 6 x ISO 7093 M8 washer + 6 x ISO 4032 M8 nut on the plate top (the stop-face lock nut and washer stay)"
+ ],
+ "fbd": [
+  "Tie loads are in the ring plane (tower tops held together). Cap pieces take them into the cap through the 4 cap bolts and into the column through the 2 M8 rods and the spacer; the plate is 47.16 above the stop face on both paths. The rod path closes the moment of that height in rod tension and spacer compression; the cap-bolt path adds it to the head inserts. Spacer: compression block under the rod preload, layers across the load, no print-added arm, PLA.",
+  "Bridge U round the lobe: the tie force line (r about 265) is offset up to about 130 from the U legs: in-plane bending of a 15 x 40 band, plate in its stiff plane. A vertical gusset adds nothing in that plane; the outer rib adds handling stiffness out of plane. No gussets.",
+  "Stacked laps: shear through 2 x M6 per joint, bridge plate clamped on the cap-piece plate; no print-added arm."
+ ],
+ "build_info": {
+  "top_tie_cap_a": {
+   "plan_half_deg": 34.3242,
+   "rib_end_deg": 34.3242,
+   "z_under": 1949.71,
+   "z_top": 1964.71,
+   "lap_bolts": [
+    [
+     212.176,
+     -122.5
+    ],
+    [
+     242.487,
+     -140.0
+    ],
+    [
+     212.176,
+     122.5
+    ],
+    [
+     242.487,
+     140.0
+    ]
+   ],
+   "fillets": {
+    "joinA_edges": 9,
+    "joinA_log": [],
+    "platebreak_edges": 6,
+    "platebreak_log": [],
+    "chamfer_edges": 17,
+    "chamfer_log": [],
+    "break_edges": 20,
+    "break_log": [],
+    "sharp": {
+     "concave_sharp": 0,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 0
+    }
+   }
+  },
+  "top_tie_cap_b": {
+   "plan_half_deg": 34.3242,
+   "rib_end_deg": 34.3242,
+   "z_under": 1949.71,
+   "z_top": 1964.71,
+   "lap_bolts": [
+    [
+     212.176,
+     -122.5
+    ],
+    [
+     242.487,
+     -140.0
+    ],
+    [
+     212.176,
+     122.5
+    ],
+    [
+     242.487,
+     140.0
+    ]
+   ],
+   "fillets": {
+    "joinA_edges": 9,
+    "joinA_log": [],
+    "platebreak_edges": 6,
+    "platebreak_log": [],
+    "chamfer_edges": 17,
+    "chamfer_log": [],
+    "break_edges": 20,
+    "break_log": [],
+    "sharp": {
+     "concave_sharp": 0,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 0
+    }
+   }
+  },
+  "top_tie_cap_c": {
+   "plan_half_deg": 34.3242,
+   "rib_end_deg": 34.3242,
+   "z_under": 1949.71,
+   "z_top": 1964.71,
+   "lap_bolts": [
+    [
+     212.176,
+     -122.5
+    ],
+    [
+     242.487,
+     -140.0
+    ],
+    [
+     212.176,
+     122.5
+    ],
+    [
+     242.487,
+     140.0
+    ]
+   ],
+   "fillets": {
+    "joinA_edges": 9,
+    "joinA_log": [],
+    "platebreak_edges": 6,
+    "platebreak_log": [],
+    "chamfer_edges": 17,
+    "chamfer_log": [],
+    "break_edges": 20,
+    "break_log": [],
+    "sharp": {
+     "concave_sharp": 0,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 0
+    }
+   }
+  }
+ },
+ "part": "top_tie_cap",
+ "step": "output/step8/top_tie_cap.step",
+ "instances": [
+  {
+   "id": "top_tie_cap_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 480080.236,
+   "bbox": [
+    -324.047,
+    -22.547,
+    1919.71,
+    -99.988,
+    270.042,
+    1964.71
+   ]
+  },
+  {
+   "id": "top_tie_cap_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 480080.236,
+   "bbox": [
+    99.988,
+    -22.547,
+    1919.71,
+    324.047,
+    270.042,
+    1964.71
+   ]
+  },
+  {
+   "id": "top_tie_cap_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 480080.236,
+   "bbox": [
+    -168.772,
+    -355.0,
+    1919.71,
+    168.772,
+    -190.336,
+    1964.71
+   ]
+  }
+ ]
+}

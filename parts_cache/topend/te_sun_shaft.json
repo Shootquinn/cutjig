@@ -12,19 +12,18 @@
   "teeth",
   "hex socket",
   "tie screw hole",
-  "tie nut pocket",
-  "journal fit"
+  "tie nut pocket"
  ],
- "mass_kg": 0.3376,
+ "mass_kg": 0.339,
  "mass_basis": "volume x te_mass.density CF_PC 1.2 g/cm3 (ASSUMED); material per the 12.6.6a ruling A, record-only edit (merge 10, was PETG)",
- "volume_mm3": 281316.442,
+ "volume_mm3": 282459.398,
  "bbox": [
   -62.0,
   -62.0,
   -104.8,
   62.0,
   62.0,
-  -19.7
+  -14.7
  ],
  "density_g_cm3": 1.2,
  "print_round": true,
@@ -200,37 +199,48 @@
      -27.2
     ],
     [
-     12.5,
+     12.625,
      -27.2
     ]
    ],
    [
     "line",
     [
-     12.5,
+     12.625,
      -27.2
     ],
     [
-     12.5,
-     -19.2
+     12.625,
+     -15.2
     ]
    ],
    [
     "line",
     [
-     12.5,
-     -19.2
+     12.625,
+     -15.2
+    ],
+    [
+     12.125,
+     -14.7
+    ]
+   ],
+   [
+    "line",
+    [
+     12.125,
+     -14.7
     ],
     [
      9.75,
-     -19.2
+     -14.7
     ]
    ],
    [
     "line",
     [
      9.75,
-     -19.2
+     -14.7
     ],
     [
      9.75,
@@ -380,42 +390,42 @@
     "centre_z": -63.95
    }
   },
-  "tie_screw": "ISO 4762 M5 x 50",
-  "tie_tip_z": -58.3,
-  "print_orientation": "axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg",
   "journal_fit": {
-   "d": 24.8,
-   "on_bushing_d": 25.0,
-   "clear": 0.1999999999999993,
+   "d": 25.25,
+   "geo_d": 25.0,
+   "clear_in_bushing_min": 0.2,
    "z": [
     -27.2,
-    -19.7
+    -14.7
    ],
    "lead_in_top": 0.5,
    "top_gap": 0.5,
-   "gap_to": "te_spider_in counterbore roof z_F -19.20",
-   "note": "running fit in te_sun_bushing_upper (12.6.5); top dropped below the spider roof (B6 R-B6-1); axial stop on the upper PTFE at the hub; hex socket line-to-line on the rod (TE-M7)"
-  }
+   "gap_to": "aft PTFE washer underside z_F -14.20",
+   "note": "printed D25.25 running fit in the SpinCo 25.45..25.48 bronze bore (12.7); top 0.5 under the aft PTFE washer (R-B6-1); axial stop on the upper PTFE at the hub; hex socket line-to-line on the rod (TE-M7)"
+  },
+  "tie_screw": "ISO 4762 M5 x 50",
+  "tie_tip_z": -58.3,
+  "print_orientation": "axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg"
  },
  "instances": [
   {
    "id": "te_sun_shaft",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 281316.442,
+   "volume_mm3": 282459.398,
    "bbox": [
     -62.0,
     -62.0,
     -104.8,
     62.0,
     62.0,
-    -19.7
+    -14.7
    ],
-   "mass_kg": 0.3376,
+   "mass_kg": 0.339,
    "com": [
-    0.0491,
+    0.0489,
     -0.0,
-    -51.9826
+    -51.845
    ],
    "meshes_with": [
     "te_planet_out_030",

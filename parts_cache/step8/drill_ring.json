@@ -1,16 +1,47 @@
 {
- "module": "build_parts/ring.py",
- "make": "flat 6061-T6 plate, profile-cut, drilled and tapped",
+ "module": "build_parts/pd_drill_ring.py",
+ "make": "jigsaw-cut 6061-T6 plate 12, drilled (output/plates/drill_ring_template)",
  "material": "aluminium",
  "moves": true,
  "features": [
-  "plate 12, base r 230 (r <= 235 at the rail azimuths 30 / 150 / 270), bore D260, lobes at 90 / 210 / 330 to r 262, 80 wide",
-  "3 x 4 PVC link socket bolts D5.8 (M5 clearance, plain holes) at the socket pattern, r 150 (link.angle)",
-  "3 x jack-screw pass hole D29 at r 205 (30 / 150 / 270): the Dold EBFM14x3 flange nut (D48 x 12, body D28, L 35) floats under the plate on 3 shoulder screws",
-  "3 x 3 nut-flange M4 tapped (D3.3) through, PCD 38: inboard radial and +-60 from the outboard radial; ligament 2.5 to the pass hole",
-  "3 x 4 top-bracket M5 clearance D5.5 at s 198 / 214, |t| 47.35; washer plates on top",
-  "3 x 4 drive support-box M6 clearance D6.6 per lobe at ring.support_box_holes (working values, Design Note 60 D2)"
+  "plate 12, trefoil: bore D260, band to r 185, lobes t +-40 to s 266 at 90 / 210 / 330 (jig2.plates.drill); convex corners r 10, concave lobe roots r 20",
+  "band r 185 covers each printed link-socket flange (s 125..176.3); r 185 at the column azimuths 30 / 150 / 270 (limit ring.r_max_at_rail 235)",
+  "3 x 4 PVC link socket bolts D5.8 (M5 clearance) at the socket pattern, r 150 (link.angle): the ring rides the link pipes",
+  "3 x 4 drive support-box M6 clearance D6.6 per lobe at ring.support_box_holes (top-end interface positions unchanged; 14 = 2.1 D to the lobe tip)"
  ],
+ "record": {
+  "plate": {
+   "band_r": 185.0,
+   "lobe_hw": 40.0,
+   "tip_s": 266.0,
+   "r_convex": 10.0,
+   "r_concave": 20.0
+  },
+  "plate_z": [
+   1744.39,
+   1756.39
+  ],
+  "sharp_corners": 12,
+  "cut": {
+   "through_holes_by_d": {
+    "5.8": 12,
+    "6.6": 12
+   },
+   "jigsaw_mm": 2436.5,
+   "concave_corners": 6,
+   "envelope": [
+    493.41,
+    451.0,
+    12.0
+   ],
+   "blank": [
+    505.0,
+    465.0,
+    12.0
+   ],
+   "net_area_mm2": 73624.1
+  }
+ },
  "part": "drill_ring",
  "step": "output/step8/drill_ring.step",
  "instances": [
@@ -18,13 +49,13 @@
    "id": "drill_ring",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1415827.726,
+   "volume_mm3": 883489.694,
    "bbox": [
-    -246.899,
-    -230.0,
+    -246.703,
+    -185.0,
     1744.39,
-    246.899,
-    262.0,
+    246.703,
+    266.0,
     1756.39
    ]
   }

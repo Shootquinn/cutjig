@@ -1,0 +1,106 @@
+{
+ "module": "build_parts/pd_frame_bracket.py",
+ "source": "root 8020_bracket_v2_good.step (Quinn's printed corner bracket), shape as exported",
+ "make": "printed PLA (Quinn's design), 6 off, printed from his STEP",
+ "material": "printed",
+ "mass_kg": {
+  "frame_bracket_a_p": 0.2518,
+  "frame_bracket_a_m": 0.2518,
+  "frame_bracket_b_p": 0.2518,
+  "frame_bracket_b_m": 0.2518,
+  "frame_bracket_c_p": 0.2518,
+  "frame_bracket_c_m": 0.2518
+ },
+ "features": [
+  "2 per column: vertical leg on the column +t / -t face (side slots s 296 / 326, z_S 1484.64 to 1621.05), horizontal leg under the top bar (bar bottom slots)",
+  "2 x 3 M6 holes per leg (hole lines s 296 / 326) into roll-in T-nuts; no bought 14089"
+ ],
+ "part": "frame_bracket",
+ "step": "output/step8/frame_bracket.step",
+ "instances": [
+  {
+   "id": "frame_bracket_a_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 203058.953,
+   "bbox": [
+    -376.398,
+    -1.38,
+    1485.05,
+    -258.806,
+    144.103,
+    1621.05
+   ]
+  },
+  {
+   "id": "frame_bracket_a_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 203058.953,
+   "bbox": [
+    -279.862,
+    166.897,
+    1485.05,
+    -162.27,
+    312.38,
+    1621.05
+   ]
+  },
+  {
+   "id": "frame_bracket_b_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 203058.953,
+   "bbox": [
+    162.27,
+    166.897,
+    1485.05,
+    279.862,
+    312.38,
+    1621.05
+   ]
+  },
+  {
+   "id": "frame_bracket_b_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 203058.953,
+   "bbox": [
+    258.806,
+    -1.38,
+    1485.05,
+    376.398,
+    144.103,
+    1621.05
+   ]
+  },
+  {
+   "id": "frame_bracket_c_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 203058.953,
+   "bbox": [
+    30.0,
+    -340.9,
+    1485.05,
+    166.0,
+    -281.1,
+    1621.05
+   ]
+  },
+  {
+   "id": "frame_bracket_c_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 203058.953,
+   "bbox": [
+    -166.0,
+    -340.9,
+    1485.05,
+    -30.0,
+    -281.1,
+    1621.05
+   ]
+  }
+ ]
+}

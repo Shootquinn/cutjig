@@ -34,8 +34,8 @@
   },
   "te_pinion_iris": {
    "qty": 3,
-   "hours_each": 1.14,
-   "hours": 3.42,
+   "hours_each": 1.18,
+   "hours": 3.54,
    "material": "CF-PC",
    "basis": "ratio"
   },
@@ -76,8 +76,8 @@
   },
   "te_spider_in": {
    "qty": 1,
-   "hours_each": 5.26,
-   "hours": 5.26,
+   "hours_each": 5.18,
+   "hours": 5.18,
    "material": "PLA",
    "basis": "ratio"
   },
@@ -97,31 +97,15 @@
   },
   "te_sun_shaft": {
    "qty": 1,
-   "hours_each": 4.47,
-   "hours": 4.47,
+   "hours_each": 4.49,
+   "hours": 4.49,
    "material": "CF-PC",
    "basis": "ratio"
-  },
-  "top_ring_bridge": {
-   "qty": 3,
-   "hours_each": 6.19,
-   "hours": 18.57,
-   "material": "PLA",
-   "basis": "ratio",
-   "group": "top_ring"
-  },
-  "top_ring_tower": {
-   "qty": 3,
-   "hours_each": 7.05,
-   "hours": 21.15,
-   "material": "PLA",
-   "basis": "ratio",
-   "group": "top_ring"
   }
  },
- "topend_h": 118.1,
- "top_ring_h": 39.72,
- "total_h": 157.82,
+ "topend_h": 118.16,
+ "top_ring_h": 0.0,
+ "total_h": 118.16,
  "sean_total_h": 298.3,
- "combined_h": 456.12
+ "combined_h": 416.46
 }

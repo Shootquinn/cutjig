@@ -3,7 +3,9 @@ Discriminators read the collet probe (results/probes/collet_<tag>.json, tests/pr
 (parts_cache/collet_<tag>_result.json); neither exists at B4, so each fails with MISSING:. Invariants are params arithmetic and
 checker controls and pass at B4. Predicates live in cad_helpers so each control calls the same function the real test calls.
 Number basis: diameters are diametral, wall is radial (outer minus bore at a slit-free azimuth), slit width is tangential at mid-wall
-radius, closure per slit is pi x Delta / N with Delta = s + c_i (collet_delta in cad_helpers)."""
+radius, closure per slit is pi x Delta / N with Delta = s + c_i (collet_delta in cad_helpers).
+Retired 2026-12-13 (step 12.7 lane 13, via git history): C2 per size and its reference control and C10b (L 32 build, id map T-147), C13 caddy
+(T-148), C11 (rule chamfer without the DN 63 (p) top-wall floor on the L 32 result JSON; the built collets are held by tests/test_collet_rule.py CR-1 to CR-5)."""
 import math
 
 import pytest
@@ -54,23 +56,6 @@ def _all(c, rj, d):
 @pytest.mark.parametrize("d", FAM, ids=IDS)
 def test_C1_validity(d):
     assert H.check_collet_valid(_c(d)) == []
-
-
-@H.label("discriminator", 5)
-@pytest.mark.parametrize("d", FAM, ids=IDS)
-def test_C2_volume_whole_part_and_per_cut(d):
-    c, rj = _c(d), _rj(d)
-    assert _volume_errors(c, d) == []
-    names = " ".join(x["name"].lower() for x in rj.get("cuts", []))
-    H.need("slit" in names and "relief" in names, "per-cut records for slits and relief holes in the generator result JSON")
-    assert H.check_cuts(rj["cuts"]) == []
-    ref = H.collet_expected_volume(d)  # the generator's own expected_mm3 must also match the independent integral of local wall thickness
-    n = int(G("collet.slit_count"))
-    want = {"slit": n // 2 * (ref["slit_cut"]["top"] + ref["slit_cut"]["bottom"]), "relief": ref["holes"]}
-    for x in rj["cuts"]:
-        for k, v in want.items():
-            if k in x["name"].lower():
-                assert abs(x["expected_mm3"] - v) <= 0.05 * v, (x["name"], x["expected_mm3"], v)
 
 
 # SRC: Core diameter tolerance | ASSUMED | research/quinn/gameplan.md 400 | key=core.tol
@@ -203,7 +188,7 @@ def test_C9a_control_too_few_slits_or_a_small_hole_fires():
     ok = math.pi * delta / 12 < G("collet.slit_width_seed") - G("collet.min_slit_clamped")
     assert ok  # zero control
     assert not (math.pi * delta / 8 < G("collet.slit_width_seed") - G("collet.min_slit_clamped"))  # known-bad: N = 8
-    assert H.web_strain(delta, 12, G("collet.slit_length"), 4.0) > G("collet.web_strain_allow")  # known-bad: 4 mm relief hole
+    assert H.web_strain(delta, 12, G("collet.slit_length"), 1.5) > G("collet.web_strain_allow")  # known-bad: 1.5 mm relief hole (4 mm no longer fires at slit_length 105; id map T-150)
 
 
 @H.label("discriminator", 5)
@@ -267,20 +252,6 @@ def test_C10a_request_above_the_envelope_is_refused_with_a_reason(params):
     assert common.check_envelope_request(params, 130.0) != []
 
 
-@H.label("discriminator", 5)
-@pytest.mark.parametrize("d", EXTRA, ids=[H.tag(x) for x in EXTRA])
-def test_C10b_generate_off_grid_collet_from_the_usage_doc(d):
-    doc = H.require(H.ROOT / "docs" / "collet_generator_usage.md")  # the doc is the only instruction
-    assert H.check_usage_doc(doc) == []
-    c, rj = _c(d), _rj(d)
-    assert d not in FAM
-    assert _all(c, rj, d) == []
-    assert rj.get("run_seconds") is not None
-    fam = H.probe("collet_family", H.collet_inputs(d))
-    assert any(H.tag(d) in k for k in fam["x_common"])  # C4 holds against the seven: the off-grid size is in the pair data
-    print(f"C10b d {d}: generated in {rj['run_seconds']} s")
-
-
 @H.label("invariant", 4)
 def test_C10b_control_missing_usage_doc_fires(tmp_path):
     good = tmp_path / "usage.md"
@@ -308,15 +279,6 @@ def test_F2_control_base_gap_is_ledge_height_not_radial_clearance():
     assert H.check_base_gap(H.base_gap(seat, seat)) == []                  # zero control: ledge top at 2.5
     assert H.check_base_gap(H.base_gap(seat + 0.5, seat)) != []            # known-bad: ledge 0.5 high
     assert H.check_base_gap(H.base_gap(seat, seat) - 4.0) != []            # the old distToShape - 5.0 reading (-4.0) fails
-
-
-@H.label("invariant", 4)
-def test_C2_control_reference_term_includes_chamfer_ledge_key_notches():
-    ref = H.collet_expected_volume(90.0)
-    assert H.check_volume_band(ref["total"], ref["total"]) == []                                    # zero control
-    assert ref["chamfer"] > 10000 and ref["key"] > 50 and ref["notches"] > 0 and ref["label"] > 100  # the terms the old reference omitted
-    assert H.check_volume_band(ref["total"] - ref["chamfer"], ref["total"]) != []                    # known-bad: build without the chamfer fires
-    assert H.check_volume_band(ref["total"] * 0.9, ref["total"]) != []                              # the +-5 percent band is not widened
 
 
 @H.label("discriminator", 5)
@@ -358,8 +320,11 @@ def _feat(rj, word):
 
 @H.label("invariant", 4)
 def test_C_rule_arithmetic_chamfer_notch_colour_label_clamped_width_caddy():
-    table = {85.0: (10.5, 1), 90.0: (10.5, 1), 92.5: (10.05, 2), 93.7: (9.45, 2), 95.0: (8.8, 3), 97.0: (7.8, 4), 100.0: (6.3, 5),
-             105.0: (3.8, 7), 106.585: (2.5, 7)}  # Loftsman table: c and family index (notch count, colour index)
+    # rule chamfer c_rule (DN 63 (m), L 112) and family index (notch count, colour index); family values from research/sean/jig_test_plan.md G-27
+    # (10.50, 10.403, 9.153, 7.903, 6.653, 5.403, 4.153); 85 reads the 10.5 cap, 106.585 the 2.5 band. The L 32 table (c 10.05 at d 92.5) retired
+    # 2026-12-13 (id map T-150 REWRITE). The DN 63 (p) top-wall floor on the built chamfer is held by tests/test_collet_rule.py CR-1.
+    table = {85.0: (10.5, 1), 90.0: (10.5, 1), 92.5: (10.403, 2), 95.0: (9.153, 3), 97.5: (7.903, 4), 100.0: (6.653, 5), 102.5: (5.403, 6),
+             105.0: (4.153, 7), 106.585: (2.5, 7)}
     for d, (c, idx) in table.items():
         assert H.collet_chamfer_c(d) == pytest.approx(c, abs=0.005), d
         assert H.collet_family_index(d) == idx, d
@@ -367,21 +332,9 @@ def test_C_rule_arithmetic_chamfer_notch_colour_label_clamped_width_caddy():
     assert H.collet_clamped_slit_width(G("collet.grip_window_hi")) == pytest.approx(1.238, abs=0.001)
     assert H.collet_clamped_slit_width(G("collet.grip_window_lo")) == pytest.approx(0.584, abs=0.001)
     assert H.collet_clamped_slit_width(G("collet.grip_window_lo")) == pytest.approx(G("collet.clamped_slit"), abs=0.001)
-    assert 2 * H.collet_dims(90.0)["r_fo"] + 2 * G("caddy.socket_clear") == pytest.approx(139.98, abs=0.005)
     old = lambda d: round((d - FAM[0]) / G("collets.spacing")) + 1                # known-bad: the unclamped params formula
     assert old(85.0) == -1 and old(106.585) == 8                                   # leaves the 1 to 7 range
     assert min(H.collet_dims(106.585)["r0"] - 30.0 * H.collet_dims(106.585)["tan"] - H.collet_dims(106.585)["r_b"] - G("collet.min_wall"), 10.5) > 2.5  # without the 2.5 branch c would be 3.0
-
-
-@H.label("discriminator", 5)
-@pytest.mark.parametrize("d", FAM, ids=IDS)
-def test_C11_chamfer_and_bore_lip_follow_the_rule(d):
-    rj = _rj(d)
-    ch, lip = _feat(rj, "chamfer"), _feat(rj, "bore lip")
-    c = H.collet_chamfer_c(d)
-    assert ch["c_mm"] == pytest.approx(c, abs=0.01) and ch["edge_z"] == pytest.approx(H.collet_dims(d)["edge_z"], abs=0.01)
-    assert ch["c_mm"] >= G("collet.chamfer_floor")
-    assert lip["radius"] == pytest.approx(G("collet.bore_lip_radius"), abs=1e-6)
 
 
 @H.label("discriminator", 5)
@@ -393,16 +346,6 @@ def test_C12_size_markers_notch_count_colour_and_label_text(d):
     assert rj["notch_count"] == idx == FAM.index(d) + 1
     assert rj["colour"] == G("collet.colour")[idx - 1]
     assert rj["label_text"] == H.collet_label_text(d)
-
-
-@H.label("discriminator", 5)
-def test_C13_caddy_socket_clearance_record():
-    for d in FAM:
-        rec = _rj(d).get("caddy")
-        H.need(rec is not None, "caddy fit record in the generator result JSON")
-        assert rec["socket_d"] == pytest.approx(2 * H.collet_dims(d)["r_fo"] + 2 * G("caddy.socket_clear"), abs=0.01), d
-        assert rec["socket_depth"] == G("caddy.socket_depth") and rec["margin"] == pytest.approx(rec["socket_depth"] - rec["height"], abs=0.01)
-        assert rec["height"] == pytest.approx(H.collet_dims(d)["height"], abs=0.01) and rec["margin"] > 0
 
 
 @H.label("discriminator", 5)

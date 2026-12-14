@@ -1,0 +1,12 @@
+== top_tie_cap top_tie_cap_a ztop 1964.71 feats ['Plate', 'Rib', 'FilletJoinA1', 'PlateBreak1', 'CapHoles', 'RodHoles', 'LapHoles', 'NutPockets', 'BedChamfer1', 'FilletBreak1']
+== top_tie_bridge top_tie_bridge_90 ztop 1979.71 feats ['Plate', 'Rib', 'FilletJoinA1', 'PlateBreak1', 'LapHoles', 'BedChamfer1', 'FilletBreak1']
+== top_tie_spacer top_tie_spacer_a ztop 1949.71 feats ['Block', 'RodHoles', 'EdgeBreak1', 'BedChamfer1']
+  Edge2 Line L 28.00 mid (326.00,-28.00,1903.15) r 327.20 az -4.91 faces ['Plane', 'Plane'] widths [17.34, 0.82]
+  Edge9 Line L 28.00 mid (326.00,-27.40,1902.55) r 327.15 az -4.80 faces ['Plane', 'Plane'] widths [0.82, 17.43]
+  Edge22 Line L 54.00 mid (311.00,0.00,1903.15) r 311.00 az 0.00 faces ['Plane', 'Plane'] widths [24.71, 0.84]
+  Edge25 Line L 54.00 mid (311.60,0.00,1902.55) r 311.60 az 0.00 faces ['Plane', 'Plane'] widths [17.43, 0.84]
+  Edge26 Line L 54.00 mid (340.40,0.00,1902.55) r 340.40 az 0.00 faces ['Plane', 'Plane'] widths [17.43, 0.84]
+  Edge29 Line L 28.00 mid (326.00,27.40,1902.55) r 327.15 az 4.80 faces ['Plane', 'Plane'] widths [17.43, 0.82]
+  Edge40 Line L 54.00 mid (341.00,0.00,1903.15) r 341.00 az 0.00 faces ['Plane', 'Plane'] widths [24.71, 0.84]
+  Edge52 Line L 28.00 mid (326.00,28.00,1903.15) r 327.20 az 4.91 faces ['Plane', 'Plane'] widths [0.82, 17.34]
+SHARP_OK

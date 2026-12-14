@@ -2,7 +2,7 @@
  "module": "build_parts/pd_te_jaw_coupling.py",
  "part": "te_jaw_coupling",
  "make": "bought",
- "material": "aluminium / elastomer",
+ "material": "aluminium",
  "moves": true,
  "rotates": true,
  "frame": "z_F",
@@ -11,16 +11,16 @@
   "Stub bore",
   "Motor bore"
  ],
- "mass_kg": 0.2025,
- "mass_basis": "envelope volume x 2.70 g/cm3 aluminium (ASSUMED; spider not separated)",
- "volume_mm3": 75033.012,
+ "mass_kg": 0.1524,
+ "mass_basis": "envelope volume x 2.70 g/cm3 aluminium (ASSUMED; flexible beam couplings, slots not modelled)",
+ "volume_mm3": 56460.312,
  "step": "output/topend/te_jaw_coupling.step",
  "instances": [
   {
    "id": "te_jaw_coupling_drill_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 12275.773,
+   "volume_mm3": 12605.641,
    "bbox": [
     -12.5,
     220.83,
@@ -29,12 +29,16 @@
     250.83,
     -19.5
    ],
-   "mass_kg": 0.0331,
+   "mass_kg": 0.034,
    "set": "drill",
    "lobe_deg": 90.0,
    "bores": [
     12.0,
-    8.0
+    6.0
+   ],
+   "od_l": [
+    25.0,
+    30.0
    ],
    "spin_axis": [
     [
@@ -53,21 +57,25 @@
    "id": "te_jaw_coupling_iris_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 12735.231,
+   "volume_mm3": 6214.463,
    "bbox": [
-    -12.5,
+    -9.5,
     220.83,
-    47.41,
-    12.5,
-    250.83,
-    72.41
+    50.41,
+    9.5,
+    245.83,
+    69.41
    ],
-   "mass_kg": 0.0344,
+   "mass_kg": 0.0168,
    "set": "iris",
    "lobe_deg": 90.0,
    "bores": [
-    12.0,
+    8.0,
     5.0
+   ],
+   "od_l": [
+    19.0,
+    25.0
    ],
    "spin_axis": [
     [
@@ -86,7 +94,7 @@
    "id": "te_jaw_coupling_drill_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 12275.773,
+   "volume_mm3": 12605.641,
    "bbox": [
     -223.475,
     -136.24,
@@ -95,12 +103,16 @@
     -99.59,
     -19.5
    ],
-   "mass_kg": 0.0331,
+   "mass_kg": 0.034,
    "set": "drill",
    "lobe_deg": 210.0,
    "bores": [
     12.0,
-    8.0
+    6.0
+   ],
+   "od_l": [
+    25.0,
+    30.0
    ],
    "spin_axis": [
     [
@@ -119,21 +131,25 @@
    "id": "te_jaw_coupling_iris_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 12735.231,
+   "volume_mm3": 6214.463,
    "bbox": [
-    -223.475,
-    -136.24,
-    47.41,
-    -184.994,
-    -99.59,
-    72.41
+    -217.645,
+    -131.142,
+    50.41,
+    -186.494,
+    -102.188,
+    69.41
    ],
-   "mass_kg": 0.0344,
+   "mass_kg": 0.0168,
    "set": "iris",
    "lobe_deg": 210.0,
    "bores": [
-    12.0,
+    8.0,
     5.0
+   ],
+   "od_l": [
+    19.0,
+    25.0
    ],
    "spin_axis": [
     [
@@ -152,7 +168,7 @@
    "id": "te_jaw_coupling_drill_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 12275.773,
+   "volume_mm3": 12605.641,
    "bbox": [
     184.994,
     -136.24,
@@ -161,12 +177,16 @@
     -99.59,
     -19.5
    ],
-   "mass_kg": 0.0331,
+   "mass_kg": 0.034,
    "set": "drill",
    "lobe_deg": 330.0,
    "bores": [
     12.0,
-    8.0
+    6.0
+   ],
+   "od_l": [
+    25.0,
+    30.0
    ],
    "spin_axis": [
     [
@@ -185,21 +205,25 @@
    "id": "te_jaw_coupling_iris_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 12735.231,
+   "volume_mm3": 6214.463,
    "bbox": [
-    184.994,
-    -136.24,
-    47.41,
-    223.475,
-    -99.59,
-    72.41
+    186.494,
+    -131.142,
+    50.41,
+    217.645,
+    -102.188,
+    69.41
    ],
-   "mass_kg": 0.0344,
+   "mass_kg": 0.0168,
    "set": "iris",
    "lobe_deg": 330.0,
    "bores": [
-    12.0,
+    8.0,
     5.0
+   ],
+   "od_l": [
+    19.0,
+    25.0
    ],
    "spin_axis": [
     [
@@ -215,5 +239,5 @@
    ]
   }
  ],
- "purchase": "6 jaw couplings D25 x 30: 3 bored 12-8 (NEMA 23), 3 bored 12-5 (NEMA 17) (ASSUMED; listed for the 12.6.8 buy-list walk, not decided)"
+ "purchase": "drill: 3 uxcell 12-to-6 flexible couplings D25 x L30 (Quinn's cart); iris: 3 5-to-8 flexible couplers on hand (Quinn ruling 2026-12-13; D19 x L25 ASSUMED, not on file)"
 }

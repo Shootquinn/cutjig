@@ -1,0 +1,11 @@
+Foot Saddle.step read 91 s type Compound solids 555 shells 567 faces 30146
+  bbox -476.000 -518.500 19.050 | 476.000 388.330 1955.710 vol 38859365.2
+  isValid True (25 s)
+  solid0 vol 42458.1 com Vector (-177.45926283319125, 102.63154049922589, 1130.1794631595378)
+  brep saved 106.5 MB
+Foot Saddle AB.step read 101 s type Compound solids 554 shells 566 faces 30054
+  bbox -476.000 -518.500 19.050 | 476.000 388.330 1955.710 vol 37457655.7
+  isValid True (26 s)
+  solid0 vol 42458.1 com Vector (-177.45926283319125, 102.63154049922589, 1130.1794631595378)
+  brep saved 106.8 MB
+IMPORT_OK

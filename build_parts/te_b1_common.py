@@ -23,7 +23,7 @@ os.environ.setdefault("STEP8_PD_DIR", str(pathlib.Path(HERE).parent / "parts_cac
 import step8pd as pd  # noqa: E402
 import common  # noqa: E402
 
-DENSITY = {"PETG": 1.27, "steel": 7.85, "bronze": 8.8, "aluminium": 2.70}      # g/cm3, ASSUMED catalogue values (key proposal te_mass.*)
+DENSITY = {"PETG": 1.27, "CF-PC": 1.2, "steel": 7.85, "bronze": 8.8, "aluminium": 2.70}      # g/cm3, ASSUMED catalogue values (key proposal te_mass.*)
 
 # 12.6.4 lane constants, mm unless stated. Tag in the comment; each is a key proposal (step12.6.4_key_proposals_b1.md).
 LANE = {
@@ -130,6 +130,19 @@ def dims(p):
     d["motor_of"] = {"drill": "n23", "iris": "n17"}
     d["motor_shaft_d"] = {"n23": d["cpl_bores"]["drill"][1], "n17": d["cpl_bores"]["iris"][1]}
     d["motor_shaft_l"] = {"n23": d["n23_shaft_l"], "n17": d["n17_shaft_l"]}
+    # 12.7 lane 10 (Quinn ruling 2026-12-13): per-set stub, bushing and coupling numbers. Drill set = the D12 keys above; iris set = D8 hardened rod,
+    # 8 x 10 x 12 flanged bushings, 5-to-8 flexible couplers D19 x 25; iris torque by the ground flat only (no cross hole).
+    d["shaft_d_s"] = {"drill": d["shaft_d"], "iris": g(p, "te_pinion.shaft_d_iris")}
+    d["flat_depth_s"] = {"drill": d["flat_depth"], "iris": g(p, "te_pinion.shaft_flat_depth_iris")}
+    d["xpin_s"] = {"drill": True, "iris": False}
+    d["iris_torque"] = g(p, "te_pinion.torque_iris")
+    fl_i = g(p, "te_box.bushing_flange_iris")
+    d["bush_s"] = {"drill": {"id": d["bush_id"], "od": d["bush_od"], "l": d["bush_l"], "fl_d": d["bush_fl_d"], "fl_t": d["bush_fl_t"], "r": d["bush_r"]},
+                   "iris": {"id": g(p, "te_box.bushing_id_iris"), "od": g(p, "te_box.bushing_od_iris"), "l": g(p, "te_box.bushing_l_iris"),
+                            "fl_d": fl_i[0], "fl_t": fl_i[1], "r": list(g(p, "te_box.bushing_r_iris"))}}
+    d["cpl_s"] = {"drill": {"d": d["cpl_d"], "l": d["cpl_l"], "r": d["cpl_r"], "split": d["coupling_split"]},
+                  "iris": {"d": g(p, "te_box.coupling_d_iris"), "l": g(p, "te_box.coupling_l_iris"), "r": list(g(p, "te_box.coupling_r_iris")),
+                           "split": g(p, "te_box.coupling_split_iris")}}
     d["mw_r0"] = d["mf_r"] - d["mw_t"]
     d["m5_nut"] = list(g(p, "te_fast.m5_nut"))
     d["n23_screw"] = list(g(p, "te_fast.n23_screw"))
@@ -137,6 +150,7 @@ def dims(p):
     d["m6_head"] = list(g(p, "te_fast.m6_head"))                                       # motor wall inner face 251.83
     d["wall_in"] = d["half_w"] - d["side_wall_t"]                            # side wall inner face |t| 30
     d["tube_od"] = d["bush_od"] + 2 * d["tube_wall"]
+    d["tube_od_s"] = {s: d["bush_s"][s]["od"] + 2 * d["tube_wall"] for s in ("drill", "iris")}     # drill 28, iris 22
     zs = d["z_stub"]
     d["mm_split"] = g(p, "te_box.mount_split_z")
     ms = 0.5 * ((zs["drill"] + d["n23"]["sq"] / 2) + (zs["iris"] - d["n17"]["sq"] / 2))

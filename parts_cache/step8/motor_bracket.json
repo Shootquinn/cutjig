@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/pd_motor_bracket.py",
+ "make": "bought: Anndason steel NEMA 17 L-bracket (6 bought)",
+ "material": "steel",
+ "features": [
+  "folded 3 mm steel NEMA 17 L-bracket, Anndason, 49 wide; dims are model values until the bracket arrives (MEASURE: research/quinn/cr_scratch/step12.7_measure_sheet.md M12)",
+  "base leg t 44 to 47 on the screw-support flange, z_S 402.39 to 433.39, 2 x 6.5 x 14 slots at s 296 / 326, z 420 (M6 x 25 ISO 4762, grip 17 through the flange into roll-in T-nuts)",
+  "motor leg z_S 402.39 to 405.39, t 44 to 95: D23 pilot hole, 4 x D3.5 on 31 square; NEMA 17 face on its underside, 4 x M3 x 6 from above"
+ ],
+ "part": "motor_bracket",
+ "step": "output/step8/motor_bracket.step",
+ "instances": [
+  {
+   "id": "motor_bracket_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 9759.521,
+   "bbox": [
+    -338.052,
+    60.978,
+    402.39,
+    -270.116,
+    129.645,
+    433.39
+   ]
+  },
+  {
+   "id": "motor_bracket_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 9759.521,
+   "bbox": [
+    200.616,
+    181.355,
+    402.39,
+    268.552,
+    250.022,
+    433.39
+   ]
+  },
+  {
+   "id": "motor_bracket_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 9759.521,
+   "bbox": [
+    44.0,
+    -335.5,
+    402.39,
+    95.0,
+    -286.5,
+    433.39
+   ]
+  }
+ ]
+}

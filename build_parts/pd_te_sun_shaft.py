@@ -13,6 +13,9 @@
   12.6.5 B6 (R-B6-1): the journal top drops te_sun.journal_top_gap below the te_spider_in counterbore roof (te_sun.clear_z_top -19.20) to -19.70:
      the sun's axial stop stays on the upper PTFE washer at the hub (-27.20) and the journal touches nothing turning above it. Same Groove, its profile
      also takes the top te_sun.journal_top_gap of the journal down to the D19.5 clearance bore; made again on the B3 FCStd by replacing "journal fit".
+  12.7 (NEXT 2b, SpinCo 1 x 1-1/4 x 1 in bushing through the spider): "journal fit" is an additive Revolution (Refine off): journal printed
+     D(te_sun.bushing_upper_id - te_sun.journal_clear) = D25.25 from inside the hub below -27.20 up to te_sun.journal_roof_z - te_sun.journal_top_gap
+     = -14.70 (0.5 under the aft PTFE washer), bore D19.5 carried up, journal_lead_in x 45 at the top outer edge. Full rebuild only (STEP8_PD_REBUILD=1).
 Builder library: build_parts/pd_te_planet_out.py ("c3lib"). Run: freecadcmd build_parts/pd_te_sun_shaft.py from the repo root.
 Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
 import importlib.util
@@ -30,7 +33,7 @@ _spec.loader.exec_module(L)
 pd, common, B = L.pd, L.common, L.B
 PART = "te_sun_shaft"
 FEATS_OLD = ["shaft and journal", "teeth", "hex socket", "tie screw hole", "tie nut pocket"]
-FEATS = FEATS_OLD + ["journal fit"]
+FEATS = list(FEATS_OLD)      # 12.7 lane 10: the journal fit is in the base revolution profile (the additive Revolution on the toothed body ran > 56 min)
 
 
 def dims(p):
@@ -64,9 +67,18 @@ def dims(p):
     segs = [("line", nose0, nose1), ("line", cone[0], cone[1]), ("line", hubf[0], hubf[1]), ("line", ch1[0], ch1[1]), ("line", hub[0], hub[1]),
             ("arc", bl1[0], bl1[1], c1), ("line", bl1[1], (hub[0][0], bl1[1][1])), ("line", (hub[0][0], bl1[1][1]), step[0]),
             ("line", step[0], step[1]), ("line", waist[0], (waist[0][0], si["band_z"][1])), ("line", (waist[0][0], si["band_z"][1]), a2),
-            ("arc", a2, bl2[1], c2), ("line", ihub[0], ihub[1]), ("line", ch2[0], ch2[1]), ("line", top[0], top[1]), ("line", jr[0], jr[1]),
-            ("line", jt[0], jt[1]), ("line", jt[1], (jt[1][0], top[0][1])), ("line", (jt[1][0], top[0][1]), (0.0, top[0][1])),
-            ("line", (0.0, top[0][1]), nose0)]
+            ("arc", a2, bl2[1], c2), ("line", ihub[0], ihub[1]), ("line", ch2[0], ch2[1])]
+    # 12.7 journal fit in the base profile (lane 10): hub top face out to the printed journal r1, journal up to zn - lead-in, lead-in, top face in to the
+    # D19.5 clearance bore, bore down to the hub top plane, in to the axis (same section as the former additive "journal fit" Revolution)
+    jf = journal_fit(p, jr)
+    _r0, jr1, jz0, jz1, jch, jgap = jf
+    zn = jz1 - jgap
+    rc = jt[1][0]
+    if abs(top[1][0] - jr[0][0]) > 1e-9 or abs(top[1][1] - jz0) > 1e-9 or jr1 - jch <= rc:
+        raise RuntimeError(f"journal fit vs profile: top {top}, journal {jr}, r1 {jr1}")
+    segs += [("line", top[0], (jr1, jz0)), ("line", (jr1, jz0), (jr1, zn - jch)), ("line", (jr1, zn - jch), (jr1 - jch, zn)),
+             ("line", (jr1 - jch, zn), (rc, zn)), ("line", (rc, zn), (rc, top[0][1])), ("line", (rc, top[0][1]), (0.0, top[0][1])),
+             ("line", (0.0, top[0][1]), nose0)]
     for a, b in zip(segs, segs[1:] + segs[:1]):
         if math.hypot(a[2][0] - b[1][0], a[2][1] - b[1][1]) > 1e-9:
             raise RuntimeError(f"profile joint {a} -> {b}")
@@ -87,26 +99,28 @@ def dims(p):
 
 
 def journal_fit(p, jr):
-    """(r0, r1, z0, z1, lead-in, top gap): journal radius on the bushing bore, fit radius, hub top face, journal top (te_geo, = the spider
-    counterbore roof), lead-in, drop of the journal top below z1."""
+    """(r0, r1, z0, z1, lead-in, top gap): te_geo journal radius, printed journal radius (bushing bore - clearance), hub top face, face over the
+    journal (te_sun.journal_roof_z, aft PTFE washer underside), lead-in, drop of the journal top below z1 (12.7)."""
     r0 = L.g(p, "te_sun.journal_top_d") / 2.0
     if abs(jr[0][0] - r0) > 1e-9 or abs(jr[1][0] - r0) > 1e-9:
         raise RuntimeError(f"te_geo journal {jr} vs te_sun.journal_top_d")
     z0, z1 = sorted((jr[0][1], jr[1][1]))
     if abs(z1 - L.g(p, "te_sun.clear_z_top")) > 1e-9:
         raise RuntimeError(f"journal top {z1} vs te_sun.clear_z_top")
-    return r0, r0 - L.g(p, "te_sun.journal_clear") / 2.0, z0, z1, L.g(p, "te_sun.journal_lead_in"), L.g(p, "te_sun.journal_top_gap")
+    r1 = (L.g(p, "te_sun.bushing_upper_id") - L.g(p, "te_sun.journal_clear")) / 2.0
+    return r0, r1, z0, L.g(p, "te_sun.journal_roof_z"), L.g(p, "te_sun.journal_lead_in"), L.g(p, "te_sun.journal_top_gap")
 
 
 def journal_pts(d):
-    """Journal fit section: r0 -> r1 from the hub top z0, the lead-in at the new top z1 - gap, and the top gap removed down to the clearance bore."""
+    """Journal fit section (added material, 12.7): r 'clear_r' to r1 from EDGE_RUN inside the hub below z0 up to the journal top z1 - gap, with
+    the lead-in at the top outer edge; the te_geo journal (r0 <= r1, top -19.20) lies inside it."""
     r0, r1, z0, z1, ch, gap = d["journal_fit"]
     e = L.EDGE_RUN
     rc = d["clear_r"]
     zn = z1 - gap
-    if r1 - ch <= rc:
-        raise RuntimeError("journal lead-in reaches the clearance bore")
-    return [(r1, z0), (r0 + e, z0), (r0 + e, z1 + e), (rc - e, z1 + e), (rc - e, zn), (r1 - ch, zn), (r1, zn - ch)]
+    if r1 < r0 or r1 - ch <= rc:
+        raise RuntimeError(f"journal fit r1 {r1} vs te_geo r0 {r0} / lead-in vs clearance bore r {rc}")
+    return [(rc, z0 - e), (r1, z0 - e), (r1, zn - ch), (r1 - ch, zn), (rc, zn)]
 
 
 def nut_pts(d):
@@ -126,7 +140,6 @@ def reference(d, teeth):
     pk = d["nut_pocket"][1]
     w = Part.makePolygon([L.V(x, y, pk[0]) for x, y in nut_pts(d)] + [L.V(*nut_pts(d)[0], pk[0])])
     ref = L.solid1(ref).cut(Part.Face(w).extrude(L.V(0, 0, pk[1] - pk[0])))
-    ref = L.solid1(ref).cut(L.rz_tool(journal_pts(d)))
     return L.solid1(ref.removeSplitter())
 
 
@@ -145,13 +158,28 @@ def new_doc(pb):
 
 def journal_record(d):
     r0, r1, z0, z1, ch, gap = d["journal_fit"]
-    return {"d": 2 * r1, "on_bushing_d": 2 * r0, "clear": 2 * (r0 - r1), "z": [z0, z1 - gap], "lead_in_top": ch, "top_gap": gap,
-            "gap_to": "te_spider_in counterbore roof z_F " + f"{z1:.2f}",
-            "note": "running fit in te_sun_bushing_upper (12.6.5); top dropped below the spider roof (B6 R-B6-1); axial stop on the upper PTFE at the hub; "
-                    "hex socket line-to-line on the rod (TE-M7)"}
+    return {"d": 2 * r1, "geo_d": 2 * r0, "clear_in_bushing_min": round(L.g(L.params(), "te_sun.bushing_upper_id") - 2 * r1, 4), "z": [z0, z1 - gap], "lead_in_top": ch, "top_gap": gap,
+            "gap_to": "aft PTFE washer underside z_F " + f"{z1:.2f}",
+            "note": "printed D25.25 running fit in the SpinCo 25.45..25.48 bronze bore (12.7); top 0.5 under the aft PTFE washer (R-B6-1); axial stop on "
+                    "the upper PTFE at the hub; hex socket line-to-line on the rod (TE-M7)"}
+
+
+def journal_feature(pb, b, d):
+    """Additive Revolution of journal_pts about the Body Z axis, Refine off (gear Body)."""
+    sk = pb.sketch(b, "JournalFitSketch", "XZ")
+    L.rz_profile(pb, sk, L.poly_segs(journal_pts(d)), "f")
+    pb.doc.recompute()
+    L.check_xz_axis(sk)
+    f = b.newObject("PartDesign::Revolution", "journal_fit")
+    f.Profile = sk
+    f.ReferenceAxis = (sk, ["V_Axis"])
+    f.Angle = 360.0
+    f.Refine = False
+    return L.lab(pb._done(f), "journal fit")
 
 
 def additive_journal(replace=None):
+    raise RuntimeError("12.7 journal fit adds material: rebuild with STEP8_PD_REBUILD=1 (c3lib additive is subtractive only)")
     d = dims(L.params())
 
     def add(pb, b, iid):
@@ -211,7 +239,6 @@ def main():
         sk = pb.sketch(b, "TieNutPocketSketch", "XY", pd.off(n=pk[1]))
         pb.poly(sk, nut_pts(d), "n")
         L.lab(pb.pocket(b, sk, pk[1] - pk[0], "tie_nut_pocket"), "tie nut pocket")
-        L.rz_groove(pb, b, journal_pts(d), "JournalFitSketch", "journal fit", refine=False)
         print(f"C3 {PART}: Body volume {b.Shape.Volume:.3f} (ref {refs[PART].Volume:.3f})", flush=True)
         pb.save()
     ps, so, si = d["ps"], d["so"], d["si"]

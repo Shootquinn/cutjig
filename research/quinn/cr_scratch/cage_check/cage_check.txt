@@ -1,0 +1,19 @@
+CHK capture_end        column             overlap      0.000 mm3  min gap     4.30  (cage_block_up_b/column_b)
+CHK capture_end        rail               overlap      0.000 mm3  min gap     0.00  (cage_block_up_c/rail_c)
+CHK capture_end        screw              overlap      0.000 mm3  min gap     0.00  (lift_nut_c/screw_c)
+CHK moving(all poses)  link_pipe          overlap      0.000 mm3  min gap    10.00  (stabilizer_ring/link_pipe_210_0)
+CHK moving(all poses)  link_socket        overlap      0.000 mm3  min gap     0.00  (drill_ring/link_socket_210_top)
+CHK moving(all poses)  roller_carrier     overlap      0.000 mm3  min gap     0.00  (stabilizer_ring/roller_carrier_b)
+CHK moving(all poses)  te_parts           overlap      0.000 mm3  min gap     0.00  (drill_ring/te_head_box_090_238_m)
+CHK start              column             overlap      0.000 mm3  min gap     4.30  (cage_block_up_b/column_b)
+CHK start              rail               overlap      0.000 mm3  min gap     0.00  (cage_block_up_c/rail_c)
+CHK start              screw              overlap      0.000 mm3  min gap     0.00  (lift_nut_c/screw_c)
+CHK top_stop           column             overlap      0.000 mm3  min gap     4.30  (cage_block_up_b/column_b)
+CHK top_stop           corner_bracket     overlap      0.000 mm3  min gap     4.30  (cage_block_up_b/corner_bracket_b-1)
+CHK top_stop           rail               overlap      0.000 mm3  min gap     0.00  (cage_block_up_c/rail_c)
+CHK top_stop           screw              overlap      0.000 mm3  min gap     0.00  (lift_nut_c/screw_c)
+CHK top_stop           top_guide          overlap      0.000 mm3  min gap     0.01  (lift_nut_a/top_guide_a)
+CHK top_stop           top_guide_prompt   overlap  15226.012 mm3  min gap     0.00  (lift_nut_a/top_guide_prompt_a) lift_nut_axtop_guide_prompt_a:5075.3 lift_nut_bxtop_guide_prompt_b:5075.3 lift_nut_cxtop_guide_prompt_c:5075.3
+CHK top_stop           triangle_bars      overlap      0.000 mm3  min gap     6.61  (cage_block_up_a/triangle_bars_r281)
+CHK cage top at top_stop z 1615.73; max plan r of stabilizer cage 348.11; cage below bar underside 1621.05 by 5.32
+CAGE_CHECK_OK 17 cage instances 22 fixed 278 moving

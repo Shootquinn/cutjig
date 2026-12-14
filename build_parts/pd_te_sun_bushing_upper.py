@@ -1,4 +1,5 @@
-"""te_sun_bushing_upper: plain sintered bronze bushing 25 x 30 x 7 on the sun-shaft top journal, pressed into the te_spider_in underside counterbore z_F -26.20 to -19.20 (te_sun.bushing_upper, PSRU KP).
+"""te_sun_bushing_upper: SpinCo SAE 841 flanged sintered bronze 1 x 1-1/4 x 1 in (Quinn's pick, 12.7 NEXT (2b)), sleeve cut to overall 11.8 (hacksaw + file),
+pressed from the top into the te_spider_in D31.70 press bore, flange in the spider top recess D41.5 x 3.2 (te_sun.bushing_upper, _flange, _bore); the sun top journal runs in it.
 
 Run: freecadcmd build_parts/pd_te_sun_bushing_upper.py from the repo root. Sentinels STEP8_PD_OK, TE_B2_RECORD_OK. Written by research/quinn/cr_scratch/step12.6.4_b2/gen_scripts.py."""
 
@@ -27,21 +28,23 @@ PART = "te_sun_bushing_upper"
 
 
 def spec(p):
-
     di, do, l = B.g(p, "te_sun.bushing_upper")
-
-    z1 = B.g(p, "te_sun.clear_z_top")
-
-    z0 = z1 - l
-
-    return [{"id": PART, "ref": B.annulus_z(di / 2.0, do / 2.0, z0, z1),
-
-             "ops": [{"label": "bushing", "kind": "pad", "off": {"n": z0}, "circles": [(0.0, 0.0, do, "od"), (0.0, 0.0, di, "id")], "len": l}]}], \
-        {"make": "bought", "material": "sintered bronze", "rotates": True, "record": {"id": di, "od": do, "l": l, "z": [z0, z1]},
-
-         "purchase": "plain sintered bronze bushing 25 x 30 x 7 (ISO 2795 form C 25 x 30 x 10 cut to 7 if 7 is not stocked)"}
-
-
+    fd, ft = B.g(p, "te_sun.bushing_upper_flange")
+    bd, rd, rdep = B.g(p, "te_sun.bushing_upper_bore")
+    zt = B.g(p, "te_psru.spider_in_z")[1]
+    z1 = zt - rdep + ft                     # flange top, 0.025 under the spider top face (recess floor zt - rdep)
+    zf = z1 - ft                            # flange underside on the recess floor
+    z0 = z1 - l                             # cut sleeve end
+    ref = B.annulus_z(di / 2.0, do / 2.0, z0, zf).fuse(B.annulus_z(di / 2.0, fd / 2.0, zf, z1)).removeSplitter()
+    return [{"id": PART, "ref": ref,
+             "ops": [{"label": "bushing", "kind": "pad", "off": {"n": z0}, "circles": [(0.0, 0.0, do, "od"), (0.0, 0.0, di, "id")], "len": zf - z0},
+                     {"label": "flange", "kind": "pad", "off": {"n": zf}, "circles": [(0.0, 0.0, fd, "fd"), (0.0, 0.0, di, "id")], "len": ft}]}], \
+        {"make": "bought", "material": "sintered bronze", "rotates": True,
+         "record": {"id": di, "od": do, "l_overall": l, "sleeve_l": l - ft, "flange": [fd, ft], "z": [z0, z1], "flange_z": [zf, z1],
+                    "catalogue": {"id": [25.45, 25.48], "od": [31.80, 31.83], "l": 25.4, "flange": [41.275, 3.175], "grade": "SAE 841 oil-impregnated"},
+                    "seat": {"bore_d": bd, "recess": [rd, rdep], "note": "press bore D31.70, 0.10..0.13 interference on the catalogue OD; OD modelled line-to-line on the bore (Orchestrator ruling 2026-12-13)"}},
+         "make_detail": "Quinn cuts the 25.4 sleeve to 8.625 under the flange (overall 11.8) with a hacksaw, files the end square and deburrs the bore",
+         "purchase": "SpinCo SAE 841 flanged sintered bronze bushing 1 x 1-1/4 x 1 in, flange 1-5/8 x 1/8 in (2-pack; Quinn buys it)"}
 
 
 def main():

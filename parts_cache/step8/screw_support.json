@@ -1,0 +1,60 @@
+{
+ "module": "build_parts/pd_screw_support.py",
+ "make": "printed, CF-PC (screw shaft support block, lower bearing seat)",
+ "material": "CF-PC",
+ "print": "column-face side (t 30, flat) on the bed, bore horizontal; 60 x 64 x 98.4",
+ "features": [
+  "housing on the column +t face, s 281 to 341, t 30 to 94, z_S 449.39 to 468.39 (top 14 under the ring and nut bottom at capture_end)",
+  "6000-2RS seat D26 x 8 from the underside, z_S 449.39 to 457.39, D18 through above it (outer race on the D18..D26 shoulder, inner race clear)",
+  "radial guide plus up-thrust: DIN 705 A 10 set collar D20 x 10 on a DIN 988 10 x 16 x 1 shim under the inner race, z_S 438.39 to 448.39, set 0.15 below it",
+  "face flange t 30 to 44 down to z_S 370.00: 2 x M6 x 16 at z 385 in D11 counterbores (t 37 floor), 2 x M6 x 25 at z 420 (grip 17 = flange 14 + bracket leg 3) through the steel motor-bracket base leg, roll-in T-nuts in slots s 296 / 326",
+  "3 x M4 x 8 DIN 7984 + washer retainers at r 16.5 from below (D3.3 x 10 self-tap) keep the bearing in the seat",
+  "r 5 flange-to-housing fillet, r 12 / 10 lobe arcs, r 1 edge breaks"
+ ],
+ "part": "screw_support",
+ "step": "output/step8/screw_support.step",
+ "instances": [
+  {
+   "id": "screw_support_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122096.611,
+   "bbox": [
+    -330.921,
+    67.219,
+    370.0,
+    -258.719,
+    144.153,
+    468.39
+   ]
+  },
+  {
+   "id": "screw_support_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122096.611,
+   "bbox": [
+    207.747,
+    166.847,
+    370.0,
+    279.949,
+    243.781,
+    468.39
+   ]
+  },
+  {
+   "id": "screw_support_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122096.611,
+   "bbox": [
+    30.0,
+    -341.0,
+    370.0,
+    94.0,
+    -281.0,
+    468.39
+   ]
+  }
+ ]
+}

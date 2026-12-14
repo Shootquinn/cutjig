@@ -1,4 +1,4 @@
-"""te_cross_pin: Ø3 x 28 steel dowels. Rod to iris flange hub (te_rod.cross_pin_*), axis x at z_F te_rod.cross_pin_z; and 6 pinion-to-stub pins (te_pinion.cross_pin_*), axis along t at r te_pinion.cross_pin_r on each stub axis (z_F te_bevel.apex_z_drill / apex_z_iris), centred, ends 1.0 inside the D30 hub. Instance spin_axis: z_F for the rod pin, the radial stub axis for the pinion pins (amendment 12.6.4 P4a).
+"""te_cross_pin: Ø3 x 28 steel dowels. Rod to iris flange hub (te_rod.cross_pin_*), axis x at z_F te_rod.cross_pin_z; and 3 drill pinion-to-stub pins (iris pins dropped 12.7 lane 10: hardened D8 iris stubs, flat only) (te_pinion.cross_pin_*), axis along t at r te_pinion.cross_pin_r on each stub axis (z_F te_bevel.apex_z_drill / apex_z_iris), centred, ends 1.0 inside the D30 hub. Instance spin_axis: z_F for the rod pin, the radial stub axis for the pinion pins (amendment 12.6.4 P4a).
 
 Run: freecadcmd build_parts/pd_te_cross_pin.py from the repo root. Sentinels STEP8_PD_OK, TE_B2_RECORD_OK. Written by research/quinn/cr_scratch/step12.6.4_b2/gen_scripts.py."""
 
@@ -40,7 +40,8 @@ def spec(p):
 
     zs = {"drill": B.g(p, "te_bevel.apex_z_drill"), "iris": B.g(p, "te_bevel.apex_z_iris")}
 
-    for s in ("drill", "iris"):
+    sets = ("drill",) if "no cross hole" in str(B.g(p, "te_pinion.torque_iris")) else ("drill", "iris")   # 12.7 lane 10: hardened D8 iris stubs, no pin
+    for s in sets:
 
         for a in B.g(p, f"te_pinion.azimuths_{s}"):
 
@@ -62,9 +63,9 @@ def spec(p):
 
     return out, {"make": "bought", "material": "steel", "rotates": True, "instance_extra": extra,
 
-                 "record": {"rod_pin": {"d": d, "l": l, "z": z, "axis": "x"}, "pinion_pins": {"d": pd_, "l": pl, "r": pr, "axis": "t", "z": zs}},
+                 "record": {"rod_pin": {"d": d, "l": l, "z": z, "axis": "x"}, "pinion_pins": {"d": pd_, "l": pl, "r": pr, "axis": "t", "z": zs, "sets": list(sets)}},
 
-                 "stock": "ISO 2338 / ISO 8734 dowel 3 x 28, 7 off (on hand or buy list)"}
+                 "stock": f"ISO 2338 / ISO 8734 dowel 3 x 28, {1 + 3 * len(sets)} off (on hand or buy list)"}
 
 
 

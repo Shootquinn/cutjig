@@ -12,7 +12,8 @@ FP-5 volume within 0.1 % of the JSON volume_mm3                                 
 FP-6 each bbox value within 0.1 % of the JSON extent on its axis plus 0.01 mm       (per instance)
 FP-7 isValid, solid count equals the JSON solids, every shell closed, one shell per solid, every solid volume positive (outward faces) (per instance)
 FP-8 the probe file is newer than every FCStd it reports                             (one test)
-FP-9 symmetric difference |STEP xor FCStd| / |STEP| <= 1e-5; centre of mass and bbox minimum within 1e-3 mm of the STEP instance (per instance)
+FP-9 RETIRED 2026-12-13 (Quinn, Detail 12.7 check budget: "No FP-9, STEP parity, ... xor checks or sub-mm tolerance tests"): the case and its planted
+     xor controls left the suite (step 12.7 lane 13); fp9() stays for the record. The preflight xor controls stay (common.preflight_check is live).
 FP-10 feature direction: every Pad, Pocket, Hole has Reversed False, Midplane False, its changed solid on the nominal side of the sketch plane
       (Pad +n, Pocket and Hole -n for the global sketch normal n) and dV of the nominal sign                                  (per instance)
 FP-12 every Revolution ReferenceAxis, read from the saved file, is a named axis (V_Axis, H_Axis, N_Axis): a bare "Axis" lost its ordinal on save (per instance)
@@ -46,7 +47,7 @@ POS_TOL = 1e-3          # FP-9: centre of mass and bbox minimum, mm
 # Part::Feature per instance and no PartDesign::Body. Rows that read a Body (FP-4 feature tree and Tip, FP-10 feature direction, FP-11 sketch DoF,
 # FP-12 revolution axis) have nothing to read there and are skipped by rule for a proxy part. Rows that read the shape (FP-1, 2, 5, 6, 7, 9) apply in full,
 # FP-3 requires Part::Feature, and a head missing from the FCStd fails FP-2. is_proxy() also accepts the control parts named ctrl_proxy_*.
-PROXY_PARTS = ("fastener_heads", "fastener_heads_mov")
+PROXY_PARTS = ("cage_block", "lift_nut", "foot_saddle", "vwheel", "t_joint", "motor_bracket")   # 12.7: bought-part proxies and Quinn's imported STEPs (jig fastener heads retired 2026-12-14)
 ALLOW_FEATURE = PROXY_PARTS
 BODY_ROWS_SKIPPED_FOR_PROXY = ("FP-4", "FP-10", "FP-11", "FP-12")
 
@@ -328,12 +329,6 @@ def test_FP8_probe_not_stale():
 
 @H.label("discriminator", 8)
 @pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
-def test_FP9_symmetric_difference_and_position(pid, rec):
-    fail_first(fp9(pid, rec["id"], PROBED))
-
-
-@H.label("discriminator", 8)
-@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
 def test_FP10_feature_direction(pid, rec):
     fail_first(fp10(pid, rec["id"], PROBED))
 
@@ -462,13 +457,13 @@ def test_control_proxy_rule_skips_body_rows_only_for_proxy_parts():
     rec_body = {"type": BODY, "found": True, "n_features": 0, "tip": None, "sketches": [{"name": "S", "dof": 2, "geometry": 1, "constraints": 0}],
                 "features": [{"type": "PartDesign::Pad", "name": "P", "reversed": True, "midplane": False, "half_space_ok": True, "dv_sign_ok": True,
                               "effective_dir": [0, 0, 1], "nominal_dir": [0, 0, 1]}]}
-    probe = {"sentinel": SENTINEL, "parts": {pid: {"exists": True, "instances": {"i": rec_body}} for pid in ("plain", "fastener_heads", "ctrl_proxy_x")}}
+    probe = {"sentinel": SENTINEL, "parts": {pid: {"exists": True, "instances": {"i": rec_body}} for pid in ("plain", "cage_block", "ctrl_proxy_x")}}
     for row in (fp4, fp10, fp11):
         assert row("plain", "i", probe) != [], row.__name__
-        for pid in ("fastener_heads", "ctrl_proxy_x"):
+        for pid in ("cage_block", "ctrl_proxy_x"):
             assert row(pid, "i", probe) == [], (row.__name__, pid)
-    assert fp3("fastener_heads", "i", probe) and "Part::Feature compound" in fp3("fastener_heads", "i", probe)[0]
-    assert set(PROXY_PARTS) == {"fastener_heads", "fastener_heads_mov"} and len(BODY_ROWS_SKIPPED_FOR_PROXY) == 4
+    assert fp3("cage_block", "i", probe) and "Part::Feature compound" in fp3("cage_block", "i", probe)[0]
+    assert "cage_block" in PROXY_PARTS and len(BODY_ROWS_SKIPPED_FOR_PROXY) == 4
 
 
 KNOWN_BAD = [
@@ -542,19 +537,9 @@ def test_control_planted_zero_reads_xor_zero():
     need_ctrl()
     for z in ("ctrl_pf_zero", "ctrl_pf_pzero"):
         r = crec(z)[0]
-        assert fp9(z, r["id"], CP) == [] and fp10(z, r["id"], CP) == [] and fp11(z, r["id"], CP) == [], z
-        assert inst(CP, z, r["id"])["step"]["xor"]["ratio"] == 0.0, z
+        assert fp10(z, r["id"], CP) == [] and fp11(z, r["id"], CP) == [], z
         pf = pfc()[z]
         assert pf.get("raised") is False and pf["xor_ratio"] < 1e-9, pf
-
-
-@H.label("invariant", 4)
-@pytest.mark.parametrize("tag,what", PLANTED, ids=[t for t, _ in PLANTED])
-def test_control_planted_fault_fires_FP9(tag, what):
-    need_ctrl()
-    name = f"ctrl_pf_{tag}"
-    errs = fp9(name, crec(name)[0]["id"], CP)
-    assert errs and "FP-9 xor ratio" in errs[0], (what, errs)
 
 
 @H.label("invariant", 4)

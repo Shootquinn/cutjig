@@ -1,0 +1,1210 @@
+{
+ "module": "build_parts/step8_heads.py",
+ "make": "bought fasteners (proxies at the standard head size)",
+ "material": "none",
+ "moves": false,
+ "seats": {
+  "collar_top_a": [
+   "jackscrew_a",
+   "shim_top_a"
+  ],
+  "shim_top_a": [
+   "jackscrew_a",
+   "top_guide_a",
+   "collar_top_a"
+  ],
+  "collar_bot_a": [
+   "jackscrew_a",
+   "shim_bot_a"
+  ],
+  "shim_bot_a": [
+   "jackscrew_a",
+   "screw_support_a",
+   "collar_bot_a"
+  ],
+  "head_topguide_a_0": [
+   "top_guide_a",
+   "column_a"
+  ],
+  "head_topguide_a_1": [
+   "top_guide_a",
+   "column_a"
+  ],
+  "head_topguide_a_2": [
+   "top_guide_a",
+   "column_a"
+  ],
+  "head_topguide_a_3": [
+   "top_guide_a",
+   "column_a"
+  ],
+  "head_support_a_0": [
+   "screw_support_a",
+   "column_a"
+  ],
+  "head_support_a_2": [
+   "motor_bracket_a",
+   "screw_support_a",
+   "column_a"
+  ],
+  "head_support_a_1": [
+   "screw_support_a",
+   "column_a"
+  ],
+  "head_support_a_3": [
+   "motor_bracket_a",
+   "screw_support_a",
+   "column_a"
+  ],
+  "head_railstop_a_0": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_1": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_2": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_3": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_4": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_5": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_6": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "head_railstop_a_7": [
+   "rail_stop_a",
+   "column_a"
+  ],
+  "collar_top_b": [
+   "jackscrew_b",
+   "shim_top_b"
+  ],
+  "shim_top_b": [
+   "jackscrew_b",
+   "top_guide_b",
+   "collar_top_b"
+  ],
+  "collar_bot_b": [
+   "jackscrew_b",
+   "shim_bot_b"
+  ],
+  "shim_bot_b": [
+   "jackscrew_b",
+   "screw_support_b",
+   "collar_bot_b"
+  ],
+  "head_topguide_b_0": [
+   "top_guide_b",
+   "column_b"
+  ],
+  "head_topguide_b_1": [
+   "top_guide_b",
+   "column_b"
+  ],
+  "head_topguide_b_2": [
+   "top_guide_b",
+   "column_b"
+  ],
+  "head_topguide_b_3": [
+   "top_guide_b",
+   "column_b"
+  ],
+  "head_support_b_0": [
+   "screw_support_b",
+   "column_b"
+  ],
+  "head_support_b_2": [
+   "motor_bracket_b",
+   "screw_support_b",
+   "column_b"
+  ],
+  "head_support_b_1": [
+   "screw_support_b",
+   "column_b"
+  ],
+  "head_support_b_3": [
+   "motor_bracket_b",
+   "screw_support_b",
+   "column_b"
+  ],
+  "head_railstop_b_0": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_1": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_2": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_3": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_4": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_5": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_6": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "head_railstop_b_7": [
+   "rail_stop_b",
+   "column_b"
+  ],
+  "collar_top_c": [
+   "jackscrew_c",
+   "shim_top_c"
+  ],
+  "shim_top_c": [
+   "jackscrew_c",
+   "top_guide_c",
+   "collar_top_c"
+  ],
+  "collar_bot_c": [
+   "jackscrew_c",
+   "shim_bot_c"
+  ],
+  "shim_bot_c": [
+   "jackscrew_c",
+   "screw_support_c",
+   "collar_bot_c"
+  ],
+  "head_topguide_c_0": [
+   "top_guide_c",
+   "column_c"
+  ],
+  "head_topguide_c_1": [
+   "top_guide_c",
+   "column_c"
+  ],
+  "head_topguide_c_2": [
+   "top_guide_c",
+   "column_c"
+  ],
+  "head_topguide_c_3": [
+   "top_guide_c",
+   "column_c"
+  ],
+  "head_support_c_0": [
+   "screw_support_c",
+   "column_c"
+  ],
+  "head_support_c_2": [
+   "motor_bracket_c",
+   "screw_support_c",
+   "column_c"
+  ],
+  "head_support_c_1": [
+   "screw_support_c",
+   "column_c"
+  ],
+  "head_support_c_3": [
+   "motor_bracket_c",
+   "screw_support_c",
+   "column_c"
+  ],
+  "head_railstop_c_0": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_1": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_2": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_3": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_4": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_5": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_6": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_railstop_c_7": [
+   "rail_stop_c",
+   "column_c"
+  ],
+  "head_saddle_p_0": [
+   "stand_saddle_plus"
+  ],
+  "head_saddle_p_1": [
+   "stand_saddle_plus"
+  ],
+  "head_saddle_p_2": [
+   "stand_saddle_plus"
+  ],
+  "head_saddle_n_0": [
+   "stand_saddle_minus"
+  ],
+  "head_saddle_n_1": [
+   "stand_saddle_minus"
+  ],
+  "head_saddle_n_2": [
+   "stand_saddle_minus"
+  ]
+ },
+ "unseated_gap": {},
+ "features": [
+  "ISO 4762 heads dk x k (M3 lift nut, M5 cage bracket / link socket / V-wheel, M6 top guide / screw support z 385 x 16 and z 420 x 25 / rail stop / stand saddle), ISO 4032 M5 nuts, DIN 705 A 10 collars and DIN 988 10 x 16 x 1 shims on the Tr10x8; 66 instances"
+ ],
+ "part": "fastener_heads",
+ "step": "output/step8/fastener_heads.step",
+ "instances": [
+  {
+   "id": "collar_top_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2356.194,
+   "bbox": [
+    -314.334,
+    84.878,
+    1415.25,
+    -294.334,
+    104.878,
+    1425.25
+   ]
+  },
+  {
+   "id": "shim_top_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122.522,
+   "bbox": [
+    -312.334,
+    86.878,
+    1414.25,
+    -296.334,
+    102.878,
+    1415.25
+   ]
+  },
+  {
+   "id": "collar_bot_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2356.194,
+   "bbox": [
+    -314.334,
+    84.878,
+    438.39,
+    -294.334,
+    104.878,
+    448.39
+   ]
+  },
+  {
+   "id": "shim_bot_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122.522,
+   "bbox": [
+    -312.334,
+    86.878,
+    448.39,
+    -296.334,
+    102.878,
+    449.39
+   ]
+  },
+  {
+   "id": "head_topguide_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -283.674,
+    105.663,
+    1380.83,
+    -272.013,
+    115.859,
+    1390.83
+   ]
+  },
+  {
+   "id": "head_topguide_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -283.674,
+    105.663,
+    1392.83,
+    -272.013,
+    115.859,
+    1402.83
+   ]
+  },
+  {
+   "id": "head_topguide_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -309.654,
+    120.663,
+    1380.83,
+    -297.994,
+    130.859,
+    1390.83
+   ]
+  },
+  {
+   "id": "head_topguide_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -309.654,
+    120.663,
+    1392.83,
+    -297.994,
+    130.859,
+    1402.83
+   ]
+  },
+  {
+   "id": "head_support_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -282.174,
+    108.261,
+    380.0,
+    -270.513,
+    118.457,
+    390.0
+   ]
+  },
+  {
+   "id": "head_support_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -287.174,
+    99.601,
+    415.0,
+    -275.513,
+    109.797,
+    425.0
+   ]
+  },
+  {
+   "id": "head_support_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -308.154,
+    123.261,
+    380.0,
+    -296.494,
+    133.457,
+    390.0
+   ]
+  },
+  {
+   "id": "head_support_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -313.154,
+    114.601,
+    415.0,
+    -301.494,
+    124.797,
+    425.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -283.674,
+    105.663,
+    224.0,
+    -272.013,
+    115.859,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -283.674,
+    105.663,
+    244.0,
+    -272.013,
+    115.859,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -309.654,
+    120.663,
+    224.0,
+    -297.994,
+    130.859,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -309.654,
+    120.663,
+    244.0,
+    -297.994,
+    130.859,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -240.674,
+    180.141,
+    224.0,
+    -229.013,
+    190.337,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -240.674,
+    180.141,
+    244.0,
+    -229.013,
+    190.337,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_6",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -266.654,
+    195.141,
+    224.0,
+    -254.994,
+    205.337,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_a_7",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -266.654,
+    195.141,
+    244.0,
+    -254.994,
+    205.337,
+    254.0
+   ]
+  },
+  {
+   "id": "collar_top_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2356.194,
+   "bbox": [
+    224.334,
+    206.122,
+    1415.25,
+    244.334,
+    226.122,
+    1425.25
+   ]
+  },
+  {
+   "id": "shim_top_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122.522,
+   "bbox": [
+    226.334,
+    208.122,
+    1414.25,
+    242.334,
+    224.122,
+    1415.25
+   ]
+  },
+  {
+   "id": "collar_bot_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2356.194,
+   "bbox": [
+    224.334,
+    206.122,
+    438.39,
+    244.334,
+    226.122,
+    448.39
+   ]
+  },
+  {
+   "id": "shim_bot_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122.522,
+   "bbox": [
+    226.334,
+    208.122,
+    448.39,
+    242.334,
+    224.122,
+    449.39
+   ]
+  },
+  {
+   "id": "head_topguide_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    229.013,
+    180.141,
+    1380.83,
+    240.674,
+    190.337,
+    1390.83
+   ]
+  },
+  {
+   "id": "head_topguide_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    229.013,
+    180.141,
+    1392.83,
+    240.674,
+    190.337,
+    1402.83
+   ]
+  },
+  {
+   "id": "head_topguide_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    254.994,
+    195.141,
+    1380.83,
+    266.654,
+    205.337,
+    1390.83
+   ]
+  },
+  {
+   "id": "head_topguide_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    254.994,
+    195.141,
+    1392.83,
+    266.654,
+    205.337,
+    1402.83
+   ]
+  },
+  {
+   "id": "head_support_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    230.513,
+    177.543,
+    380.0,
+    242.174,
+    187.739,
+    390.0
+   ]
+  },
+  {
+   "id": "head_support_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    225.513,
+    186.203,
+    415.0,
+    237.174,
+    196.399,
+    425.0
+   ]
+  },
+  {
+   "id": "head_support_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    256.494,
+    192.543,
+    380.0,
+    268.154,
+    202.739,
+    390.0
+   ]
+  },
+  {
+   "id": "head_support_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    251.494,
+    201.203,
+    415.0,
+    263.154,
+    211.399,
+    425.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    229.013,
+    180.141,
+    224.0,
+    240.674,
+    190.337,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    229.013,
+    180.141,
+    244.0,
+    240.674,
+    190.337,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    254.994,
+    195.141,
+    224.0,
+    266.654,
+    205.337,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    254.994,
+    195.141,
+    244.0,
+    266.654,
+    205.337,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    272.013,
+    105.663,
+    224.0,
+    283.674,
+    115.859,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    272.013,
+    105.663,
+    244.0,
+    283.674,
+    115.859,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_6",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    297.994,
+    120.663,
+    224.0,
+    309.654,
+    130.859,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_b_7",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    297.994,
+    120.663,
+    244.0,
+    309.654,
+    130.859,
+    254.0
+   ]
+  },
+  {
+   "id": "collar_top_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2356.194,
+   "bbox": [
+    60.0,
+    -321.0,
+    1415.25,
+    80.0,
+    -301.0,
+    1425.25
+   ]
+  },
+  {
+   "id": "shim_top_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122.522,
+   "bbox": [
+    62.0,
+    -319.0,
+    1414.25,
+    78.0,
+    -303.0,
+    1415.25
+   ]
+  },
+  {
+   "id": "collar_bot_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2356.194,
+   "bbox": [
+    60.0,
+    -321.0,
+    438.39,
+    80.0,
+    -301.0,
+    448.39
+   ]
+  },
+  {
+   "id": "shim_bot_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 122.522,
+   "bbox": [
+    62.0,
+    -319.0,
+    448.39,
+    78.0,
+    -303.0,
+    449.39
+   ]
+  },
+  {
+   "id": "head_topguide_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -301.0,
+    1380.83,
+    46.0,
+    -291.0,
+    1390.83
+   ]
+  },
+  {
+   "id": "head_topguide_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -301.0,
+    1392.83,
+    46.0,
+    -291.0,
+    1402.83
+   ]
+  },
+  {
+   "id": "head_topguide_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -331.0,
+    1380.83,
+    46.0,
+    -321.0,
+    1390.83
+   ]
+  },
+  {
+   "id": "head_topguide_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -331.0,
+    1392.83,
+    46.0,
+    -321.0,
+    1402.83
+   ]
+  },
+  {
+   "id": "head_support_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    37.0,
+    -301.0,
+    380.0,
+    43.0,
+    -291.0,
+    390.0
+   ]
+  },
+  {
+   "id": "head_support_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    47.0,
+    -301.0,
+    415.0,
+    53.0,
+    -291.0,
+    425.0
+   ]
+  },
+  {
+   "id": "head_support_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    37.0,
+    -331.0,
+    380.0,
+    43.0,
+    -321.0,
+    390.0
+   ]
+  },
+  {
+   "id": "head_support_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    47.0,
+    -331.0,
+    415.0,
+    53.0,
+    -321.0,
+    425.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -301.0,
+    224.0,
+    46.0,
+    -291.0,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -301.0,
+    244.0,
+    46.0,
+    -291.0,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -331.0,
+    224.0,
+    46.0,
+    -321.0,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    40.0,
+    -331.0,
+    244.0,
+    46.0,
+    -321.0,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -46.0,
+    -301.0,
+    224.0,
+    -40.0,
+    -291.0,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -46.0,
+    -301.0,
+    244.0,
+    -40.0,
+    -291.0,
+    254.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_6",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -46.0,
+    -331.0,
+    224.0,
+    -40.0,
+    -321.0,
+    234.0
+   ]
+  },
+  {
+   "id": "head_railstop_c_7",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -46.0,
+    -331.0,
+    244.0,
+    -40.0,
+    -321.0,
+    254.0
+   ]
+  },
+  {
+   "id": "head_saddle_p_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 623.292,
+   "bbox": [
+    38.0,
+    -73.5,
+    30.55,
+    45.6,
+    -62.5,
+    41.55
+   ]
+  },
+  {
+   "id": "head_saddle_p_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 623.292,
+   "bbox": [
+    38.0,
+    -50.5,
+    30.55,
+    45.6,
+    -39.5,
+    41.55
+   ]
+  },
+  {
+   "id": "head_saddle_p_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 623.292,
+   "bbox": [
+    38.0,
+    -27.5,
+    30.55,
+    45.6,
+    -16.5,
+    41.55
+   ]
+  },
+  {
+   "id": "head_saddle_n_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 623.292,
+   "bbox": [
+    -45.6,
+    -73.5,
+    30.55,
+    -38.0,
+    -62.5,
+    41.55
+   ]
+  },
+  {
+   "id": "head_saddle_n_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 623.292,
+   "bbox": [
+    -45.6,
+    -50.5,
+    30.55,
+    -38.0,
+    -39.5,
+    41.55
+   ]
+  },
+  {
+   "id": "head_saddle_n_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 623.292,
+   "bbox": [
+    -45.6,
+    -27.5,
+    30.55,
+    -38.0,
+    -16.5,
+    41.55
+   ]
+  }
+ ]
+}

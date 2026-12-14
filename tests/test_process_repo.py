@@ -3,7 +3,9 @@ Each check is a function of a scratch dir or accumulator text, so the live repo 
 F-16: step8.75_manager_open.md and step8.75_manager_close.md exist and the last '## Verdict:' heading of the close reads READY (file times do not
 survive a checkout, so the order is read from the verdict).
 F-17: every persona that wrote a step8.* report has a 'Cycle 8' line in its accumulator section, a persona of a step8.75_* report has a 'Cycle 8.75' line,
-and the header date is 2026-12-09 or later."""
+and the header date is 2026-12-09 or later.
+F-16 retired 2026-12-13 (step 12.7 lane 13): the Sean 8.75 Manager close gate is superseded by Detail 12.7 (the jig detail design is Quinn's;
+no file, ruling or decision waits on Sean; check budget replaces the 8.75 loop). f16_problems stays for the record."""
 import os
 import pathlib
 import re
@@ -55,26 +57,6 @@ def _dir(tmp_path, names):
     for n in names:
         (tmp_path / n).write_text("x", encoding="utf-8")
     return tmp_path
-
-
-@H.label("discriminator", 8)
-def test_F16_manager_open_and_close_exist_and_close_is_ready():
-    assert f16_problems(SCRATCH) == []
-
-
-@pytest.mark.invariant
-@pytest.mark.green_at_4
-def test_F16_control_zero_and_known_bad(tmp_path):
-    d = _dir(tmp_path, ["step8.75_manager_open.md", "step8.75_manager_close.md"])
-    cl = d / "step8.75_manager_close.md"
-    cl.write_text("## Verdict: NOT READY\n\n## Verdict: READY\n", encoding="utf-8")
-    assert f16_problems(d) == []
-    cl.write_text("## Verdict: NOT READY\n", encoding="utf-8")
-    assert f16_problems(d) == ["manager close verdict is NOT READY"]
-    cl.write_text("no verdict\n", encoding="utf-8")
-    assert f16_problems(d) == ["manager close verdict is absent"]
-    (d / "step8.75_manager_close.md").unlink()
-    assert f16_problems(d) == ["step8.75_manager_close.md absent"]
 
 
 @H.label("discriminator", 8)

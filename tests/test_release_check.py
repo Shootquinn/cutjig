@@ -1,4 +1,4 @@
-"""Step 8.7.1 rows for release/release_check.py: the real release is clean in every family (discriminators, red until the 8.7.2 tables exist),
+"""Release check rows (controls re-pointed to the 12.7 lane 9 tables, 2026-12-13) for release/release_check.py: the real release is clean in every family (discriminators, red until the 8.7.2 tables exist),
 and the check is red on an empty release and on one broken table at a time (invariant controls built from a copy of the real tables)."""
 import pathlib
 import shutil
@@ -65,18 +65,9 @@ def _grand_total_rep(s):
     return _rep(f"| grand total | {g} |", f"| grand total | {float(g) + 5.0:.2f} |")(s)
 
 
-def _over_cap_text():
-    """The tower row set to 50.0 h: the table total is the plan total with the tower group's hours replaced by 50 (read from results/step8_print_time.json, not a literal)."""
-    import json
-    d = json.loads((ROOT / "results" / "step8_print_time.json").read_text(encoding="utf-8"))
-    return f"hours total {d['total_machine_h'] - d['groups']['tower']['machine_h'] + 50.0:.1f} exceeds the 300 h cap"
-
-
-def _tower_total_text():
-    """The tower group total read from results/step8_print_time.json (the table row, set to 5.00 each x qty 3, no longer matches it)."""
-    import json
-    d = json.loads((ROOT / "results" / "step8_print_time.json").read_text(encoding="utf-8"))
-    return f"tower hours total {d['groups']['tower']['machine_h']:g} differs from hours each 5 x qty {d['groups']['tower']['count']:g}"
+def _over_cap_rep(s):
+    """Set the rail_stop row hours total to 300.0 (hours each 100 x qty 3 would match; only the cap fires)."""
+    return _cell("| rail_stop |", 8, "100.00")(_cell("| rail_stop |", 9, "300.00")(s))
 
 
 def _cell(prefix, idx, val):
@@ -96,32 +87,35 @@ def _cell(prefix, idx, val):
 
 
 W_ROW = "|---|---|---|\n| W1 | column to foot |  |\n"
-# (name, file, edit, family, text the FAIL line must contain)
+# (name, file, edit, family, text the FAIL line must contain); rows of the 12.7 lane 9 tables
 CONTROLS = [
-    ("bom_row_dropped", "bom.md", _drop("| tower |"), "C1_bom", "built part tower has no BOM row"),
-    ("bom_qty_wrong", "bom.md", _cell("| tower |", 3, "2"), "C1_bom", "built part tower counted 2, the build has 3 instances"),
-    ("rails_spares", "bom.md", _rep("| 6 | 0 | 6 owned", "| 6 | 1 | 6 owned"), "C1_bom", "HGR15 rails must be qty 6, spares 0"),
-    ("bom_share_wrong", "bom.md", _rep("41 of 77 shop-made pieces = 53.2 %", "12 of 77 shop-made pieces = 15.6 %"), "C1_bom", "printed share"),
-    ("rail_row_in_cut_list", "cut_list.md", _rep("| 3 | column a, b, c |", "| 3 | column a, b, c rail HGR15 |"), "C2_cut_list", "is a rail row; rails are uncut"),
-    ("cut_8020_shortened", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1500 | 3 |"), "C2_cut_list", "ruling 17 allows whole members only"),
+    ("bom_row_dropped", "bom.md", _drop("| top_guide |"), "C1_bom", "built part top_guide has no BOM row"),
+    ("bom_qty_wrong", "bom.md", _cell("| top_guide |", 3, "2"), "C1_bom", "built part top_guide counted 2, the build has 3 instances"),
+    ("rails_used_wrong", "bom.md", _cell("| Linear rail |", 2, "6"), "C1_bom", "HGR15 rails used must be 4"),
+    ("bom_share_wrong", "bom.md", _rep("of 52 shop-made pieces", "of 77 shop-made pieces"), "C1_bom", "printed share"),
+    ("fastener_bought", "bom.md", _rep("| Lead screw |", "| M6 x 16 socket head cap screw | ISO 4762 | 3 | 0 | buy | buy | 3 | x | x |\n| Lead screw |"), "C1_bom", "is marked as a purchase"),
+    ("on_hand_bought", "bom.md", _cell("| Lead screw |", 6, "3"), "C1_bom", "on-hand item 'Lead screw' is marked as a purchase"),
+    ("retired_in_bom", "bom.md", _rep("## Stock", "Tr14x3 bar\n\n## Stock"), "C1_bom", "retired item 'tr14x3'"),
+    ("rail_cut_wrong", "cut_list.md", _cell("| HGR15 rail | 1200 bar | 1200 | 200 |", 3, "300"), "C2_cut_list", "the only rail cut is 200"),
+    ("cut_8020_shortened", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1500 | 3 |"), "C2_cut_list", "whole members only"),
     ("cut_8020_over_stock", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1540 | 5 |"), "C2_cut_list", "8020 length 1540 used 5, on hand 4"),
     ("cut_8020_no_such_length", "cut_list.md", _rep("| 952 | 952 | 1 | t_crossbar", "| 1200 | 1200 | 1 | t_crossbar"), "C2_cut_list", "is not an 8020 length on hand"),
-    ("bbox_over_300", "print_list.md", _cell("| tower |", 5, "301.0"), "C3_print_list", "tower bbox [160.0, 168.6, 301.0] exceeds 300"),
-    ("bbox_x_over_300", "print_list.md", _cell("| collet |", 3, "301.0"), "C3_print_list", "collet bbox [301.0"),
+    ("bbox_over_300", "print_list.md", _cell("| rail_stop |", 6, "301.0"), "C3_print_list", "rail_stop bbox [109.0, 80.0, 301.0] exceeds 300"),
+    ("bbox_x_over_300", "print_list.md", _cell("| collet |", 4, "301.0"), "C3_print_list", "collet bbox [301.0"),
     ("print_row_dropped", "print_list.md", _drop("| wingnut |"), "C3_print_list", "printed part wingnut is not on the print list"),
-    ("orientation_blank", "print_list.md", _cell("| holder |", 2, ""), "C3_print_list", "holder has no orientation"),
-    ("mass_blank", "print_list.md", _cell("| holder |", 6, ""), "C3_print_list", "holder has no mass"),
-    ("mass_tiny", "print_list.md", _cell("| tower |", 6, "0.001"), "C3_print_list", "tower mass 0.001 kg differs from the STEP volume mass"),
-    ("hours_each_times_qty", "print_list.md", _cell("| tower |", 7, "5.00"), "C3_print_list", _tower_total_text()),
-    ("hours_over_cap", "print_list.md", _cell("| tower |", 8, "50.0"), "C3_print_list", _over_cap_text()),
+    ("orientation_blank", "print_list.md", _cell("| holder |", 3, ""), "C3_print_list", "holder has no orientation"),
+    ("mass_blank", "print_list.md", _cell("| holder |", 7, ""), "C3_print_list", "holder has no mass"),
+    ("mass_tiny", "print_list.md", _cell("| rail_stop |", 7, "0.001"), "C3_print_list", "rail_stop mass 0.001 kg differs from the record mass"),
+    ("hours_each_times_qty", "print_list.md", _cell("| rail_stop |", 8, "5.00"), "C3_print_list", "rail_stop hours total 10.35 differs from hours each 5 x qty 3"),
+    ("hours_over_cap", "print_list.md", _over_cap_rep, "C3_print_list", "exceeds the 300 h cap"),
     ("drill_member_dropped", "drilling_templates.md", _drop("| drill_ring | 1 |"), "C4_drilling", "drilled member drill_ring has no template row"),
     ("plywood_hole_dropped", "drilling_templates.md", _drop("| plywood | P42 |"), "C4_drilling", "plywood hole rows 41, base.plywood_bolts has 42"),
-    ("cleat_holes_dropped", "drilling_templates.md", _drop("| cleat_block | B"), "C4_drilling", "cleat_block has no hole rows"),
+    ("ring_holes_dropped", "drilling_templates.md", _drop("| stabilizer_ring | "), "C4_drilling", "stabilizer_ring has no"),
     ("weld_without_reason", "weld_list.md", _rep("|---|---|---|\n", W_ROW), "C5_welds", "weld 'W1' has no reason"),
     ("step_missing_part", "assembly_order.md", _rep("| foot_saddle |", "| none |"), "C6_assembly", "part foot_saddle has no assembly-order step"),
-    ("phrase_missing", "assembly_order.md", _rep("coplanar", "flush"), "C6_assembly", "required text 'coplanar' is absent"),
-    ("zero_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 0 |"), "C7_hours", "(cleat_block) has no minutes or count"),
-    ("blank_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 |  |"), "C7_hours", "(cleat_block) has no minutes or count"),
+    ("phrase_missing", "assembly_order.md", lambda s: s.replace("power loss", "outage").replace("Power loss", "Outage"), "C6_assembly", "required text 'power loss' is absent"),
+    ("zero_minutes", "basement_hours.md", _cell("| saw | rail |", 4, "0"), "C7_hours", "(rail) has no minutes or count"),
+    ("blank_minutes", "basement_hours.md", _cell("| saw | rail |", 4, ""), "C7_hours", "(rail) has no minutes or count"),
     ("grand_total_wrong", "basement_hours.md", _grand_total_rep, "C7_hours", "differs from the operations sum"),
 ]
 

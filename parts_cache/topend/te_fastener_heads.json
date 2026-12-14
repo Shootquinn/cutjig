@@ -7,14 +7,14 @@
  "rotates": true,
  "frame": "z_F",
  "features": [
-  "ISO 7380 M6 button heads dk x k on the 12 radial flange-joint spot faces, ISO 4762 M6 heads dk x k (box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, ISO 4762 M4 heads, box pad M6 nuts, NEMA 23 M5 heads and nuts, NEMA 17 ISO 4762 M3 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; 86 instances"
+  "ISO 7380 M6 button heads dk x k on the 12 radial flange-joint spot faces, the 12 C1 back-cap-to-outer-barrel and 6 C2 inner-barrel-to-spigot screws,ISO 4762 M6 heads dk x k (box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, ISO 4762 M4 heads, box pad M6 nuts, NEMA 23 M5 heads and nuts, NEMA 17 ISO 4762 M3 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; 104 instances"
  ],
- "mass_kg": 0.1917,
- "volume_mm3": 24418.836,
+ "mass_kg": 0.2321,
+ "volume_mm3": 29562.29,
  "bbox": [
   -245.858,
   -158.008,
-  -113.3,
+  -213.18,
   245.858,
   267.83,
   78.16
@@ -200,6 +200,276 @@
     125.77,
     -27.411,
     -8.75
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_00",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    88.875,
+    -5.25,
+    -213.18,
+    92.175,
+    5.25,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_01",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    74.343,
+    39.891,
+    -213.18,
+    82.451,
+    50.634,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_02",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    39.891,
+    74.343,
+    -213.18,
+    50.634,
+    82.451,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_03",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -5.25,
+    88.875,
+    -213.18,
+    5.25,
+    92.175,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_04",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -50.634,
+    74.343,
+    -213.18,
+    -39.891,
+    82.451,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_05",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -82.451,
+    39.891,
+    -213.18,
+    -74.343,
+    50.634,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_06",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -92.175,
+    -5.25,
+    -213.18,
+    -88.875,
+    5.25,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_07",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -82.451,
+    -50.634,
+    -213.18,
+    -74.343,
+    -39.891,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_08",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -50.634,
+    -82.451,
+    -213.18,
+    -39.891,
+    -74.343,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_09",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -5.25,
+    -92.175,
+    -213.18,
+    5.25,
+    -88.875,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_10",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    39.891,
+    -82.451,
+    -213.18,
+    50.634,
+    -74.343,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c1_11",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    74.343,
+    -50.634,
+    -213.18,
+    82.451,
+    -39.891,
+    -202.68
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c2_00",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    57.867,
+    30.378,
+    -129.25,
+    65.975,
+    41.122,
+    -118.75
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c2_01",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -5.25,
+    69.85,
+    -129.25,
+    5.25,
+    73.15,
+    -118.75
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c2_02",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -65.975,
+    30.378,
+    -129.25,
+    -57.867,
+    41.122,
+    -118.75
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c2_03",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -65.975,
+    -41.122,
+    -129.25,
+    -57.867,
+    -30.378,
+    -118.75
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c2_04",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    -5.25,
+    -73.15,
+    -129.25,
+    5.25,
+    -69.85,
+    -118.75
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_c2_05",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 285.747,
+   "bbox": [
+    57.867,
+    -41.122,
+    -129.25,
+    65.975,
+    -30.378,
+    -118.75
    ],
    "rotates": true
   },
@@ -1362,6 +1632,60 @@
   ],
   "te_head_flange_11": [
    "te_drill_flange"
+  ],
+  "te_head_c1_00": [
+   "te_backcap"
+  ],
+  "te_head_c1_01": [
+   "te_backcap"
+  ],
+  "te_head_c1_02": [
+   "te_backcap"
+  ],
+  "te_head_c1_03": [
+   "te_backcap"
+  ],
+  "te_head_c1_04": [
+   "te_backcap"
+  ],
+  "te_head_c1_05": [
+   "te_backcap"
+  ],
+  "te_head_c1_06": [
+   "te_backcap"
+  ],
+  "te_head_c1_07": [
+   "te_backcap"
+  ],
+  "te_head_c1_08": [
+   "te_backcap"
+  ],
+  "te_head_c1_09": [
+   "te_backcap"
+  ],
+  "te_head_c1_10": [
+   "te_backcap"
+  ],
+  "te_head_c1_11": [
+   "te_backcap"
+  ],
+  "te_head_c2_00": [
+   "te_barrel_in"
+  ],
+  "te_head_c2_01": [
+   "te_barrel_in"
+  ],
+  "te_head_c2_02": [
+   "te_barrel_in"
+  ],
+  "te_head_c2_03": [
+   "te_barrel_in"
+  ],
+  "te_head_c2_04": [
+   "te_barrel_in"
+  ],
+  "te_head_c2_05": [
+   "te_barrel_in"
   ],
   "te_head_box_090_238_m": [
    "drill_ring"

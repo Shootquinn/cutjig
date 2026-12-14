@@ -1,4 +1,4 @@
-"""te_support_box (3, PETG, printed on a side wall) as PartDesign Bodies, Step 12.6.4 lane B1. Lobe frame (x = r, y = t, z = z_F), Body.Placement = lobe azimuth.
+"""te_support_box (3, CF-PC, printed on a side wall) as PartDesign Bodies, Step 12.6.4 lane B1. Lobe frame (x = r, y = t, z = z_F), Body.Placement = lobe azimuth.
 Tree per instance (all sketch features, no Boolean):
   Base pad        r 178.83 to te_box.pad_r_out 262, t +-36, z_F -76 to -63 (te_box.pad_t 13), on the four existing ring holes (LR2 F2 (ii))
   Side walls      t +-30 to +-36, r 178.83 to 257.83, pad top to te_box.z top 84.06
@@ -7,14 +7,16 @@ Tree per instance (all sketch features, no Boolean):
   Motor mount n17 motor wall from the split to the box top
   N23 nut bosses  4 bosses on the motor wall inner face at the NEMA 23 bolt pattern (t +-16.57 to +-30, z_hole +-7, r 244.83 to 251.83), fused to the
                   side wall; the lower pair runs down to the pad top (Designer completeness fix 3)
-  Bushing tubes   OD 28 on each stub axis (z_F apex_z_drill -32.00, apex_z_iris 59.91), r 178.83 to 218.83 (te_box.bushing_tube, LR2 F3)
+  Bushing tubes   r 178.83 to 218.83 (te_box.bushing_tube, LR2 F3): drill OD 28 on z_F apex_z_drill -32.00, iris OD 22 on apex_z_iris 59.91
+                  (bushing OD + 2 x te_box.tube_wall; iris 12.7 lane 10, Quinn ruling 2026-12-13)
   Stub ribs       z_stub +-5, wall to wall over the tube length (LR2 F3)
-  Tube bores      D16 (te_box.bushing_od) through both tubes: both bushings in one bore
+  Tube bores      drill D16 (te_box.bushing_od) through the drill tube: both bushings in one bore
+  Iris tube bore  D10 (te_box.bushing_od_iris, Quinn's 8 x 10 x 12 bushings) through the iris tube, same lead-in and line-to-line fit (12.7 lane 10)
   Pilot bore n23  D38.1 (te_box.n23_pilot) through the motor wall;  N23 bolt pattern 4 x D5.5 on the 47.14 square
   N23 nut pockets 4 x M5 hex 8.2 x 4.9, floor on the motor wall inner face r 251.83 (nut pulled +r onto it), corners on z, entry slot up (+z) through
                   the boss top: the nut drops in from above and is held against turning; the screw goes in from the motor side, no tool in the box
   Tube bores      (12.6.5) lead-in countersink te_box.lead_in 0.5 x 90 deg at the outer end; bushing seat line to line (te_box.bushing_fit 0.0, net shape)
-  Bore lead-ins   (12.6.5) the same lead-in at the inner end (Hole from a flipped sketch, depth 1, countersink)
+  Bore lead-ins   (12.6.5) the same lead-in at the inner end (Hole from a flipped sketch, depth 1, countersink); Iris bore lead-in the same on D10
   Bore roofs      (12.6.5) print roof on both tube bores: 45 deg flanks from the bore tangent points to a flat bridge at the bore top, toward +t (the box
                   prints with the t = -36 side wall on the bed, te_box.print_bed_face); bridge 0.828 R
   Pilot bore n17  D22 (te_box.n17_pilot);  N17 bolt pattern 4 x D3.4 on the 31.0 square
@@ -35,7 +37,7 @@ import step8pd as pd  # noqa: E402
 
 PART = "te_support_box"
 FEATS = ["Base pad", "Side walls", "Bulkhead", "Motor mount n23", "Motor mount n17", "N23 nut bosses", "Bushing tubes", "Stub ribs", "Tube bores",
-         "Bore lead-ins", "Bore roofs", "Pilot bore n23", "N23 bolt pattern", "N23 nut pockets", "Pilot bore n17", "N17 bolt pattern", "Pilot roofs",
+         "Iris tube bore", "Bore lead-ins", "Iris bore lead-in", "Bore roofs", "Pilot bore n23", "N23 bolt pattern", "N23 nut pockets", "Pilot bore n17", "N17 bolt pattern", "Pilot roofs",
          "Coupling windows", "Bolt holes", "Nut pockets"]
 
 
@@ -121,12 +123,12 @@ def reference(d):
     nuts, nr = n23_nuts(d)
     add += [C.box(nr["boss_r"][0], nr["boss_r"][1], n["boss"][0], n["boss"][1], n["boss"][2], n["boss"][3]) for n in nuts]
     for s in ("drill", "iris"):
-        add.append(C.cyl_x(d["tube_od"], d["tube_r"][0], d["tube_r"][1], 0.0, zs[s]))
+        add.append(C.cyl_x(d["tube_od_s"][s], d["tube_r"][0], d["tube_r"][1], 0.0, zs[s]))
         add.append(C.box(d["tube_r"][0], d["tube_r"][1], -wi, wi, zs[s] - d["rib_t"] / 2, zs[s] + d["rib_t"] / 2))
     sol = C.fuse_all(add)
     cut = []
     for s in ("drill", "iris"):
-        cut.append(C.cyl_x(d["bush_od"], d["r_in"] - 1.0, d["tube_r"][1] + 0.0, 0.0, zs[s]))
+        cut.append(C.cyl_x(d["bush_s"][s]["od"], d["r_in"] - 1.0, d["tube_r"][1] + 0.0, 0.0, zs[s]))
         m = d[d["motor_of"][s]]
         hd = d["n23_hole_d"] if s == "drill" else d["n17_hole_d"]
         x0 = d["mw_r0"] - d["hole_overrun"]
@@ -136,7 +138,7 @@ def reference(d):
         wr0, wr1 = d["tube_r"][1] + d["window_r_margin"], d["mw_r0"] - d["window_r_margin"]
         cut.append(C.box(wr0, wr1, -hw - 1, hw + 1, zs[s] - d["window_half_h"], zs[s] + d["window_half_h"]))
     for s in ("drill", "iris"):
-        R = d["bush_od"] / 2
+        R = d["bush_s"][s]["od"] / 2
         cut += [lead_cone(R, d["lead_in"], d["tube_r"][1], zs[s], False), lead_cone(R, d["lead_in"], d["tube_r"][0], zs[s], True),
                 roof_prism(R, zs[s], d["tube_r"][0] - 1.0, d["tube_r"][1] + 1.0)]
         Rp = d[d["motor_of"][s]]["pilot"][0] / 2
@@ -194,8 +196,8 @@ def build_body(pb, d, iid, lobe):
 
     # YZ sketches: sketch x = t, sketch y = z_F, normal +r; offset n = r of the sketch plane
     sk = pb.sketch(b, "TubeCircles", "YZ", pd.off(0, 0, d["tube_r"][0]))
-    pb.circle(sk, 0.0, zs["drill"], d["tube_od"], "tube_drill")
-    pb.circle(sk, 0.0, zs["iris"], d["tube_od"], "tube_iris")
+    pb.circle(sk, 0.0, zs["drill"], d["tube_od_s"]["drill"], "tube_drill")
+    pb.circle(sk, 0.0, zs["iris"], d["tube_od_s"]["iris"], "tube_iris")
     C.lab(pb.pad(b, sk, d["tube_r"][1] - d["tube_r"][0], "BushingTubes"), "Bushing tubes")
 
     sk = pb.sketch(b, "RibOutlines", "YZ", pd.off(0, 0, d["tube_r"][0]))
@@ -203,19 +205,20 @@ def build_body(pb, d, iid, lobe):
         rect(sk, -wi, wi, zs[s] - d["rib_t"] / 2, zs[s] + d["rib_t"] / 2, "rb" + s[0], ("t", "z"))
     C.lab(pb.pad(b, sk, d["tube_r"][1] - d["tube_r"][0], "StubRibs"), "Stub ribs")
 
-    sk = pb.sketch(b, "BoreCentres", "YZ", pd.off(0, 0, d["tube_r"][1]))
-    pb.circle(sk, 0.0, zs["drill"], d["bush_od"], "bore_drill")
-    pb.circle(sk, 0.0, zs["iris"], d["bush_od"], "bore_iris")
-    C.lab(csk_hole(pb, b, sk, d["bush_od"], "TubeBores", d["lead_in"]), "Tube bores")
+    bod = {s: d["bush_s"][s]["od"] for s in ("drill", "iris")}                                 # drill 16, iris 10 (12.7 lane 10)
+    for s, nm, lb in (("drill", "TubeBores", "Tube bores"), ("iris", "IrisTubeBore", "Iris tube bore")):
+        sk = pb.sketch(b, nm + "Centre", "YZ", pd.off(0, 0, d["tube_r"][1]))
+        pb.circle(sk, 0.0, zs[s], bod[s], "bore_" + s)
+        C.lab(csk_hole(pb, b, sk, bod[s], nm, d["lead_in"]), lb)
 
-    sk = pb.sketch(b, "LeadInCentres", "YZ", pd.off(0, 0, d["tube_r"][0], flip=True))      # flipped: normal -r, the hole cuts toward +r
-    pb.circle(sk, 0.0, zs["drill"], d["bush_od"], "lead_drill")                                # flip reverses sketch x; t = 0 is unchanged
-    pb.circle(sk, 0.0, zs["iris"], d["bush_od"], "lead_iris")
-    C.lab(csk_hole(pb, b, sk, d["bush_od"], "BoreLeadIns", d["lead_in"], depth=2 * d["lead_in"][0]), "Bore lead-ins")
+    for s, nm, lb in (("drill", "BoreLeadIns", "Bore lead-ins"), ("iris", "IrisBoreLeadIn", "Iris bore lead-in")):
+        sk = pb.sketch(b, nm + "Centre", "YZ", pd.off(0, 0, d["tube_r"][0], flip=True))      # flipped: normal -r, the hole cuts toward +r
+        pb.circle(sk, 0.0, zs[s], bod[s], "lead_" + s)                                       # flip reverses sketch x; t = 0 is unchanged
+        C.lab(csk_hole(pb, b, sk, bod[s], nm, d["lead_in"], depth=2 * d["lead_in"][0]), lb)
 
     sk = pb.sketch(b, "BoreRoofOutlines", "YZ", pd.off(0, 0, d["tube_r"][1] + 1.0))
     for s in ("drill", "iris"):
-        pb.poly(sk, roof_pts(d["bush_od"] / 2, zs[s]), "rf" + s[0], ("t", "z"))
+        pb.poly(sk, roof_pts(bod[s] / 2, zs[s]), "rf" + s[0], ("t", "z"))
     C.lab(pb.pocket(b, sk, d["tube_r"][1] - d["tube_r"][0] + 2.0, "BoreRoofs"), "Bore roofs")
 
     for s, mk, hd in (("drill", "n23", d["n23_hole_d"]), ("iris", "n17", d["n17_hole_d"])):
@@ -279,11 +282,11 @@ def main():
             build_body(pb, d, iid, lobe)
         pb.save()
     C.write_record(PART, {
-        "module": "build_parts/pd_te_support_box.py", "make": "print", "material": "PETG", "density_key": "PETG", "rotates": False, "print_round": False,
+        "module": "build_parts/pd_te_support_box.py", "make": "print", "material": "CF-PC", "density_key": "CF-PC", "rotates": False, "print_round": False,
         "features": FEATS, "ids": ids(d), "mounts_on": ["drill_ring"],
         "print_orientation": "on the t = -36 side wall (te_box.print_orientation, te_box.print_bed_face): build Z = +t; layers are r-z planes; bore and pilot roofs toward +t",
         "instance_extra": {iid: {"lobe_deg": lobe} for iid, lobe in zip(ids(d), d["lobes"])},
-        "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris"})
+        "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill (OD 28, bore D16) / apex_z_iris (OD 22, bore D10, 12.7 lane 10)"})
 
 
 pd.run(main)

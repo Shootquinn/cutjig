@@ -1,0 +1,20 @@
+A1: "'pose_index (0 load, 1 start, 2 capture_end, 3 park, 4 top_stop)" | 'pose_index (0 load, 1 start, 2 capture_end, 3 park, 4 top_stop)'
+A2: "'dz of the moving group at the selected pose, mm" | 'dz of the moving group at the selected pose, mm'
+A4: "'load" | 'load'
+A5: "'start" | 'start'
+A6: "'capture_end" | 'capture_end'
+A7: "'park" | 'park'
+A8: "'top_stop" | 'top_stop'
+B1: '1' | 1
+B2: '=B4 * (B1 == 0) + B5 * (B1 == 1) + B6 * (B1 == 2) + B7 * (B1 == 3) + B8 * (B1 == 4)' | 0
+B4: '125' | 125
+B5: '0' | 0
+B6: '=-500' | -500
+B7: '130.16' | 130.16
+B8: '135.16' | 135.16
+drill_ring pl=Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(0,0,0)] expr=[('.Placement.Base.z', 'Poses.dz_moving + 0')] linked=C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/output/step8/jig_assembly.FCStd
+te_support_box_90 pl=Placement [Pos=(0,0,1832.39), Yaw-Pitch-Roll=(90,0,0)] expr=[('.Placement.Base.z', 'Poses.dz_moving + 1832.39')] linked=C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/output/topend/topend_assembly.FCStd
+te_motor_envelope_n17_90 pl=Placement [Pos=(0,0,1832.39), Yaw-Pitch-Roll=(90,0,0)] expr=[('.Placement.Base.z', 'Poses.dz_moving + 1832.39')] linked=C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/output/topend/topend_assembly.FCStd
+top_guide_c pl=Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(-90,0,0)] expr=[] linked=C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/output/step8/jig_assembly.FCStd
+tower_c pl=Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(-90,0,0)] expr=[] linked=C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/output/step8/jig_assembly.FCStd
+POSES_DONE

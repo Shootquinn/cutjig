@@ -1,8 +1,9 @@
 {
- "module": "build_parts/link.py",
- "make": "printed PLA double socket, one per position per end (DN 63 (d))",
+ "module": "build_parts/pd_link_socket.py",
+ "make": "printed PLA double socket, one per position per end (DN 63 (d)); 6 off",
  "material": "printed",
  "moves": true,
+ "print": "ring face on the bed, bores vertical (top sockets flipped), 50 x 104 x 45",
  "print_placement": {
   "link_socket_90_top": [
    [
@@ -66,7 +67,9 @@
   ]
  },
  "features": [
-  "45 tall, 110 x 50, two D26.97 bores 35 deep (10 floor), 4 x D6.4 M5 heat-set insert holes to the ring face",
+  "barrel: stadium r 19 round two D26.97 bores 35 deep (10 floor), 45 tall; flange 12 on the ring face: barrel stadium + 6 with lugs s 127..155, |t| 52, r 8 corners",
+  "4 x D6.4 M5 heat-set insert holes 8 deep from the ring face at the unchanged ring bolt pattern (s 137.5 / 146.5, t +-44)",
+  "r 4 barrel-flange junction, r 5 lug fillets, r 1 edge breaks (open face, bore rims, flange top)",
   "M5 cross pin through socket and pipe at fit-up"
  ],
  "part": "link_socket",
@@ -76,12 +79,12 @@
    "id": "link_socket_90_top",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206480.709,
+   "volume_mm3": 101138.093,
    "bbox": [
-    -55.0,
+    -52.0,
     125.0,
     1699.39,
-    55.0,
+    52.0,
     175.0,
     1744.39
    ]
@@ -90,12 +93,12 @@
    "id": "link_socket_90_bot",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206480.709,
+   "volume_mm3": 101138.093,
    "bbox": [
-    -55.0,
+    -52.0,
     125.0,
     1002.39,
-    55.0,
+    52.0,
     175.0,
     1047.39
    ]
@@ -104,13 +107,13 @@
    "id": "link_socket_210_top",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206480.709,
+   "volume_mm3": 101138.093,
    "bbox": [
-    -179.054,
-    -135.131,
+    -164.904,
+    -119.605,
     1699.39,
-    -80.753,
-    -14.869,
+    -86.913,
+    -21.395,
     1744.39
    ]
   },
@@ -118,13 +121,13 @@
    "id": "link_socket_210_bot",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206480.709,
+   "volume_mm3": 101138.093,
    "bbox": [
-    -179.054,
-    -135.131,
+    -164.904,
+    -119.605,
     1002.39,
-    -80.753,
-    -14.869,
+    -86.913,
+    -21.395,
     1047.39
    ]
   },
@@ -132,13 +135,13 @@
    "id": "link_socket_330_top",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206480.709,
+   "volume_mm3": 101138.093,
    "bbox": [
-    80.753,
-    -135.131,
+    86.913,
+    -119.605,
     1699.39,
-    179.054,
-    -14.869,
+    164.904,
+    -21.395,
     1744.39
    ]
   },
@@ -146,13 +149,13 @@
    "id": "link_socket_330_bot",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206480.709,
+   "volume_mm3": 101138.093,
    "bbox": [
-    80.753,
-    -135.131,
+    86.913,
+    -119.605,
     1002.39,
-    179.054,
-    -14.869,
+    164.904,
+    -21.395,
     1047.39
    ]
   }

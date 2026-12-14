@@ -1,0 +1,105 @@
+{
+ "module": "build_parts/pd_top_gusset.py",
+ "make": "printed PLA, 6 off (3 vertices x top and bottom), printed flat",
+ "material": "printed",
+ "mass_kg": {
+  "top_gusset_ab_u": 0.1735,
+  "top_gusset_ab_l": 0.1735,
+  "top_gusset_ac_u": 0.1735,
+  "top_gusset_ac_l": 0.1735,
+  "top_gusset_bc_u": 0.1735,
+  "top_gusset_bc_l": 0.1735
+ },
+ "features": [
+  "plate 8 thick, lobed outline over both bars at each 60 deg vertex, r 10 convex, r 5 concave junctions, r 1 edge break",
+  "4 x D6.6 through, 2 per bar on the slot lines, M6 x 16 into roll-in T-nuts (24 total)"
+ ],
+ "part": "top_gusset",
+ "step": "output/step8/top_gusset.step",
+ "instances": [
+  {
+   "id": "top_gusset_ab_u",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 139936.542,
+   "bbox": [
+    -106.834,
+    458.92,
+    1681.05,
+    101.834,
+    598.674,
+    1689.05
+   ]
+  },
+  {
+   "id": "top_gusset_ab_l",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 139936.542,
+   "bbox": [
+    -106.834,
+    458.92,
+    1613.05,
+    101.834,
+    598.674,
+    1621.05
+   ]
+  },
+  {
+   "id": "top_gusset_ac_u",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 139936.542,
+   "bbox": [
+    -540.974,
+    -341.0,
+    1681.05,
+    -355.0,
+    -156.58,
+    1689.05
+   ]
+  },
+  {
+   "id": "top_gusset_ac_l",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 139936.542,
+   "bbox": [
+    -540.974,
+    -341.0,
+    1613.05,
+    -355.0,
+    -156.58,
+    1621.05
+   ]
+  },
+  {
+   "id": "top_gusset_bc_u",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 139936.542,
+   "bbox": [
+    365.0,
+    -341.0,
+    1681.05,
+    536.547,
+    -147.92,
+    1689.05
+   ]
+  },
+  {
+   "id": "top_gusset_bc_l",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 139936.542,
+   "bbox": [
+    365.0,
+    -341.0,
+    1613.05,
+    536.547,
+    -147.92,
+    1621.05
+   ]
+  }
+ ]
+}

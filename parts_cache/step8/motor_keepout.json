@@ -1,10 +1,10 @@
 {
- "module": "build_parts/lift_stack.py",
+ "module": "build_parts/pd_motor_keepout.py",
  "make": "keep-out prism (not a part)",
  "material": "none",
  "not_a_part": true,
  "features": [
-  "42.3 square from the motor mounting face down liftmotor.rear_keepout 95"
+  "42.3 square from the motor face z_S 402.39 down 95 to 307.39"
  ],
  "part": "motor_keepout",
  "step": "output/step8/motor_keepout.step",
@@ -15,12 +15,12 @@
    "solids": 1,
    "volume_mm3": 169982.55,
    "bbox": [
-    -206.427,
-    73.609,
-    987.99,
-    -148.644,
-    131.391,
-    1082.99
+    -333.225,
+    65.987,
+    307.39,
+    -275.442,
+    123.77,
+    402.39
    ]
   },
   {
@@ -29,12 +29,12 @@
    "solids": 1,
    "volume_mm3": 169982.55,
    "bbox": [
-    148.644,
-    73.609,
-    987.99,
-    206.427,
-    131.391,
-    1082.99
+    205.442,
+    187.23,
+    307.39,
+    263.225,
+    245.013,
+    402.39
    ]
   },
   {
@@ -43,12 +43,12 @@
    "solids": 1,
    "volume_mm3": 169982.55,
    "bbox": [
-    -21.15,
-    -226.15,
-    987.99,
-    21.15,
-    -183.85,
-    1082.99
+    48.85,
+    -332.15,
+    307.39,
+    91.15,
+    -289.85,
+    402.39
    ]
   }
  ]

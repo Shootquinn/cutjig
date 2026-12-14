@@ -200,7 +200,7 @@ BLOCK_T0, BLOCK_T1 = 30.0, 62.5      # cleat block |t| from the column side face
 
 
 def keeper_s(p):
-    return L.G(p, "descent.cleat_block")[3] + 9.0       # s 297: 14 from the bolt line at s 311
+    return L.G(p, "jig2.drive.cleat_mount")["keeper_s"]   # s 311, between the T-nut bolt columns s 296 / 326 (12.7 lane 2)
 
 
 def build_cleat_block(p, x):
@@ -218,9 +218,9 @@ def build_cleat_block(p, x):
     za = min(bz) - (ch - (max(bz) - min(bz))) / 2.0                         # equal edge distance under the lowest and over the highest bolt
     zb = za + ch
     body = C.tbox(s_blk, s_end, sa, BLOCK_T0, BLOCK_T1, za, zb)
-    cb = g("descent.cleat_bolts")
+    cm = g("jig2.drive.cleat_mount")                                       # 12.7: 6 x M6 into roll-in T-nuts in the -t face slots, no column holes
     tools = [C.tbox(s_blk - 1.0, s_end + 1.0, sa, BLOCK_T1 - pdp, BLOCK_T1 + 1.0, zp - pw / 2.0, zp + pw / 2.0)]
-    tools += [C.tcyl(sa * (BLOCK_T0 - 1.0), sa * (BLOCK_T1 + 1.0), s, z, cb[2] / 2.0) for s, z in zip(g("descent.cleat_bolt_s"), bz)]
+    tools += [C.tcyl(sa * (BLOCK_T0 - 1.0), sa * (BLOCK_T1 + 1.0), s, z, cm["hole_d"] / 2.0) for s in cm["bolt_s"] for z in cm["bolt_z"]]
     ks, kt = keeper_s(p), sa * (BLOCK_T1 - pdp / 2.0)
     tools.append(C.zcyl(ks, kt, keeper[0] / 2.0, zp, zb + 1.0))                              # D6.6 clearance from the top face down to the pocket and through the tongue
     tools.append(C.zcyl(ks, kt, keeper[1] / 2.0, zp - pw / 2.0 - keeper[2], zp - pw / 2.0 + 1.0))   # D5.0 tap drill 18 deep in the lower half
@@ -287,63 +287,9 @@ def keepout(p, x):
 
 
 def export(p=None):
-    p = p or L.params()
-    g = lambda k: L.G(p, k)
-    anc = {x: build_anchor(p, x) for x in "abc"}
-    dn = dims(p)
-    za0, za1, zc0, zc1 = dn["an_z"][0], dn["an_z"][1] - 7.0, min(dn["cb_z"]), max(dn["cb_z"])     # block bottom and top (cover 7 above), carrier tap heights
-    L.export_part("anchor_block", [(f"anchor_block_{x}", anc[x][0]) for x in "abc"] + [(f"anchor_cover_{x}", anc[x][1]) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
-        "features": ["block 56 x 42 x 23 (z_S %.2f to %.2f): D26 seat 16 deep for the 7000 back-to-back pair, D20 outer-race shoulder bore, locknut below" % (za0, za1),
-                     "motor: 4 x M3 tapped (D2.5) 8 deep on the 31.0 square in the underside, standoffs 36 (pilot unseated, beam coupling takes the offset)",
-                     "carrier: 4 x M4 tapped (D3.3) 13 deep in the flank at s 205 +- 23.5, z_S %.2f / %.2f" % (zc0, zc1),
-                     "cover 56 x 42 x 7: D16 bore on the upper outer race, 4 x D4.5 at s 205 +- 15, t +- 14 into M4 tapped (D3.3) 10 in the block"]})
-    L.export_part("loadcell_carrier", [(f"loadcell_carrier_{x}", build_carrier(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "machined steel", "material": "steel",
-        "features": ["web s 177 to 233, |t| 23 to 33, z_S 1093.99 (on the cell top) to 1141.99 (flush with the block top); pad |t| 21 to 23 on the block flank, z_S 1118.99 to 1141.99; foot s 174 to 226, |t| 23 to 62 (+ loadcell.cell_shift 41: to 103), 10 thick",
-                     "4 x D4.5 through pad and web (M4 x 20 DIN 7984 into the block)", "2 x D6.6 in the foot on the cell centre (M6 into the cell free end)"]})
-    L.export_part("loadcell_seat", [(f"loadcell_seat_{x}", build_seat(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "machined steel L", "material": "steel",
-        "features": ["leg s 288 to 320, |t| 30 to 50, z_S 969.99 to 1039.99; shelf z_S 1039.99 to 1059.99 to s 320, |t| 64",
-                     "2 x M8 tapped (D6.8) through the leg at s 311, z_S 984.99 / 1044.99 (clamp bolts from the far flank through the hollow 30-6060; no spacer sleeve fits the section, clamp torque snug, 2 N m, under a 25 x 3 x 90 spreader strip)",
-                     "2 x D6.6 in the shelf at s 308 / 295 on the cell centre (cell fixed end, M6 from below)"]})
-    L.export_part("top_guide", [(f"top_guide_{x}", build_top_guide(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
-        "features": ["guide cap on the tower head, s 180 to 281, z_S 1902.55 to 1949.71; |t| 25 at the screw, 30 over the head",
-                     "6000-2RS seat D26 x 8, mid-plane z_S 1934.71 (jackscrew.guide_bearing_z 1853.66 + datum 81.05); D28 relief above; D18 through below",
-                     "underside is the stop face z_S 1902.55 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
-                     "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts", "2 x M2.5 tapped (D2.1, no insert in aluminium) for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"]})
-    L.export_part("descent_arm", [(f"descent_arm_{x}", build_descent_arm(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "steel plate 20, sawn and drilled, tongue in the cleat block pocket", "material": "steel",
-        "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, tie |t| 62 to 108 from s 263 to 330, tongue |t| 45 to 62.5 over s 288 to 330 (drops into the cleat block pocket)",
-                     "1 x D6.6 keeper hole along z through the tongue at s 297, |t| 53.75 (M6 x 100 into the cleat block)",
-                     "2 x D6.6 through the plate at the pad bolt points (post joint bolts M6 from under the plate, DN 63 (l))",
-                     "the post is a separate part (descent_post); the column bolts moved to the cleat block (DN 63 (i))"]})
-    L.export_part("descent_post", [(f"descent_post_{x}", build_descent_post(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "sawn 40 x 15 S235 flat bar, square ends, 4 tapped holes, bolted to the arm plate", "material": "steel",
-        "features": ["40 x 15 x 96.86 at the pad azimuth (124 / 4 / 244, DN 63 (z)), bottom on the plate top, top z_S 1232.39",
-                     "bottom 2 x M6 tapped (D5.0) 14 deep for the joint bolts from under the plate", "top 2 x M6 tapped (D5.0) 12 deep for the pad"]})
-    L.export_part("cleat_block", [(f"cleat_block_{x}", build_cleat_block(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "steel block 110 tall, sawn and milled, bolted through the column", "material": "steel",
-        "features": ["block s 288 to 330, |t| 30 to 62.5, 110 tall z_S 1096 to 1206",
-                     "4 x D9 through along t on one line at s 311.0, z_S 1106 / 1146 / 1176 / 1196: M8 10.9 x 110 through the column, heads on the block outboard face, nuts on the far flank behind a D16 washer on a 25 x 3 x 110 spreader strip (M8 x 110, 6.1 thread past the nut)",
-                     "open pocket 20.2 (z) x 17.5 (t) in the outboard face over the full s length for the arm plate tongue",
-                     "keeper: D6.6 from the top face, D5.0 tap drill 18 deep in the lower half (M6 x 100 through the tongue, tap floor 108.6 below the block top)"]})
-    L.export_part("descent_pad", [(f"descent_pad_{x}", build_pad(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "machined steel", "material": "steel",
-        "features": ["40 x 15 x 12, top face z_S 1244.39", "2 x D6.6 (M6 into the post), counterbored D11 x 6.5: heads 0.5 below the contact face", "shims from descent.shim_set under the pad, faces coplanar to 0.05"]})
-    L.export_part("jackscrew", [(f"jackscrew_{x}", build_screw(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "bought Tr14x3 bar, ends turned", "material": "steel",
-        "features": ["bar 836.72: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major "
-                     "cylinder to the guide, D10 top journal 30 through the 6000-2RS"]})
-    L.export_part("liftmotor", [(f"liftmotor_{x}", build_motor(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "bought NEMA 17 (frame DECLARED, body length open)", "material": "bought",
-        "mass_kg": {f"liftmotor_{x}": g("liftmotor.mass") for x in "abc"},
-        "features": ["17HS19-2004S1: face 42.3 (chamfered corners), body 48, pilot D22 x 2, shaft D5 x 24, 4 x M3 (D2.5) 4.5 deep on 31.0",
-                     "mounting face z_S %.2f; rear keep-out 95 behind the face (probe solid motor_keepout_<x>)" % dims(p)["face_z"]]})
-    L.export_part("motor_keepout", [(f"motor_keepout_{x}", keepout(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "keep-out prism (not a part)", "material": "none", "not_a_part": True,
-        "features": ["42.3 square from the motor mounting face down liftmotor.rear_keepout 95"]})
+    """12.7 E (lane 4): nothing left to export. Descent arm, post, pad and cleat block retired to build_parts/superseded/ (replaced by pd_rail_stop.py); the
+    lift stack is built by build_parts/pd_<part>.py. The build_* helpers stay for step8_heads.py (pad_bolt_pts) until the Orchestrator join retires those heads."""
+    return None
 
 
 if __name__ in ("__main__", "lift_stack"):

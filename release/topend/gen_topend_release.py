@@ -57,9 +57,12 @@ PLAN = {
     "te_race_ball": (74, "bought", "steel", "steel ball 12.7 (1/2 in), grade G25", "ball 12.7 G25"),
     "te_pinion_drill": (3, "print", "CF-PC", "drill pinion 16T m 3.5", ""),
     "te_pinion_iris": (3, "print", "CF-PC", "iris pinion 16T m 3.5", ""),
-    "te_stub_shaft": (6, "cut", "steel", "stub shaft D12 x 93.11, D3 cross hole", "ground steel rod D12 h6"),
-    "te_bushing": (12, "bought", "bronze", "flanged bronze bushing 12 x 16 x 10, flange 22 x 1.5", "flanged sintered bronze 12 x 16 x 10"),
-    "te_jaw_coupling": (6, "bought", "Al / elastomer", "jaw coupling D25 x 30: 3 x bores 12-8 (NEMA 23), 3 x bores 12-5 (NEMA 17)", "jaw coupling D25 x 30"),
+    "te_stub_shaft": (6, "cut", "steel", "stub shaft x 93.11: 3 drill D12 with D3 cross hole, flat 1.0; 3 iris D8 case-hardened chrome, ground flat 0.67, no cross hole (Quinn 2026-12-13)",
+                      "drill: ground steel rod D12 (2 x 300 bought); iris: D8 case-hardened chrome rod (on hand)"),
+    "te_bushing": (12, "bought", "bronze", "flanged sintered bronze bushings: 6 drill uxcell 12 x 16 x 15 (flange 22 x 1.5 ASSUMED); 6 iris 8 x 10 x 12 on hand (flange 14 x 1.5 ASSUMED)",
+                   "drill: uxcell flanged sintered bronze 12 x 16 x 15 (cart); iris: flanged sintered bronze 8 x 10 x 12 (on hand)"),
+    "te_jaw_coupling": (6, "bought", "aluminium", "shaft couplings: 3 drill uxcell flexible D25 x L30, bores 12-to-6 (NEMA 23 shaft D6, Quinn 2026-12-13); 3 iris 5-to-8 flexible D19 x L25 ASSUMED (NEMA 17, on hand)",
+                        "drill: uxcell 12-to-6 flexible coupling D25 x L30 (cart); iris: 5-to-8 flexible coupler (on hand)"),
     "te_support_box": (3, "print", "CF-PC", "support box with bushing tubes and NEMA 23 / NEMA 17 mounts", ""),
     "te_backcap": (1, "print", "PLA", "one-piece back cap: cup, floor and barrel skirt, printed M6 threads (12.6.6a B2; was te_backcap_cup + te_backcap_plate)", ""),
     "te_psru_housing": (1, "print", "CF-PC", "PSRU housing, input and output 100T ring gears in one print (12.6.6a B1; was te_ring_spacer_lower, te_ring_out, "
@@ -73,8 +76,8 @@ PLAN = {
     "te_planet_pin_in": (5, "bought", "steel", "input planet pin ISO 2338 m6 D16 x 40, tapped M4 x 10", "ISO 2338 D16 m6 x 40"),
     "te_planet_pin_out": (3, "bought", "steel", "output planet pin ISO 8734 D20 m6 x 45", "ISO 8734 D20 m6 x 45"),
     "te_rod": (1, "cut", "aluminium", "iris rod hex 16 A/F x 81.24, D3 cross hole", "aluminium hex bar 16 A/F"),
-    "te_sun_bushing_upper": (1, "bought", "bronze", "sun shaft upper bushing ID 25 x OD 30 x 7 in the input spider counterbore (te_sun.bushing_upper)", "plain sintered bronze 25 x 30 x 7"),
-    "te_thrust_washer": (16, "bought", "bronze", "bronze thrust washers 1.0: output planets D40/20 x 3 and D28/20 x 3, input planets D30/16 x 5 and D22/16 x 5 (sun washer deleted, cone seat)", "sintered bronze thrust washer 1.0"),
+    "te_sun_bushing_upper": (1, "bought", "bronze", "sun shaft upper bushing, SpinCo SAE 841 flanged 1 x 1-1/4 x 1 in, sleeve cut to 11.8 overall (Quinn, hacksaw + file), in the input spider D31.85 bore and top recess (te_sun.bushing_upper)", "SpinCo SAE 841 flanged sintered bronze 1 x 1-1/4 x 1 in (2-pack)"),
+    "te_thrust_washer": (16, "cut", "PTFE", "PTFE planet thrust washers 1.0 cut from sheet: output planets D40/20 x 3 and D28/20 x 3, input planets D30/16 x 5 and D22/16 x 5 (sun washer deleted, cone seat)", "PTFE sheet on hand"),
     "te_ptfe_washer": (3, "cut", "PTFE", "PTFE thrust washers: aft and bottom 2.0, sun upper 1.0", "PTFE sheet 2.0 and 1.0"),
     "te_retainer_in": (5, "cut", "steel", "input planet retainer D22 x 2, centre hole D4.5", "steel plate 2.0"),
     "te_dowel_iris_flange": (6, "bought", "steel", "dowel D4 x 12, iris flange to iris bevel", "ISO 8734 D4 x 12"),
@@ -178,8 +181,8 @@ def fasteners():
          "sun +Z tie: up through the output spider counterbore and throat into the sun shaft", "te_sun.tie_screw"),
         ("te_fast", f"M{g('te_sun.tie_screw')[0]:.0f} nylon-insert nut", "DIN 985", 1, "sun shaft waist side pocket, locks the tie screw to the sun",
          "te_sun.tie_nut"),
-        ("te_pinion.cross_pin", f"dowel D{g('te_pinion.cross_pin_d'):.0f} x {g('te_pinion.cross_pin_l'):.0f}", "ISO 8734", 2 * lobes,
-         "pinion to stub shaft torque pin", "te_pinion.cross_pin_l"),
+        ("te_pinion.cross_pin", f"dowel D{g('te_pinion.cross_pin_d'):.0f} x {g('te_pinion.cross_pin_l'):.0f}", "ISO 8734", lobes,
+         "drill pinion to D12 stub shaft, axial location pin (iris D8 hardened stubs: flat only, no pin; Quinn 2026-12-13)", "te_pinion.cross_pin_l"),
     ]
 
 
@@ -207,6 +210,14 @@ def stock_state(pid, need, sean):
         return "on hand", "M3 to M6 screws and nuts on hand (DN 32 (h)); Sean's fastener rows are his own count"
     if pid in ("te_rod",):
         return "on hand", "hex 16 A/F on hand (DN 32 (e)); not on Sean's lists"
+    if pid == "te_stub_shaft":
+        return "to buy", "drill: 3 x 93.11 from one of the 2 x 300 D12 chrome rods in Quinn's cart (279.33 + 2 kerfs); iris: 3 x 93.11 from Quinn's on-hand D8 case-hardened chrome rod"
+    if pid == "te_race_ball":
+        return "on hand", "Quinn's 100 steel balls 12.7 on hand (Amazon, Quinn 2026-12-13): 74 in the race + 8 spares = 82 used, 18 left"
+    if pid == "te_bushing":
+        return "to buy", "drill 6 + 2 spares uxcell 12 x 16 x 15 in Quinn's cart; iris 6 x 8 x 10 x 12 on hand (Quinn 2026-12-13)"
+    if pid == "te_jaw_coupling":
+        return "to buy", "drill 3 uxcell flexible D25 x L30 in Quinn's cart (12-to-6, NEMA 23 shaft D6); iris 3 x 5-to-8 on hand"
     if pid in ("te_ptfe_washer",):
         return "on hand", "PTFE on hand (DN 32 (f)); Sean's PTFE 1.3 sheet is on his buy list, separate"
     return "to buy", "buy-list walk at 12.6.8; nothing ordered before it"
@@ -459,7 +470,7 @@ def build(recs, tp, sean_pt, dry):
         if r["make"] != "cut":
             continue
         if pid == "te_stub_shaft":
-            cut, tool, note = f"{g('te_pinion.shaft_l'):.2f}", "hacksaw, file the ends square", "D3 cross hole drilled through the pinion hub at assembly (drilling_templates.md)"
+            cut, tool, note = f"{g('te_pinion.shaft_l'):.2f}", "hacksaw (D12) / abrasive disc (hardened D8), file the ends square", "drill D12: D3 cross hole through the pinion hub at assembly (drilling_templates.md); iris D8: flat 0.67 ground over r 137.72 to 168.83, no hole"
         elif pid == "te_rod":
             cut, tool, note = f"{g('te_rod.length'):.2f}", "hacksaw, file the ends square", "D3 cross hole at 12.00 from the top end (drilling_templates.md)"
         elif pid == "te_ptfe_washer":
@@ -494,7 +505,7 @@ def build(recs, tp, sean_pt, dry):
     hand.append([td(), "te_rod", "cross hole", f"{d:g}", 1, f"{g('te_rod.top_z') - g('te_rod.cross_pin_z'):.2f} from the top end, across two flats",
                  "drill press, V block", f"te_rod.cross_pin_z; {tag}"])
     d, tag = probed_d("te_stub_shaft", [g("te_pinion.cross_pin_d")])
-    hand.append([td(), "te_stub_shaft", "cross hole", f"{d:g}", rows["te_stub_shaft"]["qty"],
+    hand.append([td(), "te_stub_shaft", "cross hole (drill set D12 only)", f"{d:g}", g("te_join.lobes").__len__(),
                  f"{g('te_pinion.cross_pin_r') - g('te_pinion.shaft_r')[0]:.2f} from the inner (toe) end; through the printed pinion hub hole as the guide",
                  "hand drill through the pinion hub, shaft in the hub", f"te_pinion.cross_pin_r; {tag}"])
     tap_d, tap_l = g("te_psru.pin_in_tap")
@@ -565,14 +576,15 @@ def build(recs, tp, sean_pt, dry):
          f"pinions. Drop clearance: the largest radius below the bevel is the flange skirt button heads, r {DROP_R:.1f} (te_flange.joint bear_r "
          f"{g('te_flange.joint')['bear_r']:g} + ISO 7380 M6 k {ISO7380_M6_K:g}), in the bore r {RING_BORE_D / 2:g}: {RING_BORE_D / 2 - DROP_R:.1f} mm radial. "
          "Keep the group on axis; lower it level.", "te_drill_flange te_iris_bevel te_backcap", ("te_drill_flange", "te_iris_bevel", "te_backcap"), 20),
-        ("Iris pinions radially: each stub shaft through the upper tube, iris pinion on the toe end, D3 hole through the hub into the shaft, cross pin pressed; "
-         "pinion meshed with the iris bevel.", "te_pinion_iris te_stub_shaft te_pinion.cross_pin", ("te_pinion_iris", "te_stub_shaft", "te_pinion.cross_pin"), 40),
+        ("Iris pinions radially: each D8 hardened stub through the upper tube (8 x 10 x 12 bushings), iris pinion D bore onto the ground flat at the toe end until "
+         "the bore step meets the flat end; no cross pin (hardened rod, Quinn 2026-12-13); pinion meshed with the iris bevel.", "te_pinion_iris te_stub_shaft",
+         ("te_pinion_iris", "te_stub_shaft"), 40),
         ("Rod pinned in the iris flange hub with the D3 x 28 cross pin; 6 dowels D4 x 12 into the iris bevel ledge; rod dropped through the D20.5 bores into the "
          "sun-shaft hex socket; iris flange onto the ledge on its 6 dowels.", "te_rod te_cross_pin te_dowel_iris_flange te_iris_flange",
          ("te_rod", "te_cross_pin", "te_dowel_iris_flange", "te_iris_flange"), 20),
-        ("Jaw couplings on the stub shaft outer ends: bores 12-8 on the drill shafts, 12-5 on the iris shafts.", "te_jaw_coupling", ("te_jaw_coupling",), 15),
+        ("Flexible couplings on the stub shaft outer ends: 12-to-6 on the drill shafts, 5-to-8 on the iris shafts; clamp the iris coupler on the stub (it locates the D8 stub axially).", "te_jaw_coupling", ("te_jaw_coupling",), 15),
         ("Motors: NEMA 23 on the lower mounts (pilot in the D38.1 bore, 4 M5 x 20 with nuts), NEMA 17 on the upper mounts (4 M3 x 10), leads to +z_F; coupling "
-         "spiders seated.", "te_motor_envelope te_jaw_coupling te_fast", ("te_motor_envelope", "fast:te_psru.carrier_nut_pocket", "fast:te_fast.n23_screw", "fast:te_fast.n17_screw"), 40),
+         "couplings clamped on the motor shafts.", "te_motor_envelope te_jaw_coupling te_fast", ("te_motor_envelope", "fast:te_psru.carrier_nut_pocket", "fast:te_fast.n23_screw", "fast:te_fast.n17_screw"), 40),
     ]
     ta = Ids("TA")
     arow = [[ta(), cp, k + 1, op, bom(*b), mins] for k, (op, cp, b, mins) in enumerate(A)]

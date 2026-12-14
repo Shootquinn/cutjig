@@ -9,7 +9,9 @@ Label (<STEP dir>/<part>.step, loaded read-only through Import.insert) with volu
 and effective direction, Reversed, Midplane, half_space_ok (changed solid lies on the nominal side of the sketch plane) and dv_sign_ok; per sketch
 the DoF after solve(); per Revolution the stored ReferenceAxis; the ParamsSha256 stored in the Body. Writes results/probes/step8_fcstd.json with sentinel STEP8_FCSTD_PROBE_OK.
 Env: STEP8_FCSTD_CACHE (dir holding <part>.json and <part>.FCStd, default parts_cache/step8), STEP8_FCSTD_STEP (dir holding <part>.step,
-default output/step8), STEP8_FCSTD_OUT (output json, default results/probes/step8_fcstd.json). The controls run the probe with all three set."""
+default output/step8), STEP8_FCSTD_OUT (output json, default results/probes/step8_fcstd.json). The controls run the probe with all three set.
+STEP8_FCSTD_NO_STEP=1 skips the STEP load and xor (FP-9 retired for the jig, Detail 12.7 check budget); unset, the probe is unchanged (test_topend TE-B10
+reads the xor from its topend run)."""
 import json
 import os
 import pathlib
@@ -173,7 +175,7 @@ def main():
             by = {}
             for o in doc.Objects:
                 by.setdefault(o.Label, o)
-            steps = step_instances(pid)
+            steps = None if os.environ.get("STEP8_FCSTD_NO_STEP") == "1" else step_instances(pid)
             ent["step_file"] = str(STEP_DIR / f"{pid}.step")
             ent["step_exists"] = steps is not None
             for iid in ids:

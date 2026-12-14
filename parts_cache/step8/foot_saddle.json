@@ -1,44 +1,76 @@
 {
- "module": "build_parts/frame_t.py",
- "make": "printed PLA, 3 saddles: a and b are mirror images (socket on the bar at +30 / -30 deg), c differs (socket square to the stem); 2 + 1 on the print list (DN 63 (f))",
+ "module": "build_parts/foot_saddle_quinn.py",
+ "source": "root Foot Saddle AB.step (Quinn, 2026-12-11 02:15, whole-jig export): saddle A at column a and saddle C rev 2 at column c, shapes as exported; B = A mirrored",
+ "make": "printed PLA (Quinn's design), 6 saddles: feet A, B = A mirrored, C on the base bars; 3 x C inverted at the column tops under the top bars (replace the frame brackets, Quinn 2026-12-13 test fit); printed upright, socket up, on the plate (Quinn's 3mf)",
  "material": "printed",
  "print_placement": {
   "foot_saddle_a": [
    [
     [
-     1,
      0,
-     0
+     0,
+     1
     ],
-    90.0
+    0.0
    ]
   ],
   "foot_saddle_b": [
    [
     [
-     1,
      0,
-     0
+     0,
+     1
     ],
-    90.0
+    0.0
    ]
   ],
   "foot_saddle_c": [
    [
     [
      0,
-     1,
-     0
+     0,
+     1
     ],
-    90.0
+    0.0
+   ]
+  ],
+  "foot_saddle_top_a": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    0.0
+   ]
+  ],
+  "foot_saddle_top_b": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    0.0
+   ]
+  ],
+  "foot_saddle_top_c": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    0.0
    ]
   ]
  },
  "features": [
-  "plate 14 thick: 130 square under the socket and 60 wide wings to 290 along the bar, 60.6 square window for the column foot (0.3 per side)",
-  "socket 84.6 outside, walls 12, to z_S 201.05 (120 above the bar top), faces on the column azimuth; four face ribs 12 thick, 20 deep at the plate to the top 20 below the rim; two bar ribs 10 thick, 50 high at the socket tapering to 0 at |u| 135",
-  "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 22 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)",
-  "print: lying on the across-bar side, so the socket walls bend in the layer plane (yield_xy)"
+  "Quinn's design: lobed plate on the bar top with bolt lobes, socket 84.6 outside on the column azimuth, filleted gussets; see research/quinn/cr_scratch/foot_saddle_engineer.md",
+  "top C (root Foot Saddle.step, unchanged): flipped 180 deg about its radial axis, XY as at the foot, raised so the plate face seats on the top bar bottom z_S 1621.05 (plate 1607.05..1621.05, socket 84.6 outside down over the column top to 1491.05); patterned 3x at 120 deg; build_parts/foot_saddle_top.py",
+  "top C (root Foot Saddle.step, unchanged): flipped 180 deg about its radial axis, XY as at the foot, raised so the plate face seats on the top bar bottom z_S 1621.05 (plate 1607.05..1621.05, socket 84.6 outside down over the column top to 1491.05); patterned 3x at 120 deg; build_parts/foot_saddle_top.py",
+  "top C (root Foot Saddle.step, unchanged): flipped 180 deg about its radial axis, XY as at the foot, raised so the plate face seats on the top bar bottom z_S 1621.05 (plate 1607.05..1621.05, socket 84.6 outside down over the column top to 1491.05); patterned 3x at 120 deg; build_parts/foot_saddle_top.py",
+  "top C (root Foot Saddle.step, unchanged): flipped 180 deg about its radial axis, XY as at the foot, raised so the plate face seats on the top bar bottom z_S 1621.05 (plate 1607.05..1621.05, socket 84.6 outside down over the column top to 1491.05); patterned 3x at 120 deg; build_parts/foot_saddle_top.py"
  ],
  "part": "foot_saddle",
  "step": "output/step8/foot_saddle.step",
@@ -47,43 +79,92 @@
    "id": "foot_saddle_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 771198.606,
+   "faces": 245,
+   "volume_mm3": 775157.477,
    "bbox": [
-    -414.334,
+    -391.834,
     90.5,
     81.05,
-    -124.334,
+    -146.834,
     220.5,
-    201.05
+    216.05
    ]
   },
   {
    "id": "foot_saddle_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 771198.606,
+   "faces": 245,
+   "volume_mm3": 775157.477,
    "bbox": [
-    124.334,
+    146.834,
     90.5,
     81.05,
-    414.334,
+    391.834,
     220.5,
-    201.05
+    216.05
    ]
   },
   {
    "id": "foot_saddle_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 763847.09,
+   "faces": 276,
+   "volume_mm3": 755868.002,
    "bbox": [
     -65.0,
-    -456.0,
+    -431.0,
     81.05,
     65.0,
-    -166.0,
-    201.05
+    -191.0,
+    211.05
+   ]
+  },
+  {
+   "id": "foot_saddle_top_a",
+   "valid": true,
+   "solids": 1,
+   "faces": 268,
+   "volume_mm3": 689177.602,
+   "bbox": [
+    -350.805,
+    43.897,
+    1491.05,
+    -189.693,
+    267.103,
+    1621.05
+   ]
+  },
+  {
+   "id": "foot_saddle_top_b",
+   "valid": true,
+   "solids": 1,
+   "faces": 268,
+   "volume_mm3": 689177.602,
+   "bbox": [
+    189.693,
+    43.897,
+    1491.05,
+    350.805,
+    267.103,
+    1621.05
+   ]
+  },
+  {
+   "id": "foot_saddle_top_c",
+   "valid": true,
+   "solids": 1,
+   "faces": 268,
+   "volume_mm3": 689177.602,
+   "bbox": [
+    -120.0,
+    -376.0,
+    1491.05,
+    120.0,
+    -246.0,
+    1621.05
    ]
   }
- ]
+ ],
+ "top_source": "root Foot Saddle.step (Quinn), C saddle at column c, shape unchanged; placement in build_parts/foot_saddle_top.py"
 }

@@ -1,0 +1,55 @@
+{
+ "module": "build_parts/pd_te_bctj2.py",
+ "part": "te_bctj2",
+ "make": "bought",
+ "material": "aluminium",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "Quinn's BCTJ2 iris assembly, 103 solids as exported from root BCTJ2_assembly for Cutjig.step; frozen reference geometry",
+  "inside the outer barrel bore at the down end; tip-side face on te_barrel.tip_z; inner barrel end on the spigot shoulder"
+ ],
+ "mass_kg": 1.1071,
+ "volume_mm3": 410039.256,
+ "bbox": [
+  -73.025,
+  -73.025,
+  -928.5,
+  73.025,
+  73.025,
+  -832.238
+ ],
+ "density_g_cm3": 2.7,
+ "step": "output/topend/te_bctj2.step",
+ "record": {},
+ "instances": [
+  {
+   "id": "te_bctj2",
+   "valid": true,
+   "solids": 103,
+   "volume_mm3": 410039.256,
+   "bbox": [
+    -73.025,
+    -73.025,
+    -928.5,
+    73.025,
+    73.025,
+    -832.238
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "note": "frozen: Quinn's own design, not edited by this project; mass_kg uses aluminium density over the compound volume (indicative only)"
+}

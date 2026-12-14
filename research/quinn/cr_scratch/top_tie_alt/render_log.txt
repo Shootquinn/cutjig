@@ -1,0 +1,5 @@
+dz 135.16 drill_ring z 1891.55
+shown 351 jig shapes + 6 ring pieces
+saved iso
+saved top
+TOPTIE_RENDER_OK

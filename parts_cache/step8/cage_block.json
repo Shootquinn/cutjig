@@ -1,0 +1,98 @@
+{
+ "module": "build_parts/pd_cage_hardware.py",
+ "make": "on hand: HIWIN HGH15CA",
+ "material": "steel",
+ "moves": true,
+ "features": [
+  "HIWIN HGH15CA block (on hand, 1 per carriage), envelope H 28 / H1 4.3 / W 34 / L 61.4, mounting face s 253, on HGR15 at t -15",
+  "upper: top z_S 1200.89 at start (1575.74 at top_stop); lower: bottom z_S 767.19 at start (267.19 at capture_end, raised 40 for the rail stop)"
+ ],
+ "part": "cage_block",
+ "step": "output/step8/cage_block.step",
+ "instances": [
+  {
+   "id": "cage_block_up_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 39227.232,
+   "bbox": [
+    -240.629,
+    124.768,
+    1139.49,
+    -203.104,
+    166.063,
+    1200.89
+   ]
+  },
+  {
+   "id": "cage_block_up_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 39227.232,
+   "bbox": [
+    218.104,
+    98.787,
+    1139.49,
+    255.629,
+    140.082,
+    1200.89
+   ]
+  },
+  {
+   "id": "cage_block_up_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 39227.232,
+   "bbox": [
+    -32.0,
+    -276.7,
+    1139.49,
+    2.0,
+    -253.0,
+    1200.89
+   ]
+  },
+  {
+   "id": "cage_block_low_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 39227.232,
+   "bbox": [
+    -240.629,
+    124.768,
+    767.19,
+    -203.104,
+    166.063,
+    828.59
+   ]
+  },
+  {
+   "id": "cage_block_low_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 39227.232,
+   "bbox": [
+    218.104,
+    98.787,
+    767.19,
+    255.629,
+    140.082,
+    828.59
+   ]
+  },
+  {
+   "id": "cage_block_low_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 39227.232,
+   "bbox": [
+    -32.0,
+    -276.7,
+    767.19,
+    2.0,
+    -253.0,
+    828.59
+   ]
+  }
+ ]
+}

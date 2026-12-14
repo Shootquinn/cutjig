@@ -1,0 +1,24 @@
+read Foot Saddle AB.step: 554 solids, 88 s
+foot_saddle_a valid True solids 1 faces 245 vol 775157 bbox [-391.834, 90.5, 81.05, -146.834, 220.5, 216.05]
+foot_saddle_b valid True solids 1 faces 245 vol 775157 bbox [146.834, 90.5, 81.05, 391.834, 220.5, 216.05]
+foot_saddle_c valid True solids 1 faces 276 vol 755868 bbox [-65.0, -431.0, 81.05, 65.0, -191.0, 211.05]
+b vs world mirror of a: symmetric difference 1550314.976 mm3
+link a name foot_saddle_a placement unchanged True
+link b name foot_saddle_b placement unchanged True
+link c name foot_saddle_c placement unchanged True
+  link a world bbox [-393.48, 88.85, 81.05, -145.19, 222.15, 216.05]
+  a x t_crossbar: common 0.000 mm3, min distance 0.000
+  a x column_a: common 0.000 mm3, min distance 0.300
+  a x t_joint_1: bboxes apart
+  link b world bbox [145.19, 88.85, 81.05, 393.48, 222.15, 216.05]
+  b x t_crossbar: common 0.000 mm3, min distance 0.000
+  b x column_b: common 0.000 mm3, min distance 0.300
+  b x t_joint_0: bboxes apart
+  link c world bbox [-67.06, -435.34, 81.05, 66.65, -186.66, 211.05]
+  c x t_stem: common 0.000 mm3, min distance 0.000
+  c x column_c: common 0.000 mm3, min distance 0.300
+  c x loadcell_box: bboxes apart
+  c x stand_receiver: bboxes apart
+assembly comment sha updated
+saved assembly, ledger sha c700baa54acd -> 53f50ba544b1; 239 s
+FOOT_SADDLE_Q_OK

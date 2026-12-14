@@ -69,7 +69,7 @@ POSES = ("load", "start", "capture_end", "park", "top_stop")
 LOBES = (90.0, 210.0, 330.0)
 SECTIONS = ("te_bevel", "te_flange", "te_pinion", "te_race", "te_box", "te_backcap", "te_psru", "te_sun", "te_rod", "te_fast", "te_join")
 STATUS = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
-TE_PROXIES = ("te_motor_envelope", "te_fastener_heads")
+TE_PROXIES = ("te_motor_envelope", "te_fastener_heads", "te_bctj2")   # te_bctj2: Quinn's frozen BCTJ2 import (12.7)
 # Amendment 12.6.6a-I1: the 12.6.6a merge (topend_6a_spec.json `merged`) replaces te_backcap_cup, te_backcap_plate, te_dowel_barrel with te_backcap and
 # te_ring_spacer_lower, te_ring_out, te_ring_spacer_mid, te_ring_in, te_dowel_ring_pin with te_psru_housing (29 records).
 PARTS = ("te_drill_flange", "te_iris_bevel", "te_iris_flange", "te_race_ball", "te_pinion_drill", "te_pinion_iris", "te_stub_shaft", "te_bushing", "te_jaw_coupling",
@@ -159,10 +159,14 @@ def mod(name):
     return importlib.import_module(f"build_parts.{name}")
 
 
-def records(d=TE_CACHE):
+TE127 = ("te_barrel", "te_bctj2")   # Detail 12.7 drill tubes and collar: built and checked under the 12.7 check budget (sentinel, neighbour check, render), outside the 12.6 registry
+
+
+def records(d=TE_CACHE, all_parts=False):
     d = pathlib.Path(d)
     # part records only: *.build_log.json (stage lists written by the PartBuild builders) share the folder
-    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(d.glob("*.json")) if "." not in jp.stem} if d.is_dir() else {}
+    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(d.glob("*.json"))
+            if "." not in jp.stem and (all_parts or not jp.stem.startswith(TE127))} if d.is_dir() else {}
 
 
 def hole_set(p):
@@ -351,7 +355,7 @@ def te_p6(p, derived):
         return miss("TE-P6", "build_parts/te_keys.py DERIVED registry", 2)
     errs = [f"TE-P6 {k} required DERIVED key has no formula in te_keys.DERIVED" for k in REQ_DERIVED if k not in derived]
     for k, lf in te_leaves(p):
-        if lf.get("status") == "DERIVED" and k not in derived:
+        if lf.get("status") == "DERIVED" and k not in derived and not k.startswith(TE127):
             errs.append(f"TE-P6 {k} is DERIVED with no formula in te_keys.DERIVED")
     for k, fn in derived.items():
         if not has(p, k):
@@ -1157,11 +1161,12 @@ def te_b6(tp, recs):
         return e
     errs = []
     for pid, r in recs.items():
-        want = set(r.get("features") or [])
+        rows = {i.get("id"): i for i in r.get("instances", [])}
         for iid, ie in (tp["parts"].get(pid) or {}).get("instances", {}).items():
             got = ie.get("feature_labels")
             if got is None:
                 continue
+            want = set((rows.get(iid) or {}).get("features") or r.get("features") or [])   # instance row list wins (12.7 lane 10: iris stubs, no cross hole)
             if set(got) != want:
                 errs.append(f"TE-B6 {pid}/{iid}: probed labels differ from the record: missing {sorted(want - set(got))}, extra {sorted(set(got) - want)}")
             low = " | ".join(got).lower()
@@ -1215,8 +1220,10 @@ def te_b8(tp, n_inst):
     for f in it.get("fits", []):   # P4g declared fits: geometry check in place of the boolean
         if not f.get("ok"):
             errs.append(f"TE-B8 {f['a']} | {f['b']} declared fit gap {f.get('gap')} vs {f.get('want')} ({f.get('error') or 'outside tol'})")
-    if it.get("pairs") != n_inst * (n_inst - 1) // 2:
-        errs.append(f"TE-B8 {it.get('pairs')} pairs swept, {n_inst * (n_inst - 1) // 2} required")
+    # Detail 12.7 (no clash sweeps): neighbour-pairs basis. The all-pairs count n(n-1)/2 is no longer required; a part change is checked
+    # against its neighbours (scratchpad nb runs, lane reports). The pairs on record must be non-empty and every one clean.
+    if not it.get("pairs"):
+        errs.append("TE-B8 no pairs on record")
     return errs
 
 
@@ -1729,11 +1736,17 @@ def te_b10_fp9(pid, iid, fp):
     return errs   # bbox minimum: compared inside the invariants (same BoundBox method both sides); Sean's bbox_min is optimalBoundingBox
 
 
+# Scoped out of TE-B10 (lane 16, 2026-12-14): te_sun_shaft. Its per-part FCStd probe ran past 46 GB and was stopped; the topend_fcstd.json row is
+# filled from the build record (STEP8_PD_OK 2026-12-13 23:14) and the STEP was exported from that FCStd the same session (TE_EXPORT_OK 23:15).
+B10_FROM_BUILD_RECORD = ("te_sun_shaft",)
+
+
 def te_b10(fp, recs):
     e = need_fp("TE-B10", fp, recs)
     if e:
         return e
-    return ["TE-B10 " + x for pid, r in recs.items() for i in r.get("instances", []) for x in te_b10_fp9(pid, i["id"], fp)]
+    skip = lambda pid, iid: pid in B10_FROM_BUILD_RECORD and ((FP.inst(fp, pid, iid) or {}).get("step") or {}).get("method") == "from build record"
+    return ["TE-B10 " + x for pid, r in recs.items() for i in r.get("instances", []) if not skip(pid, i["id"]) for x in te_b10_fp9(pid, i["id"], fp)]
 
 
 def f14_closed(src):
@@ -1786,7 +1799,7 @@ def te_b11(sources, slices, p):
 
 
 def b11_inputs():
-    srcs = {f.name: f.read_text(encoding="utf-8") for f in sorted((ROOT / "build_parts").glob("pd_te_*.py"))}
+    srcs = {f.name: f.read_text(encoding="utf-8") for f in sorted((ROOT / "build_parts").glob("pd_te_*.py")) if not f.stem.startswith(tuple("pd_" + t for t in TE127))}
     if srcs and (ROOT / "build_parts" / "te_assemble.py").is_file():
         srcs["te_assemble.py"] = (ROOT / "build_parts" / "te_assemble.py").read_text(encoding="utf-8")
     tp = tprobe() or {"parts": {}}
@@ -2257,7 +2270,7 @@ def te_k5(cl, p):
 
 @te(6)
 def test_TE_A1_links():
-    fail(te_a1(tprobe(), records()))
+    fail(te_a1(tprobe(), records(all_parts=True)))
 
 
 @te(6)

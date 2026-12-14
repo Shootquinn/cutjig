@@ -48,6 +48,21 @@ def spec(p):
         ur = B.V(math.cos(math.radians(t)), math.sin(math.radians(t)), 0)
         c = ur * fj["bear_r"]
         out.append((f"te_head_flange_{i:02d}", Part_cyl_r(M6_BUTTON[0], M6_BUTTON[1], c, ur, fj["z"]), ["te_drill_flange"], True))
+    # 12.7 lane 10 (audit E-T24 / R-7): drill-tube screws. C1: 12 ISO 7380 M6 x 16 radial from the back-cap skirt lobes into the outer barrel
+    # (te_backcap.c1: theta0 + 30n, axis te_backcap.tube_end_z - below_end, head on bear_r). C2: 6 ISO 7380 M6 x 12 radial from the inner barrel OD
+    # into the spigot C0 threads (te_psru.spigot_screw theta0 + 60n, z; head on te_barrel.in od / 2), driven through te_backcap.c2_port.
+    c1 = B.g(p, "te_backcap.c1")
+    z1c = B.g(p, "te_backcap.tube_end_z") - c1["below_end"]
+    for i in range(int(c1["n"])):
+        t = c1["theta0"] + 360.0 * i / c1["n"]
+        ur = B.V(math.cos(math.radians(t)), math.sin(math.radians(t)), 0)
+        out.append((f"te_head_c1_{i:02d}", Part_cyl_r(M6_BUTTON[0], M6_BUTTON[1], ur * c1["bear_r"], ur, z1c), ["te_backcap"], True))
+    c2 = B.g(p, "te_psru.spigot_screw")
+    r2 = B.g(p, "te_barrel.in")["od"] / 2.0
+    for i in range(int(c2["n"])):
+        t = c2["theta0"] + 360.0 * i / c2["n"]
+        ur = B.V(math.cos(math.radians(t)), math.sin(math.radians(t)), 0)
+        out.append((f"te_head_c2_{i:02d}", Part_cyl_r(M6_BUTTON[0], M6_BUTTON[1], ur * r2, ur, c2["z"]), ["te_barrel_in"], True))
     zu = B.g(p, "te_join.ring_underside_zF")
     hk = B.g(p, "te_fast.box_bolt_head_h")
     for lobe in B.g(p, "te_join.lobes"):
@@ -122,7 +137,7 @@ def main():
         pd.proxy_part(PART, [(i, B.solid(s)) for i, s, _, _ in lst], "build_parts/pd_te_fastener_heads.py spec()")
     B.write_record(PART, {"ids": [i for i, _, _, _ in lst], "module": "build_parts/pd_te_fastener_heads.py", "make": "bought", "material": "none",
                           "mass_material": "steel", "rotates": True, "mounts_on": ["drill_ring"], "features": [
-                              "ISO 7380 M6 button heads dk x k on the 12 radial flange-joint spot faces, ISO 4762 M6 heads dk x k (box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, "
+                              "ISO 7380 M6 button heads dk x k on the 12 radial flange-joint spot faces, the 12 C1 back-cap-to-outer-barrel and 6 C2 inner-barrel-to-spigot screws,ISO 4762 M6 heads dk x k (box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, "
                               f"ISO 4762 M4 heads, box pad M6 nuts, NEMA 23 M5 heads and nuts, NEMA 17 ISO 4762 M3 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; {len(lst)} instances"],
                           "seats": {i: s for i, _, s, _ in lst}, "instance_extra": {i: {"rotates": rot} for i, _, _, rot in lst},
                           "note": "mass_kg is the steel mass of the proxied heads and nuts; the BOM counts fasteners by line"})

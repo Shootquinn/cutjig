@@ -7,42 +7,76 @@
  "rotates": true,
  "frame": "z_F",
  "features": [
-  "bushing"
+  "bushing",
+  "flange"
  ],
- "mass_kg": 0.0106,
- "volume_mm3": 1511.891,
+ "mass_kg": 0.0354,
+ "volume_mm3": 5052.701,
  "bbox": [
-  -15.0,
-  -15.0,
-  -26.2,
-  15.0,
-  15.0,
-  -19.2
+  -20.637,
+  -20.637,
+  -26.025,
+  20.637,
+  20.637,
+  -14.225
  ],
  "density_g_cm3": 7.0,
  "step": "output/topend/te_sun_bushing_upper.step",
  "record": {
-  "id": 25.0,
-  "od": 30.0,
-  "l": 7.0,
+  "id": 25.45,
+  "od": 31.7,
+  "l_overall": 11.8,
+  "sleeve_l": 8.625,
+  "flange": [
+   41.275,
+   3.175
+  ],
   "z": [
-   -26.2,
-   -19.2
-  ]
+   -26.025,
+   -14.224999999999998
+  ],
+  "flange_z": [
+   -17.4,
+   -14.224999999999998
+  ],
+  "catalogue": {
+   "id": [
+    25.45,
+    25.48
+   ],
+   "od": [
+    31.8,
+    31.83
+   ],
+   "l": 25.4,
+   "flange": [
+    41.275,
+    3.175
+   ],
+   "grade": "SAE 841 oil-impregnated"
+  },
+  "seat": {
+   "bore_d": 31.7,
+   "recess": [
+    41.5,
+    3.2
+   ],
+   "note": "press bore D31.70, 0.10..0.13 interference on the catalogue OD; OD modelled line-to-line on the bore (Orchestrator ruling 2026-12-13)"
+  }
  },
  "instances": [
   {
    "id": "te_sun_bushing_upper",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1511.891,
+   "volume_mm3": 5052.701,
    "bbox": [
-    -15.0,
-    -15.0,
-    -26.2,
-    15.0,
-    15.0,
-    -19.2
+    -20.637,
+    -20.637,
+    -26.025,
+    20.637,
+    20.637,
+    -14.225
    ]
   }
  ],
@@ -58,5 +92,6 @@
    1.0
   ]
  ],
- "purchase": "plain sintered bronze bushing 25 x 30 x 7 (ISO 2795 form C 25 x 30 x 10 cut to 7 if 7 is not stocked)"
+ "purchase": "SpinCo SAE 841 flanged sintered bronze bushing 1 x 1-1/4 x 1 in, flange 1-5/8 x 1/8 in (2-pack; Quinn buys it)",
+ "make_detail": "Quinn cuts the 25.4 sleeve to 8.625 under the flange (overall 11.8) with a hacksaw, files the end square and deburrs the bore"
 }

@@ -11,9 +11,9 @@
   "Flat",
   "Cross pin hole"
  ],
- "mass_kg": 0.4854,
+ "mass_kg": 0.3516,
  "mass_basis": "volume x 7.85 g/cm3 (ASSUMED)",
- "volume_mm3": 61837.752,
+ "volume_mm3": 44772.81,
  "step": "output/topend/te_stub_shaft.step",
  "instances": [
   {
@@ -31,6 +31,14 @@
    ],
    "mass_kg": 0.0809,
    "set": "drill",
+   "shaft_d": 12.0,
+   "flat_depth": 1.0,
+   "cross_hole": true,
+   "features": [
+    "Shaft",
+    "Flat",
+    "Cross pin hole"
+   ],
    "lobe_deg": 90.0,
    "axis_z_F": -32.0,
    "spin_axis": [
@@ -50,17 +58,24 @@
    "id": "te_stub_shaft_iris_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10306.292,
+   "volume_mm3": 4617.978,
    "bbox": [
-    -6.0,
+    -4.0,
     137.72,
-    53.91,
-    6.003,
+    55.91,
+    4.0,
     230.83,
-    65.91
+    63.91
    ],
-   "mass_kg": 0.0809,
+   "mass_kg": 0.0363,
    "set": "iris",
+   "shaft_d": 8.0,
+   "flat_depth": 0.6667,
+   "cross_hole": false,
+   "features": [
+    "Shaft",
+    "Flat"
+   ],
    "lobe_deg": 90.0,
    "axis_z_F": 59.91,
    "spin_axis": [
@@ -91,6 +106,14 @@
    ],
    "mass_kg": 0.0809,
    "set": "drill",
+   "shaft_d": 12.0,
+   "flat_depth": 1.0,
+   "cross_hole": true,
+   "features": [
+    "Shaft",
+    "Flat",
+    "Cross pin hole"
+   ],
    "lobe_deg": 210.0,
    "axis_z_F": -32.0,
    "spin_axis": [
@@ -110,17 +133,24 @@
    "id": "te_stub_shaft_iris_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10306.292,
+   "volume_mm3": 4617.978,
    "bbox": [
-    -202.905,
-    -120.611,
-    53.91,
-    -116.269,
-    -63.664,
-    65.91
+    -201.905,
+    -118.879,
+    55.91,
+    -117.269,
+    -65.396,
+    63.91
    ],
-   "mass_kg": 0.0809,
+   "mass_kg": 0.0363,
    "set": "iris",
+   "shaft_d": 8.0,
+   "flat_depth": 0.6667,
+   "cross_hole": false,
+   "features": [
+    "Shaft",
+    "Flat"
+   ],
    "lobe_deg": 210.0,
    "axis_z_F": 59.91,
    "spin_axis": [
@@ -151,6 +181,14 @@
    ],
    "mass_kg": 0.0809,
    "set": "drill",
+   "shaft_d": 12.0,
+   "flat_depth": 1.0,
+   "cross_hole": true,
+   "features": [
+    "Shaft",
+    "Flat",
+    "Cross pin hole"
+   ],
    "lobe_deg": 330.0,
    "axis_z_F": -32.0,
    "spin_axis": [
@@ -170,17 +208,24 @@
    "id": "te_stub_shaft_iris_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10306.292,
+   "volume_mm3": 4617.978,
    "bbox": [
-    116.269,
-    -120.611,
-    53.91,
-    202.905,
-    -63.664,
-    65.91
+    117.269,
+    -118.879,
+    55.91,
+    201.905,
+    -65.396,
+    63.91
    ],
-   "mass_kg": 0.0809,
+   "mass_kg": 0.0363,
    "set": "iris",
+   "shaft_d": 8.0,
+   "flat_depth": 0.6667,
+   "cross_hole": false,
+   "features": [
+    "Shaft",
+    "Flat"
+   ],
    "lobe_deg": 330.0,
    "axis_z_F": 59.91,
    "spin_axis": [
@@ -197,6 +242,6 @@
    ]
   }
  ],
- "note": "ground D12 bar, saw 93.11 (te_pinion.shaft_l); flat 1.0 deep r 137.72 to 168.83 facing +z_F (normal 0, 0, 1), milled; D3 cross hole (axial location only) at r 173.08 = 35.36 from the toe end, axis along t, drilled at assembly through the pinion hub",
- "make_detail": "D3 cross hole drilled through pinion hub and stub together at subassembly (drill press, D flat down on parallels, toes flush; the printed D3 hub hole is the guide), before the stub goes into the box (te_pinion.cross_pin_route; agreed with lane C2). Stock: unhardened ground D12 bar (a hardened linear shaft cannot be drilled); deburr the sawn ends"
+ "note": "drill: ground D12 bar, saw 93.11 (te_pinion.shaft_l); flat 1.0 deep r 137.72 to 168.83 facing +z_F (normal 0, 0, 1), milled; D3 cross hole (axial location only) at r 173.08 = 35.36 from the toe end, axis along t, drilled at assembly through the pinion hub; iris: D8 hardened chrome rod 93.11, flat 0.67 deep same band, no cross hole",
+ "make_detail": "D3 cross hole drilled through pinion hub and stub together at subassembly (drill press, D flat down on parallels, toes flush; the printed D3 hub hole is the guide), before the stub goes into the box (te_pinion.cross_pin_route; agreed with lane C2). Stock: unhardened ground D12 bar (a hardened linear shaft cannot be drilled); deburr the sawn ends. Iris set (12.7 lane 10, Quinn ruling 2026-12-13): Quinn's on-hand D8 case-hardened chrome rod, cut with an abrasive disc, flat 0.67 deep ground on the bench grinder, no cross hole; torque by the flat, pinion located by the flat end and the bushing flange, stub by the coupler clamp"
 }

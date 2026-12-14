@@ -1,0 +1,59 @@
+{
+ "module": "build_parts/pd_rail_stop.py",
+ "make": "printed PLA",
+ "material": "PLA",
+ "print": "bottom face (z_S 219.05) on the bed, rail pocket vertical; plan 109 x 80, height 48.14",
+ "features": [
+  "U block z_S 219.05 to 259.19: inboard block s 232 to 281 on the column inside face, legs t 30..40 and -40..-30 on both side faces to s 341",
+  "wraps the HGR15 rail end (rail from 221.05): pocket s 265.5 to 281, t -23 to -7, open toward +s",
+  "landing boss s 233 to 252, t -39 to 39, top z_S 267.19 = lower hanging-bracket flange bottom at capture_end (dz -500)",
+  "8 x M6 x 16 ISO 4762 into roll-in T-nuts, side-face slots s 296 / 326 at z_S 229 / 249, heads on the leg outer faces",
+  "r 10 / 5 lobe arcs, r 3 boss corners and root, r 1 edge breaks; replaces descent_arm, descent_post, descent_pad and cleat_block"
+ ],
+ "part": "rail_stop",
+ "step": "output/step8/rail_stop.step",
+ "instances": [
+  {
+   "id": "rail_stop_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 202134.306,
+   "bbox": [
+    -313.485,
+    85.019,
+    219.05,
+    -184.578,
+    203.311,
+    267.19
+   ]
+  },
+  {
+   "id": "rail_stop_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 202134.306,
+   "bbox": [
+    184.578,
+    85.019,
+    219.05,
+    313.485,
+    203.311,
+    267.19
+   ]
+  },
+  {
+   "id": "rail_stop_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 202134.306,
+   "bbox": [
+    -40.0,
+    -341.0,
+    219.05,
+    40.0,
+    -232.0,
+    267.19
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "module": "build_parts/pd_te_barrels.py",
+ "part": "te_barrel_out",
+ "make": "cut",
+ "material": "aluminium",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "tube",
+  "radial holes"
+ ],
+ "mass_kg": 3.1736,
+ "volume_mm3": 1175397.047,
+ "bbox": [
+  -76.2,
+  -76.2,
+  -928.5,
+  76.2,
+  76.2,
+  -138.0
+ ],
+ "density_g_cm3": 2.7,
+ "step": "output/topend/te_barrel_out.step",
+ "record": {
+  "od": 152.4,
+  "id": 146.05,
+  "z": [
+   -928.5,
+   -138.0
+  ],
+  "length": 790.5,
+  "tip_z": -928.5,
+  "holes": {
+   "n": 12,
+   "theta0": 0.0,
+   "z": -207.93,
+   "from_top": 69.93,
+   "d": 6.4
+  },
+  "tube_stock": "6061-T6 drawn round tube: outer 6.000 in OD x 0.125 in wall, inner 5.500 in OD x 0.125 in wall",
+  "joint_top": "top end on the te_backcap lip (z_F -138.0) inside the skirt bore D152.6; 12 x ISO 7380 M6 x 16 from the skirt lobes through the D6.4 holes, threads in the printed skirt",
+  "down_end": "plain tube end on the cutter tip plane, flush with the tip-side face of Quinn's BCTJ2 iris assembly (te_bctj2) inside the bore"
+ },
+ "instances": [
+  {
+   "id": "te_barrel_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1175397.047,
+   "bbox": [
+    -76.2,
+    -76.2,
+    -928.5,
+    76.2,
+    76.2,
+    -138.0
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "6061-T6 round tube 6.000 OD x 0.125 wall; saw 790.5, face both ends square, 12 x D6.4 radial (C1 row)",
+ "make_detail": "saw to 790.5, 12 x D6.4 radial holes 69.93 below the top end at 30 deg pitch (first at theta 0), deburr"
+}

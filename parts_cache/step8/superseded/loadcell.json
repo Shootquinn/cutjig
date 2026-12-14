@@ -1,0 +1,54 @@
+{
+ "module": "build_parts/pd_loadcell.py",
+ "make": "bought thru-hole compression load washer, 2 kN class, full bridge (envelope ASSUMED)",
+ "material": "bought",
+ "features": [
+  "load washer ID 19.0 / OD 26.0 / H 10.0 on the screw-support seat floor, z_S 442.39 to 452.39, under the lower 7000 outer race; cable out the support's +s slot"
+ ],
+ "part": "loadcell",
+ "step": "output/step8/loadcell.step",
+ "instances": [
+  {
+   "id": "loadcell_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2474.004,
+   "bbox": [
+    -317.334,
+    81.878,
+    442.39,
+    -291.334,
+    107.878,
+    452.39
+   ]
+  },
+  {
+   "id": "loadcell_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2474.004,
+   "bbox": [
+    221.334,
+    203.122,
+    442.39,
+    247.334,
+    229.122,
+    452.39
+   ]
+  },
+  {
+   "id": "loadcell_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2474.004,
+   "bbox": [
+    57.0,
+    -324.0,
+    442.39,
+    83.0,
+    -298.0,
+    452.39
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+BRACKET 8020_bracket_v2_good.step solids 1 bbox 60.62 x 136.41 x 136.41 vol 203059
+BRACKET 8020-14089 qmod.step solids 1 bbox 68.00 x 68.00 x 58.27 vol 57203
+POSE capture_end: 0 hits: 
+POSE start: 10 hits: crossbar/head_topbracket_a_0 0.00; crossbar/head_topbracket_a_2 0.00; stem/head_topbracket_c_0 0.00; stem/head_topbracket_c_2 0.00; crossbar/link_pipe_90_0 0.00; crossbar/link_pipe_90_1 0.00; crossbar/top_bracket_a 0.00; crossbar/top_bracket_b 0.00; stem/top_bracket_c 0.00; stem/te_backcap 0.00
+POSE top_stop: 2 hits: crossbar/link_pipe_90_0 0.00; crossbar/link_pipe_90_1 0.00
+TEE_CHECK_OK

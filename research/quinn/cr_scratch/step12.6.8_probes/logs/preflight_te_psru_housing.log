@@ -1,0 +1,9 @@
+START te_psru_housing 2026-12-13T01:12:44-08:00
+PREFLIGHT te_psru_housing: match body te_psru_housing features 4 volume 464999.960 bbox [220.0, 220.0, 76.3] params_sha 44136fa355b3 params_changed [] fcstd_edited False; nothing to build (STEP8_PD_REBUILD=1 to replace)
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
+Importing project files......
+						(3 %)							(7 %)							(11 %)							(15 %)							(19 %)							(23 %)							(26 %)							(30 %)							(34 %)							(38 %)							(42 %)							(46 %)							(50 %)							(53 %)							(57 %)							(61 %)							(65 %)							(69 %)							(73 %)							(76 %)							(80 %)							(84 %)							(88 %)							(92 %)							(96 %)							(100 %)									Postprocessing......
+						(100 %)									END te_psru_housing 2026-12-13T01:12:50-08:00 6 s

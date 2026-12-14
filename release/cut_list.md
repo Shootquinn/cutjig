@@ -1,34 +1,24 @@
 # Cut list
 
-This file lists every saw cut, with the stock each cut comes from.
-
-The 30-6060 members are whole stock pieces from bom_stock_allocation.md, so none is cut, mitred or bought. Rails are not cut and are not on this list. Kerf 3 mm, a working value to confirm with the blade in hand. Part is the model file name where the part has a model.
+Every saw cut and the stock it comes from. The 30-6060 members are whole pieces (bom_stock_allocation.md): no cuts. The only frame cut is one HGR15 1200 into three 200 lower rail pieces, cut points marked off the rail's own holes. Kerf fits in the 40 scrap between pieces. The two 6061 plates are jigsaw-cut from cut-to-size blanks (Cut mm = jigsaw path length).
 
 ## Cuts
 
 | Stock | Stock size | Source mm | Cut mm | Qty | Part | Name | Note |
 |---|---|---|---|---|---|---|---|
-| 30-6060 | 60 x 60 profile | 1540 | 1540 | 3 | column a, b, c |  | whole, no cut; 4 on hand, 1 spare |
-| 30-6060 | 60 x 60 profile | 952 | 952 | 1 | t_crossbar | crossbar | whole, no cut; the 1 piece on hand |
-| 30-6060 | 60 x 60 profile | 644 | 644 | 1 | t_stem | stem | whole, no cut; 1 of the 2 on hand |
-| S235 flat 110 x 35 | bar 200 | - | 42 | 3 | cleat_block | cleat block | hacksaw, then mill to 110 x 42 x 32.5 |
-| S235 flat 70 x 20 | bar 500 | - | 160 | 3 | descent_arm | arm | hacksaw plate blank |
-| S235 flat 40 x 15 | bar 320 | - | 99 | 3 | descent_post | arm post | hacksaw, then face both ends to 96.86 |
-| S235 flat 40 x 12 | bar 100 | - | 15 | 3 | descent_pad | descent pad |  |
-| S235 flat 80 x 35 | bar 300 | - | 93 | 3 | loadcell_seat | load-cell seat |  |
-| S235 flat 60 x 50 | bar 300 | - | 85 | 3 | loadcell_carrier | load-cell carrier |  |
-| S235 flat 30 x 12 | bar 200 | - | 59 | 3 | roller_carrier | roller carrier |  |
-| 6061 flat 50 x 25 | bar 200 | - | 59 | 3 | anchor_block | anchor block |  |
-| 6061 flat 50 x 8 | bar 200 | - | 59 | 3 | anchor_cover | anchor cover |  |
-| 6061 flat 60 x 50 | bar 350 | - | 104 | 3 | top_guide | top guide |  |
-| S235 flat 25 x 3 | bar 1000 | - | 110 | 6 | cleat strip 3, ring-top strip 3 |  | hacksaw |
-| S235 flat 25 x 3 | bar 1000 | - | 90 | 3 | seat clamp strip |  |  |
-| S235 flat 40 x 3 | bar 300 | - | 40 | 6 | washer plate (bracket flange pocket, under the block bolts) |  | 6 plates 40 x 40 x 3 (3 top bracket, 3 bottom bracket) |
-| S235 flat 60 x 2 | bar 1700 | - | 952 | 1 | floor strip, crossbar |  |  |
-| S235 flat 60 x 2 | bar 1700 | - | 644 | 1 | floor strip, stem |  |  |
-| PVC 3/4 in Sch 40 | pipe on hand | - | 722 | 6 | link_pipe | link pipe | hacksaw, deburr the bore |
-| M8 threaded rod | rod 1000 | - | 300 | 6 | tower rods |  | 3 cuts per 1000 rod, hacksaw, file the ends |
-| Tr14x3 RH bar | bar 1000 | - | 841.72 | 3 | jackscrew | lead screw | bar bought plain; hacksaw, then turn the ends in the shop |
-| plywood 3/4 in | panel | - | 914.4 | 1 | plywood base |  | 1 trim cut to 914.4 square, only if the panel is larger |
-
-30-6060 used: 1540 x 3 of 4, 952 x 1 of 1, 644 x 1 of 2 (whole members count as one piece each). The drill ring and the stabilizer ring are jigsaw cuts, listed in drilling_templates.md and basement_hours.md.
+| 30-6060 | 60 x 60 profile | 1540 | 1540 | 3 | column | column a, b, c | whole, no cut; 4 on hand, 1 spare |
+| 30-6060 | 60 x 60 profile | 952 | 952 | 1 | t_crossbar | crossbar | whole, no cut |
+| 30-6060 | 60 x 60 profile | 644 | 644 | 1 | t_stem | stem | whole, no cut |
+| 30-6060 | 60 x 60 profile | 980 | 980 | 3 | top_bar | top bar | whole, no cut; 4 on hand, 1 spare |
+| HGR15 rail | 1200 bar | 1200 | 200 | 3 | rail | lower rail piece | all 3 from ONE 1200: mark the cuts off the rail's own holes, numbered from the end whose first hole is nearer the end: 20 past hole 1, 20 short of hole 5, 20 past hole 5, 20 short of hole 9, 20 past hole 9, 20 short of hole 13 (E+20, E+220, E+260, E+460, E+500, E+700 on the 60 pitch) (abrasive wheel, hardened rail); each piece then has holes 40 / 100 / 160 from either end |
+| HGR15 rail | 1200 bar | 1200 | 1200 | 3 | rail | upper rail piece | whole, factory end up at the column top |
+| PVC 3/4 in Sch 40 | pipe on hand | - | 722.0 | 6 | link_pipe | link pipe | hacksaw, deburr the bore |
+| 6061-T6 tube 6.000 x 0.125 | tube on hand | - | 790.5 | 1 | te_barrel_out | outer drill tube | face both ends; mark the top end (top-end record) |
+| 6061-T6 tube 5.500 x 0.125 | tube on hand | - | 732.41 | 1 | te_barrel_in | inner drill tube | face both ends; mark the top end (top-end record) |
+| PTFE sheet 3.0 etched | sheet on hand | - | 604.0 | 1 | te_barrel_sleeve | tube sleeve | blank 604 x 456.3, butt seam 1 gap, epoxy into the outer tube |
+| PTFE sheet 1.3 | sheet on hand | - | 172.1 | 1 | washer | PTFE washer | OD 172.1, knife or circle cutter |
+| S235 flat 40 x 3 | bar 300 | - | 40 | 6 | washer plate | washer plate | 40 x 40 x 3, 4 x D4.5 on 26 x 26 |
+| S235 flat 60 x 2 | strip | - | 952 | 1 | floor strip | floor strip, crossbar |  |
+| S235 flat 60 x 2 | strip | - | 644 | 1 | floor strip | floor strip, stem |  |
+| 6061-T6 plate 20 | blank 610 x 600 x 20 | - | 3638.9 | 1 | stabilizer_ring | stabilizer ring, jigsaw path | Cut mm = total jigsaw path (outline, bore D200, 3 windows); 27 inside corners r 10 = D20 relief holes drilled first; template output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
+| 6061-T6 plate 12 | blank 505 x 465 x 12 | - | 2436.5 | 1 | drill_ring | drill ring, jigsaw path | Cut mm = total jigsaw path (trefoil outline, bore D260); 6 inside corners r 20 by jigsaw; template output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) |

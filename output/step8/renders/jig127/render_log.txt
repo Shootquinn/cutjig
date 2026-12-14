@@ -1,0 +1,6 @@
+rendered top_stop, 368 shapes
+rendered capture_end, 368 shapes
+rendered start, 368 shapes
+step exported
+fcstd saved
+JIG127_RENDER_OK

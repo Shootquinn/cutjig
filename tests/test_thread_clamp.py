@@ -3,7 +3,10 @@ T1a to T3, T8, T9 read only the receiver, nut and holder shapes, through results
 (tests/probes/probe_thread.py, probe_thread_mesh.py, probe_tilt.py under freecadcmd). They exist at B4: invariants.
 T4, T5 read pose artifacts (Step 7). F1 reads the collet probe (Step 5). T7 reads the prediction record in common.py (absent at B4: Step 8).
 Number basis: radii are centre-line radii of the part, diameters are 2 x radius; clearances c_r radial per side, g_a the total axial gap at
-the pitch line (nut groove width minus receiver tooth width, g_a / 2 per flank)."""
+the pitch line (nut groove width minus receiver tooth width, g_a / 2 per flank).
+Retired 2026-12-13 (step 12.7 lane 13, tests/superseded via git history): T1a, T1b, T1c, T2, T3, T2/T3 control, T9 probe and T9 register read
+thread.json / thread_mesh.json / tilt.json of the Step 3 receiver, nut and holder (id map T-155 RETIRE; Steps 8 to 10 superseded by the
+Christmas-tree stand 2026-12-11); T7 is the Step 8 holding-torque check (Step 8 superseded 2026-12-11)."""
 import math
 
 import pytest
@@ -24,20 +27,6 @@ def _thread():
 
 # ---------------------------------------------------------------- T1a to T1c
 @H.label("invariant", 4)
-def test_T1a_chirality_on_receiver_boss_and_nut():
-    d = _thread()
-    pitch = G("thread.pitch")
-    assert common.HAND == "right"
-    assert d["receiver"]["self_check"] and d["nut"]["self_check"]  # p + eps n outside, p - eps n inside, before any sign is read
-    assert H.check_chirality(d["receiver"]["dz0"], d["receiver"]["dz90"], pitch, common.HAND) == []
-    assert H.check_chirality(d["nut"]["dz0"], d["nut"]["dz90"], pitch, common.HAND) == []
-    m = d["nut_mirrored"]
-    assert H.check_chirality(m["dz0"], m["dz90"], pitch, common.HAND) != []  # known-bad: the mirrored nut fires
-    src = {n: (H.ROOT / "build_parts" / f"{n}.py").read_text(encoding="utf-8") for n in ("receiver", "nut")}
-    assert all("thread_ridge_stud" in t and "hand_right=False" not in t and "reversed_=True" not in t for t in src.values())  # one helix function, one hand (stud-subtract, Step 4 fix pass)
-
-
-@H.label("invariant", 4)
 def test_T1a_control_synthetic_helices_and_mirror():
     pitch = 8.0
     right = H.helical_blade_mesh(pitch, "right")
@@ -49,64 +38,7 @@ def test_T1a_control_synthetic_helices_and_mirror():
     assert H.check_chirality(z0, z90, pitch, "left") == []
 
 
-@H.label("invariant", 4)
-def test_T1b_screw_motion_mesh_and_opposite_hand():
-    d = H.probe("thread_mesh", THREAD_IN)
-    assert d["baseline_common"] <= H.OVERLAP_TOL
-    assert all(v <= H.OVERLAP_TOL for v in d["screw_common"].values()), d["screw_common"]
-    assert sorted(d["screw_common"]) == ["15", "180", "360", "90"]
-    assert d["opposite_hand_90"] > 100 * H.OVERLAP_TOL  # known-bad: opposite-hand motion at 90 degrees interferes
-    assert d["pure_rotation_90"] > 100 * H.OVERLAP_TOL  # known-bad: pure rotation interferes
-
-
-@H.label("invariant", 4)
-def test_T1c_clockwise_turn_lowers_the_nut():
-    d = _thread()
-    assert d["receiver"]["rise_sign"] == 1 and d["nut"]["rise_sign"] == 1  # right hand: the ridge rises with +theta
-    m = H.probe("thread_mesh", THREAD_IN)
-    assert m["cw_down_dz"] < 0 and m["cw_down_common"] <= H.OVERLAP_TOL  # clockwise 90 degrees from K: dz < 0, no interference
-    assert d["nut_mirrored"]["dz90"] != pytest.approx(d["nut"]["dz90"])  # known-bad: the mirrored nut turns the other way
-
-
 # ---------------------------------------------------------------- T2, T3
-@H.label("invariant", 4)
-def test_T2_thread_dimensions_against_the_step3_chain():
-    d = _thread()
-    r, n = d["receiver"], d["nut"]
-    chain = H.thread_major_chain()
-    assert chain == pytest.approx(G("thread.major"), abs=0.005)  # params carries the chain output, not a constant
-    assert 2 * r["crest_r"] == pytest.approx(chain, abs=0.05)
-    assert 2 * r["root_r"] == pytest.approx(chain - 2 * G("chain.h"), abs=0.05)
-    assert r["crest_r"] - r["root_r"] == pytest.approx(G("chain.h"), abs=0.05)  # tooth depth
-    for part in (r, n):
-        assert part["lead"] == pytest.approx(G("thread.pitch"), abs=0.05)  # pitch = lead
-        assert part["starts"] == pytest.approx(G("thread.starts"), abs=0.01)
-        assert part["down_flank_deg"] == pytest.approx(G("thread.flank_deg"), abs=0.5)
-        assert part["up_flank_deg"] == pytest.approx(G("thread.flank_deg"), abs=0.5)
-    assert r["tooth_w_crest"] == pytest.approx(G("thread.land_width"), abs=0.05)  # crest flat
-    assert r["tooth_w_pitch"] == pytest.approx(G("thread.pitch") / 2.0, abs=0.05)
-
-
-# SRC: Printer: not a design input | DECLARED | research/quinn/gameplan.md 411
-@H.label("invariant", 4)
-def test_T3_crest_clearance_and_flank_gap():
-    c = _thread()["clearance"]
-    for k in ("c_r_root_side", "c_r_crest_side"):
-        assert c[k] == pytest.approx(G("fit.c_r"), abs=0.05), k
-        assert c[k] > G("fit.c_r_min")
-    assert c["g_a_total"] == pytest.approx(G("fit.g_a"), abs=0.05)  # total at the pitch line, g_a / 2 per flank
-    assert c["g_a_total"] > G("fit.g_a_min")
-
-
-@H.label("invariant", 4)
-def test_T2_T3_control_thresholds_fire():
-    d = _thread()
-    assert abs(2 * d["receiver"]["crest_r"] - H.thread_major_chain()) <= 0.05  # zero control
-    assert abs(165.0 - H.thread_major_chain()) > 0.05  # known-bad: the superseded 165 mm seed
-    assert abs(d["clearance"]["c_r_root_side"] - G("fit.c_r")) <= 0.05
-    assert abs((d["clearance"]["c_r_root_side"] + 0.2) - G("fit.c_r")) > 0.05  # known-bad: 0.2 mm off
-
-
 # ---------------------------------------------------------------- T8
 @H.label("invariant", 4)
 def test_T8_no_down_facing_flank_below_45_degrees():
@@ -161,24 +93,6 @@ def _edge_stop_deg(insertion):
 
 
 @H.label("invariant", 4)
-def test_T9_probe_is_self_consistent():
-    d = _tilt()
-    assert d["tilt_deg"] == pytest.approx(G("register.t9_tilt_deg"))
-    assert all(s["valid"] for s in d["samples"]), [s for s in d["samples"] if not s["valid"]]  # V_common == V_receiver - V_cut
-    for key in ("register", "short_register"):
-        r = d[key]
-        assert r["valid"] and r["stop_deg"] is not None, r
-        assert r["common_at_zero_mm3"] <= H.OVERLAP_TOL  # zero control: the wall pose is clear at zero tilt
-        a = _edge_stop_deg(r["insertion_mm"])
-        assert a <= r["stop_deg"] <= a + 0.03, (key, r["stop_deg"], a)  # the instrument reads the cylinder-in-bore stop
-    assert d["register"]["insertion_mm"] == pytest.approx(G("receiver.register_depth") + G("nut.lift_play"))
-    assert d["flank_gap_zero_tilt_mm"] == pytest.approx(G("fit.g_a") / 2.0 * 0.70710678, abs=0.01)  # flank-normal gap at thread start
-    lo, hi = (d["axial_drop"]["%.3f" % (G("fit.g_a") / 2.0 + s * d["drop_band_mm"])] for s in (-1, 1))
-    assert lo["valid"] and hi["valid"]
-    assert lo["common_mm3"] <= H.OVERLAP_TOL < hi["common_mm3"]  # the nut rests on the flank at g_a/2: clear below, interfering above
-
-
-@H.label("invariant", 4)
 def test_T9_control_short_register_and_double_critical_tilt_fire():
     d = _tilt()
     D, pitch = _t9_thread()
@@ -188,19 +102,6 @@ def test_T9_control_short_register_and_double_critical_tilt_fire():
     assert _t9_fails(short, D, pitch) != []  # known-bad: the superseded L_h 54 register, measured, can cross-thread
     assert _t9_fails(2 * a_crit, D, pitch) != []  # known-bad: 2 x alpha_crit is a full pitch across D
     assert d["register_common_at_2x_crit_mm3"] is not None and d["register_common_at_2x_crit_mm3"] > H.OVERLAP_TOL  # the register blocks it
-
-
-@H.label("invariant", 4)
-def test_T9_register_tilt_keeps_cross_thread_misregistration_under_half_pitch():
-    d = _tilt()
-    D, pitch = _t9_thread()
-    total = d["register"]["stop_deg"] + _t9_rock_deg()
-    assert _t9_fails(total, D, pitch) == []
-    assert total <= G("register.tilt_limit_deg")
-    assert total <= G("register.t9_tilt_deg") + 0.005  # params carries an upper bound on the measured tilt
-    mis = D * math.tan(math.radians(total))
-    print(f"T9: register {d['register']['stop_deg']:.4f} + rock {_t9_rock_deg():.4f} = {total:.4f} deg; "
-          f"misregistration {mis:.3f} mm against P/2 {pitch / 2:.3f} (factor {pitch / 2 / mis:.3f})")
 
 
 # ---------------------------------------------------------------- F4
@@ -220,19 +121,6 @@ def test_F4_exposed_core_arithmetic_and_assumed_standoff(params, mutated):
 
 
 # ---------------------------------------------------------------- T7
-# SRC: Holding torque 10 N m (jig) | DECLARED | research/quinn/gameplan.md 401 | key=loads.torque_design
-@H.label("discriminator", 8)
-def test_T7_holding_torque_prediction_record_with_labelled_inputs(params):
-    fn = getattr(common, "holding_torque", None)
-    H.need(callable(fn), "common.holding_torque(params, d) prediction record (inputs with labels), T7")
-    for d in (D_MIN, D_MAX):
-        rec = fn(params, d)
-        assert rec["value_nm"] > 0 and rec["inputs"], rec
-        for key, lab in rec["inputs"].items():
-            assert common.leaf(params, key)["status"] == lab, (key, lab)
-        print(f"T7 d {d}: predicted {rec['value_nm']:.2f} N m, margin to loads.torque_design {rec['value_nm'] - common.get(params, 'loads.torque_design'):.2f}")
-
-
 # ---------------------------------------------------------------- F1
 @H.label("discriminator", 5)
 @pytest.mark.parametrize("d", FAM, ids=[H.tag(x) for x in FAM])

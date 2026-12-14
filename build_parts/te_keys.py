@@ -111,6 +111,12 @@ DERIVED = {
     "te_pinion.shaft_flat_r": lambda p: [g(p, "te_pinion.shaft_r")[0], g(p, "te_pinion.hub_z")[0]],
     "te_pinion.shaft_flat_l": lambda p: g(p, "te_pinion.shaft_flat_r")[1] - g(p, "te_pinion.shaft_flat_r")[0],
     "te_pinion.bore_across_flat": lambda p: g(p, "te_pinion.bore_d") - g(p, "te_pinion.shaft_flat_depth"),
+    # 12.7 lane 10: D8 hardened iris stubs (Quinn ruling 2026-12-13)
+    "te_pinion.shaft_flat_depth_iris": lambda p: g(p, "te_pinion.shaft_d_iris") / 12.0,
+    "te_pinion.bore_across_flat_iris": lambda p: g(p, "te_pinion.bore_d_iris") - g(p, "te_pinion.shaft_flat_depth_iris"),
+    "te_box.bushing_r_iris": lambda p: [g(p, "te_box.bushing_tube")[0] + g(p, "te_box.bushing_l_iris") / 2.0,
+                                        g(p, "te_box.bushing_tube")[1] - g(p, "te_box.bushing_l_iris") / 2.0],
+    "te_box.coupling_r_iris": lambda p: [g(p, "te_box.coupling_r")[0], g(p, "te_box.coupling_r")[0] + g(p, "te_box.coupling_l_iris")],
     # key merge 6: carrier nut pocket radial band (lane C3)
     "te_psru.carrier_nut_pocket_r": lambda p: [g(p, "te_psru.post_r") - g(p, "te_fast.m5_nut")[0] / math.sqrt(3.0),
                                                g(p, "te_psru.post_r") + g(p, "te_psru.post_d") / 2.0 + g(p, "te_psru.tool_overrun")],

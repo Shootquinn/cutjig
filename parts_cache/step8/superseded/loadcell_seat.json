@@ -1,0 +1,57 @@
+{
+ "module": "build_parts/pd_loadcell_seat.py",
+ "make": "printed PLA",
+ "material": "PLA",
+ "print": "flange outer face (s 349) on the bed",
+ "features": [
+  "corner bracket z_S 367 to 417: face plate s 281 to 341 on the +t face (4 x M6 x 16 into roll-in T-nuts, slots s 296 / 326, z 298 / 324), flange s 341 to 349 on the outboard face (2 x M6 x 16, slots t -15 / 15, z 311)",
+  "shelf z_S 394.39 to 414.39, outboard to s 420, t 128; 2 mm pad under the cell fixed end s 380 to 418; cell M6 x 30 from below at s 391 / 404, D11 x 8 counterbores",
+  "8 thick diagonal gusset under the shelf from the corner toward the fixed end, r 5 toe arc; r 1 breaks on the top outlines"
+ ],
+ "part": "loadcell_seat",
+ "step": "output/step8/loadcell_seat.step",
+ "instances": [
+  {
+   "id": "loadcell_seat_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153643.175,
+   "bbox": [
+    -425.901,
+    79.42,
+    367.4,
+    -258.719,
+    194.919,
+    417.4
+   ]
+  },
+  {
+   "id": "loadcell_seat_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153643.175,
+   "bbox": [
+    224.719,
+    150.081,
+    367.4,
+    318.399,
+    319.021,
+    417.4
+   ]
+  },
+  {
+   "id": "loadcell_seat_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153643.175,
+   "bbox": [
+    -24.0,
+    -420.0,
+    367.4,
+    128.0,
+    -281.0,
+    417.4
+   ]
+  }
+ ]
+}

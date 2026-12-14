@@ -385,14 +385,14 @@
    "a": "te_spider_in",
    "b": "te_sun_bushing_upper",
    "want": 0.0,
-   "note": "bushing in the D30 counterbore (lane C3 fit, results/topend/c3_fits.json)"
+   "note": "SpinCo flanged bushing: flange on the te_spider_in recess floor z_F -17.40, sleeve line-to-line in the D31.70 press bore (0.10..0.13 interference on the real OD; 12.7 lane 8)"
   },
   {
    "kind": "clip",
    "a": "te_sun_shaft",
    "b": "te_sun_bushing_upper",
    "want": 0.1,
-   "note": "journal D24.8 in the D25 bushing, radial 0.10 = te_sun.journal_clear / 2 (merge 8; lane C3 fit, results/topend/c3_fits.json)",
+   "note": "journal D25.25 in the 25.45 bushing bore, radial 0.10 = te_sun.journal_clear / 2 (12.7 lane 8; was merge 8 D24.8 in D25)",
    "want_key": "te_sun.journal_clear",
    "want_scale": 0.5
   },
@@ -524,12 +524,12 @@
   },
   {
    "kind": "face",
-   "upper": "te_spider_in",
+   "upper": "te_ptfe_washer_aft",
    "lower": "te_sun_shaft",
-   "z_key": "te_sun.clear_z_top",
+   "z_key": "te_sun.journal_roof_z",
    "want": 0.5,
    "want_key": "te_sun.journal_top_gap",
-   "note": "sun journal top z_F -19.70 under the te_spider_in counterbore roof z_F -19.20 (te_sun.clear_z_top), gap te_sun.journal_top_gap 0.5; axial stop on the upper PTFE washer (R-B6-1)"
+   "note": "sun journal top z_F -14.70 under the aft PTFE washer underside z_F -14.20 (te_sun.journal_roof_z), gap te_sun.journal_top_gap 0.5; axial stop on the upper PTFE washer (R-B6-1; 12.7 lane 8)"
   }
  ]
 }

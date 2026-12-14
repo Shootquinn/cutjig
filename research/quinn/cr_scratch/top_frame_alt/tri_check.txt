@@ -1,0 +1,9 @@
+bar_b | top_bracket_b | 28.00
+bar_a | top_bracket_a | 28.00
+bar_b | bottom_bracket_b | 28.00
+bar_a | bottom_bracket_a | 28.00
+bar_c | bottom_bracket_c | 28.00
+bar_c | top_bracket_c | 28.00
+bar_a | head_topbracket_a_0 | 38.00
+bar_a | head_topbracket_a_1 | 38.00
+TRI_CHECK_OK

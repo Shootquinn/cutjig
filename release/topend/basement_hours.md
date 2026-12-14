@@ -28,7 +28,7 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-09 | te_stub_shaft | drill | D3 cross hole through the pinion hub at assembly | 6 | 2 | 12 | parts |
 | TO-10 | outer_barrel | drill | C1 hole: D4.2 pilot through Quinn's drill guide (print of the repo-root file `DRILL GUIDE.step`): bore D153.0 slid over the outer barrel, stop face on the tube end, 12 x D4.2 guide holes at 30 deg on the row 69.93 below the tube end, opened to D6.4 | 12 | 4 | 48 | parts |
 | TO-11 | inner_barrel | drill | C2 hole D6.6, radial | 6 | 2 | 12 | parts |
-| TO-12 | print_list.md | print | print set-up and removal, one job per printed instance (top end and top tie ring) | 32 | 20 | 640 | parts |
+| TO-12 | print_list.md | print | print set-up and removal, one job per printed instance (top end and top tie ring) | 26 | 20 | 520 | parts |
 | TO-13 | te_backcap outer_barrel te_fast | assembly | step 1 | 1 | 20 | 20 | assembly |
 | TO-14 | inner_barrel | assembly | step 2 | 1 | 5 | 5 | assembly |
 | TO-15 | te_ptfe_washer | assembly | step 3 | 1 | 3 | 3 | assembly |
@@ -44,9 +44,9 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-25 | te_pinion_drill te_stub_shaft te_pinion.cross_pin | assembly | step 13 | 1 | 40 | 40 | assembly |
 | TO-26 | te_race_ball te_iris_bevel | assembly | step 14 | 1 | 20 | 20 | assembly |
 | TO-27 | te_drill_flange te_iris_bevel te_backcap | assembly | step 15 | 1 | 20 | 20 | assembly |
-| TO-28 | te_pinion_iris te_stub_shaft te_pinion.cross_pin | assembly | step 16 | 1 | 40 | 40 | assembly |
+| TO-28 | te_pinion_iris te_stub_shaft | assembly | step 16 | 1 | 40 | 40 | assembly |
 | TO-29 | te_rod te_cross_pin te_dowel_iris_flange te_iris_flange | assembly | step 17 | 1 | 20 | 20 | assembly |
 | TO-30 | te_jaw_coupling | assembly | step 18 | 1 | 15 | 15 | assembly |
 | TO-31 | te_motor_envelope te_jaw_coupling te_fast | assembly | step 19 | 1 | 40 | 40 | assembly |
 
-Top-end basement total 1274 min (21.2 h).
+Top-end basement total 1154 min (19.2 h).

@@ -1,9 +1,11 @@
 {
- "module": "build_parts/lift_stack.py",
- "make": "bought Tr14x3 bar, ends turned",
- "material": "steel",
+ "module": "build_parts/pd_jackscrew.py",
+ "make": "bought: ReliaBot RZ028-1000 Tr10x8 lead screw (Quinn's, on hand), used as supplied, no machining",
+ "material": "304 stainless",
  "features": [
-  "bar 836.72: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major cylinder to the guide, D10 top journal 30 through the 6000-2RS"
+  "plain Tr10x8 rod 1000 (10 major, 2 pitch, 4 starts, 8 lead), drawn D10, z_S 427.39 to 1427.39 on s 311 t 70, threaded full length",
+  "bottom 10 into the 5-to-10 coupling (top 437.39); bottom collar DIN 705 A 10 set collar D20 x 10 z_S 438.39 to 448.39 on a 10 x 16 x 1 shim under the lower 6000-2RS (up-thrust)",
+  "hangs from the top guide: upper collar z_S 1415.25 to 1425.25 on a 10 x 16 x 1 shim on the upper 6000-2RS inner race (tension), top 2.14 over it"
  ],
  "part": "jackscrew",
  "step": "output/step8/jackscrew.step",
@@ -12,42 +14,42 @@
    "id": "jackscrew_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 123908.435,
+   "volume_mm3": 78539.816,
    "bbox": [
-    -184.535,
-    95.5,
-    1107.99,
-    -170.535,
-    109.5,
-    1949.71
+    -309.334,
+    89.878,
+    427.39,
+    -299.334,
+    99.878,
+    1427.39
    ]
   },
   {
    "id": "jackscrew_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 123908.435,
+   "volume_mm3": 78539.816,
    "bbox": [
-    170.535,
-    95.5,
-    1107.99,
-    184.535,
-    109.5,
-    1949.71
+    229.334,
+    211.122,
+    427.39,
+    239.334,
+    221.122,
+    1427.39
    ]
   },
   {
    "id": "jackscrew_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 123908.435,
+   "volume_mm3": 78539.816,
    "bbox": [
-    -7.0,
-    -212.0,
-    1107.99,
-    7.0,
-    -198.0,
-    1949.71
+    65.0,
+    -316.0,
+    427.39,
+    75.0,
+    -306.0,
+    1427.39
    ]
   }
  ]

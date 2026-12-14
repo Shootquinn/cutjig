@@ -1,0 +1,220 @@
+{
+ "module": "build_parts/pd_cage_bracket.py",
+ "make": "printed PLA",
+ "material": "printed",
+ "moves": true,
+ "print_placement": {
+  "cage_bracket_up_a": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -150.0
+   ]
+  ],
+  "cage_bracket_up_b": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -30.0
+   ]
+  ],
+  "cage_bracket_up_c": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -270.0
+   ]
+  ],
+  "cage_bracket_low_a": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -150.0
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    180.0
+   ]
+  ],
+  "cage_bracket_low_b": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -30.0
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    180.0
+   ]
+  ],
+  "cage_bracket_low_c": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -270.0
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    180.0
+   ]
+  ]
+ },
+ "features": [
+  "upper (standing) bracket per column: foot 12 on the ring tongue, flange 10 on the HGH15CA face s 243..253 up to the block top (z_S 1200.89 at start, 1575.74 at top_stop)",
+  "lower (hanging) bracket per column: foot 12 under the tongue, flange down to the block bottom (z_S 767.19 at start, 267.19 at capture_end); flange bottom lands on the rail stop boss at capture_end",
+  "two side webs 10 (t -60..-50, +20..+30) and a centre rib t -19..-11 that stops 20 short of the block; r 5 root fillets, r 10 web-tip arcs, r 1 edge breaks on the t faces",
+  "4 x D4.5 on 26 x 26 for the M4 x 16 block bolts, 40 x 40 x 3 steel washer-plate pocket; 6 x D5.5 for M5 x 55 through bolts that clamp both feet on the tongue",
+  "print: foot on the bed (lower flipped); upper 103 x 90 x 198.5, lower 103 x 90 x 215.2"
+ ],
+ "record": {
+  "bracket": {
+   "s_in": 150.0,
+   "t_lo": -60.0,
+   "t_hi": 30.0,
+   "foot": 12.0,
+   "flange": 10.0,
+   "web": 10.0,
+   "rib": [
+    -19.0,
+    -11.0
+   ],
+   "web_tip_s": 205.0,
+   "bolts_s": [
+    170.0,
+    200.0,
+    230.0
+   ],
+   "bolts_t": [
+    -40.0,
+    10.0
+   ],
+   "bolt_d": 5.5
+  },
+  "upper_block_z_start": [
+   1139.4899999999998,
+   1200.8899999999999
+  ],
+  "lower_block_z_start": [
+   767.19,
+   828.59
+  ]
+ },
+ "part": "cage_bracket",
+ "step": "output/step8/cage_bracket.step",
+ "instances": [
+  {
+   "id": "cage_bracket_up_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 574262.133,
+   "bbox": [
+    -233.738,
+    49.385,
+    1002.39,
+    -100.27,
+    178.095,
+    1200.89
+   ]
+  },
+  {
+   "id": "cage_bracket_up_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 574262.133,
+   "bbox": [
+    115.27,
+    23.405,
+    1002.39,
+    248.738,
+    152.115,
+    1200.89
+   ]
+  },
+  {
+   "id": "cage_bracket_up_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 574262.133,
+   "bbox": [
+    -60.0,
+    -253.0,
+    1002.39,
+    30.0,
+    -150.0,
+    1200.89
+   ]
+  },
+  {
+   "id": "cage_bracket_low_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 616966.711,
+   "bbox": [
+    -233.738,
+    49.385,
+    767.19,
+    -100.27,
+    178.095,
+    982.39
+   ]
+  },
+  {
+   "id": "cage_bracket_low_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 616966.711,
+   "bbox": [
+    115.27,
+    23.405,
+    767.19,
+    248.738,
+    152.115,
+    982.39
+   ]
+  },
+  {
+   "id": "cage_bracket_low_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 616966.711,
+   "bbox": [
+    -60.0,
+    -253.0,
+    767.19,
+    30.0,
+    -150.0,
+    982.39
+   ]
+  }
+ ]
+}

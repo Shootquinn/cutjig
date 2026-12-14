@@ -1,0 +1,101 @@
+{
+ "module": "build_parts/pd_anchor_block.py",
+ "make": "printed, CF-PC (screw thrust bearing support)",
+ "material": "CF-PC",
+ "print": "block: top face (z 461.39) on the bed, legs and motor plate up; cover flat",
+ "features": [
+  "block s 283 to 339, t 49 to 91, z_S 438.39 to 461.39; arm to t 127 over the load-cell free end (s 286 to 318), 2 x M6 x 30 into the cell, D11 counterbores",
+  "D26 x 16 seat for the 7000 back-to-back pair (mid-plane z_S 453.39), D20 shoulder bore with the M10x0.75 locknut",
+  "legs s 283 to 290 / 332 to 339 down to the motor plate z_S 402.39 to 408.39: NEMA 17 on 4 x M3 x 10 from above, D22.5 pilot bore; cage open along t for the coupling",
+  "cover 56 x 42 x 7, D16 bore, 4 x M4 x 16 self-tapped into D3.3 x 10 in the block",
+  "floats on the load cell: the only load path to the column is screw -> 7000 pair -> block arm -> cell -> seat"
+ ],
+ "part": "anchor_block",
+ "step": "output/step8/anchor_block.step",
+ "instances": [
+  {
+   "id": "anchor_block_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 97319.634,
+   "bbox": [
+    -337.985,
+    32.613,
+    402.39,
+    -270.683,
+    125.967,
+    461.39
+   ]
+  },
+  {
+   "id": "anchor_block_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 97319.634,
+   "bbox": [
+    182.683,
+    185.033,
+    402.39,
+    267.985,
+    267.887,
+    461.39
+   ]
+  },
+  {
+   "id": "anchor_block_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 97319.634,
+   "bbox": [
+    49.0,
+    -339.0,
+    402.39,
+    127.0,
+    -283.0,
+    461.39
+   ]
+  },
+  {
+   "id": "anchor_cover_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14492.082,
+   "bbox": [
+    -337.985,
+    63.79,
+    461.39,
+    -270.683,
+    125.967,
+    468.39
+   ]
+  },
+  {
+   "id": "anchor_cover_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14492.082,
+   "bbox": [
+    200.683,
+    185.033,
+    461.39,
+    267.985,
+    247.21,
+    468.39
+   ]
+  },
+  {
+   "id": "anchor_cover_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14492.082,
+   "bbox": [
+    49.0,
+    -339.0,
+    461.39,
+    91.0,
+    -283.0,
+    468.39
+   ]
+  }
+ ]
+}

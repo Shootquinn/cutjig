@@ -1,0 +1,5 @@
+Foot Saddle.stl facets 322346 pts 161141 vol 753056 area 127264 solid True bbox 191.00 -65.00 81.05 | 431.00 65.00 211.05 size 240.00 130.00 130.00 comps 1
+  comp facets 322346 vol 752970 bbox 191.0 -65.0 81.1 | 431.0 65.0 211.1
+Foot Saddle AB.stl facets 329864 pts 164900 vol 775137 area 131956 solid True bbox 197.24 -81.47 81.05 | 424.76 81.47 216.05 size 227.53 162.94 135.00 comps 1
+  comp facets 329864 vol 775236 bbox 197.2 -81.5 81.1 | 424.8 81.5 216.1
+STL_PROBE_OK

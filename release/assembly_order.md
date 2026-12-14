@@ -1,93 +1,113 @@
 # Assembly order
 
-This file gives the order in which the jig goes together, the fasteners each step places, and the load and unload sequence.
+The frame build for Monday first, then the order the rest of the jig goes together.
 
-## Order constraints
+## Frame build (Monday 2026-12-14)
 
-1. Before any hand goes under the drill ring or into the mesh, the drivers are locked out at the isolator: with the enable lamp ON the isolator is opened, the tag and padlock are hung on the hasp, and the lamp goes OFF. This holds from the first powered check (step 24) on.
-2. The T-nuts go into each slot before the part that covers it. The 100 roll-in nuts go into the crossbar and the stem before the stem is set, and before any saddle, plywood, corner bracket or stand saddle half. The 6 roll-in and 96 drop-in nuts go into the column slots before the tower skirts and rails. The Covers and Needs column lists, for each step, the slots it fills and the steps that cover them.
-3. From the step that sets the ring group on the wood blocks (step 15) until the lead screws engage (step 19), the ring group rests on the three wood blocks (60 x 60 x 470 mm, at azimuths 210, 250 and 330 deg), and no step lifts it off them. The wood blocks come out when the lead screws carry the ring group.
+Directions: column frame s runs outward from the jig axis, t across the side faces; the +t face of every column is the side face that faces counterclockwise seen from above (the lead-screw side, same hand on a, b, c). Heights on a column are measured up from its bottom end (the bar top, z_S 81.05). All M6 T-nuts are roll-in spring-ball (PZRT 3030 Series Roll-in Spring M6 T Nut); they drop in anywhere along an open slot, but load each slot before a bracket, saddle or the plywood covers it. Rail T-nuts are M4 drop-in.
 
-## Terms
+### Members
 
-The ring group is the drill ring, stabilizer ring, top brackets, bottom brackets, roller carriers, link sockets and link pipes joined as one unit. A wood block is a cut block of wood, 60 x 60 x 470 mm, that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail. A cleat block is the steel block bolted through a column that carries the arm. An anchor block is the 6061 block under a lead screw that carries its bearing. Rail blocks, cleat blocks, anchor blocks and wood blocks are four different things. A washer plate is one of the six 40 x 40 x 3 steel plates in the bracket flange pockets under the rail block bolts; a strip is a 25 x 3 steel spreader strip (cleat, seat clamp or ring-top).
+| Member | Stock | Qty | Note |
+|---|---|---|---|
+| column | 30-6060 1540 whole | 3 | stands in a foot saddle, no holes |
+| t_crossbar | 30-6060 952 whole | 1 | along x through columns a and b |
+| t_stem | 30-6060 644 whole | 1 | butts the crossbar -y face at its centre, runs under column c |
+| top_bar | 30-6060 980 whole | 3 | one across each column top along its t axis, shifted 5 toward +t (pinwheel); centrelines an equilateral triangle |
+| rail | HGR15 | 6 | per column: lower 200 + upper 1200 |
 
-The jig axis is the vertical line through the plywood point 70 mm from the sheet centre toward the crossbar; the sheet corner is (-457.2, -527.2) in the world frame (x right, y toward the crossbar). Columns a, b and c: with the stem toward you, a is the left crossbar column (azimuth 150 deg), b the right (30 deg) and c the stem column (270 deg). The tower cap is the printed top of the tower that holds the 16 mm rod pockets and carries the top guide on 12 M6 x 55. The lift nut is the bronze flange nut on the lead screw, floated under the drill ring.
+### Cut list (rails only)
 
-The mesh is where the bevel gear of the drill ring meets its drive pinions (Quinn's drive top end, release/topend/).
+| Stock | Cut | Qty | Note |
+|---|---|---|---|
+| one HGR15 1200 | 200 | 3 | mark the cuts off the rail's own holes, numbered from the end whose first hole is nearer the end: 20 past hole 1, 20 short of hole 5, 20 past hole 5, 20 short of hole 9, 20 past hole 9, 20 short of hole 13 (E+20, E+220, E+260, E+460, E+500, E+700 on the 60 pitch); abrasive cut-off wheel, deburr; holes 40 / 100 / 160 from either end of each piece |
+| HGR15 1200 | none (whole) | 3 | upper pieces; factory end up |
 
-The drivers are the 3 step-stick motor drivers that run the lift motors, and the controller is Sean's own STEP/DIR controller that commands them (owned, not modelled). The electrics board is the shop board screwed to the plywood beside the cell box that carries the isolator, the supply and the drivers. The supply is the 24 V DC source for them, the isolator is the 2-pole switch that cuts that supply, and the lockout tag hangs on the hasp of the isolator. The enable lamp is the 16 mm lamp in the cell box that lights while the drivers are powered. To lock out is to open the isolator with the enable lamp ON, hang the tag and the padlock on its hasp and watch the lamp go OFF.
+### Brackets per joint
 
-The start position is the ring height from which travel is counted. The parking position is 130.16 mm above it, where cores are loaded. The capture end is 500 mm below the start position.
+| Joint | Brackets | Screws | Where |
+|---|---|---|---|
+| stem to crossbar (base T) | 2 x Quinn's printed corner bracket (t_joint) | 24 x M6 x 16 (12 per bracket) | one each side of the stem: leg on the stem side face, leg on the crossbar -y face |
+| column top to top bar | 1 per column, 3 x Quinn's foot saddle C inverted (foot_saddle_top) | 24 x M6 x 22 (8 per saddle, up into the top bar bottom slots) | socket down over the column top (0.3 clear each side), plate under the top bar along the bar; notch in the inboard socket wall clears the upper rail and the carriage block (Quinn's test fit 2026-12-13) |
+| top bar to top bar (3 vertices) | 2 per vertex (top + bottom), 6 x printed gusset plate (top_gusset) | 24 x M6 x 16 (2 per bar per plate) | holes on both slot lines, 100 back from each bar end |
+| column to bar (foot) | 3 x Quinn's foot saddle | 24 x M6 x 22 (8 per saddle) | column drops into the socket (0.3 clear each side); no bolt in the column |
 
-Outboard is away from the jig axis. The bottom end of a rail is its factory end at the column foot. In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline and z runs up; drilling_templates.md uses the same letters.
+### M6 roll-in T-nuts per face (192 total: frame 96, base 96)
 
-## Order and access
+| Face | Slot 1 | Slot 2 | Per face | Positions (mm) |
+|---|---|---|---|---|
+| each column, +t face (screw side) | 6 | 6 | 12 | each slot (s 296 and s 326), up from the column foot: rail stop 147.95, 167.95; screw support 303.95, 338.95; top guide 1304.78, 1316.78 |
+| each column, -t face | 2 | 2 | 4 | each slot: rail stop 147.95, 167.95 |
+| each top bar, bottom face | 6 | 6 | 12 | each slot, from the bar -t end: gusset 100; top saddle 385, 420, 550, 585; gusset 880 |
+| each top bar, top face | 2 | 2 | 4 | each slot: gusset 100 from each end |
+| crossbar, top face | 8 | 8 | 16 | each slot, from the -x end (column a side): saddle a 101.67, 131.67, 281.67, 311.67; saddle b 640.33, 670.33, 820.33, 850.33 |
+| crossbar, -y face (stem side) | 6 | 6 | 12 | each slot, from the -x end: 324, 363.7, 403.4, 548.6, 588.3, 628 |
+| crossbar, bottom face | - | - | 26 | plywood bolts: positions in drilling_templates.md (P1..P24, P41, P42); load before the base goes on the sheet |
+| stem, top face | 4 | 4 | 8 | each slot, from the crossbar end: saddle c 336.5, 371.5, 501.5, 536.5 |
+| stem, each side face | upper 3 | lower 6 | 9 | from the crossbar end: T bracket 42.6, 82.3, 122 (both slots); stand saddle 193.5, 170.5, 147.5 (lower slot only) |
+| stem, bottom face | - | - | 16 | plywood bolts P25..P40; load before the base goes on the sheet |
 
-The ring group goes up the rails before the arms. The drill ring reaches 262 mm from the jig axis along its lobe axis and 265.04 mm at the lobe corners, and the arm posts start 170.99 mm out (the arm plates 173.76 mm) at heights of 1115 to 1232 mm above the floor, so the ring cannot pass an installed arm. The arms, anchors, motors and cells go on after the ring group. Other order rules: the base is bolted to the plywood before the columns stand. The rail blocks go on from the bottom end of the rails. At each cleat block the bolts go in first with the nuts on the far flank, then the arm slides in along t, then the keeper goes in from the top. The rods and nuts go in under the tower cap before the cap. Every bolt through the column skin is snug only.
+Frame: 3 columns x (12 + 4) + 3 bars x (12 + 4) = 96. Base: 96. Quinn's stock (16 packs of 12 = 192); not a purchase. Foot-saddle nut rows are from Quinn's saddle STEP (foot_saddle_engineer.md): set them by the printed saddle holes.
 
-Two people handle the heavy pieces by hand. The columns are not fixed to the floor, and the plywood carries the base. The heat-set inserts are set in the shop (basement_hours.md, Heat-set inserts) before step 10 and step 14.
+### Rail installation
+
+| Item | Value |
+|---|---|
+| slot | column inboard face, the clockwise-side slot (t -15), same on a, b, c |
+| upper piece | 1200 whole, factory end flush with the column top; bottom end 340 above the column foot |
+| lower piece | 200, bottom end 140 above the column foot, butted to the upper piece |
+| hole positions from the column foot | lower 180, 240, 300; upper 360 to 1500 at 60 (20 holes); one pitch across the butt |
+| fasteners | 23 x M4 drop-in T-nut + M4 x 16 per column, 69 total |
+| alignment | snug all screws, run an HGH15CA block across the butt, tighten from the butt outward |
+
+### Foot saddles
+
+| Saddle | Bar | Bolts | Rows from the column centre |
+|---|---|---|---|
+| A (column a, az 150) | crossbar top | 8 x M6 x 22 | +-75, +-105 along the bar, both slot lines |
+| B (column b, az 30) = A mirrored | crossbar top | 8 x M6 x 22 | +-75, +-105 |
+| C (column c, az 270) | stem top | 8 x M6 x 22 | +-65, +-100 |
+
+### Rail stops
+
+| Item | Value |
+|---|---|
+| part | rail_stop x 3, printed PLA U block |
+| position | bottom 138 above the column foot, wraps the lower rail end; slides on along +s from the jig-axis side after the lower rail piece is in |
+| fasteners | 8 x M6 x 16 per stop, heads on the leg outer faces, into the side-face T-nuts at 147.95 / 167.95 |
+| job | the lower carriage bracket lands on the boss at capture_end; the Tr10x8 back-drives, so on power loss the moving group descends onto these stops |
+
+### Frame sequence
+
+| No | Do |
+|---|---|
+| 1 | Cut the 3 lower rail pieces from one HGR15 1200: mark the cuts off the rail's own holes, numbered from the end whose first hole is nearer the end: 20 past hole 1, 20 short of hole 5, 20 past hole 5, 20 short of hole 9, 20 past hole 9, 20 short of hole 13 (E+20, E+220, E+260, E+460, E+500, E+700 on the 60 pitch). |
+| 2 | Crossbar and stem: load the top, -y, side and bottom face T-nuts (table above). |
+| 3 | Base T: butt the stem to the crossbar -y face at x 0; 2 T brackets, 12 x M6 x 16 each. Square it. |
+| 4 | Floor strips under the bars; base onto the plywood; 42 x M6 x 25 from below. |
+| 5 | Foot saddles A, B on the crossbar, C on the stem: 8 x M6 x 22 each. |
+| 6 | Columns flat on the bench: load the +t (18) and -t (10) face T-nuts; fit the rails on M4 drop-in T-nuts; fit the rail stops. |
+| 7 | Slide the 6 HGH15CA blocks onto the rails from the top end (lower block first) now: the top bars and rail stops close both rail ends. |
+| 8 | Stand the columns in the saddles. |
+| 9 | Top bars: load the bottom (16) and top (4) face T-nuts; set the bars on the column tops; 6 corner brackets; 6 gussets (top and bottom at each vertex). |
+
+Ring group access: the stabilizer ring model envelope (599 x 587) is wider than the gap between the top-bar inner faces (inscribed D562, DERIVED: inradius 311 - 30). Fit the ring group before the top bars, or take one bar off later (its 12 bracket-to-bar screws and 4 gusset screws).
 
 ## Steps
 
-Parts are model file names; bom.md gives the plain names. Stage is the stage name used in the day plan in basement_hours.md. Steps 19 and 20 may be done in either order; step 20 needs step 16 only.
+| No | Step | Parts | Min |
+|---|---|---|---|
+| 1 | Frame build: crossbar, stem, base T brackets, plywood (Frame build section). | t_crossbar, t_stem, t_joint | 60 |
+| 2 | Foot saddles on the bars. | foot_saddle | 20 |
+| 3 | Columns: side-face T-nuts, rails on M4 drop-in T-nuts, rail stops; blocks onto the rails. | column, rail, rail_stop, cage_block | 120 |
+| 4 | Columns into the foot saddles; top saddles (C inverted, notch to the rail) down over the column tops; top bars on the saddles (8 x M6 x 22 each), gussets. | top_bar, top_gusset | 60 |
+| 5 | Screw supports on the +t face (2 x M6 x 16 at z 385), motor brackets under them (2 x M6 x 25 at z 420 through the base leg); 6000-2RS from below, 3 retainers. | screw_support, motor_bracket | 45 |
+| 6 | Motors under the bracket legs (4 x M3 x 6), couplings on the shafts. | liftmotor | 30 |
+| 7 | Top guides on the +t face (4 x M6 x 16), 6000-2RS in the top seat. | top_guide | 30 |
+| 8 | Ring group on the bench: lead nuts into the stabilizer-ring recesses (4 x M3 x 8 from below); carriage brackets on the ring tongue (6 x M5 x 55); link sockets with inserts on both rings; link pipes; drill ring. | stabilizer_ring, lift_nut, cage_bracket, link_socket, link_pipe, drill_ring | 120 |
+| 9 | Ring group into the frame; carriage brackets to the blocks (4 x M4 x 16 + washer plate per block); lower brackets on the rail stops. | cage_block, cage_bracket | 60 |
+| 10 | Lead screws down through the top guides and nuts into the couplings; shim + collar on each 6000-2RS (top: on the inner race; bottom: 0.1 to 0.2 under it). Power loss: the Tr10x8 back-drives and the moving group descends onto the rail stops. | jackscrew | 45 |
+| 11 | V-wheels on the stabilizer ring top (eccentric spacer, M5 x 45, nylock below) after the drill tubes and collar are lowered in; set preload with the spacer. | vwheel | 30 |
+| 12 | Core stand: stand receiver on the stem, saddle halves (3 x M6 x 16 + washer each), saddle bars, holder, PTFE washer, wingnut, collet. | stand_receiver, stand_saddle, saddle_bar, holder, washer, wingnut, collet | 45 |
 
-| No | Stage | Operation | Parts | Covers and Needs |
-|---|---|---|---|---|
-| 1 | Lay out | Lay out the parts against bom.md, print_list.md and the shop tables; mark columns a, b, c and the plywood corner (-457.2, -527.2). The slicer pass on the foot saddle, tower and collet comes before this step (print_list.md, order 0). This step places no fastener. The counts to lay out equal the Qty column of the Fasteners table in bom.md, with spares bought on top. |  | none |
-| 2 | Base frame | T-nuts into the crossbar slots from its two ends before anything covers a slot: top lines 24 (saddles a, b), bottom lines 26 (plywood), -y face 8 (corner brackets) = 58 roll-in nuts. Crossbar nuts go in before the stem is set against it. | t_crossbar | Fills the crossbar slots (top 24, bottom 26, -y face 8). Covered by steps 4, 6, 7. Needs: none. |
-| 3 | Base frame | T-nuts into the stem from its free end y -518.5: top lines 12 (saddle c), bottom lines 16 (plywood), side faces 8 (corner brackets) + 6 (stand saddle halves, lower side slot, 3 per side) = 42 roll-in nuts. The crossbar end is covered by the joints, so the nuts go in before the stem is set. | t_stem | Fills the stem slots (top 12, bottom 16, side faces 14). Covered by steps 4, 6, 7, 8. Needs: none. |
-| 4 | Base frame | Set the stem against the crossbar centre and fit the two bought corner brackets (8020-14089), 16 M6 x 16; square the T with a 3-4-5 on the bar faces. | t_stem, t_joint | Covers the crossbar -y face and the stem side faces. Needs: steps 2 and 3. |
-| 5 | Base frame | Set the base bottom up on the bench, lay the plywood sheet on it with the stem end 8.7 from the sheet edge and transfer the 42 marks (the drilling is the plywood match-drill row of basement_hours.md; the positions are in drilling_templates.md); lay the 60 x 2 floor strips on the sheet. |  | Needs: steps 3 and 4. |
-| 6 | Base on the plywood | Bolt the base to the plywood from below: 42 M6 x 25 with fender washers, snug. | t_crossbar | Covers the bottom slot lines of the crossbar and stem. Needs: steps 2, 3, 5 and the plywood match-drill. |
-| 7 | Base on the plywood | Bolt the three foot saddles on their rows (12 M6 x 22 each = 36, fender washers): a and b on the crossbar, c on the stem end. Saddles a and b are mirror images; c is square to the stem. | foot_saddle | Covers the top slot lines of the crossbar and stem under the saddles. Needs: steps 2, 3, 4. |
-| 8 | Base on the plywood | Set the stand receiver on the stem top. Fit the two printed saddle halves against the stem side faces with the +x half's key peg in the flange key hole, each half 0.5 mm short of the corner bracket leg end (a 0.5 mm shim between), 6 M6 x 16 with ISO 7089 washers (3 per half) into the lower side-slot T-nuts. Slide the two printed bars in until the detent seats (tip at x 90 over the flange) and put 2 M4 x 12 (one per bar) through the roof slots into the bars. To take the stand off pull both bars out 9 mm by the knobs and lift it straight up; to put it on, lower it with the key hole over the peg and push the bars in: no tool, no loose part. Screw the cell box to the plywood beside foot c (4 wood screws), cable gland on the +x wall. | stand_receiver, stand_saddle, saddle_bar, loadcell_box | Covers the stem lower side slot lines under the stand saddle halves. Needs: step 3. |
-| 9 | Column prep | Column prep on the bench: M4 drop-in T-nuts into the inboard rail slots (16 per rail, 32 per column, 96 in all) and 2 M6 roll-in T-nuts into the outboard slot for the tower skirt (6 in all), all from the top end. | column | Fills the column slots (32 drop-in and 2 roll-in per column). Covered by steps 10 and 11. Needs: none. |
-| 10 | Column prep | Tower on each column top: skirt bolts (6 M6 x 25) into the roll-in T-nuts, two M8 rods per column into the column cell bores (the taps were cut in the column drilling stage; 6 rods, 6 nuts and washers in the 16 mm pockets under the cap); the heat-set inserts are already in the tower. | tower | Covers the outboard slot with the tower skirt. Needs: step 9 and the column drilling (the M8 taps). |
-| 11 | Column prep | Rails: lift rail at t -15 and stabilizer rail at t +15, 16 M4 x 16 each into the drop-in T-nuts and 4 into the tower inserts (96 + 24 = 120 M4 x 16 for the six rails); rails uncut, factory bottom end down (hole 20 from the bottom end). | rail | Covers the inboard slots with the rails. Needs: steps 9 and 10. |
-| 12 | Stand columns and tie ring | Stand the three columns in the saddles (60.6 socket on the 60 column). The socket gives no retention: strap each column to its saddle with a ratchet strap or two spring clamps (ordinary shop items) until the tie ring is on. | column | Needs: steps 7, 10, 11. |
-| 13 | Stand columns and tie ring | Tie ring: nine printed arcs lapped on the towers, 6 laps M5 x 20 with nut under the lower tongue, 6 M5 into the tower wing inserts (12 M5 x 20 and 6 M5 nuts in all); bridge arcs 2, 5 and 8 outboard of the drive motors. Two people fit the arcs while the columns are held plumb. | tie_segment | Needs: step 12. |
-| 14 | Ring group | Ring group on the bench (before it goes on the columns): lift nuts floated on 3 shoulder screws each under the drill ring (9 shoulder screws 5 x 12); roller carriers with track roller studs on the stabilizer ring (22 N m), each carrier on 2 shoulder screws from below through the D5 H7 ring holes (6 shoulder screws 5 x 20); top brackets and bottom brackets on their rings, with a ring-top strip (25 x 3 x 110) under the M5 heads of each top bracket; link sockets and link pipes with 12 M5 x 50 cross pins joining the rings; socket screws 12 M5 x 20 and 12 M5 x 30, bracket screws 12 M5 x 25 and 18 M5 x 30. The heat-set inserts of the brackets and sockets are set in the shop first. | drill_ring, stabilizer_ring, roller_carrier, top_bracket, bottom_bracket, link_socket, link_pipe | Needs: none (bench). |
-| 15 | Ring group | Set the three wood blocks (60 x 60 x 470) on the plywood at azimuths 210, 250 and 330 deg under the stabilizer ring annulus (r 100 to 165 from the jig axis), clear of the crossbar, stem and saddles, and lift the ring group onto them: the stabilizer ring underside is then 489 above the floor (the capture-end height 482.4 is the minimum; the ring group does not sit lower). Put a 40 x 40 x 3 washer plate in each of the 6 bracket flange pockets, slide the six rail blocks up onto the rails from the bottom end until each meets its bracket flange, and bolt them (24 M4 x 16). The ring group rests on the wood blocks until the lead screws engage in step 19. | rail | Needs: steps 11, 13, 14. The three wood blocks go in first, then the ring group, then the rail blocks. |
-| 16 | Arms and load cells | Arm post on the bench, before the arm goes on the column: set the post bottom face on the plate top over the two post-bolt holes, and put two M6 x 30 per post from under the plate into the two taps in the post bottom (6 in all), snug 8 N m (a working value). The pad goes on after the post (step 20). The ring group stays on the wood blocks. | descent_post, descent_arm | Needs: step 15. |
-| 17 | Arms and load cells | Cleat block on each column (shop-drilled through the block): four M8 x 110 per column (12 in all) with heads on the block face, 25 x 3 x 110 strip, D16 washer and nut on the far flank, nuts snug 2 N m; then the arm slid in along t over the heads; then one M6 x 100 keeper per column from the top (3 in all). The ring group stays on the wood blocks. | cleat_block, descent_arm | Needs: step 15. |
-| 18 | Arms and load cells | Bench: bolt each anchor block to the wall of its load-cell carrier (12 M4 x 20 in all, 4 per column). Column: load-cell seat on the column flank (6 M8 x 80 in all, strip 25 x 3 x 90, snug 2 N m), the cell on the seat shelf, then the carrier-and-anchor unit on the cell (12 M6 cell bolts in all). The ring group stays on the wood blocks. | loadcell_seat, loadcell_carrier, anchor_block | Needs: step 15. |
-| 19 | Lift stack | Lift stack per column: cover on the anchor block (12 M4 x 12), motor on 12 M3 x 36 standoffs (4 per column) with 24 M3 x 8, coupling, lead screw up through the anchor bearing and the lift nut in the drill ring with its journals in the anchor and top-guide bearings, locknut M10x0.75; the lead screw goes in before the top guide. Then the top guide on the tower cap (12 M6 x 55) and the home switch (6 M2.5 x 8). Turn each lead screw by hand until its lift nut carries the ring group; then take the three wood blocks out. | anchor_block, liftmotor, jackscrew, top_guide | Needs: steps 11, 14, 15, 18. The three wood blocks come out. |
-| 20 | Arms and load cells | Descent pads on the arm posts, which are already bolted to the plates (6 M6 x 16 in all); shim each pad with the steel shim set (0.1, 0.2 and 0.5 mm) until the three pad faces lie in one plane within 0.05 mm (coplanar), then snug. This step needs step 16 only and may be done before or after step 19. | descent_pad | Needs: step 16. |
-| 21 | Core stand | Core stand: the stand receiver sits on the stem under its saddle bars (step 8); tap the four D5.0 holder holes M6 by hand (12 deep, cut in the printed part, no insert) and fit the holder (4 M6 x 16), one collet (100 mm first), the PTFE washer and the wingnut. Fit the other collet sizes as they are printed. | holder, collet, washer, wingnut | Needs: step 8. |
-| 22 | Cables and dry run | Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (strain relief), down the outboard flank of the column to the saddle, then along the base T-slot side faces to the cell box beside foot c; a and b ride the crossbar slot to the stem, then along the stem. Clip the leads in the slots every 150 mm (a working value). One M20 gland takes the 3 cell leads and 1 supply lead. | loadcell_box | Needs: steps 8, 18. |
-| 23 | Cables and dry run | Screw the electrics board to the plywood with 4 wood screws, 17 mm outboard (+x) of the cell box inside x 227 to 447, y -390 to -170. Screw the isolator, the 24 V supply and the 3 step-stick drivers to the board (12 wood screws #6 x 1/2). Mount the enable lamp (16 mm hole) in the cell box. With the supply unplugged from the wall and the isolator open, wire: supply to isolator to drivers; the enable lamp on the load side of the isolator, so it lights while the drivers are powered; each driver to its lift motor; the 3 home switches and the STEP, DIR and EN lines of Sean's controller to the drivers. Run each motor cable and each home-switch lead down the outboard flank of its column with the load-cell lead, clip every 150 mm (a working value), then along the base T-slot side faces to the board. Set each driver to Vref 0.75 V before the isolator is closed. | loadcell_box, liftmotor | Needs: steps 8, 19, 22. |
-| 24 | Cables and dry run | First powered check of the three lift motors: from here on, before any hand goes under the drill ring or into the mesh, the drivers are locked out (with the enable lamp ON, open the isolator, hang the lockout tag and the padlock on its hasp, and watch the lamp go OFF). Close the isolator only with hands clear, confirm the enable lamp is ON, jog each lift motor a short way from Sean's controller, then lock out again. | liftmotor | Needs: step 23. |
-| 25 | Cables and dry run | Dry run of the load and unload sequence below with no core: from Sean's controller, travel the ring from the parking position (130.16 mm above the start position) to the capture end (630.16 mm of travel), with the enable lamp checked dark when the drivers are off. |  | Needs: steps 19, 20, 22, 23, 24. |
-
-## Fasteners by stage
-
-The quantities add up to the Qty column of the Fasteners table in bom.md; spares are bought on top.
-
-| Stage | Fasteners placed | Count x size |
-|---|---|---|
-| Lay out | 0 | none |
-| Base frame | 116 | 16 x M6 x 16 socket head cap screw; 100 x M6 roll-in T-nut, spring ball |
-| Base on the plywood | 174 | 36 x M6 x 22 socket head cap screw; 42 x M6 x 25 socket head cap screw; 78 x M6 fender washer 18 OD; 2 x M4 x 12 socket head cap screw; 6 x M6 x 16 socket head cap screw; 6 x M6 washer 12 OD x 1.6; 4 x wood screw #6 x 3/4 |
-| Column prep | 282 | 6 x M6 x 25 socket head cap screw; 6 x M6 roll-in T-nut, spring ball; 96 x M4 drop-in T-nut, 30 series; 120 x M4 x 16 socket head cap screw; 6 x M8 threaded rod x 300; 6 x M8 nut + washer; 24 x M4 heat-set insert; 6 x M5 heat-set insert; 12 x M6 heat-set insert |
-| Stand columns and tie ring | 18 | 12 x M5 x 20 socket head cap screw; 6 x M5 hex nut |
-| Ring group | 159 | 24 x M4 x 16 socket head cap screw; 9 x 5 x 12 shoulder screw, M4 thread; 6 x 5 x 20 shoulder screw, M4 thread; 12 x M5 x 20 socket head cap screw; 12 x M5 x 30 socket head cap screw; 12 x M5 x 25 socket head cap screw; 18 x M5 x 30 socket head cap screw; 12 x M5 x 50 screw with nylock nut; 54 x M5 heat-set insert |
-| Arms and load cells | 87 | 12 x M8 x 110 socket head cap screw 10.9; 12 x M8 hex nut; 12 x M8 washer D16 x 1.6; 6 x M8 x 80 socket head cap screw 8.8; 6 x M8 washer 24 x 2 (fender); 3 x M6 x 100 socket head cap screw; 6 x M6 x 16 socket head cap screw; 6 x M6 x 30 socket head cap screw 8.8; 12 x M4 x 20 socket head cap screw; 12 x M6 bolt, length to suit the cell |
-| Lift stack | 66 | 12 x M6 x 55 socket head cap screw; 12 x M4 x 12 socket head cap screw; 12 x M3 x 36 standoff; 24 x M3 x 8 socket head cap screw; 6 x M2.5 x 8 screw |
-| Core stand | 4 | 4 x M6 x 16 screw (holder to stand) |
-| Cables and dry run | 16 | 4 x wood screw #6 x 3/4; 12 x wood screw #6 x 1/2 |
-
-## Load and unload
-
-The self-locking lead screws hold the ring where it is left, and the enable lamp shows that the drivers are powered. No park pin, park block, flag or gear guard is fitted.
-
-| Step | Kind | Action |
-|---|---|---|
-| L1 | LOAD | Lock out the drivers: with the enable lamp ON, open the isolator, hang the lockout tag and the padlock on the hasp, and watch the lamp go from ON to OFF. The enable lamp is OFF before any hand goes under the drill ring or into the mesh. |
-| L2 | LOAD | With the ring at its parking position (130.16 mm above the start position) and the wingnut backed off, set the collet for the core diameter on the stand, slide the core in with zero interference and feed its top up into the drill bore. |
-| L3 | LOAD | Hand-tighten the wingnut. Clear hands, tools and cables from the mesh and the ring. |
-| L4 | LOAD | Only after hands are clear, restore power (remove the padlock and tag, close the isolator), confirm the enable lamp is ON, then command the lift from Sean's controller. |
-| U1 | UNLOAD | Park the ring, command stop at Sean's controller, then lock out the drivers (enable lamp ON, open the isolator, tag and padlock on the hasp, lamp goes OFF) before any reach under the ring or into the mesh. |
-| U2 | UNLOAD | With the lockout in place, back the wingnut off, lift the core out, remove or swap the collet. Restore power only with hands clear. |
-
-The drivers-locked-out rule replaces the gear guards.
+Minutes are planning estimates. Top-end assembly: release/topend/assembly_order.md.

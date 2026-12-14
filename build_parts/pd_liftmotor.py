@@ -1,49 +1,51 @@
-"""Lift motors a, b, c as PartDesign Bodies (Step 8.75 B3b): the DECLARED NEMA 17 (17HS19-2004S1) drawn as stock. Column frame (s radial, t tangential),
-Body.Placement = column azimuth, motor axis at s = jackscrew.pitch_radius, t = 0, mounting face at z = jackscrew.anchor_z + datum - liftmotor.coupling_length.
-Tree: Pad Body (octagon 42.3 square with 4 x 4.0 corner chamfers, liftmotor.length 48 long, ending at the mounting face); Pad Pilot (D22 x 2 on the face);
-Pad Shaft (D5 x 24 from the face); Hole MountHoles (4 x D2.5 tapped, 4.5 deep, on the 31.0 square, from the face). No Boolean tool shapes.
-Run: freecadcmd build_parts/pd_liftmotor.py from the repo root."""
+"""Lift motors and couplings a, b, c (12.7 lane 2, motor mount 12.7 E lane 4; bought proxies): 17HS19-2004S1 NEMA 17 hung under the steel L-bracket motor leg (pd_motor_bracket), screw axis s 311 t 70.
+liftmotor_<x>: body 42.3 square, 4.0 corner chamfers, z_S 354.39 to 402.39 (face), pilot D22 x 2, shaft D5 x 24. lift_coupling_<x>: 5-to-10 D20 x 25 flexible
+coupling z_S 412.39 to 437.39 (jig2.drive.lift_stack_z), bores D5 x 14 (motor) and D10 x 11 (plain Tr10x8 screw end, 12.7 lane 7). Placement = column azimuth.
+Run: STEP8_PD_REBUILD=1 freecadcmd build_parts/pd_liftmotor.py. Sentinels STEP8_PD_OK, DRIVE2_RECORD_OK."""
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.join(os.getcwd(), "build_parts")
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-import step8pd as pd  # noqa: E402
-import step8lib as L  # noqa: E402
+import drive2 as D  # noqa: E402
 
-FEATS = {f"liftmotor_{x}": ["Body", "Pilot", "Shaft", "MountHoles"] for x in "abc"}
-CHAMFER = 4.0           # 45 deg corner chamfer of the catalogue body (literal of lift_stack.build_motor)
-HOLE_D, HOLE_DEPTH = 2.5, 4.5                 # M3 tap drill D2.5, 4.5 deep (literals of lift_stack.build_motor)
+pd = D.pd
+IDS = [f"liftmotor_{x}" for x in "abc"] + [f"lift_coupling_{x}" for x in "abc"]
 
 
 def main():
-    p = L.params()
-    LS = pd.load_module("lift_stack")
-    d = LS.dims(p)
-    a, c = d["face"] / 2, CHAMFER
-    rj, z1, z0 = d["rj"], d["face_z"], d["face_z"] - d["mlen"]
-    pts = [(rj + a, -(a - c)), (rj + a, a - c), (rj + a - c, a), (rj - a + c, a), (rj - a, a - c), (rj - a, -(a - c)), (rj - a + c, -a), (rj + a - c, -a)]
-    (pil_d, pil_h), (sh_d, sh_l) = d["pilot"], d["shaft"]
-    pb = pd.PartBuild("liftmotor", FEATS)
-    pb.preflight({f"liftmotor_{x}": LS.build_motor(p, x) for x in "abc"})
-    for x in "abc":
-        b = pb.body(f"liftmotor_{x}", pd.azimuth(LS.C.COL[x]))
-        sk = pb.sketch(b, "BodyOutline", "XY", pd.off(0, 0, z0))
-        pb.poly(sk, pts, "p", ("s", "t"))
-        pb.pad(b, sk, d["mlen"], "Body")
-        sk = pb.sketch(b, "PilotCircle", "XY", pd.off(0, 0, z1))
-        pb.circle(sk, rj, 0.0, pil_d, "pilot")
-        pb.pad(b, sk, pil_h, "Pilot")
-        sk = pb.sketch(b, "ShaftCircle", "XY", pd.off(0, 0, z1))
-        pb.circle(sk, rj, 0.0, sh_d, "shaft")
-        pb.pad(b, sk, sh_l, "Shaft")
-        sk = pb.sketch(b, "MountCentres", "XY", pd.off(0, 0, z1))
-        h = d["m3"] / 2
-        for i, (ds, dt) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
-            pb.circle(sk, rj + ds * h, dt * h, HOLE_D, f"m3_{i}")
-        pb.hole(b, sk, HOLE_D, "MountHoles", depth=HOLE_DEPTH)
-    pb.save()
+    p = D.params()
+    sa, ta = D.g(p, "jig2.drive.screw_axis_st")
+    z = D.g(p, "jig2.drive.lift_stack_z")
+    a = D.g(p, "liftmotor.body") / 2.0
+    pil = D.g(p, "liftmotor.pilot")
+    sod, slen = D.g(p, "liftmotor.shaft_od"), D.g(p, "liftmotor.shaft_length")
+    m0, m1 = z["motor"]
+    c0, c1 = z["coupling"]
+    ch = 4.0
+    oct_ = [(sa - a + ch, ta - a), (sa + a - ch, ta - a), (sa + a, ta - a + ch), (sa + a, ta + a - ch), (sa + a - ch, ta + a), (sa - a + ch, ta + a), (sa - a, ta + a - ch), (sa - a, ta - a + ch)]
+    pb = D.new_build("liftmotor", IDS)
+    insts = {}
+    with D.B.dup_labels():
+        for x in "abc":
+            m = D.Inst(pb, f"liftmotor_{x}")
+            m.bd.pad("Body", "BodyOutline", "XY", D.xy(m0), D.face(oct_, [0.0] * 8), m1 - m0, "NEMA 17 body 42.3 square, 4.0 chamfers.")
+            m.bd.pad("Pilot", "PilotCircle", "XY", D.xy(m1), D.circles([(sa, ta, pil[0])]), pil[1], "Pilot D22 x 2.")
+            m.bd.pad("Shaft", "ShaftCircle", "XY", D.xy(m1 + pil[1]), D.circles([(sa, ta, sod)]), slen - pil[1], "Shaft D5 to 24 over the face.")
+            insts[x] = m
+            c = D.Inst(pb, f"lift_coupling_{x}")
+            c.bd.pad("Coupling", "CouplingCircle", "XY", D.xy(c0), D.circles([(sa, ta, 20.0)]), c1 - c0, "5-to-10 flexible coupling D20 x 25.")
+            c.bd.pocket("Screw bore", "ScrewBoreCircle", "XY", D.xy(c1), D.circles([(sa, ta, 10.0)]), 11.0, "D10 x 11 on the plain Tr10x8 screw end.")
+            c.bd.pocket("Motor bore", "MotorBoreCircle", "XY", D.xy_down(c0), D.circles([(-sa, ta, sod)]), c1 - c0 - 11.0, "D5 x 14 on the motor shaft.")
+            pb.features[c.iid] = list(c.bd.feats)
+            c.b.Placement = pd.azimuth(D.COL[x])
+        D.finish(pb, insts, D.COL)
+    D.write_record("liftmotor", {
+        "module": "build_parts/pd_liftmotor.py", "make": "bought: StepperOnline 17HS19-2004S1 (on hand) and a D20 x 25 5-to-10 flexible coupling", "material": "bought",
+        "mass_kg": {f"liftmotor_{x}": D.g(p, "liftmotor.mass") for x in "abc"},
+        "features": ["17HS19-2004S1: face z_S %.2f on the steel L-bracket motor leg underside (4 x M3 x 6), body 48, pilot D22 x 2, shaft D5 x 24; rear keep-out 95 (motor_keepout)" % m1,
+                     "coupling D20 x 25, z_S %.2f to %.2f: D5 x 14 on the motor shaft, D10 x 11 on the plain Tr10x8 screw end (screw 10 in, shaft end 1 under the screw end)" % (c0, c1)]}, IDS)
 
 
 pd.run(main)

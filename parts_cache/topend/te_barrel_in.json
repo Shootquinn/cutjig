@@ -1,0 +1,74 @@
+{
+ "module": "build_parts/pd_te_barrels.py",
+ "part": "te_barrel_in",
+ "make": "cut",
+ "material": "aluminium",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "tube",
+  "radial holes"
+ ],
+ "mass_kg": 2.6913,
+ "volume_mm3": 996765.946,
+ "bbox": [
+  -69.85,
+  -69.85,
+  -851.91,
+  69.85,
+  69.85,
+  -119.5
+ ],
+ "density_g_cm3": 2.7,
+ "step": "output/topend/te_barrel_in.step",
+ "record": {
+  "od": 139.7,
+  "id": 133.35,
+  "z": [
+   -851.91,
+   -119.5
+  ],
+  "length": 732.41,
+  "holes": {
+   "n": 6,
+   "theta0": 30.0,
+   "z": -124.0,
+   "from_top": 4.5,
+   "d": 6.4
+  },
+  "tube_stock": "6061-T6 drawn round tube: outer 6.000 in OD x 0.125 in wall, inner 5.500 in OD x 0.125 in wall",
+  "joint_top": "bore over the te_spider_out spigot (0.1 radial) from z_F -133.0 to -119.5; 6 x ISO 7380 M6 x 12 from the barrel OD into the spigot C0 threads",
+  "down_end": "plain tube end on the shoulder of Quinn's BCTJ2 spigot (te_bctj2, frozen; te_barrel.bctj2)"
+ },
+ "instances": [
+  {
+   "id": "te_barrel_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 996765.946,
+   "bbox": [
+    -69.85,
+    -69.85,
+    -851.91,
+    69.85,
+    69.85,
+    -119.5
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "6061-T6 round tube 5.500 OD x 0.125 wall; saw 732.41, face both ends square, 6 x D6.4 radial (C2 row)",
+ "make_detail": "saw to 732.41, 6 x D6.4 radial holes 4.5 below the top end at 60 deg pitch (first at theta 30), deburr"
+}

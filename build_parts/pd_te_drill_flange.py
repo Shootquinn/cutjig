@@ -234,6 +234,21 @@ def gear_production(p, s, d):
     return [("bed chamfer", "BedChamferSketch", [tri_bore])], {"c": c, "face_z": zb, "bore_r": bore_r, "edge": "rod bore only (G1; rim chamfer G2 rejected)"}
 
 
+IRIS_PK = ("bore_d", "bore_across_flat", "shaft_flat_depth")     # 12.7 lane 10 (Quinn ruling 2026-12-13): te_pinion.<k>_iris on the D8 iris set
+
+
+def pk(p, s, k):
+    """te_pinion.<k>, or te_pinion.<k>_iris on the iris set for the D8 bore keys. The drill path reads only the original keys."""
+    return g(p, f"te_pinion.{k}_iris") if s == "iris" and k in IRIS_PK else g(p, f"te_pinion.{k}")
+
+
+def has_xpin(p, s):
+    """D3 cross pin hole on the drill set only; iris torque by the ground flat (te_pinion.torque_iris, hardened D8 rod not drilled)."""
+    if s == "drill":
+        return True
+    return "no cross hole" not in str(g(p, "te_pinion.torque_iris"))
+
+
 def pinion_production(p, s, info, fd):
     """12.6.5 production features, additive on the 12.6.4 FCStd (pinion-local (q, a)):
     bore lead-in chamfer: te_pinion.bore_lead_in x 45 deg on the round bore at the hub face a 177.33 (hub face on the bed; the stub enters here).
@@ -241,7 +256,7 @@ def pinion_production(p, s, info, fd):
     flat centre, tapering to 0 at the chord ends; the stub flat engages it after the round hub bore. Line-to-line D-bore fit unchanged (bore_d 12.0,
     bore_across_flat 11.0 on the stub's 12.0 / 11.0)."""
     c = g(p, "te_pinion.bore_lead_in")
-    lead = g(p, "te_pinion.shaft_flat_depth")
+    lead = pk(p, s, "shaft_flat_depth")
     br, af = fd["bore_r"], info["hub"][1]
     a1, qf = fd["a1"], fd["q_flat"]
     tri_bore = chamfer_tri((br + c, af), (br, af - c))
@@ -456,7 +471,7 @@ def pinion_profile(p, s):
     a_h, q_h, _ = G._wrap(mb, mb["r_tip"], 0.0)                 # heel tip
     a_t, q_t = a_h * f, q_h * f                                   # toe tip
     hub_r = g(p, "te_pinion.hub_d") / 2
-    bore_r = g(p, "te_pinion.bore_d") / 2
+    bore_r = pk(p, s, "bore_d") / 2
     sec = g(p, "te_pinion.section")
     shaft_r = g(p, "te_pinion.shaft_r")
     a_face = shaft_r[0] + sec[0]                                  # hub face r 177.33 = te_pinion.shaft_r[0] 137.72 + section 39.61, on the inner bushing flange
@@ -488,8 +503,8 @@ def flat_dims(p, s):
     (w1 = +z_F), -w1 (psi 180) on the iris set (w1 = -z_F). Band a from the front cone at the bore (the bore starts there) to
     te_pinion.shaft_flat_r[1]. Stub flat on the same plane: line-to-line. The revolve seam sits on the tooth centre opposite the flat (psi_flat + 180)."""
     _, info = pinion_profile(p, s)
-    bore_r = g(p, "te_pinion.bore_d") / 2
-    qf = g(p, "te_pinion.bore_across_flat") - bore_r                   # 5.0
+    bore_r = pk(p, s, "bore_d") / 2
+    qf = pk(p, s, "bore_across_flat") - bore_r                         # drill 5.0, iris 3.33
     fr = g(p, "te_pinion.shaft_flat_r")
     return {"q_flat": qf, "a0": max(fr[0], info["front_cone_at_bore"]), "a1": fr[1], "bore_r": bore_r, "psi_deg": 0.0 if s == "drill" else 180.0, "seam_psi_deg": 180.0 if s == "drill" else 0.0,
             "half_chord": math.sqrt(bore_r ** 2 - qf ** 2)}
@@ -530,7 +545,8 @@ def pinion_reference(p, s, prof, tool):
     ref = ref_revolve([(q, a) for q, a in prof], flat_dims(p, s)["seam_psi_deg"]).fuse(flat_segment(flat_dims(p, s))).removeSplitter()
     pin_d, pin_a = g(p, "te_pinion.cross_pin_d"), g(p, "te_pinion.cross_pin_r")
     hub_r = g(p, "te_pinion.hub_d") / 2
-    ref = ref.cut(Part.makeCylinder(pin_d / 2, 2 * hub_r + 2, V(0, -hub_r - 1, pin_a), V(0, 1, 0)))
+    if has_xpin(p, s):
+        ref = ref.cut(Part.makeCylinder(pin_d / 2, 2 * hub_r + 2, V(0, -hub_r - 1, pin_a), V(0, 1, 0)))
     return ref.cut(tool).removeSplitter()
 
 
@@ -542,7 +558,7 @@ def prepare_pinion(s):
     p = params()
     azs = g(p, f"te_pinion.azimuths_{s}")
     ids = [(f"{part}_{int(round(a)):03d}", a) for a in azs]
-    feat_list = ["blank and bore", "torque feature D bore flat", "cross pin hole", "teeth"]          # 12.6.4 tree (preflight of the existing FCStd)
+    feat_list = ["blank and bore", "torque feature D bore flat"] + (["cross pin hole"] if has_xpin(p, s) else []) + ["teeth"]   # 12.6.4 tree (iris: no cross hole, 12.7 lane 10)
     feats = {i: feat_list for i, _ in ids}
     prof, info = pinion_profile(p, s)
     fd = flat_dims(p, s)
@@ -587,9 +603,10 @@ def make_pinion(ctx):
             flat_sketch(pb, sk, fd)
             lab(pb.pad(b, sk, fd["a1"] - fd["a0"], "torque_feature_D_bore_flat"), "torque feature D bore flat")
             # XZ sketch normal is -Y (local): offset hub_r + 1 puts it at y = -(hub_r + 1); the pocket runs +Y (w2, psi 90) through the hub
-            sk = pb.sketch(b, "CrossPinSketch", "XZ", pd.off(0, 0, hub_r + 1.0))
-            pb.circle(sk, 0.0, pin_a, pin_d, "xpin")
-            lab(pb.pocket(b, sk, 2 * hub_r + 2.0, "cross_pin_hole"), "cross pin hole")
+            if has_xpin(p, s):
+                sk = pb.sketch(b, "CrossPinSketch", "XZ", pd.off(0, 0, hub_r + 1.0))
+                pb.circle(sk, 0.0, pin_a, pin_d, "xpin")
+                lab(pb.pocket(b, sk, 2 * hub_r + 2.0, "cross_pin_hole"), "cross pin hole")
             lab(pb.tool(b, tool, "teeth"), "teeth")        # Boolean reads the tool shape in Body coordinates (pinion-local frame), identity Placement
             add_production(pb, b, ctx["prod"], fd["seam_psi_deg"], ("q", "a"))
             print(f"C2 {part}/{iid}: Body volume {b.Shape.Volume:.3f} (ref {pb.refs[iid].Volume:.3f}), {time.time() - t_start:.1f} s", flush=True)
@@ -600,7 +617,8 @@ def make_pinion(ctx):
     for iid, a in ids:
         _, (u, w1, w2) = pinion_placement(p, s, a)
         insts[iid] = {"set": s, "azimuth_deg": a, "axis_point": [0.0, 0.0, g(p, f"te_bevel.apex_z_{s}")], "axis_dir": list(u),
-                      "w1": list(w1), "w2": list(w2), "cross_pin_axis": {"point": [pin_a * u[0], pin_a * u[1], g(p, f"te_bevel.apex_z_{s}")], "dir": list(w2)},
+                      "w1": list(w1), "w2": list(w2),
+                      "cross_pin_axis": {"point": [pin_a * u[0], pin_a * u[1], g(p, f"te_bevel.apex_z_{s}")], "dir": list(w2)} if has_xpin(p, s) else None,
                       "meshes_with": [gear],
                       "spin_axis": [[0.0, 0.0, g(p, f"te_bevel.apex_z_{s}")], list(u)],   # spin about its own radial axis (amendment P4a)
                       "teeth": [{"name": "heel", "r": teeth_r, "axis": [[0.0, 0.0, g(p, f"te_bevel.apex_z_{s}")], list(u)], "band": [145.0, 165.0]}]}
@@ -609,7 +627,7 @@ def make_pinion(ctx):
            "teeth": [{"name": "heel", "r": teeth_r, "axis": [[0.0, 0.0, g(p, f"te_bevel.apex_z_{s}")], list(insts[ids[0][0]]["axis_dir"])], "band": [145.0, 165.0],
                       "per_instance": True}],
            "record": {"set": s, "z": g(p, "te_pinion.z"), "seam_psi_deg": flat_dims(p, s)["seam_psi_deg"], "profile_qa": [list(x) for x in prof], "profile_info": info,
-                      "cross_pin": {"d": pin_d, "a": pin_a, "psi_deg": g(p, "te_pinion.cross_pin_psi"), "dir": g(p, "te_pinion.cross_pin_dir"),
+                      "cross_pin": None if not has_xpin(p, s) else {"d": pin_d, "a": pin_a, "psi_deg": g(p, "te_pinion.cross_pin_psi"), "dir": g(p, "te_pinion.cross_pin_dir"),
                                     "role": "axial location", "route": g(p, "te_pinion.cross_pin_route"),
                                     "make": "bench-drilled through pinion hub and stub together at subassembly, before the stub goes into the box: drill press, D flat down on parallels, toes flush, printed Ø3 hub hole as the guide (agreed with lane B1, 12.6.5)"},
                       "d_bore": dict(flat_dims(p, s), note="flat normal +z_F on all six (lane B1 stub clocking): psi 0 drill, psi 180 iris; perpendicular to the cross pin (w2, t)"),

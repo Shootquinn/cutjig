@@ -11,6 +11,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+collect_ignore_glob = ["tests/superseded/*"]  # retired suites (2026-12-13 cleanup)
+
 LABELS = ("discriminator", "invariant")
 GREEN = (4, 5, 6, 7, 8, 10, 12)
 

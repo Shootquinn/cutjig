@@ -1,7 +1,7 @@
 {
- "ASSUMED": 415,
- "DECLARED": 160,
- "DERIVED": 222,
+ "ASSUMED": 418,
+ "DECLARED": 189,
+ "DERIVED": 235,
  "VERIFIED": 39,
- "total": 836
+ "total": 881
 }

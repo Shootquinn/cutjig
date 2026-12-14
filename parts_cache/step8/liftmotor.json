@@ -1,6 +1,6 @@
 {
- "module": "build_parts/lift_stack.py",
- "make": "bought NEMA 17 (frame DECLARED, body length open)",
+ "module": "build_parts/pd_liftmotor.py",
+ "make": "bought: StepperOnline 17HS19-2004S1 (on hand) and a uxcell 5-to-10 flexible coupling L25 x D19 (Quinn's cart, 4-pack)",
  "material": "bought",
  "mass_kg": {
   "liftmotor_a": 0.35,
@@ -8,8 +8,8 @@
   "liftmotor_c": 0.35
  },
  "features": [
-  "17HS19-2004S1: face 42.3 (chamfered corners), body 48, pilot D22 x 2, shaft D5 x 24, 4 x M3 (D2.5) 4.5 deep on 31.0",
-  "mounting face z_S 1082.99; rear keep-out 95 behind the face (probe solid motor_keepout_<x>)"
+  "17HS19-2004S1: face z_S 402.39 on the steel L-bracket motor leg underside (4 x M3 x 6), body 48, pilot D22 x 2, shaft D5 x 24; rear keep-out 95 (motor_keepout)",
+  "coupling envelope D20 x 25 (uxcell 5-to-10 L25 x D19 fits inside), z_S 412.39 to 437.39: D5 x 14 on the motor shaft, D10 x 11 on the plain Tr10x8 screw end (screw 10 in, shaft end 1 under the screw end)"
  ],
  "part": "liftmotor",
  "step": "output/step8/liftmotor.step",
@@ -18,42 +18,84 @@
    "id": "liftmotor_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 85453.797,
+   "volume_mm3": 85542.154,
    "bbox": [
-    -204.427,
-    75.609,
-    1034.99,
-    -150.644,
-    129.391,
-    1106.99
+    -331.225,
+    67.987,
+    354.39,
+    -277.442,
+    121.77,
+    426.39
    ]
   },
   {
    "id": "liftmotor_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 85453.797,
+   "volume_mm3": 85542.154,
    "bbox": [
-    150.644,
-    75.609,
-    1034.99,
-    204.427,
-    129.391,
-    1106.99
+    207.442,
+    189.23,
+    354.39,
+    261.225,
+    243.013,
+    426.39
    ]
   },
   {
    "id": "liftmotor_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 85453.797,
+   "volume_mm3": 85542.154,
    "bbox": [
-    -21.15,
-    -226.15,
-    1034.99,
-    21.15,
-    -183.85,
-    1106.99
+    48.85,
+    -332.15,
+    354.39,
+    91.15,
+    -289.85,
+    426.39
+   ]
+  },
+  {
+   "id": "lift_coupling_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6715.154,
+   "bbox": [
+    -314.334,
+    84.878,
+    412.39,
+    -294.334,
+    104.878,
+    437.39
+   ]
+  },
+  {
+   "id": "lift_coupling_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6715.154,
+   "bbox": [
+    224.334,
+    206.122,
+    412.39,
+    244.334,
+    226.122,
+    437.39
+   ]
+  },
+  {
+   "id": "lift_coupling_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6715.154,
+   "bbox": [
+    60.0,
+    -321.0,
+    412.39,
+    80.0,
+    -301.0,
+    437.39
    ]
   }
  ]
