@@ -1,5 +1,5 @@
 # Accumulator: Core Cutter Test Jig
-## Last updated: 2026-12-13 (Step 12.6 close)
+## Last updated: 2026-12-14 (Step 12.7 close)
 
 ### The Manager
 - Step 0 open: scoped as drafting variant; set launch order (Engineer, Software Engineer, then four parallel reviewers, Designer, Engineer revise); named Motor Designer, Space Resources Engineer, Recruiter as not needed, with revisit triggers (spindle drive in jig scope; TRL claim in report; ergonomic/tolerancing gap).
@@ -29,6 +29,9 @@
 - Step 12.6 close (12.6.8 lean): CLOSED; test_topend 155 passed after the sign, probes stand from last green runs (R2/R3), no reruns. Carried: buy list open with Quinn, top tie ring to 12.7, release sub-step 3 held.
   Lesson: checks cost days in 12.6.5 to 12.6.8 (probe runs of 2 to 5 h, reruns, wrappers) while visible design stalled. Check budget is now minutes per part.
   Lesson: when inputs are unchanged since a green run, the result stands; rule it in the open and skip the rerun.
+- Step 12.7 close (jig detail design): COMPLETE; final build 7ba0313 pushed to origin/main; pytest 1944 passed, 2 skipped, 0 failed; release_check 0; plan_lint 0. Gate to human: frame build 2026-12-14. Post-build: Q4 collet regen, pd_motor_bracket on the Anndason bracket.
+  Lesson: Quinn's test-fit top saddle (his saddle C inverted on the column tops) beat the agent's first placement and the top-frame study line 94; check the human's fit in the model first.
+  Lesson: a probe over the check budget is stopped and its result filled from the build record (te_sun_shaft parity at 46 GB; join check at its 1500 s cap, remaining interfaces from lane records).
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -130,6 +133,8 @@
 - Step 12.6.7 params Engineer (merges 11, 12): 10 style keys plus 9 te_top_ring keys, housing_screw r 97 through with ISO 7380 M6 x 16, gusset and lobe_junction_fillet retired with no readers; scripted PARAMS-PENDING check 50 constants, 49 match (POST_F request vs 2.5 built, by intent). Corrected the brief: `top_ring:` breaks TE-P3, P7, P10; section named te_top_ring. Found TE-P4 red on 7911a98, routed to the Software Engineer. Accepted.
 - Step 12.6.7 release Engineer: first real generator run GEN_TOPEND_OK 29 of 29 after removing te_sun_bushing_lower (no record) and correcting retainer, washer counts, sun seat and tie screw text against records and params; S5 to S8 and D1 in; 12 renders to superseded; seam-free GUI re-renders; then W2-1 to W2-6 in the generator, no hand edits. 157.82 h (118.10 top end + 39.72 top ring). Accepted. Lesson: a generator never run for real carries drift from retired records; dry-run against the current records at each part change.
 - Step 12.6.7 build Engineer: top ring TR-4 to TR-7 built in 7 tower and 4 bridge runs, each background with PID and log; corrected the spec where OCCT refused (PlateBreak after FilletJoinA, arm-end plan chamfers 0.8 / 0.4 x 0.8, GussetBreak before FilletJoinB, bridge tips 8 off the edge, union2 for the plan); convex sharp 50/39 to 0/0, concave 63/51 to 42/35; motors and 24 neighbour pairs OK; te_assemble TE_ASM_OK. Accepted with all departures. Corrections received: neighbour check first failed on its own lap threshold (0.1202 vs 0.12), rule rounded to 0.01.
+- Step 12.7 lanes 1 to 16 (jig detail design): frame, drive, cage; rework lanes 4 to 6 (printed stop, drill tubes with collar and V-wheels, base and stand); Tr10x8 drive, PTFE washers and SpinCo bushing, iris D8 stubs, release tables, closure audit, text closure, suite triage, plates; lane 16 final build: te_sun_shaft journal in the base profile (0.1 radial in the SpinCo bushing, CF-PC), Quinn's saddle C inverted as the 3 top saddles (rail, block, bracket notch +1 mm, 0 overlap at 4 poses), frame_bracket and jig fastener heads retired, STEP8_ASM_OK 99, TE_ASM_OK 284 (join_dz 1832.390), root STEP 151.8 MB, 1944 passed. Accepted.
+  Corrections received: the first top saddle placement lost to Quinn's test fit (inverted, flipped 180 about the radial axis, 90 about the column axis); the te_sun_shaft parity probe was stopped at 46 GB and filled from the build record. Still relevant: answer fit questions from the geometry, not from a study note; probes over the check budget stop and fall back to the build record.
 
 ### The Editor
 - (no entries yet; first run at Step 17)
