@@ -179,7 +179,7 @@ Nikki builds every step. The Engineer answers model and drawing questions (dimen
 2. The lead screw hangs from the top guide. The screw support at the bottom is a radial guide plus up-thrust stop only. Nothing in the build should push the screw up into the top guide.
 3. The Tr10x8 back-drives: with power off the ring group descends onto the three rail stops. Keep hands clear of the ring group when the motors are unpowered.
 4. Closed 2026-12-16: `release/assembly_order.md` frame sequence items 6 and 9 now match the per-face T-nut table (+t 12, -t 4 per column; top bar bottom 12, top 4) and call for the 3 top saddles at the column tops. The top-triangle corners take 3 Carlos elbows (QMOD), not the release's gusset plates.
-5. Link pipes (Quinn 2026-12-17): 3/4 in PVC, 6 at 722.0. Buy two 10 ft sticks (4 full 722 lengths per stick plus kerfs, about 150 offcut each); 8 ft sticks also work at 3 per stick. The team will try to get Schedule 80 in place of Schedule 40: same OD 26.67 (sockets unchanged), wall 3.91 (Sch 40 is 2.87). If Sch 80 is bought, update params link pipe form, the link_pipe part and the pipe mass.
+5. Link pipes (Quinn 2026-12-17): 3/4 in PVC, 6 at 722.0. Buying two 10 ft sticks of Schedule 40 (Quinn 2026-12-17, final): 4 full 722 lengths per stick plus kerfs, about 150 offcut each. The model is Sch 40 and stays as is; the Sch 80 option is dropped.
 
 ---
 
