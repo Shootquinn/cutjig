@@ -47,7 +47,7 @@ def main():
     K.write_record("motor_bracket", [i for i, _ in items], {
         "module": "build_parts/pd_motor_bracket.py", "make": "bought", "material": "steel",
         "features": ["folded 3 mm steel NEMA 17 L-bracket (StepperOnline ST-M1 class, dims ASSUMED), 49 wide",
-                     "base leg t 44 to 47 on the screw-support flange, z_S %.2f to %.2f, 2 x 6.5 x 14 slots at s 296 / 326, z 420 (M6 x 20 through the flange into roll-in T-nuts)" % tuple(mb["base_z"]),
+                     "base leg t 44 to 47 on the screw-support flange, z_S %.2f to %.2f, 2 x 6.5 x 14 slots at s 296 / 326, z 420 (M6 x 25 ISO 4762, grip 17 through the flange into roll-in T-nuts)" % tuple(mb["base_z"]),
                      "motor leg z_S %.2f to %.2f, t 44 to 95: D23 pilot hole, 4 x D3.5 on 31 square; NEMA 17 face on its underside, 4 x M3 x 6 from above" % (mb["base_z"][0], mb["base_z"][0] + mb["thk"])]})
 
 

@@ -11,10 +11,10 @@
 **Geometry (z_F; z_S = z_F + 1832.39 at start)**
 7. Tip z_F -928.5 (DERIVED). It is the drill ring underside at z_F -88 less ring.position_above_tip 840.5 (Quinn 12.1). That puts the tip at z_S 903.89 at start and 403.89 at capture_end. At capture_end the outer barrel's down end is 95.00 above the holder top (measured).
 8. The outer barrel runs from z_F -928.5 up to -138.0, where it sits on the back-cap lip. The down end is a plain tube on the tip plane; iris and crown are not modelled.
-9. The inner barrel runs from z_F -822.0 up to -119.5. Its top sits 0.2 under the foot of the r 5 spigot fillet. Its bottom is the kerf sphere centre plane (tip + 106.369), rounded.
+9. The inner barrel runs from z_F -851.91 up to -115.0 (step 12.8; was -822.0 to -119.5). Its top sits 0.2 under the foot of the r 0.5 spigot fillet. Its bottom is on the BCTJ2 spigot shoulder (te_barrel.bctj2).
 10. The PTFE sleeve is 3.0 sheet, r 70.025 to 73.025, z_F -820.0 to -216.0, bonded to the outer barrel ID. Running clearance to the inner barrel is 0.175 radial (measured). The top is clear of the C1 screw tips.
 11. Joints: Outer barrel to back cap: 12 x ISO 7380 M6 x 16 (C1) from the skirt lobes, threads in the print, passing D6.4 barrel holes. Inner barrel to te_spider_out spigot: 6 x ISO 7380 M6 x 12 (C2) from the barrel OD into the spigot C0 threads, driven through the back-cap ports. The barrel dowels (`te_backcap.dowel_barrel_*`) are stale keys. The one-piece back cap has no dowel holes, so the barrels have none.
-12. C2 hole to inner-barrel top end: 1.3 ligament, because the hole height (z_F -124) is fixed by the spider and back cap. Load is torque only (about 24 N per screw at 10 N m).
+12. C2 hole to inner-barrel top end: 5.8 ligament (step 12.8: spigot junction r 0.5, barrel top z_F -115.0; was 1.3). The hole height (z_F -124) is fixed by the spider and back cap. Load is torque only (about 24 N per screw at 10 N m).
 13. Collar: Bore r 76.2 (clamped on the tube). Rim r 97.95 from z_F -829.0 to -806.0, then a 45 deg step to a hub r 92 up to -786.0. 90 deg V groove: bottom r 95.95, 2.0 deep, flat 0.6, centred on the wheel mid-plane z_F -818.885. r 5 junction fillet, r 1 edge breaks. 1.0 split gap. Clamped by 4 x ISO 4762 M5 x 35 + ISO 4032 nuts, tangential at x +-85, z_F -810 / -794, above the groove band. Solid-model mass 0.531 kg for both halves.
 14. V-wheels: Axis r 108.0 at the column azimuths 150 / 30 / 270, parallel to the drill axis. Stack: eccentric spacer hex 10 x 6 on the ring top, wheel z_S 1008.39 to 1018.62, M5 x 45 head on a washer, washer and nylock under the ring. Wheel tip is 0.1 off the groove bottom at mid throw. Turning the spacer moves the wheel +-0.75 radially to set preload. The wheels locate the barrel radially and axially to the stabilizer ring.
 15. Wheel dimensions: OD 23.9, width 10.23, 2 x 625ZZ: DECLARED from the OpenBuilds Solid V Wheel listing. V profile (90 deg, tip flat 0.6, flank 2.5 deep) and eccentric spacer dims: ASSUMED; no vendor drawing found. Check the groove fit on a real wheel before printing.
@@ -32,7 +32,7 @@
 
 **Shop (cut and drill)**
 23. Outer barrel: 6061-T6 tube 6.000 OD x 0.125 wall. Saw 790.5 (31.12 in), face both ends. 12 x D6.4 radial on one circle 69.93 below the top end, 30 deg pitch. Mark the top end. Drill to a paper wrap template; clock the holes to the C1 lobes at assembly.
-24. Inner barrel: 6061-T6 tube 5.500 OD x 0.125 wall. Saw 702.5 (27.66 in), face both ends. 6 x D6.4 radial on one circle 4.5 below the top end, 60 deg pitch.
+24. Inner barrel: 6061-T6 tube 5.500 OD x 0.125 wall. Saw 736.91 (29.01 in), face both ends. 6 x D6.4 radial on one circle 9.0 below the top end, 60 deg pitch: D4.2 pilot through the printed repo-root `INNER DRILL GUIDE.step`, opened to D6.4 (step 12.8; was saw 702.5, 4.5 below the end).
 25. PTFE sleeve: blank 604.0 x 456.3 from 3.0 etched PTFE sheet. Roll it in, butt the seam (1.0 gap), and bond with slow epoxy to the abraded barrel bore.
 
 **Buy**

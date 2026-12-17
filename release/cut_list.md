@@ -14,7 +14,7 @@ Every saw cut and the stock it comes from. The 30-6060 members are whole pieces 
 | HGR15 rail | 1200 bar | 1200 | 1200 | 3 | rail | upper rail piece | whole, factory end up at the column top |
 | PVC 3/4 in Sch 40 | pipe on hand | - | 722.0 | 6 | link_pipe | link pipe | hacksaw, deburr the bore |
 | 6061-T6 tube 6.000 x 0.125 | tube on hand | - | 790.5 | 1 | te_barrel_out | outer drill tube | face both ends; mark the top end (top-end record) |
-| 6061-T6 tube 5.500 x 0.125 | tube on hand | - | 732.41 | 1 | te_barrel_in | inner drill tube | face both ends; mark the top end (top-end record) |
+| 6061-T6 tube 5.500 x 0.125 | tube on hand | - | 736.91 | 1 | te_barrel_in | inner drill tube | face both ends; mark the top end (top-end record) |
 | PTFE sheet 3.0 etched | sheet on hand | - | 604.0 | 1 | te_barrel_sleeve | tube sleeve | blank 604 x 456.3, butt seam 1 gap, epoxy into the outer tube |
 | PTFE sheet 1.3 | sheet on hand | - | 172.1 | 1 | washer | PTFE washer | OD 172.1, knife or circle cutter |
 | S235 flat 40 x 3 | bar 300 | - | 40 | 6 | washer plate | washer plate | 40 x 40 x 3, 4 x D4.5 on 26 x 26 |

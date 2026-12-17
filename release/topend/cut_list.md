@@ -11,3 +11,12 @@ Every saw or knife cut on top-end parts. Kerf 3 mm (ASSUMED, Sean's value). Prin
 | TC-03 | te_thrust_washer | PTFE sheet on hand | disc D22 | 16 | PTFE | thrust washer cut from PTFE sheet on hand (DN 32 (f)) | hacksaw and file round, or hole saw; drill press |  | centre hole D4.5 drilled after cutting (te_psru.retainer_in) |
 | TC-04 | te_ptfe_washer | PTFE sheet 2.0 and 1.0 | discs | 3 | PTFE | thrust washer cut from PTFE sheet on hand (DN 32 (f)) | knife or circle cutter | TB-46 | aft D60 x D20.5 x 2; bottom D184 x D162 x 2; sun upper D40 x D25.5 x 1; tie screw D12 x D5.5 x 1 (te_sun.tie_ptfe) |
 | TC-05 | te_retainer_in | steel plate 2.0 | disc D22 | 5 | steel | flat steel disc under the M4 retainer screw, cut and drilled from 2 mm plate (te_retainer_in record make_detail) | hacksaw and file round, or hole saw; drill press | TB-47 | centre hole D4.5 drilled after cutting (te_psru.retainer_in) |
+
+## Saw cut jigs
+
+Printed PLA squaring collars (build_parts/pd_cut_jig.py, Step 12.8): perpendicularity only, no stops; the cut length is marked by layout. Print reference face down, no supports.
+
+| Id | Part | Jig | Use |
+|---|---|---|---|
+| TJ-01 | outer_barrel | OUTER CUT JIG (repo-root `OUTER CUT JIG.step`): bore D152.7 on the 6.000 in tube, 2 x ISO 4762 M5 x 35 + ISO 4032 nuts | Mark the cut line with the 1 m scale. Slide the jig over the tube end, lead-in (chamfered) end first, screws loose. Set the flat reference face (the bed-down face) on the line, tighten both M5. Saw along the reference face, blade flat on it. File the end square to the face. |
+| TJ-02 | inner_barrel | INNER CUT JIG (repo-root `INNER CUT JIG.step`): bore D140.0 on the 5.500 in tube, 2 x ISO 4762 M5 x 35 + ISO 4032 nuts | Same, on the 5.500 in tube. |

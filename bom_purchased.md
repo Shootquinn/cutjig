@@ -35,7 +35,7 @@ The purchases for the jig and the top end, from release/bom.md (Bought rows with
 | Rail block, HIWIN HGH15CA | 6 | 2 per column on the one rail line |
 | V-wheel kit, CR-10 S5 eccentric V-wheel (POM, 2 x 625ZZ, eccentric spacer) | 3 | ride the drill-tube collar groove |
 | Drill tube, outer, 6061-T6 6.000 OD x 0.125 wall | 1 | saw 790.5 |
-| Drill tube, inner, 6061-T6 5.500 OD x 0.125 wall | 1 | saw 732.41 |
+| Drill tube, inner, 6061-T6 5.500 OD x 0.125 wall | 1 | saw 736.91 |
 | PTFE sheet, PTFE 1.3 and 3.0 etched | 1 | PTFE washer, barrel sleeve, planet thrust washers |
 | 30-6060 extrusion, on-hand lengths (bom_stock_allocation.md) | 8 | all whole, no cuts |
 | PVC pipe, 3/4 in Sch 40, ASTM D1785 | 6 | 6 cuts of 722.0 |

@@ -65,7 +65,7 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 | Rail block | HIWIN HGH15CA | 6 | 2 | 8 on hand | on hand | 0 | record (cage_block) | 2 per column on the one rail line |
 | V-wheel kit | CR-10 S5 eccentric V-wheel (POM, 2 x 625ZZ, eccentric spacer) | 3 | 0 | on hand | on hand | 0 | record (vwheel) | ride the drill-tube collar groove |
 | Drill tube, outer | 6061-T6 6.000 OD x 0.125 wall | 1 | 0 | on hand | on hand | 0 | te_barrel.out | saw 790.5 |
-| Drill tube, inner | 6061-T6 5.500 OD x 0.125 wall | 1 | 0 | on hand | on hand | 0 | te_barrel.in | saw 732.41 |
+| Drill tube, inner | 6061-T6 5.500 OD x 0.125 wall | 1 | 0 | on hand | on hand | 0 | te_barrel.in | saw 736.91 |
 | PTFE sheet | PTFE 1.3 and 3.0 etched | 1 | 0 | on hand | on hand | 0 | record (washer), te_barrel.sleeve | PTFE washer, barrel sleeve, planet thrust washers |
 | 30-6060 extrusion | on-hand lengths (bom_stock_allocation.md) | 8 | 0 | on hand | on hand | 0 | bom_stock_allocation.md | all whole, no cuts |
 | PVC pipe | 3/4 in Sch 40, ASTM D1785 | 6 | 0 | on hand | on hand | 0 | record (link_pipe) | 6 cuts of 722.0 |
@@ -91,7 +91,7 @@ None of these is a purchase (Quinn's stock). Spares are Quinn's call.
 | M6 x 16 socket head cap screw | ISO 4762 | 24 | rail stops: 8 per stop, heads on the leg outer faces | record |
 | M6 x 16 socket head cap screw | ISO 4762 | 12 | top guides: 4 per guide, D11 counterbores | record |
 | M6 x 16 socket head cap screw | ISO 4762 | 6 | screw supports: z 385 row, 2 per support in D11 counterbores | record |
-| M6 x 25 socket head cap screw | ISO 4762 | 6 | screw supports: z 420 row through the motor-bracket base leg, 2 per support | DERIVED: grip 17 (flange 14 + bracket leg 3) + slot lip 2.2 + T-nut 4 = 23.2 (lane 11 C2) |
+| M6 x 25 socket head cap screw | ISO 4762 | 6 | screw supports: z 420 row through the motor-bracket base leg, 2 per support | DERIVED: grip 17 (flange 14 + bracket leg 3) + slot lip 2.26 = T-nut top at 19.26; M6 x 25 engages 5.74 of the 6.0 T-nut, tip 1.17 clear of the slot floor (17 + 9.17); x 20 engages 0.74, x 30 bottoms |
 | M6 x 16 socket head cap screw | ISO 4762 | 6 | stand saddle halves, 3 per half, lower stem side slot | record |
 | M6 washer 11 OD (small series) | ISO 7092 | 6 | under the stand saddle bolt heads (OD 11 clears the r 5 cheek-tray fillet) | record + lane 16 neighbour check |
 | M6 x 22 socket head cap screw | ISO 4762 | 48 | foot saddles (3 feet into the bar top slots, 3 top C up into the top bar bottom slots), 8 per saddle in the D12 counterbores | DECLARED (Quinn's saddle STEP) |

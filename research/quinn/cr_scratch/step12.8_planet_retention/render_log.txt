@@ -1,0 +1,41 @@
+te_spider_in th 90 faces 1
+te_planet_pin_in_a th 90 faces 1
+te_planet_in_090 th 90 faces 2
+te_thrust_washer_in_hi_a th 90 faces 2
+te_thrust_washer_in_lo_a th 90 faces 2
+te_retainer_in_a th 90 faces 2
+M4x10 th 90 faces 1
+te_sun_bushing_upper th 90 faces 1
+te_ptfe_washer_sun_upper th 90 faces 1
+te_sun_shaft th 90 faces 1
+te_ring_in th 90 faces 1
+te_spider_out th 30 faces 1
+te_planet_pin_out_a th 30 faces 1
+te_planet_out_030 th 30 faces 2
+te_thrust_washer_out_lo_a th 30 faces 2
+te_thrust_washer_out_hi_a th 30 faces 2
+te_carrier_out_top th 30 faces 2
+te_ring_out th 30 faces 1
+te_sun_shaft th 30 faces 1
+te_spider_out th 90 faces 2
+te_carrier_out_top th 90 faces 2
+M5x45 th 90 faces 1
+te_nut_carrier_090 th 90 faces 1
+#Inventor V2.1 ascii
+
+
+OrthographicCamera {
+  viewportMapping ADJUST_CAMERA
+  position 210.09758 -279.68979 0.061359406
+  orientation 0.99999994 0 0  1.4839377
+  nearDistance 272.57559
+  farDistance 287.42932
+  aspectRatio 1
+  focalDistance 279.99536
+  height 559.99072
+
+}
+
+raw 5200 x 1475
+saved 4369 x 1261
+PR_RENDER_OK

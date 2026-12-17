@@ -1,7 +1,8 @@
 """te_spider_out 12.6.6a additive pass (B2 option A), PLA: the output carrier drives the inner barrel directly.
 Rim r 83.5 to 92 (z_F -114.3 to -102.3, r 1 edge breaks) closes the gap to the floor PTFE washer; the M5 nut pockets are re-cut through it (box from
 r 75.38 to r 93, 8.2 wide, z_F -109.75 to -104.85, theta 90 / 210 / 330). Spigot r 56 to 66.575, z_F -133 to -114.3, into the inner barrel bore
-(r 66.675, 0.1 radial clearance), 0.5 x 45 lead-in at the foot, r 5 concave junction into the disc underside, 6 internal gussets (14 radial x 16 down x
+(r 66.675, 0.1 radial clearance), 0.5 x 45 lead-in at the foot, r 0.5 concave junction into the disc underside (12.8, Quinn; was r 5: the inner barrel top
+rises to z_F -115.0 and the C2 hole ligament grows from 1.3 to 5.8), 6 internal gussets (14 radial x 16 down x
 4, theta 60n). 6 radial C0 printed M6 threads at z_F -124, theta 30 + 60n, through the spigot wall (ISO 7380 M6 x 12 from the inner barrel OD, driven
 through the backcap floor access ports D11 at the same azimuths and height; the spider needs no ports of its own).
 Clipped check: inside r 83 above z_F -113.7 (seat bore, pin holes, screw holes, posts, original pockets) the Body equals the pre-edit Body.
@@ -26,7 +27,7 @@ FEATS_6A = ["rim", "spigot", "spigot gusset", "spigot gusset pattern", "nut pock
 RIM = (83.5, 92.0, -114.3, -102.3)      # PARAMS-PENDING te_psru.spider_out_rim [r_in (0.5 into the disc), r_out, z0, z1]
 EDGE_F = 1.0                            # PARAMS-PENDING te_style.edge_break
 SPIGOT = (56.0, 66.575, -133.0, -114.3) # PARAMS-PENDING te_psru.spigot [r_in, r_out, z_foot, z_top]
-SPIGOT_F = (5.0, 0.5)                   # PARAMS-PENDING te_psru.spigot_fillets [junction r, foot lead-in]
+SPIGOT_F = (0.5, 0.5)                   # te_psru.spigot_fillets [junction r, foot lead-in] (12.8, Quinn: r 5 -> 0.5, barrel top z_F -115.0)
 GUSSET = (14.0, 16.0, 4.0, 6, 60.0)     # PARAMS-PENDING te_psru.spigot_gusset [radial, down, thickness, n, theta0]
 POCKET = (75.381198, 93.0, 8.2, (-109.75, -104.85), (90.0, 210.0, 330.0))   # te_psru.carrier_nut_pocket (params): r_in = te_psru.post_r - te_fast.m5_nut s / sqrt 3 (75.3812), r_out run through the rim
 C0 = dict(n=6, theta0=30.0, z=-124.0)  # PARAMS-PENDING te_psru.spigot_screw
@@ -57,7 +58,7 @@ def ops(bd):
     # concave junction arc: centre (si - jr, st - jr), from (si - jr, st) to (si, st - jr)
     face = Part.Face(Part.Wire(Part.__sortEdges__(edges)))
     bd.revolve("spigot", "SpigotSketch", face, 0.0,
-               "Spigot r 56 to 66.575, z_F -133 to -114.3, 0.5 x 45 lead-in at the foot OD, r 5 concave junction into the disc underside.")
+               f"Spigot r 56 to 66.575, z_F -133 to -114.3, 0.5 x 45 lead-in at the foot OD, r {jr:g} concave junction into the disc underside.")
     gr, gd, gt, gn, g0 = GUSSET
     tri = Part.Face(Part.makePolygon([V(si + 1.0, top), V(si + 1.0, st - gd), V(si - gr, top), V(si + 1.0, top)]))
     g, gadd = bd.pad("spigot gusset", "SpigotGussetSketch", "XZ", C.radial_plane_off(g0, -gt / 2), tri, gt,

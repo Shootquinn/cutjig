@@ -23,9 +23,9 @@
   "post root fillet",
   "post top break"
  ],
- "mass_kg": 0.498,
+ "mass_kg": 0.4958,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 401581.19,
+ "volume_mm3": 399877.445,
  "bbox": [
   -92.0,
   -92.0,
@@ -131,13 +131,13 @@
     89.0
    ]
   },
-  "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85)",
   "pin_hole_lead_in": {
    "chamfer": 0.5,
    "z": -102.3,
    "holes": "3 pin-hole mouths",
    "note": "press-in lead-in (12.6.5)"
   },
+  "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85)",
   "pass_12_6_6a": {
    "b2": "option A (Quinn 2026-12-11): spigot drives the inner barrel, 6 radial C0 M6",
    "rim": [
@@ -154,7 +154,7 @@
     -114.3
    ],
    "spigot_fillets": [
-    5.0,
+    0.5,
     0.5
    ],
    "gusset": [
@@ -192,8 +192,8 @@
    "access": "driven through the te_backcap floor ports (6 x D11, z_F -124, theta 30 + 60n)",
    "material_change": "PETG -> PLA (12.6.6a restyle)",
    "volume_pre_mm3": 271823.395,
-   "volume_post_mm3": 401396.272,
-   "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the disc ring r 66.6 to 92 (seat faces for the barrel top and the PTFE washer stay flat)"
+   "volume_post_mm3": 399692.526,
+   "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85)"
   },
   "pass_12_6_6a_style": {
    "so2": "Designer Wave 2 SO-2: post root fillet, post top r 1",
@@ -202,8 +202,8 @@
     1.0
    ],
    "post_root_r_landed": 2.5,
-   "volume_pre_mm3": 401396.272,
-   "volume_post_mm3": 401581.19
+   "volume_pre_mm3": 399692.526,
+   "volume_post_mm3": 399877.445
   }
  },
  "instances": [
@@ -211,7 +211,7 @@
    "id": "te_spider_out",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 401581.19,
+   "volume_mm3": 399877.445,
    "bbox": [
     -92.0,
     -92.0,

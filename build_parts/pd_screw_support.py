@@ -73,7 +73,7 @@ def main():
         "features": ["housing on the column +t face, s 281 to 341, t 30 to 94, z_S %.2f to %.2f (top 14 under the ring and nut bottom at capture_end)" % (z0, z1),
                      "6000-2RS seat D26 x 8 from the underside, z_S %.2f to %.2f, D18 through above it (outer race on the D18..D26 shoulder, inner race clear)" % (sz0, sz1),
                      "radial guide plus up-thrust: %s on a %s shim under the inner race, z_S %.2f to %.2f, set %.2f below it" % (ar["collar"], ar["shim"], *ar["bottom_collar_z"], ar["bottom_gap"]),
-                     "face flange t 30 to 44 down to z_S %.2f: 2 x M6 x 16 at z 385 in D11 counterbores (t 37 floor), 2 x M6 x 20 at z 420 through the steel motor-bracket base leg, roll-in T-nuts in slots s 296 / 326" % fz0,
+                     "face flange t 30 to 44 down to z_S %.2f: 2 x M6 x 16 at z 385 in D11 counterbores (t 37 floor), 2 x M6 x 25 at z 420 (grip 17 = flange 14 + bracket leg 3) through the steel motor-bracket base leg, roll-in T-nuts in slots s 296 / 326" % fz0,
                      "3 x M4 x 8 DIN 7984 + washer retainers at r 16.5 from below (D3.3 x 10 self-tap) keep the bearing in the seat",
                      "r 5 flange-to-housing fillet, r 12 / 10 lobe arcs, r 1 edge breaks"]}, IDS)
 

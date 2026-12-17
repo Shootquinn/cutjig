@@ -26,8 +26,8 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-07 | te_planet_pin_in | drill | tap drill 3.3, 10 deep | 5 | 2 | 10 | parts |
 | TO-08 | te_planet_pin_in | tap | hand tap M4 x 10 | 5 | 3 | 15 | parts |
 | TO-09 | te_stub_shaft | drill | D3 cross hole through the pinion hub at assembly | 6 | 2 | 12 | parts |
-| TO-10 | outer_barrel | drill | C1 hole: D4.2 pilot through Quinn's drill guide (print of the repo-root file `DRILL GUIDE.step`): bore D153.0 slid over the outer barrel, stop face on the tube end, 12 x D4.2 guide holes at 30 deg on the row 69.93 below the tube end, opened to D6.4 | 12 | 4 | 48 | parts |
-| TO-11 | inner_barrel | drill | C2 hole D6.6, radial | 6 | 2 | 12 | parts |
+| TO-10 | outer_barrel | drill | C1 hole: D4.2 pilot through the outer barrel drill guide r2 (print of the repo-root file `DRILL GUIDE r2.step`, PLA, lip down on the bed, no supports): bore D153.0 slid over the outer barrel until the tube end touches the 2.0 lip (stop face, ID D140), 12 x D4.2 guide holes at 30 deg on the row 69.93 below the tube end, opened to D6.4 | 12 | 4 | 48 | parts |
+| TO-11 | inner_barrel | drill | C2 hole: D4.2 pilot through the inner barrel drill guide (`INNER DRILL GUIDE.step`), opened to D6.4 | 6 | 4 | 24 | parts |
 | TO-12 | print_list.md | print | print set-up and removal, one job per printed instance (top end and top tie ring) | 26 | 20 | 520 | parts |
 | TO-13 | te_backcap outer_barrel te_fast | assembly | step 1 | 1 | 20 | 20 | assembly |
 | TO-14 | inner_barrel | assembly | step 2 | 1 | 5 | 5 | assembly |
@@ -49,4 +49,4 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-30 | te_jaw_coupling | assembly | step 18 | 1 | 15 | 15 | assembly |
 | TO-31 | te_motor_envelope te_jaw_coupling te_fast | assembly | step 19 | 1 | 40 | 40 | assembly |
 
-Top-end basement total 1154 min (19.2 h).
+Top-end basement total 1166 min (19.4 h).

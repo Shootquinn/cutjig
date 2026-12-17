@@ -86,12 +86,12 @@ Frame: 3 columns x (12 + 4) + 3 bars x (12 + 4) = 96. Base: 96. Quinn's stock (1
 | 3 | Base T: butt the stem to the crossbar -y face at x 0; 2 T brackets, 12 x M6 x 16 each. Square it. |
 | 4 | Floor strips under the bars; base onto the plywood; 42 x M6 x 25 from below. |
 | 5 | Foot saddles A, B on the crossbar, C on the stem: 8 x M6 x 22 each. |
-| 6 | Columns flat on the bench: load the +t (18) and -t (10) face T-nuts; fit the rails on M4 drop-in T-nuts; fit the rail stops. |
+| 6 | Columns flat on the bench: load the +t (12) and -t (4) face T-nuts (table above); fit the rails on M4 drop-in T-nuts; fit the rail stops. |
 | 7 | Slide the 6 HGH15CA blocks onto the rails from the top end (lower block first) now: the top bars and rail stops close both rail ends. |
 | 8 | Stand the columns in the saddles. |
-| 9 | Top bars: load the bottom (16) and top (4) face T-nuts; set the bars on the column tops; 6 corner brackets; 6 gussets (top and bottom at each vertex). |
+| 9 | Top bars: load the bottom (12) and top (4) face T-nuts; set the bars on the column tops; 3 top saddles (Quinn's foot saddle C inverted, socket down over each column top), 8 x M6 x 22 each up into the bar bottom slots; 6 gussets (top and bottom at each vertex). |
 
-Ring group access: the stabilizer ring model envelope (599 x 587) is wider than the gap between the top-bar inner faces (inscribed D562, DERIVED: inradius 311 - 30). Fit the ring group before the top bars, or take one bar off later (its 12 bracket-to-bar screws and 4 gusset screws).
+Ring group access: the stabilizer ring model envelope (599 x 587) is wider than the gap between the top-bar inner faces (inscribed D562, DERIVED: inradius 311 - 30). Fit the ring group before the top bars, or take one bar off later (its 8 top-saddle screws and 8 gusset screws).
 
 ## Steps
 

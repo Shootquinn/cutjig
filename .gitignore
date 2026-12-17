@@ -12,3 +12,12 @@ research/quinn/sketch3d/out_run7/
 research/quinn/cr_scratch/step12.3_build/mesh/
 research/quinn/cr_scratch/step12.3_build/*.out
 results/probes/_ctrl_tmp/
+# STEP files over GitHub's 100 MB limit (zipped copies in step_zips/)
+/CUT JIG - QMOD.step
+/jig_with_topend.step
+/Foot Saddle.step
+/Foot Saddle AB.step
+output/topend/topend_assembly.step
+research/quinn/cr_scratch/step12.6.6a_layout/layout_stack.step
+# clash checkpoint cache (regenerable)
+results/topend/clash.json.ckpt.jsonl.env/

@@ -2,7 +2,7 @@
   te_barrel_out    6061-T6 tube 6.000 in OD x 0.125 wall (drill.tube_od / tube_id), z_F -928.5 (te_barrel.tip_z, plain end over Quinn's BCTJ2 iris, te_bctj2) to -138.0
                    (top end on the back-cap lip te_backcap.tube_end_z); 12 x D6.4 radial at z_F -207.93, theta 0 + 30n for the C1 screws (te_backcap.c1).
                    Turns with the back cap and the ring gears.
-  te_barrel_in     6061-T6 tube 5.500 in OD x 0.125 wall, z_F -851.91 to -119.5 (down end on the BCTJ2 spigot shoulder); bore r 66.675 over the te_spider_out spigot (r 66.575, z_F -133 to -114.3);
+  te_barrel_in     6061-T6 tube 5.500 in OD x 0.125 wall, z_F -851.91 to -115.0 (down end on the BCTJ2 spigot shoulder); bore r 66.675 over the te_spider_out spigot (r 66.575, z_F -133 to -114.3);
                    6 x D6.4 radial at z_F -124.0, theta 30 + 60n for the C2 screws (te_psru.spigot_screw, ports te_backcap.c2_port). Turns with the spider.
   te_barrel_sleeve PTFE sheet 3.0, etched side bonded to the outer barrel ID, r 70.025 to 73.025, z_F -820.0 to -216.0 (modelled closed; butt seam 1.0).
 One Body per part, identity placement, keys te_barrel.*. Run: freecadcmd build_parts/pd_te_barrels.py from the repo root (STEP8_PD_REBUILD=1 to replace saved
@@ -74,14 +74,14 @@ def main():
 
     part = "te_barrel_in"
     bd = build_one(part, inn["id"] / 2, inn["od"] / 2, inn["z"], 0.0, ih,
-                   "Inner barrel half section (r, z_F): 5.500 in OD x 0.125 wall, z_F -851.91 to -119.5 (down end on the BCTJ2 spigot shoulder).")
+                   "Inner barrel half section (r, z_F): 5.500 in OD x 0.125 wall, z_F -851.91 to -115.0 (down end on the BCTJ2 spigot shoulder).")
     if bd:
         B.write_record(part, {
             "ids": [part], "module": MODULE, "make": "cut", "material": "aluminium", "rotates": True, "features": bd.feats,
             "stock": f"6061-T6 round tube 5.500 OD x 0.125 wall; saw {inn['length']}, face both ends square, 6 x D6.4 radial (C2 row)",
             "make_detail": f"saw to {inn['length']}, 6 x D6.4 radial holes {ih['from_top']} below the top end at 60 deg pitch (first at theta 30), deburr",
             "record": {"od": inn["od"], "id": inn["id"], "z": inn["z"], "length": inn["length"], "holes": ih, "tube_stock": stock,
-                       "joint_top": "bore over the te_spider_out spigot (0.1 radial) from z_F -133.0 to -119.5; 6 x ISO 7380 M6 x 12 from the barrel OD into the spigot C0 threads",
+                       "joint_top": "bore over the te_spider_out spigot (0.1 radial) from z_F -133.0 to -115.0; 6 x ISO 7380 M6 x 12 from the barrel OD into the spigot C0 threads",
                        "down_end": "plain tube end on the shoulder of Quinn's BCTJ2 spigot (te_bctj2, frozen; te_barrel.bctj2)"}})
 
     part = "te_barrel_sleeve"

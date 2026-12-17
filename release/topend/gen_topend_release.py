@@ -265,11 +265,16 @@ def env(pt_row):
 
 
 C1_TUBE_HOLE_D = 6.4   # outer barrel C1 holes, D4.2 template pilot opened to D6.4 (12.6.6a layout C1, DECLARED)
-# Quinn's printed drill guide, repo root DRILL GUIDE.step (MEASURED, step12.6.6a_engineer_layout.md C1: stop face z 988.5, hole axis 918.57, bore D153.0,
-# 12 x D4.2 at 30 deg)
-DRILL_GUIDE = ("Quinn's drill guide (print of the repo-root file `DRILL GUIDE.step`): bore D153.0 slid over the outer barrel, stop face on the tube end, "
-               "12 x D4.2 guide holes at 30 deg on the row 69.93 below the tube end")
-C2_TUBE_HOLE_D = 6.6   # inner barrel C2 holes, M6 clearance (12.6.6a layout C2, DECLARED)
+# outer barrel drill guide r2, repo root DRILL GUIDE r2.step (build_parts/pd_outer_drill_guide_r2.py, step 12.8, from Quinn's DRILL GUIDE.step):
+# OD D195, bore D153.0, 2.0 lip ID D140 (stop face z 988.5), 12 x D4.2 at 30 deg, row z 918.57 (69.93 below the stop face)
+DRILL_GUIDE = ("the outer barrel drill guide r2 (print of the repo-root file `DRILL GUIDE r2.step`, PLA, lip down on the bed, no supports): bore D153.0 "
+               "slid over the outer barrel until the tube end touches the 2.0 lip (stop face, ID D140), 12 x D4.2 guide holes at 30 deg on the row "
+               "69.93 below the tube end")
+C2_TUBE_HOLE_D = 6.4   # inner barrel C2 holes, D4.2 guide pilot opened to D6.4, as C1 (te_barrel.in_holes d; step 12.8, was 6.6)
+# inner barrel drill guide, repo root INNER DRILL GUIDE.step (build_parts/pd_inner_drill_guide.py, step 12.8): bore D140.2, lip stop face, 6 x D4.2 at 60 deg
+INNER_DRILL_GUIDE = ("the inner barrel drill guide (print of the repo-root file `INNER DRILL GUIDE.step`, PLA, lip down on the bed, no supports): bore D140.2 "
+                     "slid over the inner barrel top end until the end touches the 2.0 lip (stop face), 6 x D4.2 guide holes at theta 30 + 60n on the row "
+                     "{below:g} below the barrel top end")
 
 
 def ptfe_txt(which):
@@ -483,6 +488,14 @@ def build(recs, tp, sean_pt, dry):
     txt = ("# Cut list, top end (Step 12.6.7)\n\nEvery saw or knife cut on top-end parts. Kerf 3 mm (ASSUMED, Sean's value). Printed parts are net shape "
            "(Detail 12.6); no top-end part is machined.\n\n## Cuts\n\n")
     txt += G.table(["Id", "Cache part", "Stock", "Cut mm", "Qty", "Material", "Reason", "Tool", "Stock row", "Note"], crow)
+    use = ("Mark the cut line with the 1 m scale. Slide the jig over the tube end, lead-in (chamfered) end first, screws loose. Set the flat reference "
+           "face (the bed-down face) on the line, tighten both M5. Saw along the reference face, blade flat on it. File the end square to the face.")
+    txt += ("\n## Saw cut jigs\n\nPrinted PLA squaring collars (build_parts/pd_cut_jig.py, Step 12.8): perpendicularity only, no stops; the cut length "
+            "is marked by layout. Print reference face down, no supports.\n\n")
+    txt += G.table(["Id", "Part", "Jig", "Use"], [
+        ["TJ-01", "outer_barrel", "OUTER CUT JIG (repo-root `OUTER CUT JIG.step`): bore D152.7 on the 6.000 in tube, 2 x ISO 4762 M5 x 35 + ISO 4032 nuts", use],
+        ["TJ-02", "inner_barrel", "INNER CUT JIG (repo-root `INNER CUT JIG.step`): bore D140.0 on the 5.500 in tube, 2 x ISO 4762 M5 x 35 + ISO 4032 nuts",
+         "Same, on the 5.500 in tube."]])
     T["cut_list.md"] = txt
 
     # ---- drilling templates
@@ -517,8 +530,10 @@ def build(recs, tp, sean_pt, dry):
                  f"z_F {g('te_backcap.tube_end_z') - c1['below_end']:.2f} ({c1['below_end']:g} below the tube end), theta {c1['theta0']:g} + {360 / c1['n']:g}n",
                  f"D4.2 pilot through {DRILL_GUIDE}, opened to D{C1_TUBE_HOLE_D:g}", "te_backcap.c1, te_backcap.tube_end_z; barrel is an R14 part"])
     hand.append([td(), "inner_barrel", "C2 screw clearance hole, radial through the wall", f"{C2_TUBE_HOLE_D:g}", ss["n"],
-                 f"z_F {ss['z']:g} ({g('te_psru.spigot')[3] - ss['z']:.1f} below the barrel top z_F {g('te_psru.spigot')[3]:g}), theta {ss['theta0']:g} + {360 / ss['n']:g}n",
-                 "drill press, barrel in V blocks, marked from the top end", "te_psru.spigot_screw, te_psru.spigot; barrel is an R14 part"])
+                 f"z_F {ss['z']:g} ({g('te_barrel.in')['z'][1] - ss['z']:.1f} below the barrel top z_F {g('te_barrel.in')['z'][1]:g}; "
+                 f"end ligament {g('te_barrel.in')['z'][1] - ss['z'] - C2_TUBE_HOLE_D / 2:.1f}), theta {ss['theta0']:g} + {360 / ss['n']:g}n",
+                 f"D4.2 pilot through {INNER_DRILL_GUIDE.format(below=g('te_barrel.in')['z'][1] - ss['z'])}, opened to D{C2_TUBE_HOLE_D:g}",
+                 "te_psru.spigot_screw, te_barrel.in, te_barrel.in_holes; barrel is an R14 part"])
     newtxt = (f"{len(new)} new ring holes: listed above and marked for Sean's ring." if new else
               "The 12.6.2 box bolt choice (F2 option (ii), te_box.pad_r_out 262) uses Sean's four existing holes per lobe. No new hole goes in Sean's drill_ring "
               "and his drill_ring is not edited.")
@@ -614,7 +629,7 @@ def build(recs, tp, sean_pt, dry):
            ("tap", "te_planet_pin_in", "hand tap M4 x 10", rows["te_planet_pin_in"]["qty"], 3),
            ("drill", "te_stub_shaft", "D3 cross hole through the pinion hub at assembly", rows["te_stub_shaft"]["qty"], 2),
            ("drill", "outer_barrel", f"C1 hole: D4.2 pilot through {DRILL_GUIDE}, opened to D{C1_TUBE_HOLE_D:g}", g("te_backcap.c1")["n"], 2 + 2),
-           ("drill", "inner_barrel", f"C2 hole D{C2_TUBE_HOLE_D:g}, radial", g("te_psru.spigot_screw")["n"], 2),
+           ("drill", "inner_barrel", f"C2 hole: D4.2 pilot through the inner barrel drill guide (`INNER DRILL GUIDE.step`), opened to D{C2_TUBE_HOLE_D:g}", g("te_psru.spigot_screw")["n"], 2 + 2),
            ("print", "print_list.md", "print set-up and removal, one job per printed instance (top end and top tie ring)", n_jobs, 20)]
     orow = [[to(), cp, proc, op, q, m, q * m, "parts"] for proc, cp, op, q, m in ops]
     orow += [[to(), r[1], "assembly", f"step {r[2]}", 1, r[5], r[5], "assembly"] for r in arow]

@@ -17,11 +17,11 @@ Source: parts_cache/topend records (volume and bbox MEASURED; mass = solid-model
 | TP-09 | te_planet_in | 5 | 0.45 | 2.25 | CF-PC | gear or support box, CF-PC (12.6.6a A; te_mass.print_material) | axis vertical, tooth face (z_F -56.20) on the bed | none | round | 42.7 x 42.7 x 29.0 | yes | 0.134 | ratio |  |
 | TP-10 | te_planet_out | 3 | 1.71 | 5.13 | CF-PC | gear or support box, CF-PC (12.6.6a A; te_mass.print_material) | axis vertical, hub face on the bed | none | round | 82.3 x 82.3 x 29.0 | yes | 0.372 | ratio |  |
 | TP-11 | te_spider_in | 1 | 5.18 | 5.18 | PLA |  | flat, underside z_F -26.20 on the bed (flange recess and bushing bore open upward, pin-hole roofs bridge D16) | none | round | 192.0 x 192.0 x 12.0 | yes | 0.406 | ratio |  |
-| TP-12 | te_spider_out | 1 | 6.34 | 6.34 | PLA |  | spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85) | support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85) | no | 184.0 x 184.0 x 61.9 | yes | 0.498 | ratio |  |
+| TP-12 | te_spider_out | 1 | 6.31 | 6.31 | PLA |  | spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85) | support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85) | no | 184.0 x 184.0 x 61.9 | yes | 0.496 | ratio |  |
 | TP-13 | te_carrier_out_top | 1 | 1.86 | 1.86 | PLA |  | flat | none | round | 184.0 x 184.0 x 5.0 | yes | 0.141 | ratio |  |
 | TP-14 | te_sun_shaft | 1 | 4.49 | 4.49 | CF-PC | gear or support box, CF-PC (12.6.6a A; te_mass.print_material) | axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg | none | round | 124.0 x 124.0 x 90.1 | yes | 0.339 | ratio |  |
 
-Top end subtotal 118.16 h.
+Top end subtotal 118.13 h.
 
 ## Top tie ring
 
@@ -35,6 +35,6 @@ Top tie ring subtotal 0.00 h.
 
 | Id | Cache part | Qty | Hours | Hours total | Note |
 |---|---|---|---|---|---|
-| TOTAL |  |  | 118.16 | 118.16 | top end 118.16 h + top tie ring 0.00 h |
+| TOTAL |  |  | 118.13 | 118.13 | top end 118.13 h + top tie ring 0.00 h |
 
-Sean's jig 298.3 h (results/step8_print_time.json) plus the top end and top tie ring 118.2 h: 416.5 h on the one printer. Sean's release cap is 300 h for his jig alone (release/release_check.py HOURS_CAP); his 298.3 h is under it; the top-end and top tie ring hours are outside its scope.
+Sean's jig 298.3 h (results/step8_print_time.json) plus the top end and top tie ring 118.1 h: 416.4 h on the one printer. Sean's release cap is 300 h for his jig alone (release/release_check.py HOURS_CAP); his 298.3 h is under it; the top-end and top tie ring hours are outside its scope.

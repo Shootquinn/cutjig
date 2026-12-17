@@ -9,8 +9,8 @@ The holes in every shop-made metal, sheet or wood part. The columns, top bars, c
 | plywood | 1 | sheet corner (-457.2, -527.2) world; holes in world x, y (jig axis origin) | Set the assembled T base on the sheet, mark through the bottom slots, drill D6.6 through, counterbore D20 x 8 from the underside. | none (mark from the base) | base.plywood_bolts |
 | stabilizer_ring | 1 | ring centre on the jig axis; column azimuths a 150, b 30, c 270; column frame s radial, t tangential (+t counterclockwise from above); template viewed from the ring top | Glue the 1:1 template to the blank (check the 100 mm bar), centre-punch every cross, drill the D20 relief holes (R1) and the holes on the drill press, jigsaw outline, bore and windows tangent to the relief holes, file, deburr; N1 recesses from the underside last. | output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) | 6061-T6 plate 20, blank 610 x 600 x 20 |
 | drill_ring | 1 | ring centre on the jig axis; lobes at 90 / 210 / 330; template viewed from the ring top | Glue the 1:1 template to the blank (check the 100 mm bar), centre-punch every cross, drill the holes on the drill press, jigsaw outline and bore (inside corners r 20), file, deburr. | output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) | 6061-T6 plate 12, blank 505 x 465 x 12 |
-| te_barrel_out | 1 | top end (marked), tube axis | 12 x D6.4 radial on one circle 69.93 below the top end, 30 deg pitch; paper wrap template; clock to the back-cap C1 lobes at assembly. | paper wrap | top-end record |
-| te_barrel_in | 1 | top end (marked), tube axis | 6 x D6.4 radial on one circle 4.5 below the top end, 60 deg pitch (1.3 ligament to the end). | paper wrap | top-end record |
+| te_barrel_out | 1 | top end (marked), tube axis | 12 x D6.4 radial on one circle 69.93 below the top end, 30 deg pitch; D4.2 pilot through the printed `DRILL GUIDE r2.step` (stop lip on the top end), opened to D6.4; clock to the back-cap C1 lobes at assembly. | DRILL GUIDE r2 (print) | top-end record |
+| te_barrel_in | 1 | top end (marked), tube axis | 6 x D6.4 radial on one circle 9 below the top end, 60 deg pitch, first at 30 deg (5.8 ligament to the end); D4.2 pilot through the printed `INNER DRILL GUIDE.step` (stop lip on the top end), opened to D6.4. | INNER DRILL GUIDE (print) | top-end record |
 | washer_plate | 6 | plate centre | 4 x D4.5 on 26 x 26 (rail block pattern), drill press. | none | S235 40 x 40 x 3 |
 
 ## Holes
@@ -69,5 +69,5 @@ The holes in every shop-made metal, sheet or wood part. The columns, top bars, c
 | drill_ring | L1 | link socket bolts at r 150, 90 / 210 / 330 (4 per socket pattern) | 5.8 | 12 | through (M5) |
 | drill_ring | S1 | top-end support box bolts, ring.support_box_holes (4 per lobe) | 6.6 | 12 | through (M6) |
 | te_barrel_out | C1 | 69.93 below the top end, 30 deg pitch | 6.4 | 12 | radial through the wall |
-| te_barrel_in | C2 | 4.5 below the top end, 60 deg pitch from 30 deg | 6.4 | 6 | radial through the wall |
+| te_barrel_in | C2 | 9 below the top end, 60 deg pitch from 30 deg | 6.4 | 6 | radial through the wall |
 | washer_plate | WP1 | 4 on 26 x 26 about the plate centre | 4.5 | 24 | through 3 |

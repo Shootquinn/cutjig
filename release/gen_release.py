@@ -327,7 +327,7 @@ FAST = [
     ("M6 x 16 socket head cap screw", "ISO 4762", N_COL * 2 * len(STOP["s"]) * len(STOP["z"]), "rail stops: 8 per stop, heads on the leg outer faces", "record"),
     ("M6 x 16 socket head cap screw", "ISO 4762", N_COL * len(GUI["bolt_s"]) * len(GUI["bolt_z"]), "top guides: 4 per guide, D11 counterbores", "record"),
     ("M6 x 16 socket head cap screw", "ISO 4762", N_COL * 2, "screw supports: z 385 row, 2 per support in D11 counterbores", "record"),
-    ("M6 x 25 socket head cap screw", "ISO 4762", N_COL * 2, "screw supports: z 420 row through the motor-bracket base leg, 2 per support", "DERIVED: grip 17 (flange 14 + bracket leg 3) + slot lip 2.2 + T-nut 4 = 23.2 (lane 11 C2)"),
+    ("M6 x 25 socket head cap screw", "ISO 4762", N_COL * 2, "screw supports: z 420 row through the motor-bracket base leg, 2 per support", "DERIVED: grip 17 (flange 14 + bracket leg 3) + slot lip 2.26 = T-nut top at 19.26; M6 x 25 engages 5.74 of the 6.0 T-nut, tip 1.17 clear of the slot floor (17 + 9.17); x 20 engages 0.74, x 30 bottoms"),
     ("M6 x 16 socket head cap screw", "ISO 4762", SADDLE_BOLTS, "stand saddle halves, 3 per half, lower stem side slot", "record"),
     ("M6 washer 11 OD (small series)", "ISO 7092", SADDLE_BOLTS, "under the stand saddle bolt heads (OD 11 clears the r 5 cheek-tray fillet)", "record + lane 16 neighbour check"),
     ("M6 x 22 socket head cap screw", "ISO 4762", N_FOOT * FOOT_BOLTS, f"foot saddles ({N_FEET} feet into the bar top slots, {N_TOPC} top C up into the top bar bottom slots), {FOOT_BOLTS} per saddle in the D12 counterbores", "DECLARED (Quinn's saddle STEP)"),
@@ -502,8 +502,8 @@ MEMBERS = [
     ["drill_ring", 1, "ring centre on the jig axis; lobes at 90 / 210 / 330; template viewed from the ring top",
      "Glue the 1:1 template to the blank (check the 100 mm bar), centre-punch every cross, drill the holes on the drill press, jigsaw outline and bore (inside corners r 20), file, deburr.",
      PL_D["tpl"], f"6061-T6 plate 12, blank {PL_D['blank_txt']}"],
-    ["te_barrel_out", 1, "top end (marked), tube axis", f"{G('te_barrel.out_holes')['n']} x D6.4 radial on one circle {G('te_barrel.out_holes')['from_top']:g} below the top end, 30 deg pitch; paper wrap template; clock to the back-cap C1 lobes at assembly.", "paper wrap", "top-end record"],
-    ["te_barrel_in", 1, "top end (marked), tube axis", f"{G('te_barrel.in_holes')['n']} x D6.4 radial on one circle {G('te_barrel.in_holes')['from_top']:g} below the top end, 60 deg pitch (1.3 ligament to the end).", "paper wrap", "top-end record"],
+    ["te_barrel_out", 1, "top end (marked), tube axis", f"{G('te_barrel.out_holes')['n']} x D6.4 radial on one circle {G('te_barrel.out_holes')['from_top']:g} below the top end, 30 deg pitch; D4.2 pilot through the printed `DRILL GUIDE r2.step` (stop lip on the top end), opened to D6.4; clock to the back-cap C1 lobes at assembly.", "DRILL GUIDE r2 (print)", "top-end record"],
+    ["te_barrel_in", 1, "top end (marked), tube axis", f"{G('te_barrel.in_holes')['n']} x D6.4 radial on one circle {G('te_barrel.in_holes')['from_top']:g} below the top end, 60 deg pitch, first at 30 deg ({G('te_barrel.in_holes')['from_top'] - G('te_barrel.in_holes')['d'] / 2:g} ligament to the end); D4.2 pilot through the printed `INNER DRILL GUIDE.step` (stop lip on the top end), opened to D6.4.", "INNER DRILL GUIDE (print)", "top-end record"],
     ["washer_plate", n_of("cage_bracket"), "plate centre", "4 x D4.5 on 26 x 26 (rail block pattern), drill press.", "none", "S235 40 x 40 x 3"],
 ]
 
@@ -579,14 +579,14 @@ def frame_build_md():
         ["column to bar (foot)", f"{N_FEET} x Quinn's foot saddle", f"{N_FEET * FOOT_BOLTS} x M6 x 22 ({FOOT_BOLTS} per saddle)", "column drops into the socket (0.3 clear each side); no bolt in the column"]])
     s += f"\n### M6 roll-in T-nuts per face ({TN_ALL} total: frame {TN_FRAME}, base {TN_BASE_TOTAL})\n\n"
     rows = [
-        ["each column, +t face (screw side)", 6, 6, TN["column +t face (screw side)"],
+        ["each column, +t face (screw side)", TN["column +t face (screw side)"] // 2, TN["column +t face (screw side)"] // 2, TN["column +t face (screw side)"],
          f"each slot (s 296 and s 326), up from the column foot: rail stop {z(STOP['z'][0]):g}, {z(STOP['z'][1]):g}; screw support {z(SUP['bolt_z'][0]):g}, {z(SUP['bolt_z'][1]):g}; "
          f"top guide {z(GUI['bolt_z'][0]):g}, {z(GUI['bolt_z'][1]):g}"],
-        ["each column, -t face", 2, 2, TN["column -t face"],
+        ["each column, -t face", TN["column -t face"] // 2, TN["column -t face"] // 2, TN["column -t face"],
          f"each slot: rail stop {z(STOP['z'][0]):g}, {z(STOP['z'][1]):g}"],
-        ["each top bar, bottom face", 6, 6, TN["top bar bottom face"],
+        ["each top bar, bottom face", TN["top bar bottom face"] // 2, TN["top bar bottom face"] // 2, TN["top bar bottom face"],
          f"each slot, from the bar -t end: gusset {GUS[2]:g}; top saddle {', '.join(f'{v:g}' for v in tc)}; gusset {TOP_L - GUS[2]:g}"],
-        ["each top bar, top face", 2, 2, TN["top bar top face"], f"each slot: gusset {GUS[2]:g} from each end"],
+        ["each top bar, top face", TN["top bar top face"] // 2, TN["top bar top face"] // 2, TN["top bar top face"], f"each slot: gusset {GUS[2]:g} from each end"],
         ["crossbar, top face", 8, 8, TN_BASE["crossbar top face (foot saddles a, b)"],
          f"each slot, from the -x end (column a side): saddle a {', '.join(f'{v:g}' for v in fa)}; saddle b {', '.join(f'{v:g}' for v in fb)}"],
         ["crossbar, -y face (stem side)", 6, 6, TN_BASE["crossbar -y face (T brackets)"], f"each slot, from the -x end: {', '.join(f'{v:g}' for v in tj_cross)}"],
@@ -620,12 +620,12 @@ def frame_build_md():
         [3, "Base T: butt the stem to the crossbar -y face at x 0; 2 T brackets, 12 x M6 x 16 each. Square it."],
         [4, "Floor strips under the bars; base onto the plywood; 42 x M6 x 25 from below."],
         [5, "Foot saddles A, B on the crossbar, C on the stem: 8 x M6 x 22 each."],
-        [6, "Columns flat on the bench: load the +t (18) and -t (10) face T-nuts; fit the rails on M4 drop-in T-nuts; fit the rail stops."],
+        [6, f"Columns flat on the bench: load the +t ({TN['column +t face (screw side)']}) and -t ({TN['column -t face']}) face T-nuts (table above); fit the rails on M4 drop-in T-nuts; fit the rail stops."],
         [7, "Slide the 6 HGH15CA blocks onto the rails from the top end (lower block first) now: the top bars and rail stops close both rail ends."],
         [8, "Stand the columns in the saddles."],
-        [9, "Top bars: load the bottom (16) and top (4) face T-nuts; set the bars on the column tops; 6 corner brackets; 6 gussets (top and bottom at each vertex)."]])
+        [9, f"Top bars: load the bottom ({TN['top bar bottom face']}) and top ({TN['top bar top face']}) face T-nuts; set the bars on the column tops; {N_TOPC} top saddles (Quinn's foot saddle C inverted, socket down over each column top), {FOOT_BOLTS} x M6 x 22 each up into the bar bottom slots; {N_GU} gussets (top and bottom at each vertex)."]])
     s += ("\nRing group access: the stabilizer ring model envelope (599 x 587) is wider than the gap between the top-bar inner faces (inscribed D562, DERIVED: inradius 311 - 30). "
-          "Fit the ring group before the top bars, or take one bar off later (its 12 bracket-to-bar screws and 4 gusset screws).\n")
+          f"Fit the ring group before the top bars, or take one bar off later (its {FOOT_BOLTS} top-saddle screws and {N_GU * 4 // N_TOP} gusset screws).\n")
     return s
 
 

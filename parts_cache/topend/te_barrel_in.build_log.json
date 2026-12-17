@@ -2,14 +2,14 @@
  {
   "stage": "tube",
   "ok": true,
-  "t": 2.0,
-  "vol": 997378.6,
-  "ref": 997378.6
+  "t": 1.7,
+  "vol": 1003506.6,
+  "ref": 1003506.6
  },
  {
   "stage": "radial_holes_tool_form",
   "ok": true,
-  "t": 2.1,
+  "t": 1.8,
   "form": "compound",
   "removed": 612.67,
   "expect": 613.01
@@ -17,8 +17,8 @@
  {
   "stage": "radial_holes",
   "ok": true,
-  "t": 2.1,
-  "vol": 996765.9,
-  "ref": 996765.9
+  "t": 1.8,
+  "vol": 1002893.9,
+  "ref": 1002893.9
  }
 ]
