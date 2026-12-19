@@ -787,7 +787,7 @@ te_box:
   coupling_d: {value: 25.0, unit: "mm", source: "jaw coupling D25 x 30 (VAL motors_layout.support_A.cpl_r 12.5)", status: ASSUMED}
   coupling_l: {value: 30.0, unit: "mm", source: "jaw coupling length (VAL motors_layout.support_A.cpl)", status: ASSUMED}
   coupling_r: {value: [220.83, 250.83], unit: "mm", source: "coupling radial extent (VAL motors_layout.support_A.cpl)", status: ASSUMED}
-  coupling_bores_drill: {value: [12.0, 6.0], unit: "mm", source: "drill coupling bores [stub, motor]: stub D12; motor side = the NEMA 23 shaft D6.00, Quinn 2026-12-13: motors previously run on 6 mm couplers; uxcell 12-to-6 flexible coupling D25 x L30 confirmed (Quinn's cart). This one value drives the coupling motor bore and the te_motor_envelope shaft (lane 10; was 12-8)", status: DECLARED}
+  coupling_bores_drill: {value: [12.0, 8.0], unit: "mm", source: "drill coupling bores [stub, motor]: stub D12; motor side = the NEMA 23 shaft D8 (STEPPERONLINE 2.4 N m); Sinoblu 8-to-12 flexible coupling D25 x L30, bought 2026-12-19", status: DECLARED}
   coupling_bores_iris: {value: [8.0, 5.0], unit: "mm", source: "iris coupler bores: stub D8 (te_pinion.shaft_d_iris) to NEMA 17 shaft D5 (17HS19-2004S1); Quinn's on-hand 5-to-8 flexible couplers, 3 off (Quinn ruling 2026-12-13; lane 10; was 12-5 jaw)", status: DECLARED}
   coupling_d_iris: {value: 19.0, unit: "mm", source: "iris coupler OD: Quinn's on-hand 5-to-8 flexible coupler, uxcell class D19 x L25, dims not on file (Quinn ruling 2026-12-13; lane 10)", status: ASSUMED}
   coupling_l_iris: {value: 25.0, unit: "mm", source: "iris coupler length, uxcell class D19 x L25, not on file (Quinn ruling 2026-12-13; lane 10)", status: ASSUMED}

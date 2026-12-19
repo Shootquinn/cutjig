@@ -26,7 +26,7 @@ RETIRED = ("descent", "cleat", "anchor block", "anchor_block", "load cell", "loa
            "turned", "14089", "top ring", "top_ring", "tower", "top bracket", "top_bracket", "tie segment", "tie_segment", "tie arc")
 ON_HAND = ("lead screw", "lead nut", "ptfe", "drill tube", "v-wheel", "lift motor", "30-6060", "linear rail", "rail block", "pvc", "steel ball")   # steel ball: Quinn's 100 x 12.7 on hand (2026-12-13)
 FASTENER_WORDS = ("screw", "nut", "washer", "bolt", "t-nut", "insert", "collar", "shim")
-BUYS = ("5 to 10", "12 to 6", "chrome rod 12", "plate 20", "plate 12")        # Quinn's cart, final (gameplan G STATUS BUY); 6000-2RS, Anndason, uxcell 12 x 16 x 15, SpinCo bought
+BUYS = ("5 to 10", "chrome rod 12", "plywood 20", "plate 12")        # Quinn's cart, final (gameplan G STATUS BUY); 6000-2RS, Anndason, uxcell 12 x 16 x 15, SpinCo bought
 REQUIRED_PHRASES = ("frame build", "roll-in", "drop-in", "rail stop", "foot saddle", "power loss")
 
 
@@ -169,7 +169,7 @@ def check_bom(rel, parts, p, probe):
     bought = need(t, "bom.md", "bought", f, fam)
     if bought is not None:
         text = " ".join(" ".join(r.values()) for r in bought).lower()
-        for tok in ("17HS19-2004S1", "RZ028", "6000-2RS", "HGR15", "HGH15CA", "Anndason", "V-wheel"):
+        for tok in ("100:1 planetary", "DM556", "RZ028", "6000-2RS", "HGR15", "HGH15CA", "Anndason", "V-wheel"):
             if tok.lower() not in text:
                 f.append(f"FAIL {fam} bom.md: bought or on-hand part {tok} is not in the Bought table")
         for r in bought:

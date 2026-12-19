@@ -61,8 +61,8 @@ PLAN = {
                       "drill: ground steel rod D12 (2 x 300 bought); iris: D8 case-hardened chrome rod (on hand)"),
     "te_bushing": (12, "bought", "bronze", "flanged sintered bronze bushings: 6 drill uxcell 12 x 16 x 15 (flange 22 x 1.5 ASSUMED); 6 iris 8 x 10 x 12 on hand (flange 14 x 1.5 ASSUMED)",
                    "drill: uxcell flanged sintered bronze 12 x 16 x 15 (cart); iris: flanged sintered bronze 8 x 10 x 12 (on hand)"),
-    "te_jaw_coupling": (6, "bought", "aluminium", "shaft couplings: 3 drill uxcell flexible D25 x L30, bores 12-to-6 (NEMA 23 shaft D6, Quinn 2026-12-13); 3 iris 5-to-8 flexible D19 x L25 ASSUMED (NEMA 17, on hand)",
-                        "drill: uxcell 12-to-6 flexible coupling D25 x L30 (cart); iris: 5-to-8 flexible coupler (on hand)"),
+    "te_jaw_coupling": (6, "bought", "aluminium", "shaft couplings: 3 drill Sinoblu flexible D25 x L30, bores 12-to-8 (NEMA 23 shaft D8, bought 2026-12-19); 3 iris 5-to-8 flexible D19 x L25 ASSUMED (NEMA 17, on hand)",
+                        "drill: Sinoblu 8-to-12 flexible coupling D25 x L30 (bought); iris: 5-to-8 flexible coupler (on hand)"),
     "te_support_box": (3, "print", "CF-PC", "support box with bushing tubes and NEMA 23 / NEMA 17 mounts", ""),
     "te_backcap": (1, "print", "PLA", "one-piece back cap: cup, floor and barrel skirt, printed M6 threads (12.6.6a B2; was te_backcap_cup + te_backcap_plate)", ""),
     "te_psru_housing": (1, "print", "CF-PC", "PSRU housing, input and output 100T ring gears in one print (12.6.6a B1; was te_ring_spacer_lower, te_ring_out, "
@@ -217,7 +217,7 @@ def stock_state(pid, need, sean):
     if pid == "te_bushing":
         return "to buy", "drill 6 + 2 spares uxcell 12 x 16 x 15 in Quinn's cart; iris 6 x 8 x 10 x 12 on hand (Quinn 2026-12-13)"
     if pid == "te_jaw_coupling":
-        return "to buy", "drill 3 uxcell flexible D25 x L30 in Quinn's cart (12-to-6, NEMA 23 shaft D6); iris 3 x 5-to-8 on hand"
+        return "bought", "drill 3 Sinoblu flexible D25 x L30 (12-to-8, NEMA 23 shaft D8); iris 3 x 5-to-8 on hand"
     if pid in ("te_ptfe_washer",):
         return "on hand", "PTFE on hand (DN 32 (f)); Sean's PTFE 1.3 sheet is on his buy list, separate"
     return "to buy", "buy-list walk at 12.6.8; nothing ordered before it"
@@ -597,7 +597,7 @@ def build(recs, tp, sean_pt, dry):
         ("Rod pinned in the iris flange hub with the D3 x 28 cross pin; 6 dowels D4 x 12 into the iris bevel ledge; rod dropped through the D20.5 bores into the "
          "sun-shaft hex socket; iris flange onto the ledge on its 6 dowels.", "te_rod te_cross_pin te_dowel_iris_flange te_iris_flange",
          ("te_rod", "te_cross_pin", "te_dowel_iris_flange", "te_iris_flange"), 20),
-        ("Flexible couplings on the stub shaft outer ends: 12-to-6 on the drill shafts, 5-to-8 on the iris shafts; clamp the iris coupler on the stub (it locates the D8 stub axially).", "te_jaw_coupling", ("te_jaw_coupling",), 15),
+        ("Flexible couplings on the stub shaft outer ends: 12-to-8 on the drill shafts, 5-to-8 on the iris shafts; clamp the iris coupler on the stub (it locates the D8 stub axially).", "te_jaw_coupling", ("te_jaw_coupling",), 15),
         ("Motors: NEMA 23 on the lower mounts (pilot in the D38.1 bore, 4 M5 x 20 with nuts), NEMA 17 on the upper mounts (4 M3 x 10), leads to +z_F; coupling "
          "couplings clamped on the motor shafts.", "te_motor_envelope te_jaw_coupling te_fast", ("te_motor_envelope", "fast:te_psru.carrier_nut_pocket", "fast:te_fast.n23_screw", "fast:te_fast.n17_screw"), 40),
     ]

@@ -52,7 +52,7 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 | Flanged sintered bronze bushing | uxcell 12 x 16 x 15 flanged | 6 | 0 | bought | bought | 0 | gameplan F status | drill pinion stub shafts (2 per box) |
 | Flanged sintered bronze bushing, iris | 8 x 10 x 12 flanged | 6 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | iris pinion stub shafts (2 per box) |
 | Flanged sintered bronze bushing (sun) | SpinCo SAE 841 1 x 1-1/4 x 1 in, 2-pack | 1 | 1 | bought (2-pack) | bought | 0 | record (te_sun_bushing_upper) | cut to overall 11.8 (flange 3.175 + sleeve 8.625) |
-| Flexible coupling 12 to 6 (drill motors) | uxcell 12-to-6 flexible coupling L30 x D25 | 3 | 0 | Quinn's cart | buy | 3 | gameplan NEXT (4) | NEMA 23 shaft 6.00 (Quinn 2026-12-13: ran on 6 mm couplers); order now |
+| Flexible coupling 8 to 12 (drill motors) | Sinoblu 8-to-12 flexible coupling L30 x D25, 2-pack | 3 | 1 | bought (2 x 2-pack), arrived 2026-12-19 | bought | 0 | gameplan NEXT (4) | NEMA 23 shaft D8 to the D12 drill pinion stub |
 | Flexible coupling 5 to 8 (iris motors) | 5-to-8 coupler | 3 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | NEMA 17 shaft D5 to the D8 iris stub |
 | Hardened chrome rod 12 | 12 mm x 300 case-hardened chrome rod, 2-pack | 2 | 0 | Quinn's cart | buy | 1 pack of 2 | gameplan NEXT (4) | drill pinion stub shafts, 3 cuts |
 | Hardened chrome rod 8 | 8 mm case-hardened chrome rod | 1 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | iris pinion stub shafts, 3 cuts |
@@ -61,7 +61,7 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 | Lead screw | ReliaBot RZ028-1000 Tr10x8, 1000, 304 stainless, plain | 3 | 0 | on hand | on hand | 0 | record (jackscrew) | used as supplied, no machining |
 | Lead nut | RZ028 brass flange nut (D32 flange, D16 body, L 19) | 3 | 0 | on hand (with the screws) | on hand | 0 | record (lift_nut) | 4 x M3 into the stabilizer ring |
 | Lift motor | NEMA 17, 100:1 planetary gearbox | 3 | 0 | Quinn | Quinn | 0 | record (liftmotor) + gameplan "14 rulings" | 100:1 gearbox holds the sled with the power off (Quinn 2026-12-18) |
-| Drill motor | STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase, 0.65 ohm, 8 mm shaft, 4-wire | 3 | 0 | Quinn | Quinn | 0 | TB-28 (te_motor_envelope) | drives the drill pinions through the 12-to-6 couplers |
+| Drill motor | STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase, 0.65 ohm, 8 mm shaft, 4-wire | 3 | 0 | Quinn | Quinn | 0 | TB-28 (te_motor_envelope) | drives the drill pinions through the 8-to-12 couplers |
 | Stepper driver | ACEIRMC DM556 (Leadshine DM556 clone): 20 to 50 VDC, 1.0 to 5.6 A peak (8 DIP steps), up to 128 microsteps, opto-isolated PUL/DIR/ENA, 5 V logic, 200 kHz | 6 | 2 | bought, two 4-packs (2026-12-18 $45.69, arrives 2026-12-20; 2026-12-19) | bought | 0 | release/electrical.md | 3 drill NEMA 23, 3 iris NEMA 17; bench-test each unit before use |
 | Stepstick-socket adapter | HiLetgo stepstick adapter, 6 boards + 6 six-pin cables | 2 | 4 | bought 2026-12-18 ($17.99), arrives 2026-12-23 | bought | 0 | release/electrical.md | RAMPS X (drill) and Y (iris) sockets; cut the cable far end and land the wires in the DM556 screw terminals |
 | Linear rail | HIWIN HGR15, 1200 | 4 | 2 | 6 on hand | on hand | 0 | record (rail) | 3 whole + 1 cut into 3 x 200; 2 spare |

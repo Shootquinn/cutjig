@@ -7,7 +7,7 @@ The purchases for the jig and the top end, from release/bom.md (Bought rows with
 | Item | SKU or standard | Qty needed | Order | Status | Note |
 |---|---|---|---|---|---|
 | Flexible coupling 5 to 10 | uxcell 5-to-10 flexible coupling L25 x D19, 4-pack | 3 | 1 pack of 4 | buy | motor shaft D5 to the plain Tr10x8 end D10 |
-| Flexible coupling 12 to 6 (drill motors) | uxcell 12-to-6 flexible coupling L30 x D25 | 3 | 3 | buy | NEMA 23 shaft 6.00 (Quinn 2026-12-13: ran on 6 mm couplers); order now |
+| Flexible coupling 8 to 12 (drill motors) | Sinoblu 8-to-12 flexible coupling L30 x D25, 2-pack | 3 | 0 | bought | NEMA 23 shaft D8; arrived 2026-12-19 |
 | Hardened chrome rod 12 | 12 mm x 300 case-hardened chrome rod, 2-pack | 2 | 1 pack of 2 | buy | drill pinion stub shafts, 3 cuts |
 | 6061-T6 plate 20 | stabilizer ring blank 610 x 600 x 20 (cut to size) | 1 | 1 | buy | part envelope 598.7 x 587.1; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
 | 6061-T6 plate 12 | drill ring blank 505 x 465 x 12 (cut to size) | 1 | 1 | buy | part envelope 493.4 x 451.0; jigsaw to output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) |
