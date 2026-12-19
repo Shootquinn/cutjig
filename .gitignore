@@ -21,3 +21,8 @@ output/topend/topend_assembly.step
 research/quinn/cr_scratch/step12.6.6a_layout/layout_stack.step
 # clash checkpoint cache (regenerable)
 results/topend/clash.json.ckpt.jsonl.env/
+
+# slicer files (Quinn, local only)
+*.3mf
+*.bgcode
+*.gcode
