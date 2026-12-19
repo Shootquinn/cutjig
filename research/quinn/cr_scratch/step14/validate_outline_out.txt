@@ -1,0 +1,164 @@
+tests 149, paragraphs 62, sections 12
+orphan tests []; orphan paragraphs []; unknown IDs []
+number-to-fact problems []
+detector hits []
+control PASS: zero: full matrix no orphans
+control PASS: known-bad: delete P8.3 orphans F-11
+control PASS: known-bad: planted paragraph with no test is orphan
+control PASS: known-bad: number with no fact test fires
+control PASS: known-bad: status mismatch fires
+control PASS: known-bad: planted tells fire (NEGPAR, PROC, PUFF, ING, synonym)
+control PASS: paraphrase: clean sentence reads zero
+control PASS: zero: P-ABBR passes XL, V-wheel, V-ridge, CF-PC
+control PASS: known-bad: P-ABBR fires on undefined ICD
+matrix:
+TH-01	WD	P1.1, P1.3, P1.4, P1.5, P1.6, P1.7
+TH-02	WD	P1.1
+TH-03	WD	P1.2, P12.2
+TH-04	WD	P2.1, P3.1, P4.1, P5.1, P6.1, P7.1, P8.1, P9.1
+TH-05	WD	P1.1
+WD-C1	WD	Step 14 run: cold read 8 of 8
+WD-C2	WD	P1.1, P1.2, P1.3, P1.4
+AU-01	WD	P1.1, P2.1, P3.1, P4.1, P5.1, P6.1, P7.1, P8.1, P9.1
+AU-02	WD	post-draft
+AU-03	WD	P1.2, P7.1
+AU-04	WD	post-draft
+WD-A1	WD	post-draft
+WD-A2	WD	P1.2, P10.2
+WD-A3	WD	P1.2, P11.1
+WD-A4	WD	post-draft
+CA-01	WD	Step 14 run: this matrix
+CA-02	WD	P1.2
+CA-03	WD	post-draft
+CA-04	WD	P12.2
+CA-05	WD	P10.1, P11.1
+CS-01	WD	post-draft
+CS-02	WD	post-draft
+CS-04	WD	P3.4
+CS-05	WD	P1.6, P1.7, P4.4, P6.4
+CS-06	WD	post-draft
+CS-07	WD	P2.5
+CS-08	WD	P1.3
+PQ-01	WD	post-draft
+PQ-02	WD	post-draft
+PQ-03	WD	post-draft
+PQ-04	WD	post-draft
+PQ-05	WD	post-draft
+PQ-06	WD	post-draft
+PQ-07	WD	post-draft
+PQ-08	WD	post-draft
+PQ-09	WD	post-draft
+PQ-10	WD	post-draft
+PQ-11	WD	post-draft
+PQ-12	WD	post-draft
+PQ-13	WD	post-draft
+PQ-14	WD	post-draft
+PQ-15	WD	Step 14 run: topic sentences PUNCT 0
+SR-01	WD	post-draft
+SR-02	WD	post-draft
+SR-03	WD	post-draft
+SR-04	WD	post-draft
+SR-05	WD	P2.4
+SR-06	WD	post-draft
+SR-07	WD	post-draft
+SR-08	WD	post-draft
+SR-09	WD	post-draft
+SR-10	WD	post-draft
+SR-11	WD	post-draft
+FB-01	WD	post-draft
+FB-02	WD	post-draft
+FB-03	WD	post-draft
+FB-04	WD	post-draft
+FB-05	WD	post-draft
+FB-06	WD	post-draft
+FB-07	WD	post-draft
+FB-08	WD	post-draft
+FB-09	WD	post-draft
+FB-10	WD	post-draft
+FB-11	WD	post-draft
+FB-12	WD	post-draft
+FB-13	WD	P0.1
+FB-14	WD	post-draft
+SUM-01	SEC:SUM	P1.1
+SUM-02	SEC:SUM	P1.2
+SUM-03	SEC:SUM	P1.8
+FR-01	SEC:FR	P3.1, P3.2
+FR-02	SEC:FR	P3.3, P3.4
+FR-03	SEC:FR	P3.5
+LM-01	SEC:LM	P4.1, P4.2
+LM-02	SEC:LM	P4.3, P4.4
+LM-03	SEC:LM	P4.5
+ST-01	SEC:ST	P2.1
+ST-02	SEC:ST	P2.3
+ST-03	SEC:ST	P2.2
+ST-04	SEC:ST	P2.5
+DL-01	SEC:DL	P5.1, P5.2, P5.3
+DL-02	SEC:DL	P5.4, P6.5
+DL-03	SEC:DL	P5.5
+TE-01	SEC:TE	P6.1, P6.2, P6.3
+TE-02	SEC:TE	P6.4
+TE-03	SEC:TE	P6.6
+PS-01	SEC:PS	P7.1, P7.2
+PS-02	SEC:PS	P7.5
+PS-03	SEC:PS	P7.3, P7.4, P7.6
+IR-01	SEC:IR	P8.1, P8.2
+IR-02	SEC:IR	P8.5, P8.6
+IR-03	SEC:IR	P8.4
+DB-01	SEC:DB	P9.1, P9.2, P9.3
+DB-02	SEC:DB	P9.3
+DB-03	SEC:DB	P9.4
+AN-01	SEC:AN	P10.1
+AN-02	SEC:AN	P10.2
+AN-03	SEC:AN	P10.4, P10.5
+AN-04	SEC:AN	P10.2, P10.3, P10.4, P10.5
+FAB-01	SEC:FAB	P11.1
+FAB-02	SEC:FAB	P11.2
+FAB-03	SEC:FAB	P11.3
+RES-01	SEC:RES	P12.1, P12.2
+RES-02	SEC:RES	P12.2
+RES-03	SEC:RES	P12.1
+F-01	SEC:ST	P2.2
+F-02	SEC:ST	P2.2
+F-03	SEC:ST	P2.3
+F-04	SEC:AN	P10.3
+F-05	SEC:ST	P2.2
+F-06	SEC:ST	P2.4
+F-07	SEC:ST	P2.3
+F-08	SEC:ST	P2.4
+F-09	SEC:ST	P2.1
+F-10	SEC:ST	P2.5
+F-11	SEC:IR	P8.3
+F-12	SEC:FR	P3.2
+F-13	SEC:FR	P3.2
+F-14	SEC:FR	P3.4
+F-15	SEC:FR	P3.3
+F-16	SEC:FR	P3.2
+F-17	SEC:LM	P4.2
+F-18	SEC:LM	P4.2
+F-19	SEC:LM	P4.3
+F-20	SEC:LM	P4.4
+F-21	SEC:LM	P4.4
+F-22	SEC:LM	P4.6
+F-23	SEC:DL	P5.1
+F-24	SEC:DL	P5.3
+F-25	SEC:DL	P5.2, P11.2
+F-26	SEC:DL	P5.5
+F-27	SEC:DL	P5.3
+F-28	SEC:TE	P6.3, P6.4, P10.4
+F-29	SEC:TE	P6.3, P6.6
+F-30	SEC:TE	P6.4, P8.4
+F-31	SEC:TE	P6.6
+F-32	SEC:TE	P6.5
+F-33	SEC:TE	P6.2
+F-34	SEC:PS	P7.3
+F-35	SEC:PS	P7.4
+F-36	SEC:AN	P10.5
+F-37	SEC:PS	P7.2
+F-38	SEC:PS	P7.5
+F-39	SEC:PS	P7.6, P11.2
+F-40	SEC:IR	P8.2, P8.4, P8.6
+F-41	SEC:IR	P8.4
+F-42	SEC:DB	P9.2
+F-43	SEC:DB	P9.4
+F-44	SEC:DB	P9.4
+RESULT PASS

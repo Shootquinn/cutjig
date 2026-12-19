@@ -66,11 +66,11 @@ P-PROCESS  \bagent|\bpersona|orchestrator|gameplan|\bStep 1[2-9]|cr_scratch|\bCl
 P-KEY      \b[a-z][a-z0-9]*_[a-z0-9_]+\b|\b[a-z][a-z0-9_]*\.[a-z_]+\b
 P-STALE    108\.585|106\.585|10 N m|337\.15|\b7 in\b|177\.8|Sch(edule)? 40 pipe|6 in pipe|Tr14|1000 N|650 mm|top gusset|ratchet hoist|load cell|weight on bit|WOB
 P-HISTORY  \bretired\b|\bsuperseded\b|\bstale\b|was changed|previous (design|version)|earlier (design|version)|originally|no longer|last draft|now (uses|replaced)
-P-ABBR     \b[A-Z][A-Z0-9-]{1,}\b
+P-ABBR     \b[A-Z](?:[A-Z0-9]|-(?=[A-Z0-9]))+\b
 P-CITE     \(([A-Z][A-Za-z-]+( et al\.| & [A-Z][A-Za-z-]+)?, \d{4}[a-z]?(, p\. \d+)?)(; [A-Z][A-Za-z-]+( et al\.| & [A-Z][A-Za-z-]+)?, \d{4}[a-z]?(, p\. \d+)?)*\)
 ```
 
-P-ABBR allowed list (defined or exempt): PLA, CF-PC, PETG, PTFE, PVC, NEMA, PSRU, HGR15, HGH15CA, Tr10x8, DOCX, PDF, ID, OD, M5, M6, CAD, STEP, ISO, DIN. Every other all-caps token is expanded at its first use in each section. PSRU expands as "propeller speed reduction unit" (316 PSRU Project, Froyd, Morley, Sheerer.docx, abstract).
+P-ABBR allowed list (defined or exempt): PLA, CF-PC, PETG, PTFE, PVC, NEMA, PSRU, HGR15, HGH15CA, Tr10x8, DOCX, PDF, ID, OD, M5, M6, CAD, STEP, ISO, DIN, XL (Prusa XL, product name). A hyphen joins a token only when a capital or digit follows it, so the V of V-wheel and V-ridge is not a token. Every other all-caps token is expanded at its first use in each section. PSRU expands as "propeller speed reduction unit" (316 PSRU Project, Froyd, Morley, Sheerer.docx, abstract).
 
 ## Controls (Principle 9)
 
@@ -90,7 +90,7 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | P-EMAIL, P-PRIVATE (SR-07, SR-08) | `zero.md` and a DOCX built from it with author "Quinn Morley" | `bad_email.md` plus a DOCX whose core properties carry an address | n/a |
 | P-PROCESS, P-KEY (SR-09, SR-10) | `zero.md` | `bad_process.md`: "The te_spider_in key and jig2.drive were checked by an agent at Step 16." | `para_key.md`: "The input spider" passes |
 | P-STALE (CS-02) | `zero.md` | `bad_stale.md`: "The iris opens to 108.585 mm." | n/a |
-| P-ABBR (WD-A1) | `zero_abbr.md`: every token defined | `bad_abbr.md`: planted undefined "ICD" | n/a |
+| P-ABBR (WD-A1) | `zero_abbr.md`: every token defined, plus "Prusa XL", "V-wheel" and "V-ridge" | `bad_abbr.md`: planted undefined "ICD" | n/a |
 | P-CITE (FB-11) | `zero_cite.md`: three APA citations with matching references | `bad_cite.md`: one citation with no reference entry, one "(Morley 2026)" missing its comma | n/a |
 | check_plain_order.py (PQ-11) | `python -X utf8 scripts/check_plain_order.py --controls` exit 0 (2026-12-18 baseline: exit 0) | the same run: plain_* fixtures fire per plain_expected.json | plain_*_paraphrase fixtures |
 | check_outline_openers.py (PQ-12) | `python -X utf8 scripts/check_outline_openers.py --controls` exit 0 (2026-12-18 baseline: exit 0) | openers_bad, openers_missing, openers_extra fire | openers_paraphrase passes |
