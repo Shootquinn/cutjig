@@ -60,7 +60,10 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 | 6061-T6 plate 12 | drill ring blank 505 x 465 x 12 (cut to size) | 1 | 0 | Quinn's cart | buy | 1 | record (drill_ring) + jig2.plates.shop blank_margin | part envelope 493.4 x 451.0; jigsaw to output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) |
 | Lead screw | ReliaBot RZ028-1000 Tr10x8, 1000, 304 stainless, plain | 3 | 0 | on hand | on hand | 0 | record (jackscrew) | used as supplied, no machining |
 | Lead nut | RZ028 brass flange nut (D32 flange, D16 body, L 19) | 3 | 0 | on hand (with the screws) | on hand | 0 | record (lift_nut) | 4 x M3 into the stabilizer ring |
-| Lift motor | StepperOnline 17HS19-2004S1, NEMA 17 | 3 | 0 | on hand (at least 6 NEMA 17) | on hand | 0 | record (liftmotor) | Tr10x8 back-drives: on power loss the moving group descends onto the rail stops |
+| Lift motor | NEMA 17, 100:1 planetary gearbox | 3 | 0 | Quinn | Quinn | 0 | record (liftmotor) + gameplan "14 rulings" | 100:1 gearbox holds the sled with the power off (Quinn 2026-12-18) |
+| Drill motor | STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase, 0.65 ohm, 8 mm shaft, 4-wire | 3 | 0 | Quinn | Quinn | 0 | TB-28 (te_motor_envelope) | drives the drill pinions through the 12-to-6 couplers |
+| Stepper driver (drill) | ACEIRMC DM556 (Leadshine DM556 clone), 4-pack: 20 to 50 VDC, 1.0 to 5.6 A peak (8 DIP steps), up to 128 microsteps, opto-isolated PUL/DIR/ENA, 5 V logic, 200 kHz | 3 | 1 | bought 2026-12-18 ($45.69), arrives 2026-12-20 | bought | 0 | drill motors | one per NEMA 23; bench-test each unit before use |
+| Stepstick-socket adapter | HiLetgo stepstick adapter, 6 boards + 6 six-pin cables | 3 | 3 | bought 2026-12-18 ($17.99), arrives 2026-12-23 | bought | 0 | DM556 drivers | plugs into a RAMPS driver socket, brings out STEP/DIR/EN, 5 V, GND; cut the cable far end and land the wires in the DM556 screw terminals |
 | Linear rail | HIWIN HGR15, 1200 | 4 | 2 | 6 on hand | on hand | 0 | record (rail) | 3 whole + 1 cut into 3 x 200; 2 spare |
 | Rail block | HIWIN HGH15CA | 6 | 2 | 8 on hand | on hand | 0 | record (cage_block) | 2 per column on the one rail line |
 | V-wheel kit | CR-10 S5 eccentric V-wheel (POM, 2 x 625ZZ, eccentric spacer) | 3 | 0 | on hand | on hand | 0 | record (vwheel) | ride the drill-tube collar groove |
