@@ -19,8 +19,8 @@ The Christmas tree stand holds the core in one of seven collets, which span core
 A threaded wing nut drives the holder down over the collet and clamps the collet on the core.
 <!-- id: P1.4 | covers: TH-01, WD-C2 | facts: none -->
 
-Three Tr10x8 jackscrews on NEMA 17 motors raise and lower the sled and drill on three HGR15 rails.
-<!-- id: P1.5 | covers: TH-01 | facts: three jackscrews F-19 (VERIFIED); three NEMA 17 F-20 (VERIFIED); three rails F-17 (VERIFIED) -->
+Three Tr10x8 jackscrews on 100-to-1 geared NEMA 17 motors raise and lower the sled and drill on three HGR15 rails.
+<!-- id: P1.5 | covers: TH-01 | facts: 100-to-1 F-22 (VERIFIED); three jackscrews F-19 (VERIFIED); three NEMA 17 F-20 (VERIFIED); three rails F-17 (VERIFIED) -->
 
 Three NEMA 23 motors turn the drill through pinions on a 96-tooth bevel ring that is part of the drill flange.
 <!-- id: P1.6 | covers: TH-01, CS-05 | facts: three NEMA 23, 96-tooth F-30 (VERIFIED); F-28 (VERIFIED) -->
@@ -31,7 +31,7 @@ Three NEMA 17 motors close the iris by turning the inner barrel against the oute
 The jig builds from 30-6060 aluminum extrusion, printed parts in PLA with CF-PC gears and shaft supports, and hardware on hand.
 <!-- id: P1.8 | covers: SUM-03 | facts: none -->
 
-<!-- Figure 1 (CA-02, WD-A2): the whole jig from the QMOD screengrab, CUT JIG - QMOD SCREENGRAB 12-16-26.png, with stand, frame, linear motion system, sled and drill labelled. Body claim P1.2. -->
+<!-- Figure 1 (CA-02, WD-A2): schematic of the whole jig, FreeCAD render with its macro named, with stand, frame, linear motion system, sled and drill labelled. Body claim P1.2. -->
 
 ## 2 Christmas Tree Stand, Collets and Wing Nut
 
@@ -64,7 +64,7 @@ Printed parts make every frame joint, so the columns stay whole and undrilled.
 A Carlos's elbow joins the top bars at each of the three top-triangle corners.
 <!-- id: P3.4 | covers: FR-02, F-14, CS-04 | facts: three F-14 (VERIFIED) -->
 
-The top bars come off for installation and service, because the stabilizer ring of the sled is wider than the top-triangle opening.
+The top triangle comes off for service.
 <!-- id: P3.5 | covers: FR-03 | facts: none -->
 
 ## 4 Linear Motion System
@@ -78,14 +78,14 @@ One HGR15 rail line on the inboard face of each column guides the sled through t
 Three Tr10x8 jackscrews, one beside each column, drive the sled through brass nuts in the stabilizer ring.
 <!-- id: P4.3 | covers: LM-02, F-19 | facts: three F-19 (VERIFIED) -->
 
-Each jackscrew hangs from a bearing in its top guide and turns on a NEMA 17 motor below it.
+Each jackscrew hangs from a bearing in its top guide and turns on a geared NEMA 17 motor below it.
 <!-- id: P4.4 | covers: LM-02, F-20, F-21, CS-05 | facts: none -->
 
 The three lift motors run as one axis so the sled stays level on its three rails.
 <!-- id: P4.5 | covers: LM-03 | facts: three motors F-20 (VERIFIED); three rails F-17 (VERIFIED) -->
 
-The Tr10x8 jackscrews back-drive at power off and lower the sled onto printed rail stops.
-<!-- id: P4.6 | covers: F-22 | facts: none -->
+The 100-to-1 geared NEMA 17 lift motors hold the sled with the power off.
+<!-- id: P4.6 | covers: F-22 | facts: 100-to-1 F-22 (VERIFIED) -->
 
 ## 5 Sled
 
