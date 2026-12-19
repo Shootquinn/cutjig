@@ -78,7 +78,7 @@ The same shape repeats at every scale: sections, subsections, and paragraphs eac
 
 Resolve a topic before opening the next. When an idea keeps resurfacing in scattered places, it has no arc. Consolidate it into one, or cut it.
 
-Paragraphs make their point first or last. Point-first paragraphs, with a topic sentence or short lead and then development, should dominate. Point-last belongs at openings, resolutions, transitions, and any paragraph long enough to need pulling together. Write point-first or point-last paragraphs, never point-nowhere ones.
+Every paragraph starts with its topic sentence, and every paragraph supports the thesis (method/tdd_method.md Prompt 2). Development follows the topic sentence. An opening, resolution, transition, or long paragraph may close on a sentence that pulls it together; its first sentence is still the topic sentence.
 
 ## Information order inside a sentence
 
@@ -88,7 +88,7 @@ Two positions carry the weight. The **topic**, at the start, is what readers tak
 
 Keep the verb immediately after the subject; every word wedged between them dulls the sentence.
 
-Long sentences are fine, delayed payloads are not. Open with a short main clause carrying the point, then hang the qualifications off it.
+Long sentences are fine, delayed payloads are not. Open with a short main clause carrying the point, then hang the qualifications off it. Repair a sentence the reader has to solve: find the main verb and its actor; put the actor first and the verb next; move a fronted condition to the end, or cut it; split two claims. The repair ends no longer than the original: cut a word for each word it adds. A terse sentence in this order stands, as does a short opening time or place. "What slows the press is the paper feed" → "The paper feed slows the press."
 
 ## Linking sentences
 

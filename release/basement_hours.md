@@ -15,7 +15,7 @@ Hands-on hours per operation (minutes are planning estimates) and the printer ma
 | drill | washer_plate | D4.5 | 24 | 2 | 48.0 |  |
 | drill | stabilizer_ring | template, punch, D20 relief + holes + 12 x M3 taps + 3 x D33 recess | 78 | 4 | 312.0 |  |
 | drill | drill_ring | template, punch, holes | 24 | 3 | 72.0 |  |
-| saw | stabilizer_ring | jigsaw 3.64 m in 20 aluminium, file | 1 | 240 | 240.0 |  |
+| saw | stabilizer_ring | jigsaw 3.64 m in 20 marine plywood, sand | 1 | 240 | 240.0 |  |
 | saw | drill_ring | jigsaw 2.44 m in 12 aluminium, file | 1 | 120 | 120.0 |  |
 | insert | link_socket | M5 heat-set inserts | 24 | 1.5 | 36.0 |  |
 | sheet | te_barrel_sleeve / washer | cut and bond the PTFE sleeve, cut the washer | 2 | 45 | 90.0 |  |

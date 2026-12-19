@@ -20,5 +20,5 @@ Every saw cut and the stock it comes from. The 30-6060 members are whole pieces 
 | S235 flat 40 x 3 | bar 300 | - | 40 | 6 | washer plate | washer plate | 40 x 40 x 3, 4 x D4.5 on 26 x 26 |
 | S235 flat 60 x 2 | strip | - | 952 | 1 | floor strip | floor strip, crossbar |  |
 | S235 flat 60 x 2 | strip | - | 644 | 1 | floor strip | floor strip, stem |  |
-| 6061-T6 plate 20 | blank 610 x 600 x 20 | - | 3638.9 | 1 | stabilizer_ring | stabilizer ring, jigsaw path | Cut mm = total jigsaw path (outline, bore D200, 3 windows); 27 inside corners r 10 = D20 relief holes drilled first; template output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
+| Marine-grade plywood 20 | blank 610 x 600 x 20 | - | 3638.9 | 1 | stabilizer_ring | stabilizer ring, jigsaw path | Cut mm = total jigsaw path (outline, bore D200, 3 windows); 27 inside corners r 10 = D20 relief holes drilled first; template output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
 | 6061-T6 plate 12 | blank 505 x 465 x 12 | - | 2436.5 | 1 | drill_ring | drill ring, jigsaw path | Cut mm = total jigsaw path (trefoil outline, bore D260); 6 inside corners r 20 by jigsaw; template output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) |

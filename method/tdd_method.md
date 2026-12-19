@@ -21,7 +21,7 @@ I need to write a [DOCUMENT TYPE] about [TOPIC].
 Requirements:
 - [Audience]
 - [Purpose]
-- [Constraints: length, format, deadline]
+- [Constraints: format, deadline; length shapes the prompt and is never a test]
 - [Questions it must answer]
 - [Source materials]
 
@@ -43,7 +43,8 @@ SECTION-LEVEL TESTS
 - These are validated while drafting each section
 
 REQUIRED:
-- Thesis statement in the test plan. This can be provided by the user or synthesized by you from a preponderance of the requirements. 
+- Thesis statement in the test plan. This can be provided by the user or synthesized by you from a preponderance of the requirements. Its factual claims carry in-text citations to their sources. 
+- A test for every prose deliverable that a plain-order report exists for its final text and that the last writing persona fixed every FLAG row or wrote a kept-with-reason note. A FLAG is a candidate and does not FAIL the test. The test checks disposition, so a count above zero passes.
 
 For each test, specify:
 - What is being tested
@@ -55,14 +56,15 @@ For each test, specify:
 ### Prompt 2: Generate Outline
 
 ```
-Generate a paragraph-level outline which, if followed correctly, will 
-result in a document that passes all of the tests in the attached 
-TDD test suite.
+Create an outline which, if followed, would produce a document that 
+passes all of the tests in the attached TDD test suite. Each paragraph 
+should start with a topic sentence, which should support the main 
+thesis.
 
-Each paragraph in the outline should be represented by its topic 
-sentence: the claim that paragraph will make. It's often easier to 
-just write the sentence than to expend effort crafting a terse 
-bullet point that you'll later have to re-expand anyway.
+In the outline, include each topic sentence for each paragraph as the 
+bullet for the paragraph instead of inventing a more concise paragraph 
+title or name. It is often easier to just write the full sentence than 
+develop a laconic bullet point.
 
 What Is a Topic Sentence?
 "A topic sentence introduces the main idea of a paragraph and supports the main thesis of a paper or essay. The topic sentence is typically the first sentence of a paragraph, and it introduces the subject of a paragraph by laying out a controlling idea or particular point of view on the topic. The rest of the paragraph will include supporting sentences with examples and evidence to support the main point." (source: https://www.masterclass.com/articles/topic-sentence-guide)
@@ -73,8 +75,9 @@ What Is a Topic Sentence?
 ### Prompt 3: Write the Document
 
 ```
-Write the document using the attached outline. For each paragraph, 
-a topic sentence is provided. Develop it into a complete paragraph.
+Write the document using the attached outline. Each paragraph starts 
+with its topic sentence from the outline. Develop each into a complete 
+paragraph that supports the main thesis.
 
 [Attach: Outline from Prompt 2]
 [Attach: Any reference materials needed]
@@ -88,7 +91,7 @@ a topic sentence is provided. Develop it into a complete paragraph.
 
 2. **Organize by location, tag by severity.** When drafting Section 3, you need Section 3's tests, and you check to make sure they support the overall thesis.
 
-3. **Topic sentences, not headings.** "Introduction" tells you nothing. "This report demonstrates that X is feasible because Y" tells you exactly what to write.
+3. **Topic sentences, not headings.** "Introduction" tells you nothing. A topic sentence tells you exactly what to write. Some paragraphs make a claim ("Nuclear and conventional aircraft carriers achieve identical maximum speeds."); some introduce their subject ("The compressor installed in the lab is a Speedaire two-stage air compressor."). Every paragraph starts with one, and every one supports the thesis.
 
 4. **Trace everything.** Every test maps to content. Every claim maps to evidence. Orphans indicate gaps. Careful traceability can help detect hallucinations or temperature drifts.
 
@@ -100,7 +103,7 @@ a topic sentence is provided. Develop it into a complete paragraph.
 
 8. **Every claim of fact gets a test linked to a primary source.** Any factual claim in the document (a number, a measurement, a regulatory threshold, a personnel commitment, a cited result) should have a corresponding test in the suite, and that test should name the primary source it will be validated against. The source can be a paper, a regulation, a budget spreadsheet, a letter of commitment, meeting minutes, or a markdown summary of any of these. If the source is on disk or retrievable, the test is verifiable. If the claim has a test and the test maps to an accessible source, verification is straightforward and the claim is low-risk. If the claim has no test and no source, or is simply referencing an abstract or pubmed metadata, it is high-risk. High-risk claims can either be LLM confabulation (plausible-sounding details generated because specificity correlates with factual content in training data) or a human assertion that was inserted without sourcing and never revisited. Both failure modes produce the same result: a specific, plausible, internally consistent claim that no one can trace to reality. Analytical conclusions, design rationale, and argumentative framing are the author's territory. This principle (No. 8) targets empirical claims: numbers, dates, measurements, regulatory classifications, personnel hours, cited results.
 
-9. **Every detector and numeric gate runs a zero control and a known-bad control before its output is trusted.** The zero control is a known-clean case that must read zero. The known-bad control is a synthetic case with a planted defect that must fire. Record both results next to the gate's output. The rule covers an AI-tell grep, a fact-check pass and an echo-site audit as much as a geometry probe. A gate that was never shown to fire passes everything. Its green result carries no information. A count with no zero control cannot be told from noise, so a nonzero reading may be the detector's own floor.
+9. **Every detector and numeric gate runs a zero control, a known-bad control, and, for tests on prose, a paraphrase control before its output is trusted.** The zero control is a known-clean case that must read zero. The known-bad control is a synthetic case with a planted defect that must fire. Record both results next to the gate's output. The rule covers an AI-tell grep, a fact-check pass and an echo-site audit as much as a geometry probe. A gate that was never shown to fire passes everything. Its green result carries no information. A count with no zero control cannot be told from noise, so a nonzero reading may be the detector's own floor. A test on prose also runs a paraphrase control: the required content, worded differently, must pass. Test for the concept the brief requires, not the brief's words, unless the brief fixes the exact text. When a test fails on text that meets its criterion, the suite owner fixes the test; the writer does not reword prose to satisfy it.
 
 10. **Run the suite red first.** Run every test on the untouched baseline before building anything. A test that passes at baseline is labelled an invariant, and gates that cannot fail are replaced.
 

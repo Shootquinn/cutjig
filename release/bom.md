@@ -27,7 +27,7 @@ Part and Cache part are the model file name (output/step8/<name>.step).
 | rail_stop | rail_stop | printed | 3 | Prusament PLA | PLA; 10.4 h planned | n.a. (printed) | rail stop |
 | saddle_bar | saddle_bar | printed | 2 | Prusament PLA | PLA; 0.2 h planned | n.a. (printed) | saddle bar |
 | screw_support | screw_support | printed | 3 | CF-PC | CF-PC; 6.3 h planned | n.a. (printed) | screw support |
-| stabilizer_ring | stabilizer_ring | plate-jigsaw | 1 | 6061-T6 plate 20, blank 610 x 600 x 20 | envelope 598.7 x 587.1 (MEASURED), blank 610 x 600 x 20; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1); holes in drilling_templates.md | carries both carriages, the three lead nuts and the V-wheels; 6061 plate, envelope over the bed | stabilizer ring |
+| stabilizer_ring | stabilizer_ring | plate-jigsaw | 1 | marine-grade plywood 20, blank 610 x 600 x 20 | envelope 598.7 x 587.1 (MEASURED), blank 610 x 600 x 20; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1); holes in drilling_templates.md | carries both carriages, the three lead nuts and the V-wheels; 6061 plate, envelope over the bed | stabilizer ring |
 | stand_receiver | stand_receiver | printed | 1 | Prusament PLA | PLA; 20.7 h planned | n.a. (printed) | stand receiver |
 | stand_saddle | stand_saddle | printed | 2 | Prusament PLA | PLA; 3.8 h planned | n.a. (printed) | stand saddle half |
 | t_crossbar | t_crossbar | whole-8020 | 1 | 30-6060 on hand, 952 whole | whole, no cut, no drilling | n.a. (30-6060 stock on hand) | crossbar |
@@ -56,7 +56,7 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 | Flexible coupling 5 to 8 (iris motors) | 5-to-8 coupler | 3 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | NEMA 17 shaft D5 to the D8 iris stub |
 | Hardened chrome rod 12 | 12 mm x 300 case-hardened chrome rod, 2-pack | 2 | 0 | Quinn's cart | buy | 1 pack of 2 | gameplan NEXT (4) | drill pinion stub shafts, 3 cuts |
 | Hardened chrome rod 8 | 8 mm case-hardened chrome rod | 1 | 0 | on hand | on hand | 0 | gameplan NEXT (4) | iris pinion stub shafts, 3 cuts |
-| 6061-T6 plate 20 | stabilizer ring blank 610 x 600 x 20 (cut to size) | 1 | 0 | Quinn's cart | buy | 1 | record (stabilizer_ring) + jig2.plates.shop blank_margin | part envelope 598.7 x 587.1; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
+| Marine-grade plywood 20 | stabilizer ring blank 610 x 600 x 20 (cut to size) | 1 | 0 | Quinn's cart | buy | 1 | record (stabilizer_ring) + jig2.plates.shop blank_margin | part envelope 598.7 x 587.1; jigsaw to output/plates/stabilizer_ring_template (.pdf / .svg / .dxf, 1:1) |
 | 6061-T6 plate 12 | drill ring blank 505 x 465 x 12 (cut to size) | 1 | 0 | Quinn's cart | buy | 1 | record (drill_ring) + jig2.plates.shop blank_margin | part envelope 493.4 x 451.0; jigsaw to output/plates/drill_ring_template (.pdf / .svg / .dxf, 1:1) |
 | Lead screw | ReliaBot RZ028-1000 Tr10x8, 1000, 304 stainless, plain | 3 | 0 | on hand | on hand | 0 | record (jackscrew) | used as supplied, no machining |
 | Lead nut | RZ028 brass flange nut (D32 flange, D16 body, L 19) | 3 | 0 | on hand (with the screws) | on hand | 0 | record (lift_nut) | 4 x M3 into the stabilizer ring |
@@ -74,7 +74,7 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 
 | Stock | Size | Qty | Feeds | Status |
 |---|---|---|---|---|
-| 6061-T6 plate 20 | 610 x 600 x 20 | 1 | stabilizer ring | buy (Bought table) |
+| Marine-grade plywood 20 | 610 x 600 x 20 | 1 | stabilizer ring | buy (Bought table) |
 | 6061-T6 plate 12 | 505 x 465 x 12 | 1 | drill ring | buy (Bought table) |
 | S235 flat 40 x 3 | 300 | 1 | 6 washer plates 40 x 40 x 3 (carriage brackets) | shop stock; not on the buy list |
 | S235 flat 60 x 2 | 952 + 644 | 1 | floor strips under the crossbar and stem (2 mm, datum A) | shop stock; not on the buy list |
