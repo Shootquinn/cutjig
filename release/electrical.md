@@ -2,6 +2,16 @@
 
 Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group of three motors shares one step/direction signal. Parts are in release/bom.md (Bought).
 
+## Power
+
+| Supply | Feeds | Status |
+|---|---|---|
+| 12 V 30 A switching supply (from the old Creality printer) | RAMPS board (Mega, lift stepsticks on Z, E0, E1) | on hand |
+| 36 V switching supply, 350 W class (e.g. Mean Well LRS-350-36, 9.7 A) | the six DM556 drivers | to buy |
+
+- The DM556 needs at least 20 V, so it cannot run from the 12 V supply.
+- Each DM556 takes its own fused supply pair from the 36 V terminals. The 36 V supply, the 12 V supply and the RAMPS board share one common ground.
+
 ## Socket map
 
 | RAMPS socket | Axis | Motors | Driver |
