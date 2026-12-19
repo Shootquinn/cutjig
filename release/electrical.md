@@ -1,0 +1,37 @@
+# Motor electrical plan
+
+Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group of three motors shares one step/direction signal. Parts are in release/bom.md (Bought).
+
+## Socket map
+
+| RAMPS socket | Axis | Motors | Driver |
+|---|---|---|---|
+| X | Drill | 3 x STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase | 3 x DM556, one per motor, through a HiLetgo stepstick adapter |
+| Y | Iris | 3 x NEMA 17 (iris pinions) | 3 x DM556, one per motor, through a HiLetgo stepstick adapter |
+| Z, E0, E1 | Lift (Z, Z2, Z3) | 3 x NEMA 17 with 100:1 planetary gearboxes | stepstick driver in each socket |
+
+## Drill and iris groups (X, Y)
+
+- The stepstick adapter in the socket brings out STEP, DIR, EN, 5 V and GND. Cut the far end of its six-pin cable and land the wires in the DM556 screw terminals.
+- STEP, DIR and EN go to the PUL, DIR and ENA inputs of all three drivers in parallel.
+- Each DM556 optocoupler input draws about 10 to 15 mA. Three in parallel exceed the 20 mA continuous rating of a Mega pin, so each line goes through a 74HCT244 buffer (or one transistor per line) between the adapter and the drivers.
+- All three drivers in a group take the same DIP settings for current and microstepping.
+- DM556 current: NEMA 23 at the 4.0 A setting nearest the motor rating; iris NEMA 17 at its own rated current.
+- Bench-test each DM556 before installation.
+
+## Lift group (Z, Z2, Z3)
+
+- Marlin multi-Z: `NUM_Z_STEPPER_DRIVERS 3`, with Z2 on E0 and Z3 on E1.
+- `Z_MULTI_ENDSTOPS`: one endstop switch per column. On homing each motor runs to its own switch, which levels the sled.
+- After homing the three move as one Z axis. The 100:1 gearboxes hold the sled with the power off.
+
+## Drill and iris motion
+
+- Drill and iris are separate axes. At idle the iris axis moves the same distance as the drill axis, and the drill, PSRU and barrels turn as one.
+- To close the iris, the iris axis moves less than the drill axis; the difference turns the inner barrel against the outer barrel through the PSRU.
+- Marlin has no continuous-spin mode; the drill turns on long G1 moves on X and Y together.
+
+## Parts this plan adds
+
+- 3 endstop switches (lift homing), one per column.
+- 74HCT244 buffer for the X and Y signal lines.
