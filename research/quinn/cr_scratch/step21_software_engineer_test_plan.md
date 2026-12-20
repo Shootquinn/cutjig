@@ -34,7 +34,7 @@ The 36 V supply power of the drill and iris DM556 groups, logged against an air-
 | IP-9 | Load response of DM556 supply power | States whether supply power rises with shaft load under constant-current chopping, the mechanism (back-EMF power drawn through the bridge at fixed phase current), and the source | sentence + citation | M | source TBD at 21.2, owner: The Motor Designer | FAIL (mechanism asserted, no source) |
 | IP-10 | Copper-loss arithmetic | Every copper-loss figure equals phases x I_rms^2 x R, with the DM556 DIP setting stated as peak or RMS | recomputation | M | DM556 current table: source TBD at 21.2, owner: The Motor Designer; 0.65 ohm `release/bom.md` (DECLARED) | FAIL (21 W = 2 x 4.0^2 x 0.65 treats 4.0 A as RMS; the DM556 DIP table sets peak) |
 | IP-11 | Torque split and signs | Cut torque split between drill and iris groups through 16:96 and PSRU 2.667 and 6, with the sign of each group's power during closing; a back-driven group named as absorbing | equation + sign table | M | `params.yaml` 655, `report_outline.md` 199 (DECLARED); PSRU kinematics `report_outline.md` sections 7, 8 (DECLARED) | FAIL (both groups "loaded"; no split, no sign) |
-| IP-12 | Summing a back-driven group | States what a DM556 does with absorbed power (returns to bus or dissipates) and how the two-shunt sum treats it | sentence + source | M | source TBD at 21.2, owner: The Motor Designer | FAIL (straight sum, no sign handling) |
+| IP-12 | Summing a back-driven group | States what a DM556 does with absorbed power (returns to bus or dissipates) and how the shunt configuration (one trunk shunt or group shunts) treats it | sentence + source | M | source TBD at 21.2, owner: The Motor Designer | FAIL (straight sum, no sign handling) |
 | IP-13 | Smallest cut signal | Smallest cut-power delta (W) per group at the lowest UCS, stated as a number | number in plan | M | derived from IP-7 and IP-11 (DERIVED) | FAIL |
 
 ## IP group B: sensing hardware and feed wiring
@@ -42,15 +42,15 @@ The 36 V supply power of the drill and iris DM556 groups, logged against an air-
 | ID | Tested | Pass criterion | Evidence | A/M | Source (status) | Seed |
 |---|---|---|---|---|---|---|
 | IP-14 | Resolution and sample rate margin | Power LSB and the effective rate at the chosen conversion time and averaging, against IP-13; margin stated as a number (signal / (LSB or noise)) | number + datasheet page | M | TI INA228 datasheet: source TBD at 21.2, owner: The Motor Designer | FAIL (20-bit, 1 kHz stated; no margin, no source) |
-| IP-15 | Shunt sizing | Peak group feed current, shunt value, shunt voltage inside the INA228 input range, shunt dissipation | numbers in plan | M | INA228 datasheet (TBD as IP-14); LRS-350-36 9.7 A `release/electrical.md` line 10 (DECLARED) | FAIL ("2 to 5 milliohm, 10 A", unchecked) |
+| IP-15 | Shunt sizing | Peak feed current through each shunt (trunk or group), shunt value, shunt voltage inside the INA228 input range, shunt dissipation | numbers in plan | M | INA228 datasheet (TBD as IP-14); LRS-350-36 9.7 A `release/electrical.md` line 10 (DECLARED) | FAIL ("2 to 5 milliohm, 10 A", unchecked) |
 | IP-16 | Reaction-torque alternative | Direct reaction-torque measurement at the core holder with an on-hand beam load cell compared with the electrical route; ruled electrical, reaction torque or both, with the reason | ruling sentence | M | Detail 21 21.2 (DECLARED); load cells on hand (DECLARED, spawn prompt) | FAIL (load cell used only as a calibration arm) |
-| IP-17 | 36 V feed topology | Feed change stated, or "none": terminal assignment, shunt side (high or low), fuse position relative to shunt; and `release/electrical.md` carries it (grep INA228 > 0 when a change is stated) | plan text; grep count | A+M | `release/electrical.md` line 14 (DECLARED) | FAIL (separate feeds named, positions absent; electrical.md INA228 count 0) |
+| IP-17 | 36 V feed topology | Feed change stated, or "none": terminal assignment, shunt side (high or low), fuse position relative to shunt; and `release/electrical.md` carries it (grep INA228 > 0 when a change is stated) | plan text; grep count | A+M | `release/electrical.md` Power section (DECLARED) | FAIL (separate feeds named, positions absent; electrical.md INA228 count 0) |
 
 ## IP group C: logging and event marking
 
 | ID | Tested | Pass criterion | Evidence | A/M | Source (status) | Seed |
 |---|---|---|---|---|---|---|
-| IP-18 | Logger | One logger named; I2C addresses distinct for the two monitors; achievable read rate; record columns (time, per-group V, I, P, energy, marker) and one file per core with core ID and UCS | plan text | M | INA228 address table (TBD as IP-14) | FAIL ("Pi or ESP32"; no addresses, no record format) |
+| IP-18 | Logger | One logger named; an I2C address stated for each power monitor, distinct when more than one; achievable read rate for each channel; record columns (time, V, I, P and energy for each monitored feed, load-cell force when the holder route is kept, marker) and one file per core with core ID and UCS | plan text | M | INA228 address table (TBD as IP-14) | FAIL ("Pi or ESP32"; no addresses, no record format) |
 | IP-19 | Marker timing | States how an M118 line aligns to the start and end of motion (Marlin queues motion in the planner; M400 waits for moves to finish) and the residual timing error in ms | sentence + source | M | Marlin G-code docs M118, M400: source TBD at 21.2, owner: The Motor Designer | FAIL (M118 only; no alignment) |
 
 ## IP group D: baseline and calibration
@@ -97,13 +97,13 @@ Run on `output/electrical/wiring_schematic.{pdf,png}` and `build_wiring_schemati
 
 | ID | Tested | Pass criterion | Evidence | A/M | Source (status) | Run |
 |---|---|---|---|---|---|---|
-| SC-1 | Source to drawing | Every connection in `release/electrical.md` is drawn: 12 V to RAMPS; 36 V to six DM556; common ground; X and Y adapters through the buffer to three DM556 each; Z, E0, E1 stepsticks to lift motors; three endstops; motor phases | checklist vs PNG | M | `release/electrical.md` (DECLARED) | PASS |
+| SC-1 | Source to drawing | Every connection in `release/electrical.md` is drawn: 12 V to RAMPS; 36 V to six DM556; common ground; X and Y adapters through the signal drive (U1) to three DM556 each; Z, E0, E1 stepsticks to lift motors; three endstops; motor phases | checklist vs PNG | M | `release/electrical.md` (DECLARED) | PASS |
 | SC-2 | Drawing to source | Every drawn connection is in `release/electrical.md` | checklist vs PNG | M | `release/electrical.md` (DECLARED) | FAIL: fuse ratings 5 A drill and 3 A iris; PUL-, DIR-, ENA- to adapter GND (note 5); buffer VCC from adapter 5 V and 1OE, 2OE to GND; mains L, N, PE to both supplies. None in electrical.md. Fix: add the lines to electrical.md or remove them from the drawing |
-| SC-3 | Supply ratings and input switch | "36 V 9.7 A", "12 V 30 A" and "Input switch: 115 V" present | grep of build script; PNG | A | `release/electrical.md` lines 9 to 10 (DECLARED) | PASS |
-| SC-4 | Fuse per DM556 pair | Six fuse labels, one on each DM556 +V feed | grep count = 6; PNG | A | `release/electrical.md` line 14 (DECLARED) | PASS (F1 to F6) |
-| SC-5 | Common ground | 36 V -V, 12 V -V and RAMPS GND on one node | PNG | M | `release/electrical.md` line 14 (DECLARED) | PASS |
-| SC-6 | Buffer | 74HCT244 between X and Y adapters and DM556 STEP, DIR, EN lines | grep "74HCT244"; PNG trace | A+M | `release/electrical.md` line 28 (DECLARED) | PASS |
-| SC-7 | Socket map | X drill, Y iris, Z/E0/E1 lift | grep socket labels; PNG | A+M | `release/electrical.md` lines 18 to 22 (DECLARED) | PASS |
+| SC-3 | Supply ratings and input switch | "36 V 9.7 A", "12 V 30 A" and "Input switch: 115 V" present | grep of build script; PNG | A | `release/electrical.md` Power table (DECLARED) | PASS |
+| SC-4 | Fuse per DM556 pair | Six fuse labels, one on each DM556 +V feed | grep count = 6; PNG | A | `release/electrical.md` Power section, fuse line (DECLARED) | PASS (F1 to F6) |
+| SC-5 | Common ground | 36 V -V, 12 V -V and RAMPS GND on one node | PNG | M | `release/electrical.md` Power section, common-ground line (DECLARED) | PASS |
+| SC-6 | Signal drive (amended 2026-12-19) | U1 ULN2803A between the X and Y adapter STEP, DIR, EN lines and the DM556 PUL-, DIR-, ENA- inputs; R1 to R18, 680 ohm, from +12 V to each PUL+, DIR+, ENA+; no 74HCT244 drawn | build script: grep "ULN2803A" > 0, "680 ohm" > 0, "74HCT244" = 0; PNG trace | A+M | `release/electrical.md` Drill and iris groups section, ULN2803A table (DECLARED); `step21_motor_designer_measurement.md` Signal drive fix | PASS (2026-12-19 22:03 build: ULN2803A 5, 680 ohm 3, 74HCT244 0; PNG trace by the Designer at 21.4). Original 74HCT244 run PASS, superseded |
+| SC-7 | Socket map | X drill, Y iris, Z/E0/E1 lift | grep socket labels; PNG | A+M | `release/electrical.md` Socket map table (DECLARED) | PASS |
 | SC-8 | Title block source | Title block names `release/electrical.md` | grep "Source: release/electrical.md" | A | Detail 21 (a) (DECLARED) | PASS |
 | SC-9 | Legible when printed | Printed at A3: every label readable; scripted: no `text()` call below 1.8 mm font height | A3 print or 100 % PDF view; grep count = 0 | A+M | ISO 3098-0 minimum character height: source TBD at 21.2, owner: The Designer | FAIL: 24 labels at 1.3 to 1.7 mm (pin names, socket boxes, notes); PNG glyphs smear at 4200 px ("M1" reads "M'") |
 | SC-10 | Feed change drawn | If IP-17 states a change, INA228 shunts appear on the drawing in the stated positions; if "none", SC-10 passes | PNG; grep INA228 | A+M | IP-17 | NOT RUN (plan absent) |
@@ -123,7 +123,8 @@ Fixtures in the session scratchpad; commands are one-line greps.
 | IP-4 | `test -f cr_scratch/step21_engineer_check_plain_order_instrumentation_plan.md` | to run at 21.3 | absent today: fires |
 | IP-5 | `grep -ci 'source TBD'` | cited line: 0 | "Source TBD at 21.2" line: 1 (fires) |
 | IP-17, SC-10 | `grep -c INA228 release/electrical.md` | to run when the change lands | today 0 (fires when a change is stated) |
-| SC-3, 4, 6, 7, 8 | grep of seven strings + fuse count = 6 in the build script | unmodified copy: 0 missing | copy with 115 V note, 9.7 A, 74HCT244, source line, Y socket and F6 removed: 6 missing (fires) |
+| SC-3, 4, 7, 8 | grep of six strings + fuse count = 6 in the build script | unmodified copy: 0 missing | copy with 115 V note, 9.7 A, source line, Y socket and F6 removed: 5 missing (fires) |
+| SC-6 (amended) | `grep -c` ULN2803A, "680 ohm", 74HCT244 in the build script | unmodified copy 2026-12-19 22:03: 5, 3, 0 (pass) | copy with ULN2803A and "680 ohm" removed and U1 relabelled 74HCT244: 0, 0, 1 (fires) |
 | SC-9 | grep `text()` font sizes < 1.8 | `text("a", 0, 0, 2.0)`: 0 | `text("a", 0, 0, 1.4)`: 1 (fires) |
 
 ## Notes for Wave 1 and the schematic agent
@@ -132,4 +133,12 @@ Fixtures in the session scratchpad; commands are one-line greps.
 - IP-19: M118 runs from the command queue ahead of buffered moves; without M400 the marker leads the motion. Timing error goes in the plan.
 - SC-2 and SC-9 are the schematic's open items: four connection classes drawn but absent from `release/electrical.md`, and 24 labels under 1.8 mm.
 
-Signed: The Software Engineer, 2026-12-19.
+## Amendments, 2026-12-19 (outline pass, 21.3)
+
+- SC-6 rewritten for the ULN2803A common-anode signal drive (Motor Designer ruling, Signal drive fix; `release/electrical.md` Drill and iris groups). The Engineer's proposed wording is accepted with two additions: the 74HCT244 = 0 check on the build script, and the 680 ohm resistor grep. The 74HCT244 grep runs on the build script only; `release/electrical.md` names the removed part once by design.
+- Principle 6 audit for the move from two group shunts to one trunk shunt: IP-12, IP-15 and IP-18 reworded to cover either configuration. Criteria are otherwise unchanged.
+- Principle 6 audit for the electrical.md rewrite: line-number sources in IP-17, SC-3, SC-4, SC-5 and SC-7 replaced with section anchors. SC-1 "buffer" changed to "signal drive (U1)".
+- IP-10 note: the 10.4 W figure assumed a 4.0 A peak step. The DM556 table has none (Motor Designer correction 1); the test criterion stands.
+- IP-3 and IP-25: unchanged. IP-3 runs when the 21.2a summaries land. IP-25 stays red until the Teale (1965) primary text is read (SRE correction 1, HTTP 403).
+
+Signed: The Software Engineer, 2026-12-19; amendments signed 2026-12-19.
