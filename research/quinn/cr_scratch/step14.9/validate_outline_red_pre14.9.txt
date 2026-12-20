@@ -1,0 +1,196 @@
+tests 172, paragraphs 62, numbered sections 12, appendices 0, references 0, citations 0
+orphan tests ['EA-01', 'EA-02', 'EA-03', 'EA-04', 'EA-05', 'EA-06', 'EB-01', 'EB-02', 'EB-03', 'EB-04', 'EB-05', 'EB-06', 'EB-07', 'F-45', 'F-46', 'F-47', 'F-48', 'F-49', 'F-50', 'F-51', 'F-52', 'F-53', 'F-54', 'F-55', 'F-56', 'F-57', 'F-58', 'F-59']; orphan paragraphs []; unknown IDs ['SUM-01', 'SUM-02', 'TH-03', 'SUM-03', 'AN-01', 'AN-02', 'F-04', 'RES-03', 'RES-01', 'RES-02']
+external-citation problems [('P1.2', 'eight SUM-02 (VERIFIED) not in plan'), ('P1.3', 'seven not in plan'), ('P1.3', '90 to 105 not in plan'), ('P1.3', '2.5 F-01 (VERIFIED) not in plan'), ('P1.5', '100-to-1 F-22 (VERIFIED); three jackscrews F-19 (VERIFIED); three NEMA 17 F-20 (VERIFIED); three rails F-17 (VERIFIED) not in plan'), ('P1.6', 'three NEMA 23 not in plan'), ('P1.6', '96-tooth F-30 (VERIFIED); F-28 (VERIFIED) not in plan'), ('P1.7', 'three NEMA 17 F-30 (VERIFIED) not in plan'), ('P2.2', 'seven not in plan'), ('P2.2', '2.5 not in plan'), ('P2.2', '90 to 105 F-01 (VERIFIED) not in plan'), ('P2.3', '10 degree F-03 (VERIFIED) not in plan'), ('P2.5', 'two F-10 (VERIFIED) not in plan'), ('P3.2', 'three not in plan'), ('P3.2', '1540 F-12 (VERIFIED); three not in plan'), ('P3.2', '980 F-13 (VERIFIED) not in plan'), ('P3.4', 'three F-14 (VERIFIED) not in plan'), ('P4.2', 'one rail line F-17 (VERIFIED); two blocks F-18 (VERIFIED) not in plan'), ('P4.3', 'three F-19 (VERIFIED) not in plan'), ('P4.5', 'three motors F-20 (VERIFIED); three rails F-17 (VERIFIED) not in plan'), ('P4.6', '100-to-1 F-22 (VERIFIED) not in plan'), ('P5.1', '500 F-23 (VERIFIED) not in plan'), ('P5.2', 'three not in plan'), ('P5.2', 'three F-25 (VERIFIED) not in plan'), ('P5.3', 'six F-27 (VERIFIED) not in plan'), ('P5.5', 'three F-26 (VERIFIED) not in plan'), ('P6.3', '96 F-28 (VERIFIED) not in plan'), ('P6.4', 'three F-30 (VERIFIED); 16 F-28 (VERIFIED); 120 TE-02 (VERIFIED) not in plan'), ('P6.6', '96 not in plan'), ('P6.6', 'two F-31 (VERIFIED) not in plan'), ('P7.1', 'three F-30 (VERIFIED) not in plan'), ('P7.2', 'two not in plan'), ('P7.2', 'two PS-01 (VERIFIED) not in plan'), ('P7.3', '60 not in plan'), ('P7.3', 'five not in plan'), ('P7.3', '20 not in plan'), ('P7.3', '100 F-34 (VERIFIED) not in plan'), ('P7.4', '20 not in plan'), ('P7.4', 'three not in plan'), ('P7.4', '40 not in plan'), ('P7.4', '100 F-35 (VERIFIED) not in plan'), ('P8.3', '101.5 not in plan'), ('P8.3', '100 F-11 (VERIFIED) not in plan'), ('P8.4', 'three F-30 (VERIFIED) not in plan'), ('P9.1', 'two F-42 (VERIFIED) not in plan'), ('P9.2', '1/8 not in plan'), ('P9.2', '6.00 not in plan'), ('P9.2', '5.5 F-42 (VERIFIED) not in plan'), ('P9.4', 'two F-44 (VERIFIED) not in plan'), ('P10.1', 'four AN-01 (VERIFIED); 90 to 105 F-01 (VERIFIED); 101.5 not in plan'), ('P10.1', '100 F-11 (VERIFIED); 500 F-23 (VERIFIED); 340 F-29 (VERIFIED) not in plan'), ('P10.2', '10 F-03 (VERIFIED) not in plan'), ('P10.3', '10 not in plan'), ('P10.3', '0.176 not in plan'), ('P10.3', '0.25 F-04 (VERIFIED) not in plan'), ('P10.4', '96 not in plan'), ('P10.4', '16 not in plan'), ('P10.4', '6 F-28 (VERIFIED) not in plan'), ('P10.5', '2.667 not in plan'), ('P10.5', '6 F-36 (VERIFIED) not in plan'), ('P11.2', '20 F-25 (VERIFIED) not in plan'), ('P11.3', '360 FAB-03 (VERIFIED) not in plan'), ('P12.2', '90 to 105 F-01 (VERIFIED) not in plan')]
+detector hits [('P1.2', 'P-ABBR', 'PSRU'), ('P1.2', 'WD-A4 synonym', 'Christmas tree stand'), ('P1.2', 'WD-A4 synonym', 'PSRU'), ('P1.2', 'WD-A4 synonym', 'propeller speed reduction unit'), ('P1.3', 'WD-A4 synonym', 'Christmas tree stand'), ('P1.4', 'WD-A4 synonym', 'the holder'), ('P1.7', 'P-ABBR', 'PSRU'), ('P1.7', 'WD-A4 synonym', 'PSRU'), ('P2.1', 'WD-A4 synonym', 'Christmas tree stand'), ('P2.2', 'WD-A4 synonym', 'the stand'), ('P2.3', 'WD-A4 synonym', 'the holder'), ('P2.5', 'WD-A4 synonym', 'the stand'), ('P3.1', 'WD-A4 synonym', 'the stand'), ('P6.2', 'P-ABBR', 'PSRU'), ('P6.2', 'WD-A4 synonym', 'PSRU'), ('P7.1', 'P-ABBR', 'PSRU'), ('P7.1', 'WD-A4 synonym', 'PSRU'), ('P7.2', 'P-ABBR', 'PSRU'), ('P7.2', 'WD-A4 synonym', 'PSRU'), ('P7.6', 'P-ABBR', 'PSRU'), ('P7.6', 'WD-A4 synonym', 'PSRU'), ('P8.4', 'P-ABBR', 'PSRU'), ('P8.4', 'WD-A4 synonym', 'PSRU'), ('P8.5', 'P-ABBR', 'PSRU'), ('P8.5', 'WD-A4 synonym', 'PSRU'), ('P10.2', 'WD-A4 synonym', 'the holder'), ('P10.5', 'P-ABBR', 'PSRU'), ('P10.5', 'WD-A4 synonym', 'PSRU'), ('P11.1', 'WD-A4 synonym', 'lead screw'), ('P12.1', 'WD-A4 synonym', 'the stand'), ('P12.2', 'P-ABBR', 'PSRU'), ('P12.2', 'WD-A4 synonym', 'Christmas tree stand'), ('P12.2', 'WD-A4 synonym', 'PSRU')]
+detector hits kept with disposition []
+P-OLDNAME hits [('The jig has eight subsystems, the Christmas tree stand with its collet', 'Christmas'), ('The jig has eight subsystems, the Christmas tree stand with its collet', 'propeller speed'), ('The jig has eight subsystems, the Christmas tree stand with its collet', 'PSRU'), ('The Christmas tree stand holds the core in one of seven collets, which', 'Christmas'), ('Three NEMA 17 motors close the iris by turning the inner barrel agains', 'PSRU'), ('## 2 Christmas Tree Stand, Collets and Wing Nut', 'Christmas'), ('The Christmas tree stand holds the core vertical through the cut cycle', 'Christmas'), ('Seven collets, one for each 2.5 mm step from 90 to 105 mm, give the st', 'the stand'), ('The stand lifts out of two printed saddle halves on the base without t', 'The stand'), ('The frame holds the rails, the jackscrews and the stand in fixed posit', 'the stand'), ('The top-end stack runs from the drill tip through the outer barrel, th', 'PSRU'), ('## 7 Propeller Speed Reduction Unit', 'Propeller Speed'), ('The PSRU in the back cap reduces the iris drive so that the three NEMA', 'PSRU'), ('The PSRU is a two-stage helical planetary whose two ring gears turn wi', 'PSRU'), ('The PSRU gears print in CF-PC and run on PTFE thrust washers cut from ', 'PSRU'), ('Three NEMA 17 pinions drive the iris bevel, which turns the PSRU input', 'PSRU'), ('At idle the NEMA 17 motors run in step with the drill, so the drill, P', 'PSRU'), ('The PSRU input and output stages give ratios of 2.667 and 6 from their', 'PSRU'), ('One cut cycle uses every subsystem in turn, as the stand clamps the co', 'the stand'), ('The Christmas tree stand, frame, linear motion system, sled, top end, ', 'Christmas'), ('The Christmas tree stand, frame, linear motion system, sled, top end, ', 'PSRU')]
+P-INTCITE hits [('<!-- Step 14 topic-sentence outline. Contract: report_test_plan.md (14', 'report_test_plan.md'), ('<!-- Table 2 (FAB-01): bill of materials by class with counts from rel', 'release/'), ('<!-- Table 2 (FAB-01): bill of materials by class with counts from rel', 'bom.md'), ('<!-- Table 2 (FAB-01): bill of materials by class with counts from rel', 'release/'), ('<!-- Table 2 (FAB-01): bill of materials by class with counts from rel', 'bom.md')]
+control FAIL: zero: full matrix no orphans
+control FAIL: known-bad: delete P5.15 (iris throat) orphans F-11
+control PASS: known-bad: planted paragraph with no test is orphan
+control PASS: known-bad: external claim F-54 with its citation removed fires
+control PASS: zero: own-design number with no source reads 0
+control PASS: known-bad: citation with no References entry fires
+control PASS: known-bad: planted tells fire (NEGPAR, PROC, PUFF, ING, synonym)
+control PASS: paraphrase: clean sentence reads zero
+control PASS: zero: P-ABBR passes XL, V-wheel, V-ridge, CF-PC; citation stripped
+control PASS: known-bad: P-ABBR fires on undefined ICD
+control PASS: known-bad: planted internal citations fire (sentence and comment)
+control PASS: zero: clean sentence and comment read 0 internal citations
+control PASS: known-bad: P-OLDNAME fires on all five planted lines
+control PASS: zero and paraphrase: gearbox, collet holder, verb 'stand' read 0
+control PASS: leadscrew: once in P1.1 reads 0; in P3.3 fires; twice in P1.1 fires
+matrix:
+TH-01	WD	P1.1, P1.3, P1.4, P1.5, P1.6, P1.7
+TH-02	WD	P1.1
+TH-04	WD	P2.1, P3.1, P4.1, P5.1, P6.1, P7.1, P8.1, P9.1
+TH-05	WD	P1.1
+WD-C1	WD	cold read at Writer phase A (14.9.3)
+WD-C2	WD	P1.1, P1.2, P1.3, P1.4
+AU-01	WD	P1.1, P2.1, P3.1, P4.1, P5.1, P6.1, P7.1, P8.1, P9.1
+AU-02	WD	post-draft
+AU-03	WD	P1.2, P7.1
+AU-04	WD	post-draft
+WD-A1	WD	post-draft
+WD-A2	WD	P1.2, P10.2
+WD-A3	WD	P1.2, P11.1
+WD-A4	WD	post-draft
+CA-01	WD	Step 14.9 run: this matrix
+CA-02	WD	P1.2
+CA-03	WD	post-draft
+CA-04	WD	P12.2
+CA-05	WD	P10.1, P11.1
+CS-01	WD	post-draft
+CS-02	WD	post-draft
+CS-04	WD	P3.4
+CS-05	WD	P1.6, P1.7, P4.4, P6.4
+CS-06	WD	post-draft
+CS-07	WD	P2.5
+CS-08	WD	P1.3
+CS-09	WD	Step 14.9 run: P-OLDNAME
+CS-10	WD	Step 14.9 run: P-INTCITE
+PQ-01	WD	post-draft
+PQ-02	WD	post-draft
+PQ-03	WD	post-draft
+PQ-04	WD	post-draft
+PQ-05	WD	post-draft
+PQ-06	WD	post-draft
+PQ-07	WD	post-draft
+PQ-08	WD	post-draft
+PQ-09	WD	post-draft
+PQ-10	WD	post-draft
+PQ-11	WD	post-draft
+PQ-12	WD	post-draft
+PQ-13	WD	post-draft
+PQ-14	WD	post-draft
+PQ-15	WD	Step 14.9 run: topic sentences, no colon or semicolon outside citations
+SR-01	WD	post-draft
+SR-02	WD	post-draft
+SR-03	WD	post-draft
+SR-04	WD	post-draft
+SR-05	WD	P2.4
+SR-06	WD	post-draft
+SR-07	WD	post-draft
+SR-08	WD	post-draft
+SR-09	WD	post-draft
+SR-10	WD	post-draft
+SR-11	WD	post-draft
+FB-01	WD	post-draft
+FB-02	WD	post-draft
+FB-03	WD	post-draft
+FB-04	WD	post-draft
+FB-05	WD	post-draft
+FB-06	WD	post-draft
+FB-07	WD	post-draft
+FB-08	WD	post-draft
+FB-09	WD	post-draft
+FB-10	WD	post-draft
+FB-11	WD	post-draft
+FB-12	WD	post-draft
+FB-13	WD	P0.1
+FB-14	WD	post-draft
+CW-01	WD	Step 14.9 run: citation_watch.py --controls
+CW-02	WD	post-draft
+CW-03	WD	post-draft
+FR-01	SEC:FR	P3.1, P3.2
+FR-02	SEC:FR	P3.3, P3.4
+FR-03	SEC:FR	P3.5
+LM-01	SEC:LM	P4.1, P4.2
+LM-02	SEC:LM	P4.3, P4.4
+LM-03	SEC:LM	P4.5
+ST-01	SEC:CH	P2.1
+ST-02	SEC:CH	P2.3
+ST-03	SEC:CH	P2.2
+ST-04	SEC:CH	P2.5
+DL-01	SEC:DL	P5.1, P5.2, P5.3
+DL-02	SEC:DL	P5.4, P6.5
+DL-03	SEC:DL	P5.5
+TE-01	SEC:DR	P6.1, P6.2, P6.3
+TE-02	SEC:DR	P6.4
+TE-03	SEC:DR	P6.6
+PS-01	SEC:DR	P7.1, P7.2
+PS-02	SEC:DR	P7.5
+PS-03	SEC:DR	P7.3, P7.4, P7.6
+IR-01	SEC:DR	P8.1, P8.2
+IR-02	SEC:DR	P8.5, P8.6
+IR-03	SEC:DR	P8.4
+DB-01	SEC:DR	P9.1, P9.2, P9.3
+DB-02	SEC:DR	P9.3
+DB-03	SEC:DR	P9.4
+AN-03	SEC:DR	P10.4, P10.5
+AN-04	WD	P10.2, P10.3, P10.4, P10.5
+FAB-01	SEC:FAB	P11.1
+FAB-02	SEC:FAB	P11.2
+FAB-03	SEC:FAB	P11.3
+EA-01	SEC:APXA	ORPHAN
+EA-02	SEC:APXA	ORPHAN
+EA-03	SEC:APXA	ORPHAN
+EA-04	SEC:APXA	ORPHAN
+EA-05	SEC:APXA	ORPHAN
+EA-06	SEC:APXA	ORPHAN
+EB-01	SEC:APXB	ORPHAN
+EB-02	SEC:APXB	ORPHAN
+EB-03	SEC:APXB	ORPHAN
+EB-04	SEC:APXB	ORPHAN
+EB-05	SEC:APXB	ORPHAN
+EB-06	SEC:APXB	ORPHAN
+EB-07	SEC:APXB	ORPHAN
+F-01	SEC:CH	P2.2
+F-02	SEC:CH	P2.2
+F-03	SEC:CH	P2.3
+F-05	SEC:CH	P2.2
+F-06	SEC:CH	P2.4
+F-07	SEC:CH	P2.3
+F-08	SEC:CH	P2.4
+F-09	SEC:CH	P2.1
+F-10	SEC:CH	P2.5
+F-11	SEC:DR	P8.3
+F-12	SEC:FR	P3.2
+F-13	SEC:FR	P3.2
+F-14	SEC:FR	P3.4
+F-15	SEC:FR	P3.3
+F-16	SEC:FR	P3.2
+F-17	SEC:LM	P4.2
+F-18	SEC:LM	P4.2
+F-19	SEC:LM	P4.3
+F-20	SEC:LM	P4.4
+F-21	SEC:LM	P4.4
+F-22	SEC:LM	P4.6
+F-23	SEC:DL	P5.1
+F-24	SEC:DL	P5.3
+F-25	SEC:DL	P5.2, P11.2
+F-26	SEC:DL	P5.5
+F-27	SEC:DL	P5.3
+F-28	SEC:DR	P6.3, P6.4, P10.4
+F-29	SEC:DR	P6.3, P6.6
+F-30	SEC:DR	P6.4, P8.4
+F-31	SEC:DR	P6.6
+F-32	SEC:DR	P6.5
+F-33	SEC:DR	P6.2
+F-34	SEC:DR	P7.3
+F-35	SEC:DR	P7.4
+F-36	SEC:DR	P10.5
+F-37	SEC:DR	P7.2
+F-38	SEC:DR	P7.5
+F-39	SEC:DR	P7.6, P11.2
+F-40	SEC:DR	P8.2, P8.4, P8.6
+F-41	SEC:DR	P8.4
+F-42	SEC:DR	P9.2
+F-43	SEC:DR	P9.4
+F-44	SEC:DR	P9.4
+F-45	SEC:FAB	ORPHAN
+F-46	SEC:APXA	ORPHAN
+F-47	SEC:APXA	ORPHAN
+F-48	SEC:APXA	ORPHAN
+F-49	SEC:APXA	ORPHAN
+F-50	SEC:APXA	ORPHAN
+F-51	SEC:APXA	ORPHAN
+F-52	SEC:APXA	ORPHAN
+F-53	SEC:APXB	ORPHAN
+F-54	SEC:APXB	ORPHAN
+F-55	SEC:APXB	ORPHAN
+F-56	SEC:APXB	ORPHAN
+F-57	SEC:APXB	ORPHAN
+F-58	SEC:APXB	ORPHAN
+F-59	SEC:APXB	ORPHAN
+RESULT FAIL

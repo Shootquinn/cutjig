@@ -1,5 +1,5 @@
 # Accumulator: Core Cutter Test Jig
-## Last updated: 2026-12-19 (Step 21 close)
+## Last updated: 2026-12-20 (Step 14.9 close)
 
 ### The Manager
 - Step 0 open: scoped as drafting variant; set launch order (Engineer, Software Engineer, then four parallel reviewers, Designer, Engineer revise); named Motor Designer, Space Resources Engineer, Recruiter as not needed, with revisit triggers (spindle drive in jig scope; TRL claim in report; ergonomic/tolerancing gap).
@@ -35,6 +35,9 @@
 - Step 21 (motor electrics and instrumentation): open wrote the scope, wave table, done criteria and six prompts; close READY 2026-12-19. Quinn ruled mid-step that cores are not our business (lab UCS supplied), which retired IP-3, 7, 25, 26, 27 and most of the Space Resources Engineer's output.
   Lesson: the open carried core UCS as "placeholders for signal sizing"; that let a full rock-mechanics wave run before Quinn cut it. When a step touches another team's scope, size the signal from the jig's own limits and ask nothing of the samples.
   Lesson: the retirements were not written into the test plan until close; record a ruling in the test plan the day it lands.
+- Step 14.9 (outline revamp from Quinn's DOCX): open wrote R1 to R9, wave Engineer, Editor, Writer, Engineer, and 11 done criteria; close READY 2026-12-20. 172 tests, tally and validator PASS, citation watch 0 flags in every prose stage. Items for Quinn: the two thesis fact flags only.
+  Lesson: the cold-reader prompt carried its own 8 questions apart from the WD-C1 key, so key question 8 (iris throat) was never asked and scored 7 of 8. One test, one question set: the cold-reader prompt copies the key questions verbatim (routed to Step 19).
+  Lesson: the Engineer's phase 1 thesis check found no fact error; the Editor found two by reading the thesis against the body paragraphs. A thesis fact check reads each claim against the section that details it.
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -143,12 +146,15 @@
   Corrections received: the first top saddle placement lost to Quinn's test fit (inverted, flipped 180 about the radial axis, 90 about the column axis); the te_sun_shaft parity probe was stopped at 46 GB and filled from the build record. Still relevant: answer fit questions from the geometry, not from a study note; probes over the check budget stop and fall back to the build record.
 - Step 21.3 and 21.5: integration record, topic-sentence outline (Software Engineer PASS), `release/instrumentation_plan.md` sized from the jig (holder floor 2.2 J per close, trunk 29 J, full scale 4.05 N m at 2.1 A); electrical.md, schematic rebuild (ULN2803A, S1, U2, U3, LC1, LOG1) and BOM rows; plain order 5 FLAG kept with reasons. Revision 2689993 applied every Systems Engineer and Fact-Checker finding. Teale (1965) not found in eight sources.
   Corrections received: Fact-Checker trunk baseline 117.3 to 116.9 W and iris circulation -10.0 to -10.3 W; blank-PNG renders traced to saveImage before first paint (20 x updateGui/redraw before the grab).
+- Step 14.9.1 and 14.9.4: outline rebuilt to Quinn's DOCX (7 sections, Appendices A and B, References), PSRU and Christmas-tree names out, core holder, collet holder and clamp sleeve in, 16 to 1 checked from tooth counts; internal citations stripped; test plan 149 to 172 (10 retired, 33 added); adapted validator and tally with controls; citation_watch.py; DOCX and PDF rebuilt in Quinn's layout with the disposition table, openers NOTSAME 0. Accepted.
+  Corrections received: kept the Zhang (2022) and Zhou (2017) rock-cutting citations in PB.9 and PB.10 against the cores ruling (noted, not removed); the Orchestrator removed them and emptied F-58 and F-59. Still relevant: a standing ruling outranks text in Quinn's DOCX when the DOCX predates the ruling; flag and apply.
 
 ### The Editor
-- (no entries yet; first run at Step 17)
+- Step 14.9.2 (editing mode, outline topic sentences): 18 sentences changed, no claim, number or citation moved; 8 plain-order fixes, 2 dangling participles, 2 elegant variations, 1 copula; plain-order FLAG 3 (PASSIVE in Quinn's thesis) left for the Writer. Found the two thesis fact flags (gearbox "attached to the inner drill barrel"; materials list short of plate, plywood, tube, PVC) and marked seven project-sense words for the Writer. Accepted.
 
 ### The Writer
-- (no entries yet; first run at Step 16)
+- Step 14.9.3 (thesis within Quinn's content, topic sentences, phase A and B): 27 sentences in phase A (three which-clauses split, PASSIVE x3 fixed), 16 in phase B against 20 cold-reader marks; recount 0, plain order FLAG 0, openers NOTSAME 0. Accepted.
+  Corrections received: the phase B PB.7 consequence "so the drill can turn the core in its collet" contradicted the Step 21 9.0 N m holder-torque trip; the Orchestrator replaced it with the logger stop. Still relevant: a consequence derived from two numbers in a sentence is a new claim; check it against the design record before writing it.
 
 ### The Fact-Checker
 - First run stopped for broad extraction (zip and wide source reading beyond the narrow lookup scope). Tightened rerun with named files succeeded.
@@ -181,3 +187,6 @@
 - Step 12.5 Wave 1: motor register (D1 to D3, I1 to I3, L1 to L3), per-set nameplate checklists with accept and reject rules, gearbox ruling (drill 1.9, lift 0.59 N m basis; lift body threshold cites 95). Accepted; Designer moved the checklists onto the page with a readings register. Findings: F27 (motor_length 76 unsourced), F28 (iris torque demand unsourced), F29 (lift rapid 450 rpm at 96 % of pull-out, to Sean), F30 (D1 label unread).
 - Step 21.2: measurement physics. DM556 supply power rises with shaft load (T omega term over a copper and driver baseline); drill-to-iris circulation through the PSRU (about 10 W) swamps per-group deltas, so only the signed sum is cut power: one high-side trunk shunt, INA228 ENERGY valid because trunk current never reverses. Ruled holder reaction torque the primary route (28 times the electrical margin) and the ULN2803A common-anode signal drive in place of the 74HCT244. Accepted.
   Corrections made to the brief: DM556 has no 4.0 A peak step (2.1 to 5.6 A); PSRU input carrier free, rod to inner barrel 6; 12.1a k_t 0.424 at 36 V. Corrections received: iris 39.5 to 39.1 W, -10.0 W at 45 s restated at 94 s.
+
+### Cold reader (fresh agent, not a roster persona)
+- Step 14.9.3b: 20 marks (R 18, N 2), 8 of its own questions answered. Marks drove 16 fixes (undefined iris, top end, drill ring, spider, PSU1, leaf pass, torque-to-energy, kerf extent). Scored 7 of 8 against the WD-C1 key: its prompt carried a different question set, so key question 8 (iris throat) was never asked. Process fault in the prompt, not the reader.
