@@ -28,7 +28,7 @@ READY. Every done criterion in `step21_manager_open.md` is met or retired by Qui
 
 | Item | Owner | Written into |
 |---|---|---|
-| `params.yaml` `iris.face_radius_core` 71.4375 and `face_radius_rock` 74.6125 are 7 in model values; the BCTJ2 6 in iris measures 67.5785 and 70.7535 (Space Resources Engineer correction 3). The plan uses the BCTJ2 values | The Fact-Checker, Step 18 | Gameplan Detail 15 to 20, item 18 |
+| `params.yaml` iris face radii | fixed 2026-12-19: 67.5785 and 70.7535 (BCTJ2 6 in) | closed |
 
 ## Decisions only Quinn can make
 

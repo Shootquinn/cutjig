@@ -12,8 +12,8 @@ iris:
   throat_open_diameter: {value: 108.585, unit: mm, source: "2 x iris.throat_open_radius (gate B1 states 108.585 mm); validate_params rejects any mismatch", status: DERIVED}
   leaf_count: {value: 4, unit: "", source: "double_dong_params.py 93-98 (7 in model; re-read Step 1)", status: VERIFIED}
   leaf_thickness: {value: 3.175, unit: mm, source: "double_dong_params.py 402-404 (plate thickness 0.125 in; 7 in model; re-read Step 1)", status: VERIFIED}
-  face_radius_core: {value: 71.4375, unit: mm, source: "double_dong_params.py 360, 366-368 (7 in model; re-read Step 1)", status: VERIFIED}
-  face_radius_rock: {value: 74.6125, unit: mm, source: "double_dong_params.py 366-368 (7 in model; re-read Step 1)", status: VERIFIED}
+  face_radius_core: {value: 67.5785, unit: mm, source: "BCTJ2 6 in iris, measured (step21_space_resources_engineer_method.md correction 3)", status: MEASURED}
+  face_radius_rock: {value: 70.7535, unit: mm, source: "BCTJ2 6 in iris, measured (step21_space_resources_engineer_method.md correction 3)", status: MEASURED}
   closure_deg: {value: -62, unit: deg, source: "double_dong_params.py line 92 (7 in model; re-read Step 1)", status: VERIFIED}
 
 core:

@@ -602,7 +602,7 @@ Outputs: `report_outline.md`, `report_outline_validation.md`. Gate: Software Eng
 - 15: Engineer writes reporting copy from the verification evidence named at Step 13 (TBD, Q-R4), loading reporting-copy.md only. Output: `report_reporting_copy.md`.
 - 16: Writer composes from reporting copy plus outline (structure.md, style.md; style-reference.md on demand). Output: `report_draft_writer.md`.
 - 17: Editor removes AI tells and tightens (signs_of_ai_writing.md). Output: `report_draft_editor.md`.
-- 18: Wave 2: Designer (communication, echo-site audit), Fact-Checker (every cutter dimension and requirement against SBIR and model sources; source gate; routed from Step 21: `params.yaml` iris.face_radius_core 71.4375 and face_radius_rock 74.6125 are 7 in model values, the BCTJ2 6 in iris measures 67.5785 and 70.7535), Systems Engineer (interfaces, load path, limits). Outputs: `research/quinn/cr_scratch/step18_designer.md`, `step18_factcheck.md`, `step18_systems.md`.
+- 18: Wave 2: Designer (communication, echo-site audit), Fact-Checker (every cutter dimension and requirement against SBIR and model sources; source gate), Systems Engineer (interfaces, load path, limits). Outputs: `research/quinn/cr_scratch/step18_designer.md`, `step18_factcheck.md`, `step18_systems.md`.
 - 19: revise; build DOCX (claude-docx-bundle house style) and PDF; run the test plan; echo audit against the registry; final cold read. Outputs: `CoreCutterTestJig_Report.docx`, `.pdf`.
 - 20: close: accumulator, archive, gate to human.
 
