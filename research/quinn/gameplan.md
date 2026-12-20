@@ -98,6 +98,7 @@ Re-sequenced against the reviews: foundation, then the one-page concept, then ge
 | 18 | Wave 2 review: Designer, Fact-Checker, Systems Engineer. | The Designer, The Fact-Checker, The Systems Engineer | Live, queued |
 | 19 | Revision, DOCX and PDF build, final suite run, final cold read, echo-site audit. | The Engineer, The Software Engineer, The Designer | Live, queued |
 | 20 | Close: accumulator, archive, gate to human. | The Manager | Live, queued |
+| 21 | Motor electrics and instrumentation (Quinn 2026-12-19): Wave 2 review of the motor wiring schematic (`output/electrical/wiring_schematic.{pdf,png}`), and an instrumentation plan for measuring iris cut energy and reducing it to specific energy against core UCS (`release/instrumentation_plan.md`). Runs beside the report path. See detail 21. | The Manager (open, close), The Software Engineer (test plan, signs), The Motor Designer and The Space Resources Engineer (Wave 1), The Engineer (outline, plan), The Systems Engineer, The Fact-Checker, The Designer (Wave 2) | Open 2026-12-19 |
 
 ### Step details
 
@@ -613,6 +614,25 @@ TDD stage for Steps 15 to 20:
 - 19: final test plan run, all automated tests green, manual tests recorded with evidence, final cold read.
 - 20: no new tests. The Manager verifies that the test plan record, the tally and every output named in Steps 13 to 19 exist.
 
+**Detail 21. Motor electrics and instrumentation (Quinn, 2026-12-19).** Runs beside the report path; Step 15 stays on hold for Quinn's outline review. Open: `research/quinn/cr_scratch/step21_manager_open.md`. Prompts: `research/quinn/cr_scratch/step21_prompt_{persona}.md`.
+- (a) Schematic: FreeCAD drawing of `release/electrical.md` at `output/electrical/wiring_schematic.{pdf,png}`, built by the schematic agent (it owns `release/electrical.md` and `output/electrical/` until it lands). Step 21 gives it Wave 2 review against the SC checks.
+- (b) Quinn: "explore the idea of using a DAQ card or something similar to record the increase in power consumption when the iris begins engaging with material so we can calculate the specific energy used for a cut, and have different specific energies for different compressive strength cores." Seed `research/quinn/daq_specific_energy.md` (orchestrator draft, out of process): the red baseline and a Wave 1 input, not accepted.
+- Cores are precast and belong to another team's report; the plan defines the measurement. Core UCS values in the plan are signal-sizing placeholders tagged ASSUMED.
+Deliverables:
+1. `release/instrumentation_plan.md`: sensing route, 36 V feed wiring change, logger and Marlin M118 event marking, air-close baseline bracket, calibration, reduction to specific energy, specific energy against UCS with primary sources, per-core run sequence, parts list.
+2. `research/quinn/cr_scratch/step21_software_engineer_test_plan.md`: IP tests for the plan, SC tests for the schematic; signed; red-first on the seed.
+3. Schematic review record; `release/electrical.md` and the schematic revised if the plan changes the 36 V feeds.
+Sub-steps and personas:
+- 21.0 Manager open (done 2026-12-19).
+- 21.1 The Software Engineer: test plan, 25 to 40 tests, minutes per check, controls on scripted checks only, red-first on the seed. Signs before Wave 1.
+- 21.2 Wave 1, parallel: The Motor Designer (load response of DM556 supply power, copper-loss baseline, signal size, drill and iris power split and signs through the PSRU, INA228 resolution, reaction-torque alternative at the core holder with a beam load cell on hand, ruling and feed change); The Space Resources Engineer (specific-energy method, cut area and kerf, Teale 1965 and successors from primary text, UCS placeholder range, test matrix, source list).
+- 21.2a One Sonnet summary per READ source into `context/literature/` (lit_review: yes), before the Fact-Checker.
+- 21.3 The Engineer: topic-sentence outline, one Software Engineer pass against the suite, then the plan in reporting-copy register; `check_plain_order.py` on the final text, every FLAG fixed or kept with a reason. No writing wave. Prompt written after Wave 1 returns.
+- 21.4 Wave 2, parallel: The Systems Engineer and The Fact-Checker on the plan; The Designer (image-capable) on the schematic once its files exist.
+- 21.5 Revision, Manager close, gate to Quinn.
+Done when: every IP and SC test passes (manual tests with evidence); the plan states cut power against group baseline, the group power split and signs, the resolution margin as a number, the sensing route ruled with reason, the reduction equations with units and the cut-area measurement, the UCS relation with primary sources and transfer limits, the run sequence and parts list; each primary source has a summary in `context/literature/`; any feed change is in `release/electrical.md` and drawn, or the plan states "none"; Designer PASS with the image gate run; Fact-Checker SIGNED; Systems Engineer SIGN; plain-order report disposed; accumulator entries written. Check budget: minutes per check, no probes, no stress math.
+Decisions only Quinn can make: none.
+
 ---
 
 ## CAD Test Specification
@@ -803,6 +823,13 @@ Any test that reads an ASSUMED value checks the label is present. The report sta
 | 19 | The Engineer | edited draft, review outputs, claude-docx-bundle |
 | 19 | The Software Engineer | final PDF text, report_test_plan.md, checker scripts |
 | 20 | The Manager | gameplan, all step outputs |
+| 21.1 | The Software Engineer | Detail 21, step21_manager_open.md, tdd_method.md, daq_specific_energy.md (seed), release/electrical.md, release/bom.md |
+| 21.2 | The Motor Designer | Detail 21, test plan, seed, release/electrical.md, release/bom.md, step12.1a_motor_designer_speed.md, report_outline.md sections 7, 8, 10 |
+| 21.2 | The Space Resources Engineer | Detail 21, test plan, seed, report_outline.md sections 1, 8, 9, md-summary-chat-prompt.md |
+| 21.3 | The Engineer | reporting-copy.md (full), test plan, both Wave 1 files, release/electrical.md |
+| 21.4 | The Systems Engineer | instrumentation_plan.md, test plan, release/electrical.md, schematic PNG, both Wave 1 files |
+| 21.4 | The Fact-Checker | instrumentation_plan.md, test plan, release/bom.md, release/electrical.md, params.yaml 650-670, report_outline.md 125-200, 21.2a summaries, Wave 1 files as traces |
+| 21.4 | The Designer | schematic PNG and PDF, release/electrical.md, test plan SC group |
 
 Fact-Checker rule (all rows above that name the Fact-Checker, added at Step 0 close): the spawn prompt lists the exact files and line ranges or the exact claims to trace. Archive extraction and directory-wide reading are not part of a lookup pass unless the step names them and the human has approved. Reason: the Step 0 first run was stopped for broad extraction; the prompt, not the persona, allowed it.
 
@@ -971,6 +998,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 13 test plan | 2026-12-18 | Software Engineer: `report_test_plan.md` at the repo root, 150 tests (68 whole-document, 82 section; 44 FACT rows with file:line or QMOD sources), tally by `scripts/tally_report_tests.py` (suite checks PASS). Sean's surname not found; byline uses "Sean". Notes for the Fact-Checker: Q-R8 iris throat 101.5 sits below the 102.5 and 105.0 collets (CS-03); QMOD SLED has no object named stabilizer ring (F-25). Awaiting Fact-Checker and Manager. |
 | 14 outline | 2026-12-18 | Engineer: `report_outline.md` (12 sections plus byline, 62 topic sentences, each with id, covers and facts) and `report_outline_validation.md`. Quinn rulings applied to `report_test_plan.md` the same day: byline Sean Keppler (FB-13); collet capability only, iris 101.5 for the 100 mm core, CS-03 and the iris design note deleted; inner barrel length from the QMOD, F-43 732.41; stabilizer ring is the lower sled plate, marine-grade plywood, 20 mm, mass removed (F-25, FAB-02); all PENDING QUINN tags cleared; tally 149, PASS. Validation (`research/quinn/cr_scratch/step14/validate_outline.py`, exit 0): orphans 0 both ways, number-to-fact 0, detector pre-run 0, controls PASS; cold read 8 of 8 (zero control 0 of 8, known-bad fails questions 2 and 3); check_outline_openers PUNCT 0; check_plain_order FLAG 0. Routed to the Software Engineer: P-ABBR fires on XL and on the V of V-wheel. Open: Software Engineer sign, Designer structure review. |
 | 14 rulings | 2026-12-18 | Quinn, for Step 15: drill ring stays aluminum plate. Lift motors are 100:1 geared NEMA 17s, which hold the sled with the power off (replaces the back-drive and rail-stop sentence). The top triangle comes off for service. No screen grabs; figures are schematics and explanatory diagrams in FreeCAD (like the PSRU planet retention sections). BOM counts come from release/bom.md (design quantities; the QMOD shows one of each repeated part, e.g. one Carlos elbow for 3), with material and part names checked against the QMOD and Quinn's rulings. Requirements table and stand removal: Orchestrator call (requirements from the gameplan record; stand per Sean's gameplan). |
+| 21 open | 2026-12-19 | Quinn opened Step 21, motor electrics and instrumentation, beside the report path (Step 15 on hold for Quinn's outline review). Manager open `step21_manager_open.md`; Steps row, Detail 21, Context Recipes rows. Prompts in spawn order: 21.1 `step21_prompt_software_engineer.md`; 21.2 `step21_prompt_motor_designer.md` and `step21_prompt_space_resources_engineer.md` (parallel); 21.4 `step21_prompt_systems_engineer.md`, `step21_prompt_fact_checker.md`, `step21_prompt_designer.md` (parallel). Seed `research/quinn/daq_specific_energy.md` is the red baseline. Nothing for Quinn to decide. |
 ---
 
 ## Design Notes
