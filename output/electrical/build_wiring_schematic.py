@@ -105,7 +105,7 @@ try:
     wire([(84, 136), (98, 136)], "gnd"); dot(89, 136, "gnd")
     # ground symbol at (89,128)
     wire([(85, 128), (93, 128)], "gnd"); wire([(86.5, 126.6), (91.5, 126.6)], "gnd"); wire([(88, 125.2), (90, 125.2)], "gnd")
-    text(["COMMON GROUND:", "PSU1 -V,", "PSU2 -V,", "RAMPS GND"], 96.5, 120.5, 1.8, "Right")
+    text(["COMMON GROUND:", "star point PSU1 -V;", "PSU2 -V, RAMPS GND,", "LOG1 GND"], 96.5, 120.5, 1.8, "Right")
 
     # ---------------- 12 V to RAMPS ----------------
     wire([(84, 150), (98, 150)], "p12")
@@ -121,14 +121,14 @@ try:
     # ---------------- RAMPS 1.4 ----------------
     box(98, 100, 165, 250)
     text(["RAMPS 1.4", "+ Arduino Mega", "Marlin"], 131.5, 190, 2.8, "Center")
-    text(["12 V in", "(Mega, Z/E0/E1", "stepsticks)"], 100, 154, 1.8)
+    text(["12 V in, 5 A pair", "(11 A pair unused)", "Mega, Z/E0/E1"], 100, 154, 1.8)
     text("GND", 100, 135.3, 1.8)
     text("X socket", 163, 239, 1.8, "Right")
     text("Y socket", 163, 129, 1.8, "Right")
-    text(["NUM_Z_STEPPER_DRIVERS 3", "Z2 on E0, Z3 on E1", "Z_MULTI_ENDSTOPS"], 131.5, 160, 1.8, "Center")
+    text(["NUM_Z_STEPPER_DRIVERS 3", "Z2 on E0, Z3 on E1", "Z_MULTI_ENDSTOPS", "Z2_STOP_PIN X_MAX_PIN", "Z3_STOP_PIN Y_MAX_PIN"], 131.5, 164, 1.8, "Center")
 
     # endstops on top edge
-    for i, (lab, col) in enumerate((("Zmin", "Z column"), ("Z2", "Z2 column"), ("Z3", "Z3 column"))):
+    for i, (lab, col, hdr) in enumerate((("Zmin", "Z column", "Z- D18"), ("Z2", "Z2 column", "X+ D2"), ("Z3", "Z3 column", "Y+ D15"))):
         cx = 110 + 21 * i
         box(cx - 8, 258, cx + 8, 274, "frame")
         # switch symbol
@@ -137,7 +137,7 @@ try:
         text([f"{lab} endstop", f"({col})"], cx, 271.9, 1.8, "Center")
         wire([(cx - 4, 266), (cx - 4, 250)], "sig")
         wire([(cx + 4, 266), (cx + 4, 250)], "gnd")
-        text(lab, cx, 246.5, 1.8, "Center")
+        text(hdr, cx, 246.5, 1.8, "Center")
     text("SIG", 105, 253, 1.8, "Right"); text("GND", 115, 253, 1.8, "Left")
 
     # lift stepsticks inside RAMPS, bottom
@@ -145,10 +145,11 @@ try:
     for i, (sock, name) in enumerate(lift):
         x0 = 101 + 22 * i
         box(x0, 103, x0 + 19, 117)
-        text([f"{sock} socket", "stepstick", "~1 A, heatsink"], x0 + 9.5, 114.0, 1.8, "Center")
+        text([f"{sock} socket", "stepstick", "~1 A, heatsink"], x0 + 9.5, 114.6, 1.8, "Center")
         for k, lab in enumerate(("1A", "1B", "2A", "2B")):
             xw = x0 + 3.5 + 4 * k
             wire([(xw, 103), (xw, 80)], "mot")
+            text(lab, xw, 104.4, 1.8, "Center", "mot")
         box(x0, 60, x0 + 19, 80, "mot")
         text([name, "NEMA 17", "100:1 gearbox", "~1 A"], x0 + 9.5, 76.5, 1.8, "Center")
     text(["4-wire motor leads,", "one stepstick per motor"], 99, 93, 1.8, "Right")
@@ -160,30 +161,28 @@ try:
         for lab, y in pins:
             text(lab, 184, y - 0.6, 1.8, "Right")
 
-    adapter(218, 250, "(X)", (("STEP", 246), ("DIR", 243), ("EN", 240), ("5V", 236), ("GND", 232)))
-    adapter(108, 142, "(Y)", (("STEP", 131), ("DIR", 128), ("EN", 125), ("5V n/c", 121), ("GND", 117)))
+    adapter(218, 250, "(X)", (("STEP", 246), ("DIR", 243), ("EN", 240), ("5V n/c", 236), ("GND", 232)))
+    adapter(108, 142, "(Y)", (("STEP", 131), ("DIR", 128), ("EN", 125), ("5V n/c", 121), ("GND n/c", 117)))
     for yc in (254.5, 137.2):
         text(["6-pin", "cable"], 190, yc, 1.8, "Center", "sig")
-    # adapter GND nets: DM556 PUL-, DIR-, ENA- land on these
-    text("X GND", 190, 227.6, 1.8, "Center", "gnd")
-    wire([(185, 117), (190, 117), (190, 104)], "gnd")
-    text("Y GND", 190, 101.5, 1.8, "Center", "gnd")
 
-    # ---------------- 74HCT244 buffer ----------------
+    # ---------------- U1: ULN2803A, common anode ----------------
+    BUSX = {"PUL": 228, "DIR": 234, "ENA": 240}   # ULN2803A outputs, sink the minus inputs
+    ANODE = 245                                    # +12 V anode rail (PSU2 +V)
     box(195, 112, 222, 250)
-    text(["U1", "74HCT244", "buffer"], 208.5, 185, 2.2, "Center")
-    text(["DIP-20", "1OE (1), 2OE (19)", "to GND", "unused 1A4 (8),", "2A4 (17) to GND"], 208.5, 170, 1.8, "Center")
-    for lab, y in (("2 1A1", 246), ("4 1A2", 243), ("6 1A3", 240), ("20 VCC", 236), ("10 GND", 232), ("11 2A1", 131), ("13 2A2", 128), ("15 2A3", 125)):
+    text(["U1", "ULN2803A", "DIP-18"], 208.5, 190, 2.2, "Center")
+    text(["sinks PUL-, DIR-,", "ENA- of three", "DM556 per line", "spare 7B (7),", "8B (8) to GND"], 208.5, 172, 1.8, "Center")
+    for lab, y in (("1 1B", 246), ("2 2B", 243), ("3 3B", 240), ("9 GND", 232), ("4 4B", 131), ("5 5B", 128), ("6 6B", 125)):
         text(lab, 196, y - 0.6, 1.8)
-    for lab, y in (("1Y1 18", 246), ("1Y2 16", 243), ("1Y3 14", 240), ("2Y1 9", 131), ("2Y2 7", 128), ("2Y3 5", 125)):
+    for lab, y in (("1C 18", 246), ("2C 17", 243), ("3C 16", 240), ("COM 10", 225), ("4C 15", 131), ("5C 14", 128), ("6C 13", 125)):
         text(lab, 221, y - 0.6, 1.8, "Right")
     for y in (246, 243, 240, 131, 128, 125):
         wire([(185, y), (195, y)], "sig")
-    wire([(185, 236), (195, 236)], "p12")
     wire([(185, 232), (195, 232)], "gnd")
+    # COM pin 10 to the +12 V anode rail
+    wire([(222, 225), (ANODE, 225)], "p12"); dot(ANODE, 225, "p12")
 
     # ---------------- DM556 drivers ----------------
-    BUSX = {"PUL": 230, "DIR": 236, "ENA": 242}
     tops = [274, 238, 202, 160, 124, 88]
     drv = [("D1", "drill"), ("D2", "drill"), ("D3", "drill"), ("I1", "iris"), ("I2", "iris"), ("I3", "iris")]
     motors = [("M1", "NEMA 23", "2.4 N m, 4.0 A"), ("M2", "NEMA 23", "2.4 N m, 4.0 A"), ("M3", "NEMA 23", "2.4 N m, 4.0 A"),
@@ -197,17 +196,20 @@ try:
             text(lab, 256, T - dy - 0.6, 1.8)
         for lab, dy in (("+V", 3), ("GND", 7), ("A+", 12), ("A-", 15), ("B+", 18), ("B-", 21)):
             text(lab, 299, T - dy - 0.6, 1.8, "Right")
-        # minus inputs: short stub to the adapter GND net label
-        for dy in (8, 14, 20):
-            wire([(250.5, T - dy), (255, T - dy)], "gnd")
-            text("X GND" if grp == "drill" else "Y GND", 250, T - dy - 0.6, 1.8, "Right", "gnd")
-        # signal taps from bus
-        for lab, dy in (("PUL", 5), ("DIR", 11), ("ENA", 17)):
+        # plus inputs: 680 ohm resistor from the +12 V anode rail
+        for dy in (5, 11, 17):
+            wire([(ANODE, T - dy), (247, T - dy)], "p12"); dot(ANODE, T - dy, "p12")
+            box(247, T - dy - 0.9, 253, T - dy + 0.9, "p12")
+            wire([(253, T - dy), (255, T - dy)], "p12")
+        # minus inputs: taps from the ULN2803A output buses
+        for lab, dy in (("PUL", 8), ("DIR", 14), ("ENA", 20)):
             x = BUSX[lab]
             wire([(x, T - dy), (255, T - dy)], "sig"); dot(x, T - dy, "sig")
         # power taps with fuse
         wire([(400, T - 3), (300, T - 3)], "p36"); dot(400, T - 3, "p36")
         fuse(362, T - 3, fuses[i])
+        text("18 AWG", 384, T - 2.4, 1.8, "Center", "p36")
+        text("18 AWG" if grp == "drill" else "22 AWG", 311, T - 10.6, 1.8, "Center", "mot")
         wire([(395, T - 7), (300, T - 7)], "gnd"); dot(395, T - 7, "gnd")
         # motor
         m, mt, mr = motors[i]
@@ -218,17 +220,48 @@ try:
 
     # signal buses: drill group spans D1..D3, iris group spans I1..I3
     for lab, x in BUSX.items():
-        dy = {"PUL": 5, "DIR": 11, "ENA": 17}[lab]
+        dy = {"PUL": 8, "DIR": 14, "ENA": 20}[lab]
         wire([(x, 274 - dy), (x, 202 - dy)], "sig")
         wire([(x, 160 - dy), (x, 88 - dy)], "sig")
     for lab, y in (("PUL", 246), ("DIR", 243), ("ENA", 240)):
         wire([(222, y), (BUSX[lab], y)], "sig"); dot(BUSX[lab], y, "sig")
     for lab, y in (("PUL", 131), ("DIR", 128), ("ENA", 125)):
         wire([(222, y), (BUSX[lab], y)], "sig"); dot(BUSX[lab], y, "sig")
-    text(["X: STEP/DIR/EN", "to D1-D3 in parallel"], 236, 180, 1.8, "Center", "sig")
-    text(["Y: STEP/DIR/EN", "to I1-I3 in parallel"], 236, 67, 1.8, "Center", "sig")
+    text(["1C-3C to PUL-,", "DIR-, ENA- of", "D1-D3"], 234, 176, 1.8, "Center", "sig")
+    text(["4C-6C to PUL-,", "DIR-, ENA- of", "I1-I3"], 234, 63, 1.8, "Center", "sig")
+    # anode rail
+    wire([(ANODE, 271), (ANODE, 71)], "p12")
+    text("+12 V (PSU2 +V)", ANODE, 278.4, 1.8, "Center", "p12")
+    text(["R1-R18:", "680 ohm", "1/4 W"], 251, 172, 1.8, "Center", "p12")
     for lab, x in BUSX.items():
         text(lab, x, 276, 1.8, "Center", "sig")
+
+    # ---------------- S1 shunt, U2 INA228, DB1 distribution block ----------------
+    # trunk +36 V at y 284: S1 body x 312..324 (the wire passes under it), DB1 is the x 400 rail with six fused taps
+    box(312, 282.7, 324, 285.3, "p36")
+    text("S1 10 mOhm 2 W (high side), 14 AWG trunk", 326, 284.9, 1.8, "Left", "p36")
+    for xs in (313.5, 322.5):
+        wire([(xs, 282.7), (xs, 279.8)], "sig"); dot(xs, 282.7, "sig")
+    box(302, 273.8, 358, 279.8)
+    text(["U2 INA228 0x40 (A0, A1 to GND); IN+ / IN- / VBUS to S1", "VS 3.3 V, GND, SDA, SCL: to LOG1 I2C"], 304, 277.6, 1.8)
+    box(397.5, 82, 402.5, 279)
+    text(["DB1", "dist.", "block"], 405.5, 276.5, 1.8, "Center", "p36")
+
+    # ---------------- LOG1 logger, U3 HX711, LC1 load cell ----------------
+    box(168, 78, 200, 100)
+    text(["LOG1", "Raspberry Pi", "logger + G-code host", "USB to Mega", "I2C: U2 (pins 3, 5)", "3.3 V pin 1, GND pin 6"], 184, 97.3, 1.8, "Center")
+    box(206, 84, 224, 100)
+    text(["U3 HX711", "VCC, GND,", "DT GPIO5,", "SCK GPIO6", "RATE high"], 215, 97.3, 1.8, "Center")
+    for y in (96, 93, 90, 87):
+        wire([(200, y), (206, y)], "sig")
+    box(206, 60, 224, 76, "frame")
+    text(["LC1 beam", "load cell", "50 kg", "(ASSUMED)", "on hand"], 215, 73.3, 1.8, "Center")
+    for xw in (209, 213, 217, 221):
+        wire([(xw, 84), (xw, 76)], "sig")
+    for xw, lab in ((209, "E+"), (213, "E-"), (217, "A+"), (221, "A-")):
+        text(lab, xw, 85.0, 1.8, "Center", "sig")
+    wire([(184, 78), (184, 70)], "sig")
+    text(["USB to Mega:", "G-code out, M118 in"], 184, 67.5, 1.8, "Center", "sig")
 
     # ---------------- legend and notes ----------------
     lx, ly = 14, 52
@@ -240,11 +273,12 @@ try:
     text(["Notes (release/electrical.md):",
           "1. Set the PSU1 input switch to 115 V before first power-up.",
           "2. The DM556 needs at least 20 V; it cannot run from the 12 V supply.",
-          "3. Each DM556 takes its own fused +36 V / GND pair from the PSU1 terminals: 5 A per drill driver, 3 A per iris driver.",
-          "4. Each DM556 opto input draws 10 to 15 mA; three in parallel exceed a Mega pin's 20 mA, so U1 buffers the X and Y lines.",
-          "5. Cut the far end of each adapter's six-pin cable and land the wires in the screw terminals. PUL-, DIR-, ENA- to the X GND or Y GND net (adapter GND).",
-          "6. Drivers in a group share DIP settings: drill at the 4.0 A setting nearest the motor rating, iris at the NEMA 17 rated current.",
-          "7. Lift stepsticks about 1 A each with heatsinks; three stay inside the RAMPS 5 A motor input. Bench-test each DM556 before installation."],
+          "3. 36 V trunk: PSU1 +V, S1, DB1, then F1 to F6, one own +V / GND pair per DM556: 5 A per drill driver, 3 A per iris driver. SW4 ON on all six.",
+          "4. U1 ULN2803A sinks the minus inputs of three DM556 per line; each plus input takes +12 V through its own 680 ohm resistor (R1 to R18).",
+          "5. Cut the far end of each adapter's six-pin cable; STEP, DIR, EN to the U1 inputs, X adapter GND to U1 pin 9. Adapter 5 V unused.",
+          "6. Microstep 1/8 on all six. Iris 2.7 A peak (SW1 OFF, SW2 ON, SW3 OFF). Drill current OPEN: lowest step 2.1 A gives 10.1 N m pull-out vs 10 N m core hold.",
+          "7. Lift stepsticks about 1 A each with heatsinks; three stay inside the RAMPS 5 A motor input. Bench-test each DM556 before installation.",
+          "8. Gauges: 14 AWG trunk, 18 AWG mains, 36 V feeds, 12 V input and NEMA 23 phases, 22 AWG NEMA 17 phases, 24 AWG signal."],
          62, 54, 1.8)
 
     doc.recompute()
@@ -257,7 +291,9 @@ try:
     cam = v.getCameraNode()
     cam.position.setValue(210, 148.5, 100)
     cam.height.setValue(297)
-    Gui.updateGui()
+    import time
+    for _ in range(20):          # let the view finish its first paint before the grab (blank PNG at 530 objects otherwise)
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
     v.saveImage(OUT + "wiring_schematic.png", 4200, 2970, "White")
     log("png saved")
 

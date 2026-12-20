@@ -22,8 +22,9 @@ HOURS_CAP = 300.0          # machine hours, build set (one collet size)
 HOURS_TOL = 0.1            # h: hours total vs hours each x qty
 MASS_TOL = 0.02            # print_list mass vs record volume x density
 DENS = {"printed": 1.24e-6, "PLA": 1.24e-6, "CF-PC": 1.2e-6}      # kg/mm3 (PLA printed_pla.density 1240 kg/m3; CF-PC 1.2 g/cm3 ASSUMED)
-RETIRED = ("descent", "cleat", "anchor block", "anchor_block", "load cell", "loadcell", "load washer", "roller carrier", "roller_carrier", "kre32", "tr14x3", "ebfm",
+RETIRED = ("descent", "cleat", "anchor block", "anchor_block", "loadcell", "load cell seat", "load cell group", "load washer", "roller carrier", "roller_carrier", "kre32", "tr14x3", "ebfm",
            "turned", "14089", "top ring", "top_ring", "tower", "top bracket", "top_bracket", "tie segment", "tie_segment", "tie arc")
+# Jig-column load cells retired 2026-12-13 ("loadcell" stems, seat, group); the Step 21 holder beam load cell (bom.md "Beam load cell") is live.
 ON_HAND = ("lead screw", "lead nut", "ptfe", "drill tube", "v-wheel", "lift motor", "30-6060", "linear rail", "rail block", "pvc", "steel ball")   # steel ball: Quinn's 100 x 12.7 on hand (2026-12-13)
 FASTENER_WORDS = ("screw", "nut", "washer", "bolt", "t-nut", "insert", "collar", "shim")
 BUYS = ("5 to 10", "chrome rod 12", "plywood 20", "plate 12")        # Quinn's cart, final (gameplan G STATUS BUY); 6000-2RS, Anndason, uxcell 12 x 16 x 15, SpinCo bought

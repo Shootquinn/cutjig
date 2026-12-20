@@ -1,3 +1,8 @@
+Superseded by `release/instrumentation_plan.md` on 2026-12-19.
+Kept as the red baseline for the Step 21 test plan (`research/quinn/cr_scratch/step21_software_engineer_test_plan.md`).
+
+## Red baseline (superseded)
+
 # Iris cut energy: DAQ concept (2026-12-19)
 
 Goal: measure the energy the iris spends severing a core, reduce it to a specific energy, and compare specific energy across cores of different unconfined compressive strength (UCS).
