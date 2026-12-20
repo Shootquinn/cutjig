@@ -1,5 +1,7 @@
 # Motor electrical plan
 
+Wiring schematic: [output/electrical/wiring_schematic.pdf](../output/electrical/wiring_schematic.pdf) (PNG alongside; built in FreeCAD by output/electrical/build_wiring_schematic.py).
+
 Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group of three motors shares one step/direction signal. Parts are in release/bom.md (Bought).
 
 ## Power

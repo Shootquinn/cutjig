@@ -1,0 +1,1084 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="http://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="420mm" height="297mm" viewBox="0 0 420 297">
+<g transform="translate(0,297)">
+
+<g id="Rectangle" transform="scale(1,-1)">
+<path id="Rectangle_w0000"  d="M 10.0 10.0 L 410.0 10.0 L 410.0 287.0 L 10.0 287.0 L 10.0 10.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle'</title>
+</g>
+<g id="Rectangle001" transform="scale(1,-1)">
+<path id="Rectangle001_w0000"  d="M 290.0 10.0 L 410.0 10.0 L 410.0 42.0 L 290.0 42.0 L 290.0 10.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle001'</title>
+</g>
+<g id="Line" transform="scale(1,-1)">
+<path id="Line_w0000"  d="M 290.0 32.0 L 410.0 32.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line'</title>
+</g>
+<g id="Line001" transform="scale(1,-1)">
+<path id="Line001_w0000"  d="M 290.0 21.0 L 410.0 21.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line001'</title>
+</g>
+<g id="Rectangle002" transform="scale(1,-1)">
+<path id="Rectangle002_w0000"  d="M 14.0 182.0 L 32.0 182.0 L 32.0 212.0 L 14.0 212.0 L 14.0 182.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle002'</title>
+</g>
+<g id="Line002" transform="scale(1,-1)">
+<path id="Line002_w0000"  d="M 32.0 200.0 L 40.0 200.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line002'</title>
+</g>
+<g id="Circle" transform="scale(1,-1)">
+<circle cx="40.0" cy="200.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle'</title>
+</g>
+<g id="Line003" transform="scale(1,-1)">
+<path id="Line003_w0000"  d="M 32.0 194.0 L 43.0 194.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line003'</title>
+</g>
+<g id="Circle001" transform="scale(1,-1)">
+<circle cx="43.0" cy="194.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle001'</title>
+</g>
+<g id="Line004" transform="scale(1,-1)">
+<path id="Line004_w0000"  d="M 32.0 188.0 L 46.0 188.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line004'</title>
+</g>
+<g id="Circle002" transform="scale(1,-1)">
+<circle cx="46.0" cy="188.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle002'</title>
+</g>
+<g id="Line005" transform="scale(1,-1)">
+<path id="Line005_w0000"  d="M 40.0 152.0 L 40.0 262.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line005'</title>
+</g>
+<g id="Line006" transform="scale(1,-1)">
+<path id="Line006_w0000"  d="M 43.0 146.0 L 43.0 256.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line006'</title>
+</g>
+<g id="Line007" transform="scale(1,-1)">
+<path id="Line007_w0000"  d="M 46.0 140.0 L 46.0 250.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line007'</title>
+</g>
+<g id="Line008" transform="scale(1,-1)">
+<path id="Line008_w0000"  d="M 40.0 262.0 L 52.0 262.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line008'</title>
+</g>
+<g id="Circle003" transform="scale(1,-1)">
+<circle cx="40.0" cy="262.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle003'</title>
+</g>
+<g id="Line009" transform="scale(1,-1)">
+<path id="Line009_w0000"  d="M 40.0 152.0 L 52.0 152.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line009'</title>
+</g>
+<g id="Circle004" transform="scale(1,-1)">
+<circle cx="40.0" cy="152.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle004'</title>
+</g>
+<g id="Line010" transform="scale(1,-1)">
+<path id="Line010_w0000"  d="M 43.0 256.0 L 52.0 256.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line010'</title>
+</g>
+<g id="Circle005" transform="scale(1,-1)">
+<circle cx="43.0" cy="256.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle005'</title>
+</g>
+<g id="Line011" transform="scale(1,-1)">
+<path id="Line011_w0000"  d="M 43.0 146.0 L 52.0 146.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line011'</title>
+</g>
+<g id="Circle006" transform="scale(1,-1)">
+<circle cx="43.0" cy="146.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle006'</title>
+</g>
+<g id="Line012" transform="scale(1,-1)">
+<path id="Line012_w0000"  d="M 46.0 250.0 L 52.0 250.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line012'</title>
+</g>
+<g id="Circle007" transform="scale(1,-1)">
+<circle cx="46.0" cy="250.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle007'</title>
+</g>
+<g id="Line013" transform="scale(1,-1)">
+<path id="Line013_w0000"  d="M 46.0 140.0 L 52.0 140.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line013'</title>
+</g>
+<g id="Circle008" transform="scale(1,-1)">
+<circle cx="46.0" cy="140.0" r="0.7" stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#723f0c"/>
+<title>b'Circle008'</title>
+</g>
+<g id="Rectangle003" transform="scale(1,-1)">
+<path id="Rectangle003_w0000"  d="M 52.0 232.0 L 84.0 232.0 L 84.0 272.0 L 52.0 272.0 L 52.0 232.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle003'</title>
+</g>
+<g id="Rectangle004" transform="scale(1,-1)">
+<path id="Rectangle004_w0000"  d="M 52.0 122.0 L 84.0 122.0 L 84.0 162.0 L 52.0 162.0 L 52.0 122.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle004'</title>
+</g>
+<g id="Line014" transform="scale(1,-1)">
+<path id="Line014_w0000"  d="M 84.0 252.0 L 89.0 252.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line014'</title>
+</g>
+<g id="Circle009" transform="scale(1,-1)">
+<circle cx="89.0" cy="252.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle009'</title>
+</g>
+<g id="Line015" transform="scale(1,-1)">
+<path id="Line015_w0000"  d="M 89.0 128.0 L 89.0 281.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line015'</title>
+</g>
+<g id="Line016" transform="scale(1,-1)">
+<path id="Line016_w0000"  d="M 84.0 136.0 L 98.0 136.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line016'</title>
+</g>
+<g id="Circle010" transform="scale(1,-1)">
+<circle cx="89.0" cy="136.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle010'</title>
+</g>
+<g id="Line017" transform="scale(1,-1)">
+<path id="Line017_w0000"  d="M 85.0 128.0 L 93.0 128.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line017'</title>
+</g>
+<g id="Line018" transform="scale(1,-1)">
+<path id="Line018_w0000"  d="M 86.5 126.6 L 91.5 126.6 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line018'</title>
+</g>
+<g id="Line019" transform="scale(1,-1)">
+<path id="Line019_w0000"  d="M 88.0 125.2 L 90.0 125.2 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line019'</title>
+</g>
+<g id="Line020" transform="scale(1,-1)">
+<path id="Line020_w0000"  d="M 84.0 150.0 L 98.0 150.0 " stroke="#d86600" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line020'</title>
+</g>
+<g id="Wire" transform="scale(1,-1)">
+<path id="Wire_w0000"  d="M 84.0 262.0 L 86.0 262.0 L 86.0 284.0 L 400.0 284.0 L 400.0 85.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Wire'</title>
+</g>
+<g id="Wire001" transform="scale(1,-1)">
+<path id="Wire001_w0000"  d="M 89.0 281.0 L 395.0 281.0 L 395.0 81.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Wire001'</title>
+</g>
+<g id="Circle011" transform="scale(1,-1)">
+<circle cx="89.0" cy="281.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle011'</title>
+</g>
+<g id="Rectangle005" transform="scale(1,-1)">
+<path id="Rectangle005_w0000"  d="M 98.0 100.0 L 165.0 100.0 L 165.0 250.0 L 98.0 250.0 L 98.0 100.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle005'</title>
+</g>
+<g id="Rectangle006" transform="scale(1,-1)">
+<path id="Rectangle006_w0000"  d="M 102.0 258.0 L 118.0 258.0 L 118.0 274.0 L 102.0 274.0 L 102.0 258.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle006'</title>
+</g>
+<g id="Line021" transform="scale(1,-1)">
+<path id="Line021_w0000"  d="M 106.0 266.0 L 108.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line021'</title>
+</g>
+<g id="Line022" transform="scale(1,-1)">
+<path id="Line022_w0000"  d="M 112.0 266.0 L 114.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line022'</title>
+</g>
+<g id="Line023" transform="scale(1,-1)">
+<path id="Line023_w0000"  d="M 108.0 266.0 L 112.2 268.4 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line023'</title>
+</g>
+<g id="Line024" transform="scale(1,-1)">
+<path id="Line024_w0000"  d="M 106.0 266.0 L 106.0 250.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line024'</title>
+</g>
+<g id="Line025" transform="scale(1,-1)">
+<path id="Line025_w0000"  d="M 114.0 266.0 L 114.0 250.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line025'</title>
+</g>
+<g id="Rectangle007" transform="scale(1,-1)">
+<path id="Rectangle007_w0000"  d="M 123.0 258.0 L 139.0 258.0 L 139.0 274.0 L 123.0 274.0 L 123.0 258.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle007'</title>
+</g>
+<g id="Line026" transform="scale(1,-1)">
+<path id="Line026_w0000"  d="M 127.0 266.0 L 129.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line026'</title>
+</g>
+<g id="Line027" transform="scale(1,-1)">
+<path id="Line027_w0000"  d="M 133.0 266.0 L 135.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line027'</title>
+</g>
+<g id="Line028" transform="scale(1,-1)">
+<path id="Line028_w0000"  d="M 129.0 266.0 L 133.2 268.4 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line028'</title>
+</g>
+<g id="Line029" transform="scale(1,-1)">
+<path id="Line029_w0000"  d="M 127.0 266.0 L 127.0 250.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line029'</title>
+</g>
+<g id="Line030" transform="scale(1,-1)">
+<path id="Line030_w0000"  d="M 135.0 266.0 L 135.0 250.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line030'</title>
+</g>
+<g id="Rectangle008" transform="scale(1,-1)">
+<path id="Rectangle008_w0000"  d="M 144.0 258.0 L 160.0 258.0 L 160.0 274.0 L 144.0 274.0 L 144.0 258.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle008'</title>
+</g>
+<g id="Line031" transform="scale(1,-1)">
+<path id="Line031_w0000"  d="M 148.0 266.0 L 150.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line031'</title>
+</g>
+<g id="Line032" transform="scale(1,-1)">
+<path id="Line032_w0000"  d="M 154.0 266.0 L 156.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line032'</title>
+</g>
+<g id="Line033" transform="scale(1,-1)">
+<path id="Line033_w0000"  d="M 150.0 266.0 L 154.2 268.4 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line033'</title>
+</g>
+<g id="Line034" transform="scale(1,-1)">
+<path id="Line034_w0000"  d="M 148.0 266.0 L 148.0 250.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line034'</title>
+</g>
+<g id="Line035" transform="scale(1,-1)">
+<path id="Line035_w0000"  d="M 156.0 266.0 L 156.0 250.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line035'</title>
+</g>
+<g id="Rectangle009" transform="scale(1,-1)">
+<path id="Rectangle009_w0000"  d="M 101.0 103.0 L 120.0 103.0 L 120.0 117.0 L 101.0 117.0 L 101.0 103.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle009'</title>
+</g>
+<g id="Line036" transform="scale(1,-1)">
+<path id="Line036_w0000"  d="M 104.5 103.0 L 104.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line036'</title>
+</g>
+<g id="Line037" transform="scale(1,-1)">
+<path id="Line037_w0000"  d="M 108.5 103.0 L 108.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line037'</title>
+</g>
+<g id="Line038" transform="scale(1,-1)">
+<path id="Line038_w0000"  d="M 112.5 103.0 L 112.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line038'</title>
+</g>
+<g id="Line039" transform="scale(1,-1)">
+<path id="Line039_w0000"  d="M 116.5 103.0 L 116.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line039'</title>
+</g>
+<g id="Rectangle010" transform="scale(1,-1)">
+<path id="Rectangle010_w0000"  d="M 101.0 60.0 L 120.0 60.0 L 120.0 80.0 L 101.0 80.0 L 101.0 60.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle010'</title>
+</g>
+<g id="Rectangle011" transform="scale(1,-1)">
+<path id="Rectangle011_w0000"  d="M 123.0 103.0 L 142.0 103.0 L 142.0 117.0 L 123.0 117.0 L 123.0 103.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle011'</title>
+</g>
+<g id="Line040" transform="scale(1,-1)">
+<path id="Line040_w0000"  d="M 126.5 103.0 L 126.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line040'</title>
+</g>
+<g id="Line041" transform="scale(1,-1)">
+<path id="Line041_w0000"  d="M 130.5 103.0 L 130.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line041'</title>
+</g>
+<g id="Line042" transform="scale(1,-1)">
+<path id="Line042_w0000"  d="M 134.5 103.0 L 134.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line042'</title>
+</g>
+<g id="Line043" transform="scale(1,-1)">
+<path id="Line043_w0000"  d="M 138.5 103.0 L 138.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line043'</title>
+</g>
+<g id="Rectangle012" transform="scale(1,-1)">
+<path id="Rectangle012_w0000"  d="M 123.0 60.0 L 142.0 60.0 L 142.0 80.0 L 123.0 80.0 L 123.0 60.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle012'</title>
+</g>
+<g id="Rectangle013" transform="scale(1,-1)">
+<path id="Rectangle013_w0000"  d="M 145.0 103.0 L 164.0 103.0 L 164.0 117.0 L 145.0 117.0 L 145.0 103.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle013'</title>
+</g>
+<g id="Line044" transform="scale(1,-1)">
+<path id="Line044_w0000"  d="M 148.5 103.0 L 148.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line044'</title>
+</g>
+<g id="Line045" transform="scale(1,-1)">
+<path id="Line045_w0000"  d="M 152.5 103.0 L 152.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line045'</title>
+</g>
+<g id="Line046" transform="scale(1,-1)">
+<path id="Line046_w0000"  d="M 156.5 103.0 L 156.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line046'</title>
+</g>
+<g id="Line047" transform="scale(1,-1)">
+<path id="Line047_w0000"  d="M 160.5 103.0 L 160.5 80.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line047'</title>
+</g>
+<g id="Rectangle014" transform="scale(1,-1)">
+<path id="Rectangle014_w0000"  d="M 145.0 60.0 L 164.0 60.0 L 164.0 80.0 L 145.0 80.0 L 145.0 60.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle014'</title>
+</g>
+<g id="Rectangle015" transform="scale(1,-1)">
+<path id="Rectangle015_w0000"  d="M 165.0 218.0 L 185.0 218.0 L 185.0 250.0 L 165.0 250.0 L 165.0 218.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle015'</title>
+</g>
+<g id="Rectangle016" transform="scale(1,-1)">
+<path id="Rectangle016_w0000"  d="M 165.0 112.0 L 185.0 112.0 L 185.0 142.0 L 165.0 142.0 L 165.0 112.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle016'</title>
+</g>
+<g id="Rectangle017" transform="scale(1,-1)">
+<path id="Rectangle017_w0000"  d="M 195.0 112.0 L 222.0 112.0 L 222.0 250.0 L 195.0 250.0 L 195.0 112.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle017'</title>
+</g>
+<g id="Line048" transform="scale(1,-1)">
+<path id="Line048_w0000"  d="M 185.0 240.0 L 195.0 240.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line048'</title>
+</g>
+<g id="Line049" transform="scale(1,-1)">
+<path id="Line049_w0000"  d="M 185.0 235.0 L 195.0 235.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line049'</title>
+</g>
+<g id="Line050" transform="scale(1,-1)">
+<path id="Line050_w0000"  d="M 185.0 230.0 L 195.0 230.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line050'</title>
+</g>
+<g id="Line051" transform="scale(1,-1)">
+<path id="Line051_w0000"  d="M 185.0 130.0 L 195.0 130.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line051'</title>
+</g>
+<g id="Line052" transform="scale(1,-1)">
+<path id="Line052_w0000"  d="M 185.0 125.0 L 195.0 125.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line052'</title>
+</g>
+<g id="Line053" transform="scale(1,-1)">
+<path id="Line053_w0000"  d="M 185.0 120.0 L 195.0 120.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line053'</title>
+</g>
+<g id="Line054" transform="scale(1,-1)">
+<path id="Line054_w0000"  d="M 185.0 226.0 L 195.0 226.0 " stroke="#d86600" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line054'</title>
+</g>
+<g id="Line055" transform="scale(1,-1)">
+<path id="Line055_w0000"  d="M 185.0 222.0 L 195.0 222.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line055'</title>
+</g>
+<g id="Rectangle018" transform="scale(1,-1)">
+<path id="Rectangle018_w0000"  d="M 255.0 248.0 L 300.0 248.0 L 300.0 274.0 L 255.0 274.0 L 255.0 248.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle018'</title>
+</g>
+<g id="Line056" transform="scale(1,-1)">
+<path id="Line056_w0000"  d="M 230.0 266.0 L 255.0 266.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line056'</title>
+</g>
+<g id="Circle012" transform="scale(1,-1)">
+<circle cx="230.0" cy="266.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle012'</title>
+</g>
+<g id="Line057" transform="scale(1,-1)">
+<path id="Line057_w0000"  d="M 236.0 261.0 L 255.0 261.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line057'</title>
+</g>
+<g id="Circle013" transform="scale(1,-1)">
+<circle cx="236.0" cy="261.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle013'</title>
+</g>
+<g id="Line058" transform="scale(1,-1)">
+<path id="Line058_w0000"  d="M 242.0 256.0 L 255.0 256.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line058'</title>
+</g>
+<g id="Circle014" transform="scale(1,-1)">
+<circle cx="242.0" cy="256.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle014'</title>
+</g>
+<g id="Line059" transform="scale(1,-1)">
+<path id="Line059_w0000"  d="M 400.0 271.0 L 300.0 271.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line059'</title>
+</g>
+<g id="Circle015" transform="scale(1,-1)">
+<circle cx="400.0" cy="271.0" r="0.7" stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#cc0000"/>
+<title>b'Circle015'</title>
+</g>
+<g id="Rectangle019" transform="scale(1,-1)">
+<path id="Rectangle019_w0000"  d="M 362.0 269.7 L 372.0 269.7 L 372.0 272.3 L 362.0 272.3 L 362.0 269.7 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle019'</title>
+</g>
+<g id="Line060" transform="scale(1,-1)">
+<path id="Line060_w0000"  d="M 395.0 267.0 L 300.0 267.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line060'</title>
+</g>
+<g id="Circle016" transform="scale(1,-1)">
+<circle cx="395.0" cy="267.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle016'</title>
+</g>
+<g id="Rectangle020" transform="scale(1,-1)">
+<path id="Rectangle020_w0000"  d="M 322.0 250.0 L 356.0 250.0 L 356.0 264.0 L 322.0 264.0 L 322.0 250.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle020'</title>
+</g>
+<g id="Line061" transform="scale(1,-1)">
+<path id="Line061_w0000"  d="M 300.0 262.0 L 322.0 262.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line061'</title>
+</g>
+<g id="Line062" transform="scale(1,-1)">
+<path id="Line062_w0000"  d="M 300.0 259.0 L 322.0 259.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line062'</title>
+</g>
+<g id="Line063" transform="scale(1,-1)">
+<path id="Line063_w0000"  d="M 300.0 256.0 L 322.0 256.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line063'</title>
+</g>
+<g id="Line064" transform="scale(1,-1)">
+<path id="Line064_w0000"  d="M 300.0 253.0 L 322.0 253.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line064'</title>
+</g>
+<g id="Rectangle021" transform="scale(1,-1)">
+<path id="Rectangle021_w0000"  d="M 255.0 212.0 L 300.0 212.0 L 300.0 238.0 L 255.0 238.0 L 255.0 212.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle021'</title>
+</g>
+<g id="Line065" transform="scale(1,-1)">
+<path id="Line065_w0000"  d="M 230.0 230.0 L 255.0 230.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line065'</title>
+</g>
+<g id="Circle017" transform="scale(1,-1)">
+<circle cx="230.0" cy="230.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle017'</title>
+</g>
+<g id="Line066" transform="scale(1,-1)">
+<path id="Line066_w0000"  d="M 236.0 225.0 L 255.0 225.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line066'</title>
+</g>
+<g id="Circle018" transform="scale(1,-1)">
+<circle cx="236.0" cy="225.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle018'</title>
+</g>
+<g id="Line067" transform="scale(1,-1)">
+<path id="Line067_w0000"  d="M 242.0 220.0 L 255.0 220.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line067'</title>
+</g>
+<g id="Circle019" transform="scale(1,-1)">
+<circle cx="242.0" cy="220.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle019'</title>
+</g>
+<g id="Line068" transform="scale(1,-1)">
+<path id="Line068_w0000"  d="M 400.0 235.0 L 300.0 235.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line068'</title>
+</g>
+<g id="Circle020" transform="scale(1,-1)">
+<circle cx="400.0" cy="235.0" r="0.7" stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#cc0000"/>
+<title>b'Circle020'</title>
+</g>
+<g id="Rectangle022" transform="scale(1,-1)">
+<path id="Rectangle022_w0000"  d="M 362.0 233.7 L 372.0 233.7 L 372.0 236.3 L 362.0 236.3 L 362.0 233.7 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle022'</title>
+</g>
+<g id="Line069" transform="scale(1,-1)">
+<path id="Line069_w0000"  d="M 395.0 231.0 L 300.0 231.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line069'</title>
+</g>
+<g id="Circle021" transform="scale(1,-1)">
+<circle cx="395.0" cy="231.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle021'</title>
+</g>
+<g id="Rectangle023" transform="scale(1,-1)">
+<path id="Rectangle023_w0000"  d="M 322.0 214.0 L 356.0 214.0 L 356.0 228.0 L 322.0 228.0 L 322.0 214.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle023'</title>
+</g>
+<g id="Line070" transform="scale(1,-1)">
+<path id="Line070_w0000"  d="M 300.0 226.0 L 322.0 226.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line070'</title>
+</g>
+<g id="Line071" transform="scale(1,-1)">
+<path id="Line071_w0000"  d="M 300.0 223.0 L 322.0 223.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line071'</title>
+</g>
+<g id="Line072" transform="scale(1,-1)">
+<path id="Line072_w0000"  d="M 300.0 220.0 L 322.0 220.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line072'</title>
+</g>
+<g id="Line073" transform="scale(1,-1)">
+<path id="Line073_w0000"  d="M 300.0 217.0 L 322.0 217.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line073'</title>
+</g>
+<g id="Rectangle024" transform="scale(1,-1)">
+<path id="Rectangle024_w0000"  d="M 255.0 176.0 L 300.0 176.0 L 300.0 202.0 L 255.0 202.0 L 255.0 176.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle024'</title>
+</g>
+<g id="Line074" transform="scale(1,-1)">
+<path id="Line074_w0000"  d="M 230.0 194.0 L 255.0 194.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line074'</title>
+</g>
+<g id="Circle022" transform="scale(1,-1)">
+<circle cx="230.0" cy="194.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle022'</title>
+</g>
+<g id="Line075" transform="scale(1,-1)">
+<path id="Line075_w0000"  d="M 236.0 189.0 L 255.0 189.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line075'</title>
+</g>
+<g id="Circle023" transform="scale(1,-1)">
+<circle cx="236.0" cy="189.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle023'</title>
+</g>
+<g id="Line076" transform="scale(1,-1)">
+<path id="Line076_w0000"  d="M 242.0 184.0 L 255.0 184.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line076'</title>
+</g>
+<g id="Circle024" transform="scale(1,-1)">
+<circle cx="242.0" cy="184.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle024'</title>
+</g>
+<g id="Line077" transform="scale(1,-1)">
+<path id="Line077_w0000"  d="M 400.0 199.0 L 300.0 199.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line077'</title>
+</g>
+<g id="Circle025" transform="scale(1,-1)">
+<circle cx="400.0" cy="199.0" r="0.7" stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#cc0000"/>
+<title>b'Circle025'</title>
+</g>
+<g id="Rectangle025" transform="scale(1,-1)">
+<path id="Rectangle025_w0000"  d="M 362.0 197.7 L 372.0 197.7 L 372.0 200.3 L 362.0 200.3 L 362.0 197.7 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle025'</title>
+</g>
+<g id="Line078" transform="scale(1,-1)">
+<path id="Line078_w0000"  d="M 395.0 195.0 L 300.0 195.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line078'</title>
+</g>
+<g id="Circle026" transform="scale(1,-1)">
+<circle cx="395.0" cy="195.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle026'</title>
+</g>
+<g id="Rectangle026" transform="scale(1,-1)">
+<path id="Rectangle026_w0000"  d="M 322.0 178.0 L 356.0 178.0 L 356.0 192.0 L 322.0 192.0 L 322.0 178.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle026'</title>
+</g>
+<g id="Line079" transform="scale(1,-1)">
+<path id="Line079_w0000"  d="M 300.0 190.0 L 322.0 190.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line079'</title>
+</g>
+<g id="Line080" transform="scale(1,-1)">
+<path id="Line080_w0000"  d="M 300.0 187.0 L 322.0 187.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line080'</title>
+</g>
+<g id="Line081" transform="scale(1,-1)">
+<path id="Line081_w0000"  d="M 300.0 184.0 L 322.0 184.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line081'</title>
+</g>
+<g id="Line082" transform="scale(1,-1)">
+<path id="Line082_w0000"  d="M 300.0 181.0 L 322.0 181.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line082'</title>
+</g>
+<g id="Rectangle027" transform="scale(1,-1)">
+<path id="Rectangle027_w0000"  d="M 255.0 134.0 L 300.0 134.0 L 300.0 160.0 L 255.0 160.0 L 255.0 134.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle027'</title>
+</g>
+<g id="Line083" transform="scale(1,-1)">
+<path id="Line083_w0000"  d="M 230.0 152.0 L 255.0 152.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line083'</title>
+</g>
+<g id="Circle027" transform="scale(1,-1)">
+<circle cx="230.0" cy="152.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle027'</title>
+</g>
+<g id="Line084" transform="scale(1,-1)">
+<path id="Line084_w0000"  d="M 236.0 147.0 L 255.0 147.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line084'</title>
+</g>
+<g id="Circle028" transform="scale(1,-1)">
+<circle cx="236.0" cy="147.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle028'</title>
+</g>
+<g id="Line085" transform="scale(1,-1)">
+<path id="Line085_w0000"  d="M 242.0 142.0 L 255.0 142.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line085'</title>
+</g>
+<g id="Circle029" transform="scale(1,-1)">
+<circle cx="242.0" cy="142.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle029'</title>
+</g>
+<g id="Line086" transform="scale(1,-1)">
+<path id="Line086_w0000"  d="M 400.0 157.0 L 300.0 157.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line086'</title>
+</g>
+<g id="Circle030" transform="scale(1,-1)">
+<circle cx="400.0" cy="157.0" r="0.7" stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#cc0000"/>
+<title>b'Circle030'</title>
+</g>
+<g id="Rectangle028" transform="scale(1,-1)">
+<path id="Rectangle028_w0000"  d="M 362.0 155.7 L 372.0 155.7 L 372.0 158.3 L 362.0 158.3 L 362.0 155.7 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle028'</title>
+</g>
+<g id="Line087" transform="scale(1,-1)">
+<path id="Line087_w0000"  d="M 395.0 153.0 L 300.0 153.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line087'</title>
+</g>
+<g id="Circle031" transform="scale(1,-1)">
+<circle cx="395.0" cy="153.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle031'</title>
+</g>
+<g id="Rectangle029" transform="scale(1,-1)">
+<path id="Rectangle029_w0000"  d="M 322.0 136.0 L 356.0 136.0 L 356.0 150.0 L 322.0 150.0 L 322.0 136.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle029'</title>
+</g>
+<g id="Line088" transform="scale(1,-1)">
+<path id="Line088_w0000"  d="M 300.0 148.0 L 322.0 148.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line088'</title>
+</g>
+<g id="Line089" transform="scale(1,-1)">
+<path id="Line089_w0000"  d="M 300.0 145.0 L 322.0 145.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line089'</title>
+</g>
+<g id="Line090" transform="scale(1,-1)">
+<path id="Line090_w0000"  d="M 300.0 142.0 L 322.0 142.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line090'</title>
+</g>
+<g id="Line091" transform="scale(1,-1)">
+<path id="Line091_w0000"  d="M 300.0 139.0 L 322.0 139.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line091'</title>
+</g>
+<g id="Rectangle030" transform="scale(1,-1)">
+<path id="Rectangle030_w0000"  d="M 255.0 98.0 L 300.0 98.0 L 300.0 124.0 L 255.0 124.0 L 255.0 98.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle030'</title>
+</g>
+<g id="Line092" transform="scale(1,-1)">
+<path id="Line092_w0000"  d="M 230.0 116.0 L 255.0 116.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line092'</title>
+</g>
+<g id="Circle032" transform="scale(1,-1)">
+<circle cx="230.0" cy="116.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle032'</title>
+</g>
+<g id="Line093" transform="scale(1,-1)">
+<path id="Line093_w0000"  d="M 236.0 111.0 L 255.0 111.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line093'</title>
+</g>
+<g id="Circle033" transform="scale(1,-1)">
+<circle cx="236.0" cy="111.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle033'</title>
+</g>
+<g id="Line094" transform="scale(1,-1)">
+<path id="Line094_w0000"  d="M 242.0 106.0 L 255.0 106.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line094'</title>
+</g>
+<g id="Circle034" transform="scale(1,-1)">
+<circle cx="242.0" cy="106.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle034'</title>
+</g>
+<g id="Line095" transform="scale(1,-1)">
+<path id="Line095_w0000"  d="M 400.0 121.0 L 300.0 121.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line095'</title>
+</g>
+<g id="Circle035" transform="scale(1,-1)">
+<circle cx="400.0" cy="121.0" r="0.7" stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#cc0000"/>
+<title>b'Circle035'</title>
+</g>
+<g id="Rectangle031" transform="scale(1,-1)">
+<path id="Rectangle031_w0000"  d="M 362.0 119.7 L 372.0 119.7 L 372.0 122.3 L 362.0 122.3 L 362.0 119.7 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle031'</title>
+</g>
+<g id="Line096" transform="scale(1,-1)">
+<path id="Line096_w0000"  d="M 395.0 117.0 L 300.0 117.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line096'</title>
+</g>
+<g id="Circle036" transform="scale(1,-1)">
+<circle cx="395.0" cy="117.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle036'</title>
+</g>
+<g id="Rectangle032" transform="scale(1,-1)">
+<path id="Rectangle032_w0000"  d="M 322.0 100.0 L 356.0 100.0 L 356.0 114.0 L 322.0 114.0 L 322.0 100.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle032'</title>
+</g>
+<g id="Line097" transform="scale(1,-1)">
+<path id="Line097_w0000"  d="M 300.0 112.0 L 322.0 112.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line097'</title>
+</g>
+<g id="Line098" transform="scale(1,-1)">
+<path id="Line098_w0000"  d="M 300.0 109.0 L 322.0 109.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line098'</title>
+</g>
+<g id="Line099" transform="scale(1,-1)">
+<path id="Line099_w0000"  d="M 300.0 106.0 L 322.0 106.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line099'</title>
+</g>
+<g id="Line100" transform="scale(1,-1)">
+<path id="Line100_w0000"  d="M 300.0 103.0 L 322.0 103.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line100'</title>
+</g>
+<g id="Rectangle033" transform="scale(1,-1)">
+<path id="Rectangle033_w0000"  d="M 255.0 62.0 L 300.0 62.0 L 300.0 88.0 L 255.0 88.0 L 255.0 62.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle033'</title>
+</g>
+<g id="Line101" transform="scale(1,-1)">
+<path id="Line101_w0000"  d="M 230.0 80.0 L 255.0 80.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line101'</title>
+</g>
+<g id="Circle037" transform="scale(1,-1)">
+<circle cx="230.0" cy="80.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle037'</title>
+</g>
+<g id="Line102" transform="scale(1,-1)">
+<path id="Line102_w0000"  d="M 236.0 75.0 L 255.0 75.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line102'</title>
+</g>
+<g id="Circle038" transform="scale(1,-1)">
+<circle cx="236.0" cy="75.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle038'</title>
+</g>
+<g id="Line103" transform="scale(1,-1)">
+<path id="Line103_w0000"  d="M 242.0 70.0 L 255.0 70.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line103'</title>
+</g>
+<g id="Circle039" transform="scale(1,-1)">
+<circle cx="242.0" cy="70.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle039'</title>
+</g>
+<g id="Line104" transform="scale(1,-1)">
+<path id="Line104_w0000"  d="M 400.0 85.0 L 300.0 85.0 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line104'</title>
+</g>
+<g id="Circle040" transform="scale(1,-1)">
+<circle cx="400.0" cy="85.0" r="0.7" stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#cc0000"/>
+<title>b'Circle040'</title>
+</g>
+<g id="Rectangle034" transform="scale(1,-1)">
+<path id="Rectangle034_w0000"  d="M 362.0 83.7 L 372.0 83.7 L 372.0 86.3 L 362.0 86.3 L 362.0 83.7 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle034'</title>
+</g>
+<g id="Line105" transform="scale(1,-1)">
+<path id="Line105_w0000"  d="M 395.0 81.0 L 300.0 81.0 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line105'</title>
+</g>
+<g id="Circle041" transform="scale(1,-1)">
+<circle cx="395.0" cy="81.0" r="0.7" stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#000000"/>
+<title>b'Circle041'</title>
+</g>
+<g id="Rectangle035" transform="scale(1,-1)">
+<path id="Rectangle035_w0000"  d="M 322.0 64.0 L 356.0 64.0 L 356.0 78.0 L 322.0 78.0 L 322.0 64.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Rectangle035'</title>
+</g>
+<g id="Line106" transform="scale(1,-1)">
+<path id="Line106_w0000"  d="M 300.0 76.0 L 322.0 76.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line106'</title>
+</g>
+<g id="Line107" transform="scale(1,-1)">
+<path id="Line107_w0000"  d="M 300.0 73.0 L 322.0 73.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line107'</title>
+</g>
+<g id="Line108" transform="scale(1,-1)">
+<path id="Line108_w0000"  d="M 300.0 70.0 L 322.0 70.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line108'</title>
+</g>
+<g id="Line109" transform="scale(1,-1)">
+<path id="Line109_w0000"  d="M 300.0 67.0 L 322.0 67.0 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line109'</title>
+</g>
+<g id="Line110" transform="scale(1,-1)">
+<path id="Line110_w0000"  d="M 230.0 266.0 L 230.0 194.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line110'</title>
+</g>
+<g id="Line111" transform="scale(1,-1)">
+<path id="Line111_w0000"  d="M 230.0 152.0 L 230.0 80.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line111'</title>
+</g>
+<g id="Line112" transform="scale(1,-1)">
+<path id="Line112_w0000"  d="M 236.0 261.0 L 236.0 189.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line112'</title>
+</g>
+<g id="Line113" transform="scale(1,-1)">
+<path id="Line113_w0000"  d="M 236.0 147.0 L 236.0 75.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line113'</title>
+</g>
+<g id="Line114" transform="scale(1,-1)">
+<path id="Line114_w0000"  d="M 242.0 256.0 L 242.0 184.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line114'</title>
+</g>
+<g id="Line115" transform="scale(1,-1)">
+<path id="Line115_w0000"  d="M 242.0 142.0 L 242.0 70.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line115'</title>
+</g>
+<g id="Line116" transform="scale(1,-1)">
+<path id="Line116_w0000"  d="M 222.0 240.0 L 230.0 240.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line116'</title>
+</g>
+<g id="Circle042" transform="scale(1,-1)">
+<circle cx="230.0" cy="240.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle042'</title>
+</g>
+<g id="Line117" transform="scale(1,-1)">
+<path id="Line117_w0000"  d="M 222.0 235.0 L 236.0 235.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line117'</title>
+</g>
+<g id="Circle043" transform="scale(1,-1)">
+<circle cx="236.0" cy="235.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle043'</title>
+</g>
+<g id="Line118" transform="scale(1,-1)">
+<path id="Line118_w0000"  d="M 222.0 230.0 L 242.0 230.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line118'</title>
+</g>
+<g id="Circle044" transform="scale(1,-1)">
+<circle cx="242.0" cy="230.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle044'</title>
+</g>
+<g id="Line119" transform="scale(1,-1)">
+<path id="Line119_w0000"  d="M 222.0 130.0 L 230.0 130.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line119'</title>
+</g>
+<g id="Circle045" transform="scale(1,-1)">
+<circle cx="230.0" cy="130.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle045'</title>
+</g>
+<g id="Line120" transform="scale(1,-1)">
+<path id="Line120_w0000"  d="M 222.0 125.0 L 236.0 125.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line120'</title>
+</g>
+<g id="Circle046" transform="scale(1,-1)">
+<circle cx="236.0" cy="125.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle046'</title>
+</g>
+<g id="Line121" transform="scale(1,-1)">
+<path id="Line121_w0000"  d="M 222.0 120.0 L 242.0 120.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line121'</title>
+</g>
+<g id="Circle047" transform="scale(1,-1)">
+<circle cx="242.0" cy="120.0" r="0.7" stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:#003fcc"/>
+<title>b'Circle047'</title>
+</g>
+<g id="Line122" transform="scale(1,-1)">
+<path id="Line122_w0000"  d="M 14.0 52.0 L 24.0 52.0 " stroke="#723f0c" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line122'</title>
+</g>
+<g id="Line123" transform="scale(1,-1)">
+<path id="Line123_w0000"  d="M 14.0 47.5 L 24.0 47.5 " stroke="#cc0000" stroke-width="0.394 px" style="stroke-width:0.394;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line123'</title>
+</g>
+<g id="Line124" transform="scale(1,-1)">
+<path id="Line124_w0000"  d="M 14.0 43.0 L 24.0 43.0 " stroke="#d86600" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line124'</title>
+</g>
+<g id="Line125" transform="scale(1,-1)">
+<path id="Line125_w0000"  d="M 14.0 38.5 L 24.0 38.5 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line125'</title>
+</g>
+<g id="Line126" transform="scale(1,-1)">
+<path id="Line126_w0000"  d="M 14.0 34.0 L 24.0 34.0 " stroke="#003fcc" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line126'</title>
+</g>
+<g id="Line127" transform="scale(1,-1)">
+<path id="Line127_w0000"  d="M 14.0 29.5 L 24.0 29.5 " stroke="#007f26" stroke-width="0.236 px" style="stroke-width:0.236;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<title>b'Line127'</title>
+</g>
+
+</g>
+<text x="295.00" y="262.00" font-family="Arial" font-size="3.50" text-anchor="start" fill="#000000">Core cutter test jig: motor wiring</text>
+<text x="295.00" y="270.50" font-family="Arial" font-size="2.20" text-anchor="start" fill="#000000">Date: 2026-12-19</text>
+<text x="295.00" y="273.25" font-family="Arial" font-size="2.20" text-anchor="start" fill="#000000">Sheet 1 of 1</text>
+<text x="352.00" y="270.50" font-family="Arial" font-size="2.20" text-anchor="start" fill="#000000">Source: release/electrical.md</text>
+<text x="352.00" y="273.25" font-family="Arial" font-size="2.20" text-anchor="start" fill="#000000">Parts: release/bom.md (Bought)</text>
+<text x="295.00" y="280.50" font-family="Arial" font-size="2.00" text-anchor="start" fill="#000000">Drawn in FreeCAD (Draft/TechDraw):</text>
+<text x="295.00" y="283.00" font-family="Arial" font-size="2.00" text-anchor="start" fill="#000000">output/electrical/build_wiring_schematic.py</text>
+<text x="23.00" y="92.00" font-family="Arial" font-size="2.20" text-anchor="middle" fill="#000000">MAINS</text>
+<text x="23.00" y="94.75" font-family="Arial" font-size="2.20" text-anchor="middle" fill="#000000">115 V AC</text>
+<text x="30.50" y="97.70" font-family="Arial" font-size="1.80" text-anchor="end" fill="#000000">L</text>
+<text x="30.50" y="103.70" font-family="Arial" font-size="1.80" text-anchor="end" fill="#000000">N</text>
+<text x="30.50" y="109.70" font-family="Arial" font-size="1.80" text-anchor="end" fill="#000000">PE</text>
+<text x="68.00" y="48.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">PSU1</text>
+<text x="68.00" y="51.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">Mean Well</text>
+<text x="68.00" y="53.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">LRS-350-36</text>
+<text x="68.00" y="56.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">36 V 9.7 A</text>
+<text x="68.00" y="63.00" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Input switch: 115 V</text>
+<text x="53.00" y="35.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">L</text>
+<text x="53.00" y="41.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">N</text>
+<text x="53.00" y="47.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">PE</text>
+<text x="83.00" y="35.70" font-family="Arial" font-size="1.60" text-anchor="end" fill="#000000">+V</text>
+<text x="83.00" y="45.70" font-family="Arial" font-size="1.60" text-anchor="end" fill="#000000">-V</text>
+<text x="68.00" y="164.50" font-family="Arial" font-size="1.90" text-anchor="middle" fill="#000000">PSU2</text>
+<text x="68.00" y="166.88" font-family="Arial" font-size="1.90" text-anchor="middle" fill="#000000">12 V 30 A</text>
+<text x="68.00" y="169.25" font-family="Arial" font-size="1.90" text-anchor="middle" fill="#000000">switching supply</text>
+<text x="68.00" y="171.62" font-family="Arial" font-size="1.90" text-anchor="middle" fill="#000000">(Creality, on hand)</text>
+<text x="53.00" y="145.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">L</text>
+<text x="53.00" y="151.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">N</text>
+<text x="53.00" y="157.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">PE</text>
+<text x="83.00" y="147.70" font-family="Arial" font-size="1.60" text-anchor="end" fill="#000000">+V</text>
+<text x="83.00" y="161.70" font-family="Arial" font-size="1.60" text-anchor="end" fill="#000000">-V</text>
+<text x="86.00" y="174.50" font-family="Arial" font-size="1.70" text-anchor="start" fill="#000000">COMMON GROUND</text>
+<text x="86.00" y="176.62" font-family="Arial" font-size="1.70" text-anchor="start" fill="#000000">PSU1 -V, PSU2 -V,</text>
+<text x="86.00" y="178.75" font-family="Arial" font-size="1.70" text-anchor="start" fill="#000000">RAMPS GND</text>
+<text x="91.00" y="146.00" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#d86600">+12 V</text>
+<text x="150.00" y="12.00" font-family="Arial" font-size="2.20" text-anchor="start" fill="#cc0000">+36 V</text>
+<text x="150.00" y="19.70" font-family="Arial" font-size="2.00" text-anchor="start" fill="#000000">36 V GND (common)</text>
+<text x="131.50" y="107.00" font-family="Arial" font-size="2.80" text-anchor="middle" fill="#000000">RAMPS 1.4</text>
+<text x="131.50" y="110.50" font-family="Arial" font-size="2.80" text-anchor="middle" fill="#000000">+ Arduino Mega</text>
+<text x="131.50" y="114.00" font-family="Arial" font-size="2.80" text-anchor="middle" fill="#000000">Marlin</text>
+<text x="100.00" y="143.00" font-family="Arial" font-size="1.70" text-anchor="start" fill="#000000">12 V in</text>
+<text x="100.00" y="145.12" font-family="Arial" font-size="1.70" text-anchor="start" fill="#000000">(Mega, Z/E0/E1</text>
+<text x="100.00" y="147.25" font-family="Arial" font-size="1.70" text-anchor="start" fill="#000000">stepsticks)</text>
+<text x="100.00" y="161.70" font-family="Arial" font-size="1.60" text-anchor="start" fill="#000000">GND</text>
+<text x="163.00" y="58.00" font-family="Arial" font-size="1.80" text-anchor="end" fill="#000000">X socket</text>
+<text x="163.00" y="168.00" font-family="Arial" font-size="1.80" text-anchor="end" fill="#000000">Y socket</text>
+<text x="131.50" y="137.00" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">NUM_Z_STEPPER_DRIVERS 3</text>
+<text x="131.50" y="139.12" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">Z2 on E0, Z3 on E1</text>
+<text x="131.50" y="141.25" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">Z_MULTI_ENDSTOPS</text>
+<text x="110.00" y="26.50" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Zmin endstop</text>
+<text x="110.00" y="37.00" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">Z column</text>
+<text x="110.00" y="50.50" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Zmin</text>
+<text x="131.00" y="26.50" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Z2 endstop</text>
+<text x="131.00" y="37.00" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">Z2 column</text>
+<text x="131.00" y="50.50" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Z2</text>
+<text x="152.00" y="26.50" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Z3 endstop</text>
+<text x="152.00" y="37.00" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">Z3 column</text>
+<text x="152.00" y="50.50" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">Z3</text>
+<text x="110.00" y="44.00" font-family="Arial" font-size="1.30" text-anchor="middle" fill="#000000">SIG    GND</text>
+<text x="110.50" y="183.20" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">Z socket</text>
+<text x="110.50" y="184.95" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">stepstick</text>
+<text x="110.50" y="186.70" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">~1 A, heatsink</text>
+<text x="110.50" y="221.50" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">Z lift</text>
+<text x="110.50" y="223.38" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">NEMA 17</text>
+<text x="110.50" y="225.25" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">100:1 gearbox</text>
+<text x="110.50" y="227.12" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">~1 A</text>
+<text x="132.50" y="183.20" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">E0 socket</text>
+<text x="132.50" y="184.95" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">stepstick</text>
+<text x="132.50" y="186.70" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">~1 A, heatsink</text>
+<text x="132.50" y="221.50" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">Z2 lift</text>
+<text x="132.50" y="223.38" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">NEMA 17</text>
+<text x="132.50" y="225.25" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">100:1 gearbox</text>
+<text x="132.50" y="227.12" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">~1 A</text>
+<text x="154.50" y="183.20" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">E1 socket</text>
+<text x="154.50" y="184.95" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">stepstick</text>
+<text x="154.50" y="186.70" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#000000">~1 A, heatsink</text>
+<text x="154.50" y="221.50" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">Z3 lift</text>
+<text x="154.50" y="223.38" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">NEMA 17</text>
+<text x="154.50" y="225.25" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">100:1 gearbox</text>
+<text x="154.50" y="227.12" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">~1 A</text>
+<text x="131.50" y="205.00" font-family="Arial" font-size="1.60" text-anchor="middle" fill="#000000">4-wire motor leads, one stepstick per motor</text>
+<text x="167.00" y="49.50" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">HiLetgo</text>
+<text x="167.00" y="51.25" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">stepstick</text>
+<text x="167.00" y="53.00" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">adapter</text>
+<text x="167.00" y="54.75" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">(X)</text>
+<text x="184.00" y="57.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">STEP</text>
+<text x="184.00" y="62.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">DIR</text>
+<text x="184.00" y="67.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">EN</text>
+<text x="184.00" y="71.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">5V</text>
+<text x="184.00" y="75.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="167.00" y="157.50" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">HiLetgo</text>
+<text x="167.00" y="159.25" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">stepstick</text>
+<text x="167.00" y="161.00" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">adapter</text>
+<text x="167.00" y="162.75" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">(Y)</text>
+<text x="184.00" y="167.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">STEP</text>
+<text x="184.00" y="172.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">DIR</text>
+<text x="184.00" y="177.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">EN</text>
+<text x="190.00" y="54.00" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#003fcc">6-pin cable</text>
+<text x="190.00" y="164.00" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#003fcc">6-pin cable</text>
+<text x="208.50" y="112.00" font-family="Arial" font-size="2.20" text-anchor="middle" fill="#000000">U1</text>
+<text x="208.50" y="114.75" font-family="Arial" font-size="2.20" text-anchor="middle" fill="#000000">74HCT244</text>
+<text x="208.50" y="117.50" font-family="Arial" font-size="2.20" text-anchor="middle" fill="#000000">buffer</text>
+<text x="208.50" y="129.00" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">1OE, 2OE</text>
+<text x="208.50" y="130.88" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#000000">to GND</text>
+<text x="196.00" y="57.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">1A1</text>
+<text x="196.00" y="62.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">1A2</text>
+<text x="196.00" y="67.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">1A3</text>
+<text x="196.00" y="71.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">VCC</text>
+<text x="196.00" y="75.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">GND</text>
+<text x="196.00" y="167.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">2A1</text>
+<text x="196.00" y="172.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">2A2</text>
+<text x="196.00" y="177.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">2A3</text>
+<text x="221.00" y="57.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">1Y1</text>
+<text x="221.00" y="62.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">1Y2</text>
+<text x="221.00" y="67.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">1Y3</text>
+<text x="221.00" y="167.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">2Y1</text>
+<text x="221.00" y="172.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">2Y2</text>
+<text x="221.00" y="177.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">2Y3</text>
+<text x="277.50" y="34.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">D1 DM556</text>
+<text x="277.50" y="36.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">(drill)</text>
+<text x="256.00" y="31.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">PUL+</text>
+<text x="256.00" y="36.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">DIR+</text>
+<text x="256.00" y="41.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">ENA+</text>
+<text x="299.00" y="26.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">+V</text>
+<text x="299.00" y="30.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="299.00" y="35.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A+</text>
+<text x="299.00" y="38.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A-</text>
+<text x="299.00" y="41.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B+</text>
+<text x="299.00" y="44.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B-</text>
+<text x="367.00" y="24.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">F1 5 A</text>
+<text x="339.00" y="38.50" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">M1 NEMA 23</text>
+<text x="339.00" y="40.62" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">2.4 N m, 4.0 A</text>
+<text x="277.50" y="70.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">D2 DM556</text>
+<text x="277.50" y="72.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">(drill)</text>
+<text x="256.00" y="67.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">PUL+</text>
+<text x="256.00" y="72.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">DIR+</text>
+<text x="256.00" y="77.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">ENA+</text>
+<text x="299.00" y="62.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">+V</text>
+<text x="299.00" y="66.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="299.00" y="71.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A+</text>
+<text x="299.00" y="74.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A-</text>
+<text x="299.00" y="77.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B+</text>
+<text x="299.00" y="80.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B-</text>
+<text x="367.00" y="60.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">F2 5 A</text>
+<text x="339.00" y="74.50" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">M2 NEMA 23</text>
+<text x="339.00" y="76.62" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">2.4 N m, 4.0 A</text>
+<text x="277.50" y="106.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">D3 DM556</text>
+<text x="277.50" y="108.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">(drill)</text>
+<text x="256.00" y="103.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">PUL+</text>
+<text x="256.00" y="108.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">DIR+</text>
+<text x="256.00" y="113.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">ENA+</text>
+<text x="299.00" y="98.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">+V</text>
+<text x="299.00" y="102.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="299.00" y="107.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A+</text>
+<text x="299.00" y="110.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A-</text>
+<text x="299.00" y="113.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B+</text>
+<text x="299.00" y="116.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B-</text>
+<text x="367.00" y="96.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">F3 5 A</text>
+<text x="339.00" y="110.50" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">M3 NEMA 23</text>
+<text x="339.00" y="112.62" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">2.4 N m, 4.0 A</text>
+<text x="277.50" y="148.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">I1 DM556</text>
+<text x="277.50" y="150.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">(iris)</text>
+<text x="256.00" y="145.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">PUL+</text>
+<text x="256.00" y="150.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">DIR+</text>
+<text x="256.00" y="155.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">ENA+</text>
+<text x="299.00" y="140.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">+V</text>
+<text x="299.00" y="144.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="299.00" y="149.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A+</text>
+<text x="299.00" y="152.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A-</text>
+<text x="299.00" y="155.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B+</text>
+<text x="299.00" y="158.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B-</text>
+<text x="367.00" y="138.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">F4 3 A</text>
+<text x="339.00" y="152.50" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">M4 NEMA 17</text>
+<text x="339.00" y="154.62" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">iris pinion</text>
+<text x="277.50" y="184.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">I2 DM556</text>
+<text x="277.50" y="186.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">(iris)</text>
+<text x="256.00" y="181.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">PUL+</text>
+<text x="256.00" y="186.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">DIR+</text>
+<text x="256.00" y="191.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">ENA+</text>
+<text x="299.00" y="176.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">+V</text>
+<text x="299.00" y="180.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="299.00" y="185.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A+</text>
+<text x="299.00" y="188.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A-</text>
+<text x="299.00" y="191.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B+</text>
+<text x="299.00" y="194.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B-</text>
+<text x="367.00" y="174.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">F5 3 A</text>
+<text x="339.00" y="188.50" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">M5 NEMA 17</text>
+<text x="339.00" y="190.62" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">iris pinion</text>
+<text x="277.50" y="220.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">I3 DM556</text>
+<text x="277.50" y="222.50" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">(iris)</text>
+<text x="256.00" y="217.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">PUL+</text>
+<text x="256.00" y="222.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">DIR+</text>
+<text x="256.00" y="227.60" font-family="Arial" font-size="1.40" text-anchor="start" fill="#000000">ENA+</text>
+<text x="299.00" y="212.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">+V</text>
+<text x="299.00" y="216.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">GND</text>
+<text x="299.00" y="221.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A+</text>
+<text x="299.00" y="224.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">A-</text>
+<text x="299.00" y="227.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B+</text>
+<text x="299.00" y="230.60" font-family="Arial" font-size="1.40" text-anchor="end" fill="#000000">B-</text>
+<text x="367.00" y="210.00" font-family="Arial" font-size="2.00" text-anchor="middle" fill="#000000">F6 3 A</text>
+<text x="339.00" y="224.50" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">M6 NEMA 17</text>
+<text x="339.00" y="226.62" font-family="Arial" font-size="1.70" text-anchor="middle" fill="#000000">iris pinion</text>
+<text x="236.00" y="119.00" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#003fcc">X: STEP/DIR/EN</text>
+<text x="236.00" y="120.88" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#003fcc">to D1-D3 in parallel</text>
+<text x="236.00" y="231.00" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#003fcc">Y: STEP/DIR/EN</text>
+<text x="236.00" y="232.88" font-family="Arial" font-size="1.50" text-anchor="middle" fill="#003fcc">to I1-I3 in parallel</text>
+<text x="236.00" y="21.00" font-family="Arial" font-size="1.40" text-anchor="middle" fill="#003fcc">PUL  DIR  ENA</text>
+<text x="26.00" y="245.70" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">Mains AC</text>
+<text x="26.00" y="250.20" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">+36 V</text>
+<text x="26.00" y="254.70" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">+12 V / +5 V logic</text>
+<text x="26.00" y="259.20" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">Ground</text>
+<text x="26.00" y="263.70" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">Step/dir/enable, endstop signal</text>
+<text x="26.00" y="268.20" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">Motor phase leads</text>
+<text x="62.00" y="243.00" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">Notes (release/electrical.md):</text>
+<text x="62.00" y="245.19" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">1. Set the PSU1 input switch to 115 V before first power-up.</text>
+<text x="62.00" y="247.38" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">2. The DM556 needs at least 20 V; it cannot run from the 12 V supply.</text>
+<text x="62.00" y="249.56" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">3. Each DM556 takes its own fused +36 V / GND pair from the PSU1 terminals: 5 A per drill driver, 3 A per iris driver.</text>
+<text x="62.00" y="251.75" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">4. Each DM556 opto input draws 10 to 15 mA; three in parallel exceed a Mega pin's 20 mA, so U1 buffers the X and Y lines.</text>
+<text x="62.00" y="253.94" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">5. Cut the far end of each adapter's six-pin cable and land the wires in the screw terminals. PUL-, DIR-, ENA- to adapter GND.</text>
+<text x="62.00" y="256.12" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">6. Drivers in a group share DIP settings: drill at the 4.0 A setting nearest the motor rating, iris at the NEMA 17 rated current.</text>
+<text x="62.00" y="258.31" font-family="Arial" font-size="1.75" text-anchor="start" fill="#000000">7. Lift stepsticks about 1 A each with heatsinks; three stay inside the RAMPS 5 A motor input. Bench-test each DM556 before installation.</text>
+</svg>
