@@ -20,7 +20,7 @@ The 36 V supply power of the drill and iris DM556 groups, logged against an air-
 |---|---|---|---|---|---|---|
 | IP-1 | Plan file exists | `test -f release/instrumentation_plan.md` returns 0 | command output | A | Detail 21 Deliverables 1 (DECLARED) | FAIL (absent) |
 | IP-2 | Every numeric input tagged | Tag count (MEASURED, DERIVED, DECLARED, ASSUMED) > 0 by grep, and every number used in a calculation carries one tag (reader pass) | grep count; reader list of untagged numbers = empty | A+M | Detail 21 (DECLARED) | FAIL (0 tags) |
-| IP-3 | Literature summaries | Every primary source the plan cites has a file in `context/literature/` | `ls context/literature` against the plan reference list | A | Detail 21 Done when (DECLARED) | FAIL (Teale cited, no summary) |
+| IP-3 (RETIRED 2026-12-19) | Literature summaries | Every primary source the plan cites has a file in `context/literature/` | `ls context/literature` against the plan reference list | A | Detail 21 Done when (DECLARED) | FAIL (Teale cited, no summary) |
 | IP-4 | Plain-order report disposed | `check_plain_order.py` report for the final plan text exists in cr_scratch; every FLAG row is fixed or kept with a one-line reason. A FLAG count above zero passes | report file; disposition list | A+M | tdd_method.md Prompt 1 REQUIRED (DECLARED) | FAIL (no report) |
 | IP-5 | No open sources | `grep -ci "source TBD"` on the plan = 0 | grep count | A | gameplan line 20 lit_review: yes (DECLARED) | PASS, INV (seed never used the convention; live from 21.2) |
 | IP-6 | Agrees with release files | No motor, driver, supply, socket or ratio in the plan contradicts `release/electrical.md`, `release/bom.md` or `params.yaml` | reader list of mismatches = empty | M | files named (DECLARED) | FAIL ("Pi or ESP32" and LabJack open; INA228 absent from bom and electrical) |
@@ -29,7 +29,7 @@ The 36 V supply power of the drill and iris DM556 groups, logged against an air-
 
 | ID | Tested | Pass criterion | Evidence | A/M | Source (status) | Seed |
 |---|---|---|---|---|---|---|
-| IP-7 | Cut power and energy | Expected cut mechanical power (W) and energy (J) for the 100 mm core at the low and high end of the UCS range in scope, each input tagged; UCS values tagged ASSUMED | table in plan | M | cutting-force basis: source TBD at 21.2, owner: The Motor Designer | FAIL (no numbers) |
+| IP-7 (RETIRED 2026-12-19) | Cut power and energy | Expected cut mechanical power (W) and energy (J) for the 100 mm core at the low and high end of the UCS range in scope, each input tagged; UCS values tagged ASSUMED | table in plan | M | cutting-force basis: source TBD at 21.2, owner: The Motor Designer | FAIL (no numbers) |
 | IP-8 | Group baseline and variation | Baseline supply power per group (drill, iris) in W at test speed, and expected run-to-run variation in W with its basis | numbers in plan | M | DM556 datasheet: source TBD at 21.2, owner: The Motor Designer | FAIL (21 W per motor copper loss only; no group figure, no variation) |
 | IP-9 | Load response of DM556 supply power | States whether supply power rises with shaft load under constant-current chopping, the mechanism (back-EMF power drawn through the bridge at fixed phase current), and the source | sentence + citation | M | source TBD at 21.2, owner: The Motor Designer | FAIL (mechanism asserted, no source) |
 | IP-10 | Copper-loss arithmetic | Every copper-loss figure equals phases x I_rms^2 x R, with the DM556 DIP setting stated as peak or RMS | recomputation | M | DM556 current table: source TBD at 21.2, owner: The Motor Designer; 0.65 ohm `release/bom.md` (DECLARED) | FAIL (21 W = 2 x 4.0^2 x 0.65 treats 4.0 A as RMS; the DM556 DIP table sets peak) |
@@ -72,9 +72,9 @@ The 36 V supply power of the drill and iris DM556 groups, logged against an air-
 
 | ID | Tested | Pass criterion | Evidence | A/M | Source (status) | Seed |
 |---|---|---|---|---|---|---|
-| IP-25 | Teale relation | Relation stated as found, with full citation and page from the primary text, and the test conditions (drilling methods, rocks) | citation + summary file | M | Teale 1965: source TBD at 21.2, owner: The Space Resources Engineer | FAIL (name and year only) |
-| IP-26 | Transfer to iris severing | States which parts of the drilling relation transfer to iris severing and which do not (failure mode, confinement, fracture before blade closure), each with a primary source | plan text + citations | M | source TBD at 21.2, owner: The Space Resources Engineer | FAIL (transfer assumed) |
-| IP-27 | UCS range and matrix | UCS placeholder range tagged ASSUMED with its basis; cores per UCS level; cores defined by the other team | table | M | source TBD at 21.2, owner: The Space Resources Engineer | FAIL |
+| IP-25 (RETIRED 2026-12-19) | Teale relation | Relation stated as found, with full citation and page from the primary text, and the test conditions (drilling methods, rocks) | citation + summary file | M | Teale 1965: source TBD at 21.2, owner: The Space Resources Engineer | FAIL (name and year only) |
+| IP-26 (RETIRED 2026-12-19) | Transfer to iris severing | States which parts of the drilling relation transfer to iris severing and which do not (failure mode, confinement, fracture before blade closure), each with a primary source | plan text + citations | M | source TBD at 21.2, owner: The Space Resources Engineer | FAIL (transfer assumed) |
+| IP-27 (RETIRED 2026-12-19) | UCS range and matrix | UCS placeholder range tagged ASSUMED with its basis; cores per UCS level; cores defined by the other team | table | M | source TBD at 21.2, owner: The Space Resources Engineer | FAIL |
 
 ## IP group G: per-core run procedure
 
@@ -142,3 +142,8 @@ Fixtures in the session scratchpad; commands are one-line greps.
 - IP-3 and IP-25: unchanged. IP-3 runs when the 21.2a summaries land. IP-25 stays red until the Teale (1965) primary text is read (SRE correction 1, HTTP 403).
 
 Signed: The Software Engineer, 2026-12-19; amendments signed 2026-12-19.
+
+## Amendment, 2026-12-19 (Quinn ruling, recorded at Manager close)
+
+- IP-3, IP-7, IP-25, IP-26 and IP-27 retired. Quinn: cores are not our business; each sample arrives with a lab-tested UCS. The plan carries no core content, no literature and no expected-energy band; UCS is a supplied column of the result table. IP-3 has no cited literature to summarise.
+- Final run at revision commit 2689993: IP 25 PASS, 5 RETIRED; SC 11 of 11 PASS (SC-6 as amended).
