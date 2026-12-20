@@ -1151,7 +1151,7 @@
 <title>b'Circle068'</title>
 </g>
 <g id="Rectangle055" transform="scale(1,-1)">
-<path id="Rectangle055_w0000"  d="M 302.0 273.8 L 358.0 273.8 L 358.0 279.8 L 302.0 279.8 L 302.0 273.8 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
+<path id="Rectangle055_w0000"  d="M 302.0 271.3 L 358.0 271.3 L 358.0 279.8 L 302.0 279.8 L 302.0 271.3 " stroke="#000000" stroke-width="0.315 px" style="stroke-width:0.315;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:square;fill:none;fill-opacity:1;fill-rule: evenodd"/>
 <title>b'Rectangle055'</title>
 </g>
 <g id="Rectangle056" transform="scale(1,-1)">
@@ -1503,7 +1503,8 @@
 <text x="240.00" y="21.00" font-family="Arial" font-size="1.80" text-anchor="middle" fill="#003fcc">ENA</text>
 <text x="326.00" y="12.10" font-family="Arial" font-size="1.80" text-anchor="start" fill="#cc0000">S1 10 mOhm 2 W (high side), 14 AWG trunk</text>
 <text x="304.00" y="19.40" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">U2 INA228 0x40 (A0, A1 to GND); IN+ / IN- / VBUS to S1</text>
-<text x="304.00" y="21.65" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">VS 3.3 V, GND, SDA, SCL: to LOG1 I2C</text>
+<text x="304.00" y="21.65" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">10 ohm in series with each input, 1 uF across IN+ / IN-</text>
+<text x="304.00" y="23.90" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">VS 3.3 V, GND, SDA, SCL: to LOG1 I2C</text>
 <text x="405.50" y="20.50" font-family="Arial" font-size="1.80" text-anchor="middle" fill="#cc0000">DB1</text>
 <text x="405.50" y="22.75" font-family="Arial" font-size="1.80" text-anchor="middle" fill="#cc0000">dist.</text>
 <text x="405.50" y="25.00" font-family="Arial" font-size="1.80" text-anchor="middle" fill="#cc0000">block</text>
@@ -1541,7 +1542,7 @@
 <text x="62.00" y="249.75" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">3. 36 V trunk: PSU1 +V, S1, DB1, then F1 to F6, one own +V / GND pair per DM556: 5 A per drill driver, 3 A per iris driver. SW4 ON on all six.</text>
 <text x="62.00" y="252.00" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">4. U1 ULN2803A sinks the minus inputs of three DM556 per line; each plus input takes +12 V through its own 680 ohm resistor (R1 to R18).</text>
 <text x="62.00" y="254.25" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">5. Cut the far end of each adapter's six-pin cable; STEP, DIR, EN to the U1 inputs, X adapter GND to U1 pin 9. Adapter 5 V unused.</text>
-<text x="62.00" y="256.50" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">6. Microstep 1/8 on all six. Iris 2.7 A peak (SW1 OFF, SW2 ON, SW3 OFF). Drill current OPEN: lowest step 2.1 A gives 10.1 N m pull-out vs 10 N m core hold.</text>
+<text x="62.00" y="256.50" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">6. Microstep 1/8 on all six. Iris 2.7 A peak (SW1 OFF, SW2 ON, SW3 OFF). Drill 2.1 A peak (SW1 ON, SW2 OFF, SW3 OFF); LOG1 sends M410 at 180 N on LC1 (9.0 N m holder trip).</text>
 <text x="62.00" y="258.75" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">7. Lift stepsticks about 1 A each with heatsinks; three stay inside the RAMPS 5 A motor input. Bench-test each DM556 before installation.</text>
 <text x="62.00" y="261.00" font-family="Arial" font-size="1.80" text-anchor="start" fill="#000000">8. Gauges: 14 AWG trunk, 18 AWG mains, 36 V feeds, 12 V input and NEMA 23 phases, 22 AWG NEMA 17 phases, 24 AWG signal.</text>
 </svg>

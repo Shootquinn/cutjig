@@ -242,8 +242,8 @@ try:
     text("S1 10 mOhm 2 W (high side), 14 AWG trunk", 326, 284.9, 1.8, "Left", "p36")
     for xs in (313.5, 322.5):
         wire([(xs, 282.7), (xs, 279.8)], "sig"); dot(xs, 282.7, "sig")
-    box(302, 273.8, 358, 279.8)
-    text(["U2 INA228 0x40 (A0, A1 to GND); IN+ / IN- / VBUS to S1", "VS 3.3 V, GND, SDA, SCL: to LOG1 I2C"], 304, 277.6, 1.8)
+    box(302, 271.3, 358, 279.8)
+    text(["U2 INA228 0x40 (A0, A1 to GND); IN+ / IN- / VBUS to S1", "10 ohm in series with each input, 1 uF across IN+ / IN-", "VS 3.3 V, GND, SDA, SCL: to LOG1 I2C"], 304, 277.6, 1.8)
     box(397.5, 82, 402.5, 279)
     text(["DB1", "dist.", "block"], 405.5, 276.5, 1.8, "Center", "p36")
 
@@ -276,7 +276,7 @@ try:
           "3. 36 V trunk: PSU1 +V, S1, DB1, then F1 to F6, one own +V / GND pair per DM556: 5 A per drill driver, 3 A per iris driver. SW4 ON on all six.",
           "4. U1 ULN2803A sinks the minus inputs of three DM556 per line; each plus input takes +12 V through its own 680 ohm resistor (R1 to R18).",
           "5. Cut the far end of each adapter's six-pin cable; STEP, DIR, EN to the U1 inputs, X adapter GND to U1 pin 9. Adapter 5 V unused.",
-          "6. Microstep 1/8 on all six. Iris 2.7 A peak (SW1 OFF, SW2 ON, SW3 OFF). Drill current OPEN: lowest step 2.1 A gives 10.1 N m pull-out vs 10 N m core hold.",
+          "6. Microstep 1/8 on all six. Iris 2.7 A peak (SW1 OFF, SW2 ON, SW3 OFF). Drill 2.1 A peak (SW1 ON, SW2 OFF, SW3 OFF); LOG1 sends M410 at 180 N on LC1 (9.0 N m holder trip).",
           "7. Lift stepsticks about 1 A each with heatsinks; three stay inside the RAMPS 5 A motor input. Bench-test each DM556 before installation.",
           "8. Gauges: 14 AWG trunk, 18 AWG mains, 36 V feeds, 12 V input and NEMA 23 phases, 22 AWG NEMA 17 phases, 24 AWG signal."],
          62, 54, 1.8)

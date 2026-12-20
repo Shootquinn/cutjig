@@ -47,9 +47,9 @@ Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group 
 - ULN2803A pin 9 (GND) to the X adapter GND; pin 10 (COM) to +12 V; spare inputs 7B (pin 7) and 8B (pin 8) to GND. Pinout: TI ULN2803A data sheet, UNVERIFIED (not read). Channel load 3 x 16 = 48 mA against 500 mA per channel (same source, UNVERIFIED).
 - The adapter 5 V pin is unused on both adapters; the Y adapter GND is unused.
 - Polarity: a Mega HIGH turns the ULN2803A channel on and lights the opto LED, the same sense as direct wiring. No Marlin pin inversion changes.
-- Marlin `Configuration_adv.h`: `MINIMUM_STEPPER_PULSE 3` (us); `MINIMUM_STEPPER_PRE_DIR_DELAY 5000` and `MINIMUM_STEPPER_POST_DIR_DELAY 5000` (ns). The DM556 needs pulse width at least 2.5 us and DIR ahead of PUL by at least 5 us (DM556 manual section 10, p.12); the margin covers about 1 us ULN2803A switching (UNVERIFIED). The 1/8-step rate of 4800 Hz has a 208 us period (Motor Designer, Signal drive fix).
+- Marlin `Configuration_adv.h`: `MINIMUM_STEPPER_PULSE 3` (us); `MINIMUM_STEPPER_PRE_DIR_DELAY 5000` and `MINIMUM_STEPPER_POST_DIR_DELAY 5000` (ns). `EMERGENCY_PARSER` enabled, so the logger's M410 bypasses the planner queue (marlinfw.org M410, UNVERIFIED). The DM556 needs pulse width at least 2.5 us and DIR ahead of PUL by at least 5 us (DM556 manual section 10, p.12); the margin covers about 1 us ULN2803A switching (UNVERIFIED). The 1/8-step rate of 4800 Hz has a 208 us period (Motor Designer, Signal drive fix).
 - All three drivers in a group take the same DIP settings for current and microstepping.
-- DM556 current, drill NEMA 23: OPEN. Drill pull-out at the drill must stay at or under the 10 N m core hold (`params.yaml` loads.torque_design, DECLARED), so the drill stalls before the core turns in the collet. Pull-out at the drill is 4.81 N m per A peak: 3 motors x 0.7 derate x 0.424 N m/A pk x 6 x 0.9 (DERIVED, `step21_motor/signal.json` capacity; 0.7 derate ASSUMED). The lowest DIP step, 2.1 A peak / 1.5 A RMS (SW1 ON, SW2 OFF, SW3 OFF), gives 10.1 N m, 1 % over the hold; 10.0 N m needs 2.08 A peak (DERIVED, signal.json `I_pk_for_10Nm`). No DIP step meets the hold limit. Gap and candidates: `research/quinn/cr_scratch/step21_engineer_integration.md` item 2.
+- DM556 current, drill NEMA 23: 2.1 A peak / 1.5 A RMS, SW1 ON, SW2 OFF, SW3 OFF; collet torque bounded by the holder trip (Systems Engineer ruling, Step 21.4). Pull-out at the drill is 4.81 N m per A peak: 3 motors x 0.7 derate x 0.424 N m/A pk x 6 x 0.9 (DERIVED, `step21_motor/signal.json` capacity; 0.7 derate ASSUMED), so 2.1 A, the lowest DIP step, gives 10.1 N m against the 10 N m collet hold (`params.yaml` loads.torque_design, DECLARED). The logger sends Marlin M410 when the holder load cell reads 180 N, 9.0 N m on the 50 mm arm (`release/instrumentation_plan.md` sections 1 and 4).
 - DM556 current, iris NEMA 17 (17HS19-2004S1, 2.0 A/phase, ASSUMED): 2.7 A peak / 1.9 A RMS (SW1 OFF, SW2 ON, SW3 OFF), the step nearest below the 2.83 A peak rating.
 - DIP table: DM556 manual section 7 p.10 (Motor Designer); DM556 Specification sheet p.3 (2.1 A ON OFF OFF to 5.6 A ON ON ON). The clone table on the drivers on hand is UNVERIFIED; read the label on each unit.
 - Microstep 1/8 (1600 steps/rev) on all six: SW5 OFF, SW6 OFF, SW7 ON, SW8 ON (DM556 Specification sheet p.2).
@@ -67,6 +67,7 @@ Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group 
 - Drill and iris are separate axes. At idle the iris axis moves the same distance as the drill axis, and the drill, PSRU and barrels turn as one.
 - To close the iris, the iris axis moves less than the drill axis; the difference turns the inner barrel against the outer barrel through the PSRU.
 - Marlin has no continuous-spin mode; the drill turns on long G1 moves on X and Y together.
+- X acceleration 4,800 steps/s² in `Configuration.h` (DEFAULT_MAX_ACCELERATION and DEFAULT_ACCELERATION, in axis units): the drill motors reach 180 rpm in 1 s, and the logger computes drill angle from that ramp (`release/instrumentation_plan.md` section 4).
 
 ## Instrumentation (Step 21)
 
@@ -76,7 +77,7 @@ Plan: `release/instrumentation_plan.md`. Primary route: holder reaction torque o
 - INA228 address 0x40: A0 and A1 to GND (SLYS021A Table 7-2 p.19; 16 addresses via A0, A1, p.1).
 - INA228 VS to logger 3.3 V, GND to logger GND, SDA and SCL to the logger I2C bus (Raspberry Pi pins 3 and 5).
 - HX711 (U3) and beam load cell (LC1): E+, E-, A+, A- to the load cell excitation and signal leads per the colour code on the cell label. VCC to logger 3.3 V, GND to logger GND, DT to Raspberry Pi GPIO5 (pin 29), SCK to GPIO6 (pin 31). RATE high for 80 samples/s (Avia HX711 data sheet, pin 15 p.2: 0 = 10 Hz, 1 = 80 Hz; supply 2.6 to 5.5 V). Load cell rating 50 kg, ASSUMED until the label is read.
-- Logger (LOG1): Raspberry Pi. USB to the Mega USB port; the Pi sends the G-code and receives the Marlin M118 marker lines on the same clock as the INA228 and HX711 reads.
+- Logger (LOG1): Raspberry Pi. USB to the Mega USB port; the Pi sends the G-code and receives the Marlin M118 marker lines on the same clock as the INA228 and HX711 reads. Opening the Mega port resets the Mega (DTR), so the logger holds the port open for the whole series.
 
 ## Wire gauge
 

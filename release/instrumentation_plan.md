@@ -8,7 +8,7 @@ The energy the iris spends severing a sample is the holder reaction torque on a 
 
 The jig turns the drill with three NEMA 23 motors and closes the iris with three NEMA 17 motors on six DM556 drivers fed from one LRS-350-36 supply, as declared in `release/electrical.md` and `release/bom.md`. The drill motors are STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase, 0.65 ohm (DECLARED, `release/bom.md`). The iris motors are 17HS19-2004S1, 2.0 A/phase (ASSUMED, `release/electrical.md`), 1.4 ohm (ASSUMED, MD section 1). The supply is 36 V, 9.7 A (DECLARED, `release/electrical.md` Power). The iris DM556 setting is 2.7 A peak, SW1 OFF, SW2 ON, SW3 OFF (DECLARED, `release/electrical.md`).
 
-The drill DM556 current is OPEN. Pull-out at the drill is 4.81 N m per A peak (DERIVED, signal.json). The lowest DIP step, 2.1 A peak, gives 10.1 N m against the 10 N m collet hold (DECLARED, `params.yaml` loads.torque_design), 0.1 N m or 1 % over. No DIP step meets the hold. The plan sizes baselines, ranges and floors at 2.1 A peak. The 2.1 A step is the sizing value and is not set. Section 3 gives the electrical floor at the 5.6 A step for comparison.
+The drill DM556 setting is 2.1 A peak, SW1 ON, SW2 OFF, SW3 OFF, with a holder-torque trip at 9.0 N m (DECLARED, Systems Engineer ruling, Step 21.4). Pull-out at the drill is 4.81 N m per A peak (DERIVED, signal.json), so the 2.1 A step, the lowest, gives 10.1 N m against the 10 N m collet hold (DECLARED, `params.yaml` loads.torque_design). The 10.1 N m figure rests on the 0.7 derate and the 0.9 train efficiency (ASSUMED). A 0.8 derate gives 11.5 N m (DERIVED). Drill torque reaches the sample only through the collet, and the holder load cell reads that torque (MD section 5), so a trip on the measured holder torque bounds the collet torque whatever the derate. The trip is 180 N on the 50 mm arm, 10 % under the hold, 37 % of the 490 N cell rating (50 kg ASSUMED) and 2.2 x the 4.05 N m full scale, so it clips no valid data (DERIVED). Section 4 gives the trip action and response. The plan sizes baselines, ranges and floors at 2.1 A peak. Section 3 gives the electrical floor at the 5.6 A step for comparison.
 
 Holder reaction torque on one beam load cell is the primary route because it reads cut torque over a zero air-close baseline with an energy floor of 2.2 J per close, against 29 J for the trunk power route (DERIVED, section 3). An air close turns no sample, so the holder carries no torque (MD section 5). The holder misses the closing work, the torque that drives the inner barrel against the outer barrel. The closing-work bound is 20.1 N m x 1.082 rad = 21.7 J per 62 deg close (DERIVED; A = 20.1 N m DERIVED, 12.1b running bound, `step12.1b_motor_designer_kinematics.md` line 8, via MD section 3), 0.23 W over the 94 s close. The electrical cross-check carries that term.
 
@@ -38,7 +38,7 @@ The group baseline at 30 rpm is 25.2 W for the drill and 39.1 W for the iris at 
 
 Trunk baseline is 64.3 W, 1.79 A at 36 V (DERIVED). Run-to-run variation is 2 K x 0.0039 /K x (8.60 + 30.6) W = 0.31 W (DERIVED, 2 K winding difference between bracket runs ASSUMED, MD section 4). At the 5.6 A drill step the drill group copper is 61.2 W, the trunk baseline 116.9 W and the variation 0.72 W (DERIVED, MD sections 1, 4).
 
-The jig's measurable cut torque at the holder spans the load-cell floor of 0.0074 N m to the 4.05 N m the drill delivers at 2.1 A with its 0.5 margin (DERIVED, section 3; INT item 2). Usable drill torque at 2.1 A with the 0.5 margin is 5.05 N m (DERIVED, INT item 2), less 1.0 N m train friction (ASSUMED, MD section 1), so 4.05 N m reaches the holder (DERIVED). At 30 rpm, 3.14 rad/s (DECLARED, gameplan line 258), that is 12.7 W of cut power and 1,196 J over one 94 s close, 295 rad of drill rotation (DERIVED; 94 s close DECLARED, SRE section 5). A sample that needs more torque stalls the drill below the 10 N m collet hold.
+The jig's measurable cut torque at the holder spans the load-cell floor of 0.0074 N m to the 4.05 N m the drill delivers at 2.1 A with its 0.5 margin (DERIVED, section 3; INT item 2). Usable drill torque at 2.1 A with the 0.5 margin is 5.05 N m (DERIVED, INT item 2), less 1.0 N m train friction (ASSUMED, MD section 1), so 4.05 N m reaches the holder (DERIVED). At 30 rpm, 3.14 rad/s (DECLARED, gameplan line 258), that is 12.7 W of cut power and 1,196 J over one 94 s close, 295 rad of drill rotation (DERIVED; 94 s close DECLARED, SRE section 5). Holder torque above 9.0 N m trips M410 (section 4), under the 10 N m collet hold.
 
 The cut torque reaches the two motor groups through the 16:96 bevels and the PSRU rod-to-inner-barrel ratio of 6, and the 2.667 stage carries no torque (DECLARED `params.yaml` z_pinion; MD correction 2). The 2.667 input carrier is free (DERIVED, 12.1b section 1 via MD correction 2). The PSRU sun carries T_ib/6 and the cap ring carries 5·T_ib/6 (DERIVED, MD section 3). The group powers are
 
@@ -86,12 +86,25 @@ Each record holds time, trunk voltage, current, power, accumulated energy, load-
 | P | W | INA228 POWER |
 | E_acc | J | INA228 ENERGY |
 | F | N | HX711, calibrated (section 5) |
-| θ_d | rad | commanded X position, 0.0375 deg per 1/8 step (DECLARED, 12.1b via MD section 6) |
+| θ_d | rad | planned drill angle from the close-start marker time, ω_d and the X acceleration (this section) |
+| δE_v | MPa | per-sample spread (section 7) |
 | marker | text | Marlin M118 line, blank between markers |
 
 The logger writes one file, `<sample ID>.csv`, holding the two air runs and the sample run.
 
 Each close sits between M400 and M118 lines so the marker prints after the planner queue empties, with a residual error of host serial latency plus one 17.3 ms INA228 result, 27 ms in all (DERIVED, MD marker timing; marlinfw.org M400, M118). M400 waits until every planner move completes (marlinfw.org M400, via MD). The sequence is M400, M118 "close start", G1 close, M400, M118 "close end" (DERIVED, MD marker timing). Host serial latency is 10 ms (ASSUMED, not measured). The residual marker error is 10 + 17.3 = 27 ms (DERIVED). Each integration window has 1 s of padding on each side (MD marker timing), so a 27 ms marker error moves the window inside the padding and changes no holder energy. Trunk energy in 27 ms at the 64.3 W baseline is 1.7 J, and the matched air runs repeat the same M400 stop (DERIVED, MD marker timing). Marlin first-block start delay is UNVERIFIED (MD marker timing).
+
+Marlin reports no position stream, so the logger computes θ_d from the planned move. The close is one G1 from rest. The X acceleration is 4,800 steps/s² in `Configuration.h` (DEFAULT_MAX_ACCELERATION and DEFAULT_ACCELERATION, in axis units). The drill motors reach 4,800 Hz, 180 rpm, in t_r = 1 s, so the drill accelerates at α_d = ω_d / t_r = 3.14 rad/s² (DECLARED, this plan; 1/8 step, 1,600 steps/rev, ratio 6). The planned angle is
+
+    θ_d(t) = ½·α_d·(t − t_s)²                  for t_s ≤ t < t_s + t_r
+    θ_d(t) = ω_d·(t − t_s − t_r/2)             for t_s + t_r ≤ t ≤ t_e − t_r
+    θ_d(t) = θ_d(t_e) − ½·α_d·(t_e − t)²       for t_e − t_r < t ≤ t_e
+
+with t_s the close-start marker time (s), t_e = t_s plus the planned G1 duration (s), ω_d = 3.14 rad/s and θ_d = 0 outside the move. Each ramp moves ω_d·t_r/2 = 1.57 rad (DERIVED). The air runs use the same profile, so a ramp error common to all three runs cancels in E_h.
+
+Opening the Mega USB port resets the Mega through DTR, so the logger opens the port once and holds it open for the whole series (Systems Engineer review SE-4).
+
+The logger compares the calibrated F against 180 N on every HX711 read and sends M410 on the first read at or above it. M410 stops all steppers. `EMERGENCY_PARSER` in `Configuration_adv.h` lets M410 bypass the planner queue (marlinfw.org M410, UNVERIFIED). Response is one 12.5 ms HX711 period at 80 samples/s plus 10 ms host serial latency (ASSUMED), 23 ms, in which the drill turns 3.14 rad/s x 0.023 s = 0.07 rad (DERIVED).
 
 ## 5. Air-close bracket and calibration
 
@@ -108,7 +121,7 @@ with E_h holder cut energy per sample (J), ΔE_el electrical cut energy per samp
 
 ## 6. Reduction
 
-Holder cut energy is E_h = r ∫ F dθ_d between the close-start and close-end markers padded by 1 s, minus the mean of the two air runs, with θ_d from the commanded X position (MD section 6).
+Holder cut energy is E_h = r ∫ F dθ_d between the close-start and close-end markers padded by 1 s, minus the mean of the two air runs, with θ_d from the planned profile in section 4 (MD section 6).
 
     E_h = r·∫ F dθ_d |sample − ½·(r·∫ F dθ_d |air1 + r·∫ F dθ_d |air2)
     ΔE_el = ∫ P dt |sample − ½·(∫ P dt |air1 + ∫ P dt |air2)
@@ -130,10 +143,16 @@ The fracture-zone area on the photographed face sets a ligament radius r_f when 
 
 Each sample gives one row.
 
-| Sample ID | Lab UCS (supplied) | Cut energy E_h (J) | Kerf volume V_cut (mm³) | Specific energy E_v (MPa) |
-|---|---|---|---|---|
+| Sample ID | Lab UCS (supplied) | Cut energy E_h (J) | Kerf volume V_cut (mm³) | Specific energy E_v (MPa) | Spread δE_v (MPa) |
+|---|---|---|---|---|---|
 
-E_h is from section 6, V_cut from section 6 with the measured radius and r_f, and E_v = 1,000 x E_h / V_cut (DERIVED).
+E_h is from section 6, V_cut from section 6 with the measured radius and r_f, and E_v = 1,000 x E_h / V_cut (DERIVED). The spread combines the holder-energy and volume terms (DECLARED, this plan):
+
+    δE_h = [ΔE_air² + (r·s_F·Δθ_d)²]^0.5
+    δV_cut = [(V_k'(a)·δa)² + (V_k'(r_f)·δr_f)²]^0.5
+    δE_v = E_v·[(δE_h/E_h)² + (δV_cut/V_cut)²]^0.5
+
+with ΔE_air the air1-to-air2 holder energy difference (J, limit 2.2 J, section 5), s_F the residual standard error of the calibration line (N), Δθ_d the drill angle over the integration window (rad), V_k'(a) = dV_k/da = 2π·a·[(R2² − a²)^0.5 − (R1² − a²)^0.5] (mm³/mm), δa the radius reading error (mm) and δr_f the r_f trace error (mm). V_k'(50) = 1,445 mm³/mm, so 0.05 mm of radius moves V_cut 0.25 % (DERIVED). V_k'(r_f) is 202, 417 and 664 mm³/mm at r_f = 10, 20 and 30 mm, 0.68, 1.41 and 2.25 % of V_k(50) per mm of r_f, so the r_f trace dominates δV_cut (DERIVED).
 
 ## 8. Per-sample run sequence and rejection
 
@@ -147,9 +166,10 @@ Each sample runs in numbered steps of warm-up to under 0.1 W per minute drift, a
 6. Air close. Repeat step 2 with markers "air2 start" and "air2 end".
 7. Reduce. Compute E_h, ΔE_el, V_cut and E_v (section 6), apply the rejection rules and fill the section 7 row.
 
-The operator rejects a run for a missed step or stall, an air-run difference over the section 5 limit, a missing marker, or sample rotation in the collet.
+The operator rejects a run for a missed step or stall, a torque trip, an air-run difference over the section 5 limit, a missing marker, or sample rotation in the collet.
 
 - Missed step or stall: a step in trunk power, or the X or Y position after the final M400 differs from the commanded position.
+- Torque trip: the logger sent M410 on a load-cell read at or above 180 N (section 4).
 - Air-run difference: holder energy above 2.2 J or mean trunk power above 0.31 W between air1 and air2 (section 5).
 - Missing marker: any of the six M118 lines absent from the file.
 - Sample rotation: the witness line across sample and collet offset after the close.
