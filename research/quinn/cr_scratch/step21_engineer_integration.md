@@ -84,3 +84,101 @@ Candidates for the orchestrator, none chosen: (a) the all-OFF "software configur
 3. SC-6 amendment (section 3) for The Software Engineer.
 4. Params, for the orchestrator: SRE correction 3, `iris.face_radius_core` 71.4375 and `face_radius_rock` 74.6125 are the 7 in model; BCTJ2 values 67.5785 and 70.7535 mm (MEASURED).
 5. The holder rotary mount under the core holder lives in Quinn's Fusion model (MD section 5); the plan points to it and adds no geometry.
+
+# Part B (2026-12-19)
+
+## Corrections to the brief, Part B
+
+| # | Brief item | Correction | Source |
+|---|---|---|---|
+| 8 | B1 contents "specific energy against UCS with sources and transfer limits" | Retired. Quinn ruling 2026-12-19 (via coordinator): each sample arrives with a lab-tested UCS; the plan carries no core content, no literature, no expected-energy bands, no test matrix or core counts. UCS appears once, as a supplied column of the result table (sample ID, lab UCS, cut energy, kerf volume, specific energy). Signal and resolution sized from the jig: motor, load cell, INA228, air-close baseline. | coordinator messages, 2026-12-19 |
+| 9 | B2 "plan states the relation as SECONDARY via Zhou [1]" | Superseded twice: coordinator barred citing Teale, then the Quinn ruling cut the relation and all rock-mechanics sources. The plan cites no literature. | coordinator messages |
+| 10 | Outline P2.3 iris baseline 39.5 W | MD section 1 table sums 30.6 + 6.0 + 2.1 + 0.4 = 39.1 W, not 39.5 W. Trunk baseline at 2.1 A is 25.2 + 39.1 = 64.3 W, 1.79 A (INT correction 3 said 64.8 W). Plan uses 39.1 and 64.3. | MD section 1 (DERIVED) |
+| 11 | SE fix 2 (closing work 74 % of 29.5 J) | 29.5 J came from the UCS placeholder range, now retired. Plan states the closing-work bound 21.7 J per close (A·1.082 rad, independent of close time) and names the electrical cross-check as its carrier. SRE under-1 % estimate dropped with the literature. | SE check fix 2; Quinn ruling |
+| 12 | Air-close limit 2.9 J (10 % of 29.5 J) | Replaced by the load-cell energy floor, 0.147 N x 0.05 m x 295 rad = 2.2 J per close (DERIVED), and 0.31 W trunk. | section 3, 5 of the plan |
+| 13 | Close time 94 s | Kept as the test setting, source SRE section 5 (0.3 mm per leaf pass, 4 passes/rev). The regime block (56 s, 28 s) is cut with the test matrix. | SRE section 5 |
+
+## B1 `release/instrumentation_plan.md`
+
+Nine sections plus references. Jig-sized figures (all DERIVED):
+
+| Quantity | Holder route | Trunk route |
+|---|---|---|
+| Floor | 0.0074 N m, 0.023 W, 2.2 J per 94 s close | 0.31 W variation, 29 J per close (0.28 W at the drill) |
+| Full scale at 2.1 A | 4.05 N m (5.05 usable − 1.0 friction), 81 N on the arm, 12.7 W, 1,196 J | 14.1 W at the shafts |
+| Full-scale / floor | 550 | 45 |
+| INA228 noise floor | | 14.6 mW, 1.4 J per close |
+| At 5.6 A drill step | | 0.72 W, 68 J per close |
+
+Drill current stays OPEN: 2.1 A peak gives 10.1 N m pull-out against the 10 N m hold, 0.1 N m (1 %) over; no DIP step meets the hold. The plan sizes at 2.1 A and states it is not the set value.
+
+SE fixes: 1 applied (0.23 W at 94 s). 2 applied as correction 11. 3 applied: host serial latency 10 ms ASSUMED, residual 27 ms, inside the 1 s padding. 4 retired (core counts cut by the Quinn ruling). 5 applied (2.1 A tagged sizing value, OPEN).
+
+## B2 IP-25, Teale (1965)
+
+No readable copy found.
+
+| Source tried | Result |
+|---|---|
+| ScienceDirect DOI 10.1016/0148-9062(65)90022-7 | HTTP 403 (SRE correction 1) |
+| Scribd upload 504960348 | one-page stub (SRE correction 1) |
+| Semantic Scholar API | isOpenAccess false, openAccessPdf CLOSED |
+| OSTI search | no Teale record; biblio 6731625 is Rabia 1982, no full text |
+| archive.org advanced search | numFound 0 |
+| SciSpace (typeset.io) paper page | empty page |
+| Google Scholar all versions | bot verification page, no results |
+| Web search for author-posted or institutional PDFs | none found |
+
+Not cited in the plan (coordinator instruction, then Quinn ruling).
+
+## B3 plain order
+
+`research/quinn/cr_scratch/step21_engineer_check_plain_order_instrumentation_plan.md`: first run 13 FLAG, final run 3 FLAG kept with reasons (CHAIN line 9, PASSIVE lines 61, 94). COLON, SEMI, PUNCT, PERSON rows: 0.
+
+## IP results
+
+| IP | Result | Evidence |
+|---|---|---|
+| 1 | PASS | `test -f release/instrumentation_plan.md` 0 |
+| 2 | PASS | tag grep 41 lines; reader pass: every calculation input tagged or sourced to MD, SRE, INT or `params.yaml` |
+| 3 | RETIRED by Quinn ruling 2026-12-19 | plan cites no literature; component documentation only |
+| 4 | PASS | report exists; 3 FLAG kept with reasons |
+| 5 | PASS | `grep -ci "source TBD"` 0 |
+| 6 | PASS | motors, drivers, supply, DIP steps, shunt, logger match `release/electrical.md`, `release/bom.md`, `params.yaml` (plan section 1, 9); drill current OPEN in both |
+| 7 | RETIRED by Quinn ruling 2026-12-19 | expected cut energy from a UCS range cut; plan section 2 gives the jig's measurable range 0.023 to 12.7 W, up to 1,196 J |
+| 8 | PASS | section 2 table: drill 25.2 W, iris 39.1 W, variation 0.31 W with basis |
+| 9 | PASS | section 2 P_in equation, MD section 1, DM556 manual section 7 |
+| 10 | PASS | 3 x 2.1² x 0.65 = 8.60 W; 3 x 2.7² x 1.4 = 30.6 W; peak stated |
+| 11 | PASS | section 2 equations and sign table; iris back-driven, absorbing −10.0 W; net 0.23 W |
+| 12 | PASS | section 2: returns to bulk capacitor, single trunk shunt, unsigned ENERGY valid |
+| 13 | PASS, reworded basis | smallest resolvable signal 0.023 W (holder) and 0.28 W (trunk), iris delta circulation; "lowest UCS" basis retired by Quinn ruling |
+| 14 | PASS | INA228 14.6 mW, 17.3 ms (SLYS021A Table 8-2 p.33); full-scale/floor 550 holder, 45 trunk; floors 2.2 J and 29 J |
+| 15 | PASS | 9.7 A, 10 mΩ, 97 mV inside ±163.84 mV, 0.94 W |
+| 16 | PASS | section 1: holder primary, floor 2.2 J against 29 J; trunk cross-check for closing work |
+| 17 | PASS | section 1 feed paragraph; `grep -c INA228 release/electrical.md` 7 |
+| 18 | PASS with note | Pi, 0x40, 58 Hz and 80 samples/s, column table, one file per sample by sample ID; UCS sits in the result table (section 7), not the file name, per the Quinn ruling |
+| 19 | PASS | M400/M118 sequence, residual 27 ms (10 ms ASSUMED + 17.3 ms) |
+| 20 | PASS | 2.2 J holder, 0.31 W trunk |
+| 21 | PASS | 50 mm arm, 490 N against 81 N, HX711 80 samples/s, 30 rpm, k_e and T_el equations |
+| 22 | PASS | section 6 equations, symbols with units, limits at the markers ± 1 s, calibration equation section 5 |
+| 23 | PASS | V_k(50) 29,500 mm³, A_s(50) 9,391 mm², 1 J/mm³ = 1,000 MPa, r_f ratios 0.966, 0.862, 0.680 recomputed (python) |
+| 24 | PASS | volume primary; kerf 3.175 mm MEASURED = `iris.leaf_thickness`; fracture case section 6 |
+| 25 | RETIRED by Quinn ruling 2026-12-19 | Teale relation cut; search record in B2 (no readable copy) |
+| 26 | RETIRED by Quinn ruling 2026-12-19 | transfer limits cut with the literature |
+| 27 | RETIRED by Quinn ruling 2026-12-19 | UCS range and test matrix cut; UCS is a supplied per-sample value |
+| 28 | PASS | section 8 steps 1 to 7, 30 rpm, 94 s, markers on each close |
+| 29 | PASS | section 8 rejection list |
+| 30 | PASS | section 9 table, eight parts with qty and status, all rows in `release/bom.md` |
+
+IP: 25 PASS, 5 RETIRED (IP-3, 7, 25, 26, 27), 0 FAIL.
+
+## SC results (rerun on the 22:03 build)
+
+SC-1 to SC-5, SC-7, SC-8, SC-9, SC-11 PASS (Part A evidence, files unchanged since). SC-6 PASS under the amended criterion: ULN2803A 5, "680 ohm" 3, 74HCT244 0. SC-10 PASS: the plan states the feed change; S1 and U2 INA228 drawn high side ahead of DB1 (`grep -c INA228` on the build script 2). SC: 11 of 11 PASS.
+
+## For the Software Engineer and the orchestrator
+
+1. Test-plan amendments at close: IP-3, IP-7, IP-25, IP-26, IP-27 retired by Quinn ruling 2026-12-19; IP-13 basis "lowest UCS" to "smallest resolvable signal"; IP-18 "file per core with core ID and UCS" to "file per sample by sample ID, UCS in the result table".
+2. Params: SRE correction 3 (`iris.face_radius_core` 71.4375 and `face_radius_rock` 74.6125 are the 7 in model; BCTJ2 67.5785 and 70.7535 mm MEASURED).
+3. MD section 1 iris baseline arithmetic, 39.1 W (correction 10).
+4. Drill current OPEN for Wave 2: 2.1 A gives 10.1 N m against the 10 N m hold; candidates in Part A item 2.
