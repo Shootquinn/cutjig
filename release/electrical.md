@@ -14,10 +14,10 @@ Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group 
 - Lift stepsticks: about 1 A each, with heatsinks; three stay inside the RAMPS 5 A motor input.
 - The DM556 needs at least 20 V, so it cannot run from the 12 V supply.
 - 36 V feed (Step 21): PSU1 +V, then shunt S1 (high side), then distribution block DB1, then fuses F1 to F6, one to each DM556 +V. Each DM556 takes its own +V and GND pair; no daisy chain (DM556 manual p.8). The fuses sit downstream of S1. Every DM556 GND returns to PSU1 -V. Source: `research/quinn/cr_scratch/step21_motor_designer_measurement.md` section 7.
-- S1: 10 mOhm, 2 W, four-terminal shunt. At the 9.7 A supply limit it drops 97 mV and dissipates 0.94 W (DERIVED, `step21_motor/signal.json`). The INA228 breakout's own shunt serves as S1 only if it is at most 16.4 mOhm and rated at least 1 W; otherwise remove it from the breakout and fit the separate shunt.
+- S1: 10 mOhm, 2 W, four-terminal shunt. At the 9.7 A supply limit it drops 97 mV and dissipates 0.94 W (DERIVED, `step21_motor/signal.json`). The INA228 breakout's own shunt serves as S1 only if it is at most 16.4 mOhm and rated at least 1.6 W (9.7^2 x 0.0164 = 1.54 W); otherwise remove it from the breakout and fit the separate shunt.
 - One common ground for the 36 V supply, the 12 V supply, the RAMPS board and the logger. Star point: the PSU1 -V terminal.
 - Mains: 115 V AC L, N and PE to the input terminals of both supplies.
-- DM556 SW4 ON on all six drivers: standstill current equals dynamic current, so the supply baseline does not step down one second after the last pulse (DM556 manual p.11, via the Motor Designer section 1).
+- DM556 SW4 ON on all six drivers: standstill current equals dynamic current, so the supply baseline does not step down one second after the last pulse (DM556 manual pp.10-11).
 - Fuse in each DM556 +V lead: 5 A for each drill driver (F1 to F3), 3 A for each iris driver (F4 to F6).
 
 ## Socket map
@@ -72,10 +72,10 @@ Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group 
 
 Plan: `release/instrumentation_plan.md`. Primary route: holder reaction torque on a load cell; cross-check: 36 V trunk power on the INA228 (Motor Designer section 5).
 
-- INA228 (U2, breakout) on S1: IN+ to the S1 supply-side Kelvin terminal, IN- to the load-side Kelvin terminal, VBUS to the load side. 10 ohm in series with each input and 1 uF across IN+ and IN- (TI INA228 data sheet SLYS021A, section 8.1.4, p.34). ADCRANGE 0 (+/-163.84 mV full scale), continuous mode.
-- INA228 address 0x40: A0 and A1 to GND (SLYS021A p.1, p.3, 16 addresses via A0, A1).
+- INA228 (U2, breakout) on S1: IN+ to the S1 supply-side Kelvin terminal, IN- to the load-side Kelvin terminal, VBUS to the load side. 10 ohm in series with each input and 1 uF across IN+ and IN- (TI INA228 data sheet SLYS021A, section 8.1.4 p.34 and Figure 8-1 p.35: under 100 ohm, 0.1 to 1 uF). ADCRANGE 0 (+/-163.84 mV full scale), continuous mode.
+- INA228 address 0x40: A0 and A1 to GND (SLYS021A Table 7-2 p.19; 16 addresses via A0, A1, p.1).
 - INA228 VS to logger 3.3 V, GND to logger GND, SDA and SCL to the logger I2C bus (Raspberry Pi pins 3 and 5).
-- HX711 (U3) and beam load cell (LC1): E+, E-, A+, A- to the load cell excitation and signal leads per the colour code on the cell label. VCC to logger 3.3 V, GND to logger GND, DT to Raspberry Pi GPIO5 (pin 29), SCK to GPIO6 (pin 31). RATE high for 80 samples/s (Avia HX711 data sheet, UNVERIFIED, not read). Load cell rating 50 kg, ASSUMED until the label is read.
+- HX711 (U3) and beam load cell (LC1): E+, E-, A+, A- to the load cell excitation and signal leads per the colour code on the cell label. VCC to logger 3.3 V, GND to logger GND, DT to Raspberry Pi GPIO5 (pin 29), SCK to GPIO6 (pin 31). RATE high for 80 samples/s (Avia HX711 data sheet, pin 15 p.2: 0 = 10 Hz, 1 = 80 Hz; supply 2.6 to 5.5 V). Load cell rating 50 kg, ASSUMED until the label is read.
 - Logger (LOG1): Raspberry Pi. USB to the Mega USB port; the Pi sends the G-code and receives the Marlin M118 marker lines on the same clock as the INA228 and HX711 reads.
 
 ## Wire gauge

@@ -67,7 +67,7 @@ Pieces 96; printed 49; shop-made (printed + plate + sheet) 52. Printed share by 
 | Darlington array | TI ULN2803A, DIP-18 | 1 | 0 | Step 21 | buy | 1 | release/electrical.md (signal drive) | U1: common-anode drive of the 18 DM556 opto inputs; replaces the 74HCT244 |
 | Resistor 680 ohm | 680 ohm 1/4 W | 18 | 0 | Quinn's stock (small hardware, not a purchase) | on hand | 0 | release/electrical.md (signal drive) | R1 to R18: one in series with each DM556 PUL+, DIR+, ENA+ from +12 V |
 | Power monitor | INA228 breakout (TI INA228, 85 V, 20-bit, I2C) | 1 | 0 | Step 21 | buy | 1 | release/instrumentation_plan.md | U2: 36 V trunk power and energy, address 0x40; cross-check route |
-| Current shunt | 10 mOhm 2 W four-terminal shunt | 1 | 0 | Step 21 | buy | 1 | release/electrical.md (36 V feed) | S1, high side in the 36 V trunk; skip if the INA228 breakout shunt is at most 16.4 mOhm and rated at least 1 W |
+| Current shunt | 10 mOhm 2 W four-terminal shunt | 1 | 0 | Step 21 | buy | 1 | release/electrical.md (36 V feed) | S1, high side in the 36 V trunk; skip if the INA228 breakout shunt is at most 16.4 mOhm and rated at least 1.6 W |
 | Load-cell amplifier | HX711 breakout | 1 | 0 | Step 21 | buy | 1 | release/instrumentation_plan.md | U3: reads the beam load cell at 80 samples/s |
 | Beam load cell | bar-type beam load cell, rating 50 kg (ASSUMED until the label is read) | 1 | 2 | on hand (3) | on hand | 0 | release/instrumentation_plan.md | LC1: holder reaction torque on a 50 mm arm; primary route |
 | Distribution block | 36 V distribution block, 1 in, 6 out | 1 | 0 | Step 21 | buy | 1 | release/electrical.md (36 V feed) | DB1: S1 to fuses F1 to F6 |

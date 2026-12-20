@@ -6,15 +6,15 @@ The energy the iris spends severing a sample is the holder reaction torque on a 
 
 ## 1. Configuration and sensing route
 
-The jig turns the drill with three NEMA 23 motors and closes the iris with three NEMA 17 motors on six DM556 drivers fed from one LRS-350-36 supply, as declared in `release/electrical.md` and `release/bom.md`. The drill motors are STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase, 0.65 ohm (DECLARED, `release/bom.md`). The iris motors are 17HS19-2004S1, 2.0 A/phase, 1.4 ohm (ASSUMED, `release/electrical.md`). The supply is 36 V, 9.7 A (DECLARED, `release/electrical.md` Power). The iris DM556 setting is 2.7 A peak, SW1 OFF, SW2 ON, SW3 OFF (DECLARED, `release/electrical.md`).
+The jig turns the drill with three NEMA 23 motors and closes the iris with three NEMA 17 motors on six DM556 drivers fed from one LRS-350-36 supply, as declared in `release/electrical.md` and `release/bom.md`. The drill motors are STEPPERONLINE NEMA 23, 2.4 N m, 4.0 A/phase, 0.65 ohm (DECLARED, `release/bom.md`). The iris motors are 17HS19-2004S1, 2.0 A/phase (ASSUMED, `release/electrical.md`), 1.4 ohm (ASSUMED, MD section 1). The supply is 36 V, 9.7 A (DECLARED, `release/electrical.md` Power). The iris DM556 setting is 2.7 A peak, SW1 OFF, SW2 ON, SW3 OFF (DECLARED, `release/electrical.md`).
 
 The drill DM556 current is OPEN. Pull-out at the drill is 4.81 N m per A peak (DERIVED, signal.json). The lowest DIP step, 2.1 A peak, gives 10.1 N m against the 10 N m collet hold (DECLARED, `params.yaml` loads.torque_design), 0.1 N m or 1 % over. No DIP step meets the hold. The plan sizes baselines, ranges and floors at 2.1 A peak. The 2.1 A step is the sizing value and is not set. Section 3 gives the electrical floor at the 5.6 A step for comparison.
 
-Holder reaction torque on one beam load cell is the primary route because it reads cut torque over a zero air-close baseline with an energy floor of 2.2 J per close, against 29 J for the trunk power route (DERIVED, section 3). An air close turns no sample, so the holder carries no torque (MD section 5). The holder misses the closing work, the torque that drives the inner barrel against the outer barrel. The closing-work bound is 20.1 N m x 1.082 rad = 21.7 J per 62 deg close (DERIVED; A = 20.1 N m DECLARED, 12.1b running bound, via MD section 3), 0.23 W over the 94 s close. The electrical cross-check carries that term.
+Holder reaction torque on one beam load cell is the primary route because it reads cut torque over a zero air-close baseline with an energy floor of 2.2 J per close, against 29 J for the trunk power route (DERIVED, section 3). An air close turns no sample, so the holder carries no torque (MD section 5). The holder misses the closing work, the torque that drives the inner barrel against the outer barrel. The closing-work bound is 20.1 N m x 1.082 rad = 21.7 J per 62 deg close (DERIVED; A = 20.1 N m DERIVED, 12.1b running bound, `step12.1b_motor_designer_kinematics.md` line 8, via MD section 3), 0.23 W over the 94 s close. The electrical cross-check carries that term.
 
 The 36 V trunk power on one INA228 is the cross-check because it carries the closing work the holder misses and shows stalls and baseline drift. The per-sample residual E_h − k_e·ΔE_el estimates the closing work plus the load-dependent train loss (MD section 6). A stall drops the drill group's T·ω term and shows as a step in trunk power. Winding warm-up shows as a slope in the air runs (MD section 1).
 
-The 36 V feed runs from PSU1 +V through shunt S1 on the high side to distribution block DB1 and then through fuses F1 to F6 to the six drivers, with the wiring in `release/electrical.md`. Each DM556 takes its own +V and GND pair (DM556 manual p.8, via `release/electrical.md`). The fuses sit downstream of S1. SW4 is ON on all six drivers, so standstill current equals dynamic current (DM556 manual p.11, via MD section 1). The full feed, the INA228 and HX711 wiring and the wire gauges are in `release/electrical.md` (36 V feed, Instrumentation, Wire gauge).
+The 36 V feed runs from PSU1 +V through shunt S1 on the high side to distribution block DB1 and then through fuses F1 to F6 to the six drivers, with the wiring in `release/electrical.md`. Each DM556 takes its own +V and GND pair (DM556 manual p.8, via `release/electrical.md`). The fuses sit downstream of S1. SW4 is ON on all six drivers, so standstill current equals dynamic current (DM556 manual pp.10-11). The full feed, the INA228 and HX711 wiring and the wire gauges are in `release/electrical.md` (36 V feed, Instrumentation, Wire gauge).
 
 ## 2. Measurement physics and range
 
@@ -36,9 +36,9 @@ The group baseline at 30 rpm is 25.2 W for the drill and 39.1 W for the iris at 
 | Train friction | 3.1 W (1.0 N m at the drill) | 0.4 W | ASSUMED / DERIVED, MD section 1 |
 | Total | 25.2 W | 39.1 W | DERIVED |
 
-Trunk baseline is 64.3 W, 1.79 A at 36 V (DERIVED). Run-to-run variation is 2 K x 0.0039 /K x (8.60 + 30.6) W = 0.31 W (DERIVED, 2 K winding difference between bracket runs ASSUMED, MD section 4). At the 5.6 A drill step the drill group copper is 61.2 W, the trunk baseline 117.3 W and the variation 0.72 W (DERIVED, MD sections 1, 4).
+Trunk baseline is 64.3 W, 1.79 A at 36 V (DERIVED). Run-to-run variation is 2 K x 0.0039 /K x (8.60 + 30.6) W = 0.31 W (DERIVED, 2 K winding difference between bracket runs ASSUMED, MD section 4). At the 5.6 A drill step the drill group copper is 61.2 W, the trunk baseline 116.9 W and the variation 0.72 W (DERIVED, MD sections 1, 4).
 
-The jig's measurable cut torque at the holder spans the load-cell floor of 0.0074 N m to the 4.05 N m the drill delivers at 2.1 A with its 0.5 margin (DERIVED, section 3; INT item 2). Usable drill torque at 2.1 A with the 0.5 margin is 5.05 N m (DERIVED, INT item 2), less 1.0 N m train friction (ASSUMED, MD section 1), so 4.05 N m reaches the holder (DERIVED). At 30 rpm, 3.14 rad/s (DECLARED, gameplan line 257 via SRE), that is 12.7 W of cut power and 1,196 J over one 94 s close, 295 rad of drill rotation (DERIVED; 94 s close DECLARED, SRE section 5). A sample that needs more torque stalls the drill below the 10 N m collet hold.
+The jig's measurable cut torque at the holder spans the load-cell floor of 0.0074 N m to the 4.05 N m the drill delivers at 2.1 A with its 0.5 margin (DERIVED, section 3; INT item 2). Usable drill torque at 2.1 A with the 0.5 margin is 5.05 N m (DERIVED, INT item 2), less 1.0 N m train friction (ASSUMED, MD section 1), so 4.05 N m reaches the holder (DERIVED). At 30 rpm, 3.14 rad/s (DECLARED, gameplan line 258), that is 12.7 W of cut power and 1,196 J over one 94 s close, 295 rad of drill rotation (DERIVED; 94 s close DECLARED, SRE section 5). A sample that needs more torque stalls the drill below the 10 N m collet hold.
 
 The cut torque reaches the two motor groups through the 16:96 bevels and the PSRU rod-to-inner-barrel ratio of 6, and the 2.667 stage carries no torque (DECLARED `params.yaml` z_pinion; MD correction 2). The 2.667 input carrier is free (DERIVED, 12.1b section 1 via MD correction 2). The PSRU sun carries T_ib/6 and the cap ring carries 5·T_ib/6 (DERIVED, MD section 3). The group powers are
 
@@ -48,17 +48,17 @@ The cut torque reaches the two motor groups through the 16:96 bevels and the PSR
 
 with T_ib inner-barrel torque (N m), T_ob outer-barrel torque (N m), T_s holder reaction torque (N m), ω_d drill speed (rad/s), Δ̇ iris-axis speed relative to the drill (rad/s) and φ̇ = Δ̇/6 the closing rate (rad/s) (MD section 3).
 
-The drill group delivers power during a close and the back-driven iris group absorbs about 10 W of circulating closing power, of which 0.23 W reaches the sample (DERIVED, MD section 3; SE outline check fix 1). The drill group carries +A·ω_d/6 = +10.5 W and the iris group −A·ω_sun/6 = −10.0 W at the 20.1 N m closing bound (DERIVED, MD section 3). Drill speed sets the circulation. The net closing work rate is A·|φ̇| = 20.1 N m x (1.082 rad / 94 s) = 0.23 W (DERIVED).
+The drill group delivers power during a close and the back-driven iris group absorbs about 10.3 W of circulating closing power, of which 0.23 W reaches the sample (DERIVED, MD section 3; SE outline check fix 1). The drill group carries +A·ω_d/6 = +10.5 W and the iris group −A·ω_sun/6 = −10.3 W at the 20.1 N m closing bound and the 94 s close, ω_sun = ω_d − 6·(1.082 rad / 94 s) = 3.073 rad/s (DERIVED, MD section 3). Drill speed sets the circulation. The net closing work rate is A·|φ̇| = 20.1 N m x (1.082 rad / 94 s) = 0.23 W (DERIVED).
 
 | Term, closing (φ̇ < 0) | Drill group | Iris group | Tag |
 |---|---|---|---|
 | Sweep drag T_s·ω_d | + (5/6 to all) | + (0 to 1/6) | DERIVED, MD section 3 |
-| Closing torque A | +10.5 W | −10.0 W, back-driven, absorbing | DERIVED, MD section 3 |
+| Closing torque A | +10.5 W | −10.3 W, back-driven, absorbing | DERIVED, MD section 3 |
 | Net closing work A·\|φ̇\| | 0.23 W total | | DERIVED |
 
 Per-group deltas carry the circulation and are not cut energy. The signed sum is (MD section 3).
 
-A back-driven DM556 returns absorbed power to its bulk capacitor on the shared 36 V node, so the single trunk shunt sees a current that never reverses and the INA228 ENERGY register stays valid (DERIVED, MD section 3; SLYS021A Tables 7-12 to 7-14). The DM556 has no brake resistor (DM556 manual p.13, via MD section 3; internal circuit UNVERIFIED). The iris group draws 39.1 W and returns 10.0 W, so its feed current stays positive (DERIVED). The INA228 POWER and ENERGY registers are unsigned (SLYS021A Tables 7-12 to 7-14, pp.25-26, via MD correction 4). The trunk current stays positive because drill draw exceeds iris return (DERIVED, MD section 3).
+A back-driven DM556 returns absorbed power to its bulk capacitor on the shared 36 V node, so the single trunk shunt sees a current that never reverses and the INA228 ENERGY register stays valid (DERIVED, MD section 3; SLYS021A Tables 7-12 to 7-14). The DM556 manual lists no brake resistor among its protection functions (section 11, pp.12-13: over-current, over-voltage at 52 VDC, phase error) and states no protection against power-lead reversal (p.13); internal circuit UNVERIFIED. The iris group draws 39.1 W and returns 10.3 W, so its feed current stays positive (DERIVED). The INA228 POWER and ENERGY registers are unsigned (SLYS021A Tables 7-12 to 7-14, pp.25-26, via MD correction 4). The trunk current stays positive because drill draw exceeds iris return (DERIVED, MD section 3).
 
 The smallest resolvable cut signal is 0.023 W at the drill on the load cell and 0.28 W at the drill on the trunk, and the iris group carries no separate cut signal because its delta is circulation (DERIVED, section 3; MD section 3). The holder figure is 0.0074 N m x 3.14 rad/s = 0.023 W (DERIVED). The trunk figure is the 0.31 W variation times the 0.9 train efficiency, 0.28 W (DERIVED; 0.9 DECLARED, 12.1a via MD section 6).
 
@@ -70,11 +70,11 @@ The INA228 resolves 14.6 mW of noise-free power at 540 µs conversion and 16-sam
 
 The electrical floor is 29 J per close at the 2.1 A drill step, 13 times the holder floor (DERIVED). The 0.31 W variation over 94 s is 29 J at the trunk (DERIVED). Full-scale cut power at the motor shafts is 12.7 W / 0.9 = 14.1 W, a full-scale-to-floor margin of 14.1 / 0.31 = 45 (DERIVED). At the 5.6 A drill step the variation is 0.72 W and the floor 68 J per close (DERIVED, MD section 4). A sample whose cut energy falls below 29 J reads on the holder route alone.
 
-Shunt S1 is 10 mΩ, drops 97 mV at the 9.7 A supply limit inside the ±163.84 mV range and dissipates 0.94 W (DERIVED, MD section 4; SLYS021A p.1; `release/electrical.md`). 9.7 A x 0.010 ohm = 97 mV (DERIVED). 9.7² x 0.010 = 0.94 W on a 2 W part (DERIVED; 2 W DECLARED, `release/bom.md`). At the 1.79 A baseline S1 drops 17.9 mV and dissipates 0.032 W (DERIVED). The INA228 common-mode range is −0.3 to 85 V (SLYS021A p.1, via MD section 4), above the 36 V bus. The breakout's own shunt serves as S1 when it is at most 16.4 mΩ and rated at least 1 W (DERIVED, `release/electrical.md` 36 V feed).
+Shunt S1 is 10 mΩ, drops 97 mV at the 9.7 A supply limit inside the ±163.84 mV range and dissipates 0.94 W (DERIVED, MD section 4; SLYS021A p.1; `release/electrical.md`). 9.7 A x 0.010 ohm = 97 mV (DERIVED). 9.7² x 0.010 = 0.94 W on a 2 W part (DERIVED; 2 W DECLARED, `release/bom.md`). At the 1.79 A baseline S1 drops 17.9 mV and dissipates 0.032 W (DERIVED). The INA228 common-mode range is −0.3 to 85 V (SLYS021A p.1, via MD section 4), above the 36 V bus. The breakout's own shunt serves as S1 when it is at most 16.4 mΩ and rated at least 1.6 W: 16.4 mΩ is 163.84 mV / 10 A, and 9.7² x 0.0164 = 1.54 W (DERIVED, `release/electrical.md` 36 V feed).
 
 ## 4. Logging and event marking
 
-One Raspberry Pi logs every channel on one clock as the G-code host over USB, the INA228 at I2C address 0x40 and the HX711 on two GPIO lines (DECLARED `release/electrical.md`; SLYS021A p.3). The Pi sends the G-code to the Mega and receives the M118 marker lines (DECLARED, `release/electrical.md` Instrumentation). The INA228 sits at 0x40 with A0 and A1 to GND, on Pi pins 3 and 5 (DECLARED, `release/electrical.md`; SLYS021A p.1, p.3). The HX711 DT goes to GPIO5 and SCK to GPIO6 (DECLARED, `release/electrical.md`). Read rates are 58 Hz for the INA228 (DERIVED, section 3) and 80 samples/s for the HX711 with RATE high (DECLARED, `release/electrical.md`; Avia HX711 data sheet UNVERIFIED). One power monitor gives one address.
+One Raspberry Pi logs every channel on one clock as the G-code host over USB, the INA228 at I2C address 0x40 and the HX711 on two GPIO lines (DECLARED `release/electrical.md`; SLYS021A Table 5-1 p.3). The Pi sends the G-code to the Mega and receives the M118 marker lines (DECLARED, `release/electrical.md` Instrumentation). The INA228 sits at 0x40 with A0 and A1 to GND, on Pi pins 3 and 5 (DECLARED, `release/electrical.md`; SLYS021A Table 7-2 p.19). The HX711 DT goes to GPIO5 and SCK to GPIO6 (DECLARED, `release/electrical.md`). Read rates are 58 Hz for the INA228 (DERIVED, section 3) and 80 samples/s for the HX711 with RATE high (DECLARED, `release/electrical.md`; Avia HX711 data sheet pin 15 p.2: RATE 0 = 10 Hz, 1 = 80 Hz). One power monitor gives one address.
 
 Each record holds time, trunk voltage, current, power, accumulated energy, load-cell force, drill angle and marker text, one file per sample named with the sample ID.
 
@@ -97,7 +97,7 @@ Each close sits between M400 and M118 lines so the marker prints after the plann
 
 An air close at the same 30 rpm and 94 s close runs before and after each sample, and a run passes when the two air runs differ by no more than 2.2 J of holder energy and 0.31 W of mean trunk power (DERIVED, section 3; the load-cell energy floor and the 2 K variation). Holder energy in an air run measures load-cell zero drift, since no sample turns the holder. The 0.31 W limit equals the 2 K run-to-run variation (DERIVED, section 2).
 
-Dead weights on the 50 mm arm calibrate the load cell as T = m·g·r before each series, read through the HX711 at 80 samples per second. The masses are 0.2, 1, 2, 4 and 8 kg, 2.0 N to 78.5 N, which spans the 0 to 81 N cut range (DECLARED, this plan; g = 9.81 m/s²). A least-squares line through the five points gives the HX711 counts-to-newtons gain and zero. T is torque (N m), m mass (kg), g 9.81 m/s² and r = 0.050 m the arm radius (DECLARED, MD section 5).
+Dead weights on the 50 mm arm calibrate the load cell as T = m·g·r before each series, read through the HX711 at 80 samples per second. The masses are 0.2, 1, 2, 4 and 8 kg, 2.0 N to 78.5 N, 97 % of the 81 N top of the cut range (DECLARED, this plan; g = 9.81 m/s²). A least-squares line through the five points gives the HX711 counts-to-newtons gain and zero. T is torque (N m), m mass (kg), g 9.81 m/s² and r = 0.050 m the arm radius (DECLARED, MD section 5).
 
 The electrical delta maps to holder energy through one factor k_e per test speed, fitted over all samples and expected near the 0.9 train efficiency (DECLARED 12.1a; MD section 6). The mapping is
 
@@ -117,7 +117,7 @@ with r = 0.050 m (DECLARED), F load-cell force (N), θ_d drill angle (rad), P tr
 
 Specific energy per volume is E_v = E_h / V_cut in J/mm³, with 1 J/mm³ = 1,000 MPa, and per area is E_A = E_h / A_cut in J/m². V_cut is the cut volume (mm³) and A_cut the cut surface (m²) (SRE section 1). 1 J/mm³ = 10^9 J/m³ = 1,000 MPa (DERIVED). E_v reads in MPa as 1,000 x E_h / V_cut with E_h in J and V_cut in mm³. E_v is the primary figure. E_A goes in the log as a secondary column and is proportional to E_v for this blade set.
 
-The kerf is a spherical shell between the leaf faces at R 67.5785 mm and 70.7535 mm, which gives a cut surface of 9,391 mm² and a kerf volume of 29,500 mm³ at the 100 mm nominal bore (MEASURED BCTJ2 STEP; DERIVED, SRE section 2).
+The kerf is a spherical shell between the leaf faces at R 67.5785 mm and 70.7535 mm, which gives a cut surface of 9,391 mm² and a kerf volume of 29,500 mm³ at the 100 mm nominal bore (radii MEASURED, BCTJ2 STEP; 100 mm DECLARED and areas DERIVED, SRE section 2).
 
     V_k(a) = (2π/3)·{[R2³ − (R2² − a²)^1.5] − [R1³ − (R1² − a²)^1.5]}
     A_s(a) = 2π·R1·[R1 − (R1² − a²)^0.5]
@@ -173,8 +173,9 @@ The 36 V feed change, the ULN2803A signal drive and the instrument wiring are in
 
 ## References
 
-Component documentation (read by The Motor Designer, `step21_motor_designer_measurement.md` Sources):
+Component documentation (read by The Motor Designer, `step21_motor_designer_measurement.md` Sources; INA228, DM556 and HX711 re-read by The Fact-Checker, Step 21.4):
 
-- Texas Instruments. (2022). *INA228 85-V, 20-bit, ultra-precise power/energy/charge monitor with I2C interface* (SLYS021A).
-- Leadshine. (2009). *DM556 digital stepper drive user's manual* (V1.0).
+- Texas Instruments. (2022). *INA228 85-V, 20-bit, ultra-precise power/energy/charge monitor with I2C interface* (SLYS021A, January 2021, revised May 2022).
+- Leadshine. (2009). *User's manual for DM556 fully digital stepping driver* (Version 1.0).
+- Avia Semiconductor. *HX711 24-bit analog-to-digital converter (ADC) for weigh scales*.
 - Marlin Firmware. G-code reference, M118 and M400. https://marlinfw.org/docs/gcode/M118.html, https://marlinfw.org/docs/gcode/M400.html.
