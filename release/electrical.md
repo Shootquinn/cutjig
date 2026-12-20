@@ -14,6 +14,8 @@ Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group 
 - Lift stepsticks: about 1 A each, with heatsinks; three stay inside the RAMPS 5 A motor input.
 - The DM556 needs at least 20 V, so it cannot run from the 12 V supply.
 - Each DM556 takes its own fused supply pair from the 36 V terminals. The 36 V supply, the 12 V supply and the RAMPS board share one common ground.
+- Mains: 115 V AC L, N and PE to the input terminals of both supplies.
+- Fuse in each DM556 +V lead: 5 A for each drill driver (F1 to F3), 3 A for each iris driver (F4 to F6).
 
 ## Socket map
 
@@ -26,8 +28,9 @@ Nine steppers in three groups on one RAMPS 1.4 board (Arduino Mega). Each group 
 ## Drill and iris groups (X, Y)
 
 - The stepstick adapter in the socket brings out STEP, DIR, EN, 5 V and GND. Cut the far end of its six-pin cable and land the wires in the DM556 screw terminals.
-- STEP, DIR and EN go to the PUL, DIR and ENA inputs of all three drivers in parallel.
+- STEP, DIR and EN go to the PUL+, DIR+ and ENA+ inputs of all three drivers in parallel. PUL-, DIR- and ENA- of each driver go to the adapter GND.
 - Each DM556 optocoupler input draws about 10 to 15 mA. Three in parallel exceed the 20 mA continuous rating of a Mega pin, so each line goes through a 74HCT244 buffer (or one transistor per line) between the adapter and the drivers.
+- 74HCT244 (DIP-20) wiring: VCC (pin 20) from the X adapter 5 V, GND (pin 10) to the X adapter GND; 1OE (pin 1) and 2OE (pin 19) to GND; unused inputs 1A4 (pin 8) and 2A4 (pin 17) to GND. X STEP, DIR, EN on 1A1 to 1A3 (pins 2, 4, 6), out 1Y1 to 1Y3 (pins 18, 16, 14); Y STEP, DIR, EN on 2A1 to 2A3 (pins 11, 13, 15), out 2Y1 to 2Y3 (pins 9, 7, 5).
 - All three drivers in a group take the same DIP settings for current and microstepping.
 - DM556 current: NEMA 23 at the 4.0 A setting nearest the motor rating; iris NEMA 17 at its own rated current.
 - Bench-test each DM556 before installation.
