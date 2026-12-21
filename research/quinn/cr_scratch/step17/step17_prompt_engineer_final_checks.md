@@ -1,3 +1,7 @@
+ORCHESTRATOR RULINGS 2026-12-21 (govern):
+1. Number check approved list is `research/quinn/cr_scratch/step17/step17_approved_numbers.md`: the Step 15 support-sentence file plus `step17/step17_number_sources_addendum.md` (6 numbers from Orchestrator rulings 1 and 3 at 17.7, with their instrumentation-plan lines). The Step 15 list alone gives FAIL 6 (control: `step17/step17_orchestrator_copy_numbers_control.txt`); with the addendum FAIL 0. Run both and record both.
+2. Spawn: background.
+
 # Step 17.8 The Engineer: final writing-wave checks and the Step 17 TDD rerun
 Spawn: foreground or background (A.3.4); every script runs under 30 s. Runs after 17.7. Repo: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig. Paths are relative to the repo root.
 
@@ -28,7 +32,7 @@ TASK:
    - `python -X utf8 scripts/lockspans.py report_draft_editor.md --step 17 --report research/quinn/cr_scratch/step17/step17_engineer_lockspans_report_draft_editor_run3.md`
    - `python -X utf8 scripts/lockspans.py --strip report_draft_editor.md research/quinn/cr_scratch/step17/draft_editor_stripped_run3.md`; `python -X utf8 scripts/check_outline_openers.py --identical research/quinn/cr_scratch/step17/outline_stripped_17.md research/quinn/cr_scratch/step17/draft_editor_stripped_run3.md > research/quinn/cr_scratch/step17/step17_engineer_check_outline_openers_report_draft_editor_run3.md`
    - `python -X utf8 research/quinn/cr_scratch/step16/compare_locked.py report_outline.md report_draft_editor.md > research/quinn/cr_scratch/step17/step17_engineer_locked_compare_run3.txt`
-   - `python -X utf8 research/quinn/cr_scratch/step15/check_copy_numbers.py report_draft_editor.md report_outline.md research/quinn/cr_scratch/step15/step15_engineer_support_sentences.md --out research/quinn/cr_scratch/step17/step17_engineer_copy_numbers_run3.txt`
+   - `python -X utf8 research/quinn/cr_scratch/step15/check_copy_numbers.py report_draft_editor.md report_outline.md research/quinn/cr_scratch/step17/step17_approved_numbers.md --out research/quinn/cr_scratch/step17/step17_engineer_copy_numbers_run3.txt`
    - `python -X utf8 research/quinn/cr_scratch/step14.9/citation_watch.py report_draft_editor.md > research/quinn/cr_scratch/step17/step17_engineer_citation_watch_run3.txt`
 2. Step 17 TDD rerun, controls first: `python -X utf8 research/quinn/cr_scratch/step16/run_report_tests.py --controls > research/quinn/cr_scratch/step17/step17_engineer_runner_controls.txt` (exit 0, zero, known-bad and paraphrase controls recorded; on a failed control stop and report), then `python -X utf8 research/quinn/cr_scratch/step16/run_report_tests.py report_draft_editor.md --plan report_test_plan.md --report research/quinn/cr_scratch/step17/step17_engineer_run_report_draft_editor.md`.
 3. CS-01 table for the Designer (18.1): copy the runner's CS-01 value-location table into the record.

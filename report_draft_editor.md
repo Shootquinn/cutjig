@@ -25,7 +25,7 @@ The jig measures the specific energy of the iris cut for each core sample.
 <!-- LOCKED L4 -->
 The frame consists of a free-standing base, three 1.5 m columns and three 1 m top bars that form the top triangle.
 <!-- /LOCKED L4 -->
-The columns are 1540 mm long, and the top bars are 980 mm long. The three columns are 120 degrees apart around the drill. The base is a T of two lengths of 30-6060 extrusion, 952 mm and 644 mm long. The T is on a plywood sheet of 914 mm by 914 mm.
+The accurate lengths are 1540 mm for the columns and 980 mm for the top bars. The three columns are 120 degrees apart around the drill. The base is a T of two lengths of 30-6060 extrusion, 952 mm and 644 mm long. The T is on a plywood sheet of 914 mm by 914 mm.
 <!-- id: P2.1 | covers: FR-01, F-12, F-13, AU-01, TH-04 | facts: F-12, F-13 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L5 -->
@@ -37,7 +37,7 @@ A printed bracket attaches the bottom of each column to the base. A second print
 <!-- LOCKED L6 -->
 The top triangle comes off for servicing the sled and drill.
 <!-- /LOCKED L6 -->
-The bracket at the top of each column fits over the column with 0.3 mm clearance and has no screw into the column. Thus, the top triangle lifts off the columns as one unit.
+The bracket at the top of each column fits over the column with 0.3 mm clearance and has no screw into the column.
 <!-- id: P2.3 | covers: FR-03 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 ## 3 Linear Motion System
@@ -50,7 +50,7 @@ The linear motion system lowers the sled and the drill into core-cutting positio
 <!-- LOCKED L8 -->
 A linear rail attaches to each of the three vertical columns.
 <!-- /LOCKED L8 -->
-On each column, a 1200 mm HIWIN HGR15 rail is above a 200 mm length of the same rail. M4 screws in drop-in T-nuts attach each rail to the inboard face of its column. Two HIWIN HGH15CA bearing blocks move on the rails of each column.
+The rail on each column is a 1200 mm length of HIWIN HGR15 rail above a 200 mm length of HGR15 rail. M4 screws in drop-in T-nuts attach each rail to the inboard face of its column. Two HIWIN HGH15CA bearing blocks move on the rails of each column.
 <!-- id: P3.2 | covers: LM-01, F-17 | facts: F-17 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L9 -->
@@ -108,13 +108,13 @@ The three pinions are 120 degrees apart around the drill bevel. The 16-tooth pin
 <!-- LOCKED L17 -->
 The iris bevel gear is a second 96-tooth ring gear that faces up. Vertical reaction forces are carried by an integral ball bearing connecting the drill bevel gear and iris bevel gear.
 <!-- /LOCKED L17 -->
-The ball bearing is a full ring of 74 steel balls on a pitch diameter of 302 mm. Each ball is 12.7 mm in diameter. The balls move in 90-degree V grooves in the back face of the drill bevel and the bottom face of the iris bevel.
+The ball bearing is a full ring of 74 steel balls on a pitch diameter of 302 mm. Each ball is 12.7 mm in diameter. The balls move in 90-degree V grooves in the top face of the drill bevel and the bottom face of the iris bevel.
 <!-- id: P5.5 | covers: TE-03, F-31 | facts: F-31 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L18 -->
 The compound planetary gearbox in the back cap gives the iris drive a gear reduction ratio of 16 (in) to 1 (out), in addition to the 6-to-1 gearing from the ring and pinion. The input stage has a 60-tooth sun, five 20-tooth planets and a 100-tooth ring. The output stage has a 20-tooth sun, three 40-tooth planets and a 100-tooth ring.
 <!-- /LOCKED L18 -->
-The input stage gives 2.667 to 1, the output stage gives 6 to 1, and 2.667 multiplied by 6 is 16.
+The sun is the input of each stage, the planet carrier is the output, and the ring attaches to the back cap. Thus, the input stage gives 2.667 to 1, and the output stage gives 6 to 1.
 <!-- id: P5.6 | covers: PS-01, AU-03, AN-03, F-36 | facts: F-36 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L19 -->
@@ -159,7 +159,6 @@ The drill mounting ring is 12 mm 6061-T6 aluminum plate. A jigsaw cuts the drill
 <!-- LOCKED L25 -->
 Every printed part fits the 360 mm build cube of the Prusa XL printer (Prusa Research, n.d.).
 <!-- /LOCKED L25 -->
-The two bevel gears have an outer diameter of 336.5 mm and fit in the 360 mm build cube (Prusa Research, n.d.).
 <!-- id: P7.3 | covers: FAB-03, F-45 | facts: F-45 | DOCX final with grammar fix 2026-12-21, locked -->
 
 ## Appendix A Electronics
@@ -173,7 +172,7 @@ The drill group uses the X driver position on the RAMPS board, and the iris grou
 <!-- LOCKED L27 -->
 Six DM556 drivers run the three NEMA 23 drill motors and the three NEMA 17 iris motors.
 <!-- /LOCKED L27 -->
-The maximum current of the drill drivers is 2.1 A, and the maximum current of the iris drivers is 2.7 A. All six drivers use 1/8 microsteps. Thus, each motor turn is 1,600 steps.
+The drill drivers are set to 2.1 A, and the iris drivers are set to 2.7 A. All six drivers use 1/8 microsteps. Thus, each motor turn is 1,600 steps.
 <!-- id: PA.2 | covers: EA-02, F-47, CS-05 | facts: F-47 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L28 -->
@@ -191,13 +190,13 @@ Each DM556 opto input draws 7 to 16 mA (Leadshine, 2009). Thus, three inputs on 
 <!-- LOCKED L30 -->
 Each DM556 input draws 9.0 mA from +12 V through its own 680 ohm series resistor (Leadshine, 2009).
 <!-- /LOCKED L30 -->
-The current is (12 V - 0.9 V - 5 V) / 680 ohm = 9.0 mA. The 9.0 mA is in the 7 to 16 mA input range. The power in each resistor is 55 mW.
+The current is (12 V - 0.9 V - 5 V) / 680 ohm = 9.0 mA. The 0.9 V is across a ULN2803A channel, and the 5 V is across a DM556 opto input. The power in each resistor is 55 mW.
 <!-- id: PA.5 | covers: EA-03, F-49 | facts: F-49 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L31 -->
 A Mean Well LRS-350-36 supply feeds the six DM556 drivers at 36 V through shunt S1, distribution block DB1 and one fuse per driver.
 <!-- /LOCKED L31 -->
-The DM556 must have a minimum of 20 V (Leadshine, 2009). Thus, the 12 V supply cannot operate the drivers. The 36 V supply gives 9.7 A and 349 W, and the six drivers draw a maximum of 255 W. Each drill driver has a 5 A fuse, and each iris driver has a 3 A fuse.
+The DM556 must have a minimum of 20 V (Leadshine, 2009). Thus, the drivers cannot operate at 12 V. The 36 V supply gives 9.7 A and 349 W, and the six drivers draw a maximum of 255 W. Each drill driver has a 5 A fuse, and each iris driver has a 3 A fuse.
 <!-- id: PA.6 | covers: EA-04, F-50 | facts: F-50 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L32 -->
@@ -209,7 +208,7 @@ The three lift stepsticks draw a total of 3 A, less than the 5 A limit of the mo
 <!-- LOCKED L33 -->
 Marlin firmware homes each 100-to-1 geared lift motor to its own column endstop to level the sled.
 <!-- /LOCKED L33 -->
-Each column has one endstop. Each lift motor stops at its own endstop. Thus, the three lead nuts stop at the same height.
+Thus, the three lead nuts stop at the same height.
 <!-- id: PA.8 | covers: EA-05, F-52 | facts: F-52 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L34 -->
@@ -233,13 +232,13 @@ The ground wire of each DM556 goes to the -V terminal of PSU1. A wire connects t
 <!-- LOCKED L37 -->
 A beam load cell on a 50 mm arm under the core holder measures the cut torque, and the logger integrates this torque over the drill rotation angle to get the load-cell cut energy.
 <!-- /LOCKED L37 -->
-The load cell measures force, and the reaction torque is that force multiplied by the 0.050 m arm. Marlin sends a marker to the logger when the iris starts to close and when the iris stops. The logger integrates the reaction torque between the two markers. Marlin does not send the drill position. Thus, the logger calculates the rotation angle of the drill from the G-code that the logger sends.
+The load cell measures force, and the reaction torque is that force multiplied by the 0.050 m arm. Marlin sends a marker to the logger when the iris starts to close and when the iris stops. The logger integrates the reaction torque between the two markers. Marlin does not send the drill position. The logger sends the G-code to Marlin. Thus, the logger calculates the rotation angle of the drill from this G-code.
 <!-- id: PB.1 | covers: EB-01, EB-07, F-53 | facts: F-53 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L38 -->
 An HX711 amplifier reads the load cell at 80 samples/s into the Raspberry Pi logger (Avia Semiconductor, n.d.).
 <!-- /LOCKED L38 -->
-The logger also sends the G-code to the Arduino Mega through Universal Serial Bus (USB). The logger records all channels of a sample at the same times, in one data set.
+The G-code goes from the logger to the Arduino Mega through Universal Serial Bus (USB). The logger records all channels of a sample at the same times, in one data set.
 <!-- id: PB.2 | covers: EB-02, F-54 | facts: F-54 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L39 -->
@@ -251,31 +250,31 @@ An air close occurs before and after each core cut, at the same drill speed of 3
 <!-- LOCKED L40 -->
 Dead weights on the 50 mm arm calibrate the load cell.
 <!-- /LOCKED L40 -->
-The calibration before each set of core cuts uses masses of 0.2, 1, 2, 4 and 8 kg. The calibration calculates the slope and the zero of the HX711 data from the five points.
+The calibration before each set of core cuts uses masses of 0.2, 1, 2, 4 and 8 kg. The masses give 2.0 N to 78.5 N on the 50 mm arm. The 78.5 N is 97 % of the 81 N maximum force of a core cut. The 180 N motor stop is above the cut range. The calibration calculates the slope and the zero of the HX711 data from the five points.
 <!-- id: PB.4 | covers: EB-01 | facts: F-53 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L41 -->
 An INA228 measures the 36 V trunk energy through a 10 mOhm high-side shunt ahead of all six fuses as the cross-check (Texas Instruments, 2022).
 <!-- /LOCKED L41 -->
-The shunt gives 97 mV at the 9.7 A supply limit. The 97 mV is in the 163.84 mV input range of the INA228 (Texas Instruments, 2022). The INA228 connects to the logger on Inter-Integrated Circuit (I2C) at address 0x40. The trunk energy includes the work that closes the iris. But the load cell does not measure this work.
+The shunt gives 97 mV at the 9.7 A supply limit. The 97 mV is in the 163.84 mV input range of the INA228 (Texas Instruments, 2022). The INA228 connects to the logger on Inter-Integrated Circuit (I2C) at address 0x40. The trunk energy includes the work that closes the iris. But the load cell does not measure this work, because this work does not go through the core into the core holder.
 <!-- id: PB.5 | covers: EB-03, F-55 | facts: F-55 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L42 -->
 The electrical cut energy is the 36 V trunk energy drawn during a core cut, minus the mean trunk energy of the air close before the cut and the air close after it.
 <!-- /LOCKED L42 -->
-A DM556 keeps the full current in its motor when the motor does not turn (Leadshine, 2009). Thus, the trunk baseline does not decrease between movements. The load-cell cut energy is the electrical cut energy multiplied by one constant, calculated from all samples (Table B1).
+A DM556 keeps the full current in its motor when the motor does not turn (Leadshine, 2009). Thus, the trunk baseline does not decrease between movements, and the air close energy includes the same baseline. The electrical cut energy multiplied by one constant gives an estimate of the load-cell cut energy. The constant comes from a fit to all samples (Table B1).
 <!-- id: PB.6 | covers: EB-03 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L43 -->
 The logger stops all motors when the core holder torque reaches 9.0 N m.
 <!-- /LOCKED L43 -->
-The logger stops the motors at a force of 180 N on the 50 mm arm. The logger tells the Marlin firmware to stop at the first load-cell value that is 180 N or more.
+The logger tells the Marlin firmware to stop at the first load-cell value that is 180 N or more.
 <!-- id: PB.7 | covers: EB-08 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L44 -->
 The kerf is the 29,500 mm3 of spherical shell that the leaves sweep through.
 <!-- /LOCKED L44 -->
-The inner face of each leaf has a radius of 67.58 mm, and the outer face has a radius of 70.75 mm (Figure B1). Thus, each leaf is 3.175 mm thick. The 29,500 mm3 value is for a core diameter of 100 mm. The logger calculates the kerf volume of each sample from the measured radius of its core.
+The inner face of each leaf has a radius of 67.5785 mm, and the outer face has a radius of 70.7535 mm (Figure B1). Thus, each leaf is 3.175 mm thick. The 29,500 mm3 value is for a core diameter of 100 mm. The logger calculates the kerf volume of each sample from the measured radius of its core.
 <!-- id: PB.8 | covers: EB-05, EB-07, F-57 | facts: F-57 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L45 -->
