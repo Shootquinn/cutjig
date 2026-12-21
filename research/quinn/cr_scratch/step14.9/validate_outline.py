@@ -12,8 +12,9 @@ Changes from Step 14 (Quinn rulings 2026-12-20):
   citation maps to a listed external row and to a References entry; every entry is cited.
 - P-INTCITE detector on sentences, captions, headings and comments; P-OLDNAME detector on
   the whole outline reader text and comments.
-- WD-A4: synonyms match plurals; 'leadscrew' allowed once in P1.1.
+- WD-A4: synonyms match plurals. r2: 'leadscrew' is the term (Orchestrator ruling), 'jackscrew' a synonym.
 - KEPT: X-mode detector hits dispositioned with a reason (plan tests SR-05, CS-02).
+r2 (Quinn's 16:51 master): sled-name control (sled base, drill mounting ring, stabilizer collar).
 """
 import re, sys
 
@@ -149,8 +150,6 @@ def detect(pats, paras, terms, allowed):
         for term, syns in terms:
             for sy in syns:
                 n = len(re.findall(r"\b" + re.escape(sy) + r"s?\b", s, re.I))
-                if sy == "leadscrew" and p["id"] == "P1.1":
-                    n -= 1
                 if n > 0:
                     hits.append((p["id"], "WD-A4 synonym", sy))
     kept = [h for h in hits if (h[0], h[1]) in KEPT]
@@ -185,9 +184,9 @@ def main():
     ok = not (ot or op or unk or nb or dh or old or ic) and secs == 7 and apps == 2 and bool(refs)
     c = []
     c.append(("zero: full matrix no orphans", not ot and not op))
-    drop = [p for p in paras if p["id"] != "P5.15"]
+    drop = [p for p in paras if p["id"] != "P5.14"]
     _, ot2, _, _ = coverage(tests, drop)
-    c.append(("known-bad: delete P5.15 (iris throat) orphans F-11", "F-11" in ot2))
+    c.append(("known-bad: delete P5.14 (iris throat) orphans F-11", "F-11" in ot2))
     plant = paras + [{"id": "PX", "sent": "Plant.", "covers": [], "facts": []}]
     _, _, op3, _ = coverage(tests, plant)
     c.append(("known-bad: planted paragraph with no test is orphan", op3 == ["PX"]))
@@ -201,7 +200,7 @@ def main():
     c.append(("known-bad: planted tells fire (NEGPAR, PROC, PUFF, ING, synonym)", {h[1] for h in dh6} >= {"P-NEGPAR", "P-PROC", "P-PUFF", "P-ING", "WD-A4 synonym"}))
     dh7, _ = detect(pats, [{"id": "PX", "sent": "The input spider prints in one piece with its planet pins.", "covers": [], "facts": []}], terms, allowed)
     c.append(("paraphrase: clean sentence reads zero", not dh7))
-    dh8, _ = detect(pats, [{"id": "PX", "sent": "Three V-wheels bear on a V-ridge collar; CF-PC parts print on the Prusa XL (Prusa Research, n.d.).", "covers": [], "facts": []}], terms, allowed)
+    dh8, _ = detect(pats, [{"id": "PX", "sent": "Three V-wheels bear on the V-ridge of the stabilizer collar; CF-PC parts print on the Prusa XL (Prusa Research, n.d.).", "covers": [], "facts": []}], terms, allowed)
     c.append(("zero: P-ABBR passes XL, V-wheel, V-ridge, CF-PC; citation stripped", not dh8))
     dh9, _ = detect(pats, [{"id": "PX", "sent": "The ICD sets the ring bore.", "covers": [], "facts": []}], terms, allowed)
     c.append(("known-bad: P-ABBR fires on undefined ICD", [h[2] for h in dh9 if h[1] == "P-ABBR"] == ["ICD"]))
@@ -215,12 +214,16 @@ def main():
                                        "A propeller speed reduction unit.", "The xmas tree.", "Then the stand lifts out."])
     c.append(("known-bad: P-OLDNAME fires on all five planted lines", len({h[0] for h in old_bad}) == 5))
     old_zero = scan(pats["P-OLDNAME"], ["The compound planetary gearbox sits in the back cap; the collet holder sits in its saddle.",
-                                        "Six link pipes stand on the stabilizer ring."])
+                                        "Six PVC pipes stand on the sled base."])
     c.append(("zero and paraphrase: gearbox, collet holder, verb 'stand' read 0", not old_zero))
     ls1, _ = detect(pats, [{"id": "P1.1", "sent": "Three motors drive 1-meter-long leadscrews.", "covers": [], "facts": []}], terms, allowed)
-    ls2, _ = detect(pats, [{"id": "P3.3", "sent": "Three leadscrews drive the sled.", "covers": [], "facts": []}], terms, allowed)
-    ls3, _ = detect(pats, [{"id": "P1.1", "sent": "A leadscrew turns; each leadscrew lifts.", "covers": [], "facts": []}], terms, allowed)
-    c.append(("leadscrew: once in P1.1 reads 0; in P3.3 fires; twice in P1.1 fires", not ls1 and bool(ls2) and bool(ls3)))
+    ls2, _ = detect(pats, [{"id": "P3.3", "sent": "Three jackscrews drive the sled.", "covers": [], "facts": []}], terms, allowed)
+    ls3, _ = detect(pats, [{"id": "P3.3", "sent": "One 1 m leadscrew per column; the leadscrews lift the sled.", "covers": [], "facts": []}], terms, allowed)
+    c.append(("leadscrew: P1.1 and P3.3 read 0; jackscrew in P3.3 fires", not ls1 and bool(ls2) and not ls3))
+    sb, _ = detect(pats, [{"id": "PX", "sent": "The stabilizer ring carries the lead nuts, and the lower support collar steadies the drill ring.", "covers": [], "facts": []}], terms, allowed)
+    sz, _ = detect(pats, [{"id": "PX", "sent": "The sled base carries the lead nuts and the stabilizer collar provision below the drill mounting ring.", "covers": [], "facts": []}], terms, allowed)
+    c.append(("r2 sled names: stabilizer ring, lower support collar, drill ring fire; sled base, stabilizer collar, drill mounting ring read 0",
+              {h[2] for h in sb if h[1] == "WD-A4 synonym"} >= {"stabilizer ring", "lower support collar", "drill ring"} and not sz))
     for name, r in c:
         print(f"control {'PASS' if r else 'FAIL'}: {name}")
         ok = ok and r

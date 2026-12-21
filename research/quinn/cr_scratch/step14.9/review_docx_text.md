@@ -10,85 +10,69 @@ The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed
 
 ## 2. Frame
 
-<!-- P2.1 --> The frame holds the rails, the jackscrews and the core holder in fixed positions around the drill axis.
+<!-- P2.1 --> The frame consists of a free-standing base, three 1.5 m columns and three 1 m top bars that form the top triangle.
 
-<!-- P2.2 --> The frame consists of a free-standing base, three 30-6060 extrusion columns 1540 mm long and three 980 mm top bars that form the top triangle.
+<!-- P2.2 --> 3D-printed brackets join the 30-6060 aluminum extrusion at every frame joint.
 
-<!-- P2.3 --> Printed parts form every frame joint, so the columns stay whole and undrilled.
-
-<!-- P2.4 --> Printed corner brackets called Carlos's elbows join the top bars at the three corners of the top triangle.
-
-<!-- P2.5 --> The top triangle comes off for service.
+<!-- P2.3 --> The top triangle comes off for servicing the sled and drill.
 
 ## 3. Linear Motion System
 
-<!-- P3.1 --> The linear motion system moves the sled and the drill down over the core and back up.
+<!-- P3.1 --> The linear motion system lowers the sled and the drill into core-cutting position.
 
-<!-- P3.2 --> One HGR15 rail line on the inboard face of each column guides the sled through two HGH15CA rail blocks.
+<!-- P3.2 --> A linear rail attaches to each of the three vertical columns.
 
-<!-- P3.3 --> Three 1 m Tr10x8 jackscrews, one beside each column, drive the sled through brass lead nuts in the stabilizer ring at the bottom of the sled.
-
-<!-- P3.4 --> Each jackscrew hangs from a bearing in its top guide, and a geared NEMA 17 motor turns it from the bottom end.
-
-<!-- P3.5 --> The three lift motors run as one axis so the sled stays level on its three rails.
-
-<!-- P3.6 --> The lift motors' 100-to-1 gearheads hold the sled with the power off.
+<!-- P3.3 --> One 1 m leadscrew attaches to the side of each column. Three 100-to-1 geared NEMA 17 lift motors turn the leadscrews and hold the sled with the power off.
 
 ## 4. Sled
 
-<!-- P4.1 --> The sled carries the drill down over the core and back up through a 500 mm stroke.
+<!-- P4.1 --> The sled carries the drill on the linear motion system through a 500 mm capture stroke, the drill's travel down over the core.
 
-<!-- P4.2 --> The stabilizer ring at the bottom of the sled carries the rail-block brackets, the three lead nuts and the three V-wheels.
+<!-- P4.2 --> The bottom of the sled is a plywood sled base on six brackets attached to the bearing blocks of the linear rails. Six lengths of 3/4 in Schedule 40 PVC pipe connect the sled base to the drill mounting ring, an aluminum plate at the top of the sled. The sled base also carries the lead nuts of the linear motion system and supports the stabilizer collar that limits drill runout during core capture.
 
-<!-- P4.3 --> Six link pipes stand on the stabilizer ring in printed sockets and carry the drill ring, the aluminum plate that holds the top end, at their tops.
-
-<!-- P4.4 --> The drill hangs from the sled with its flange bevel ring on the stub shafts of the drill-motor pinions.
-
-<!-- P4.5 --> The three V-wheels on the stabilizer ring bear on a V-ridge collar on the outer barrel and steady the drill below its flange.
+<!-- P4.3 --> The drill hangs from the sled by the bevel ring gear on its flange. The ring gear connects to a large back cap, and the back cap attaches to the outer barrel, the main structure of the drill. The 12 mm pinion shafts carry most of the drill weight, and the stabilizer collar carries some.
 
 ## 5. Drill
 
-<!-- P5.1 --> The top end at the head of the drill turns the drill and carries a separate drive for the iris.
+<!-- P5.1 --> The top end, the drive assembly at the head of the drill, turns the drill and carries a separate drive for the iris.
 
-<!-- P5.2 --> The top-end stack runs up from the drill tip through the outer barrel, the back cap that holds the gearbox and the flange bolted to the back cap's top face.
+<!-- P5.2 --> The back cap holds the gearbox, and the flange bolts to the back cap's top face.
 
 <!-- P5.3 --> The drill bevel is a 96-tooth ring gear on the flange with its teeth facing down.
 
 <!-- P5.4 --> Three NEMA 23 motors drive the drill bevel through 16-tooth pinions that mesh from below at 120-degree spacing.
 
-<!-- P5.5 --> The pinion stub shafts carry the weight of the drill in bronze bushings.
+<!-- P5.5 --> The iris bevel is a second 96-tooth ring gear that faces up and turns about the flange on a ball race between the two bevels.
 
-<!-- P5.6 --> The iris bevel is a second 96-tooth ring gear that faces up and turns about the flange on a ball race between the two bevels.
+<!-- P5.6 --> The compound planetary gearbox in the back cap gives the iris drive a gear reduction ratio of 16 (in) to 1 (out).
 
-<!-- P5.7 --> The compound planetary gearbox in the back cap gives the iris drive a gear reduction ratio of 16 (in) to 1 (out).
+<!-- P5.7 --> The gearbox has two helical planetary stages whose ring gears turn with the back cap and the outer barrel.
 
-<!-- P5.8 --> The gearbox has two helical planetary stages whose ring gears turn with the back cap and the outer barrel.
+<!-- P5.8 --> The input stage has a 60-tooth sun, five 20-tooth planets and a 100-tooth ring.
 
-<!-- P5.9 --> The input stage has a 60-tooth sun, five 20-tooth planets and a 100-tooth ring.
+<!-- P5.9 --> The output stage has a 20-tooth sun, three 40-tooth planets and a 100-tooth ring.
 
-<!-- P5.10 --> The output stage has a 20-tooth sun, three 40-tooth planets and a 100-tooth ring.
+<!-- P5.10 --> The input spider, the input-stage planet carrier, prints in one piece with its planet pins. M6 screws hold the five input planets on their pins.
 
-<!-- P5.11 --> The input spider, the input-stage planet carrier, prints in one piece with its planet pins, and M6 screws hold the planet attachments.
+<!-- P5.11 --> The gearbox gears print in CF-PC and run on PTFE thrust washers cut from sheet.
 
-<!-- P5.12 --> The gearbox gears print in CF-PC and run on PTFE thrust washers cut from sheet.
+<!-- P5.12 --> The iris at the drill tip severs the core and holds it in the drill during the lift.
 
-<!-- P5.13 --> The iris at the drill tip severs the core and holds it in the drill during the lift.
+<!-- P5.13 --> The inner barrel turns against the outer barrel to open and close the iris at their tip ends.
 
-<!-- P5.14 --> The inner barrel turns against the outer barrel to open and close the iris at their tip ends.
+<!-- P5.14 --> The iris throat is 101.5 mm for the 100 mm core.
 
-<!-- P5.15 --> The iris throat is 101.5 mm for the 100 mm core.
+<!-- P5.15 --> Three NEMA 17 motors turn the iris bevel through pinions. The iris bevel's own flange carries a steel rod down inside the drill flange to the gearbox input sun.
 
-<!-- P5.16 --> Three NEMA 17 motors drive the gearbox input sun through pinions, the iris bevel and its flange, and a steel rod.
+<!-- P5.16 --> The iris motors run in step with the drill while the iris holds its position, so the drill, gearbox and barrels turn as one.
 
-<!-- P5.17 --> At idle the iris motors run in step with the drill, so the drill, gearbox and barrels turn as one.
+<!-- P5.17 --> The iris closes when the iris motors slow, the input sun turns against the back cap and the output spider turns the inner barrel slowly against the outer barrel.
 
-<!-- P5.18 --> The iris closes when the iris motors slow, the input sun turns against the back cap and the output spider turns the inner barrel slowly against the outer barrel.
+<!-- P5.18 --> The outer and inner barrels are aluminum tubes of 6.00 in and 5.5 in OD with 1/8 in walls and a PTFE sleeve between them.
 
-<!-- P5.19 --> The outer and inner barrels are aluminum tubes of 6.00 in and 5.5 in OD with 1/8 in walls and a PTFE sleeve between them.
+<!-- P5.19 --> Radial M6 screws join the outer barrel to the back cap and the inner barrel to the output spider.
 
-<!-- P5.20 --> Radial M6 screws join the outer barrel to the back cap and the inner barrel to the output spider.
-
-<!-- P5.21 --> Printed drill guides locate the radial screw holes in both barrels, and two printed saw cut jigs set the barrel lengths.
+<!-- P5.20 --> Printed drilling guides locate the radial screw holes in both barrels, and two printed saw-cut jigs set the barrel lengths.
 
 ## 6. Core Holder
 
@@ -96,7 +80,7 @@ The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed
 
 <!-- P6.2 --> The core holder takes cores from 90 to 105 mm in diameter with seven collets, one for each 2.5 mm step.
 
-<!-- P6.3 --> The wing nut drives the clamp sleeve down the collet's 10-degree cone to compress the collet on the core.
+<!-- P6.3 --> A threaded wing nut drives a clamp sleeve down the collet's 10-degree cone to compress the collet on the core.
 
 <!-- P6.4 --> The wing nut's thread transfers enough compressive load to the collet to hold the core.
 
@@ -104,11 +88,11 @@ The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed
 
 ## 7. Fabrication and Bill of Materials
 
-<!-- P7.1 --> Table 1 counts the jig's extrusion, aluminum plate, marine-grade plywood, rails and blocks, jackscrews, motors, barrel tube, PVC pipe and printed parts.
+<!-- P7.1 --> Table 1 counts the jig's extrusion, aluminum plate, marine-grade plywood, rails and blocks, leadscrews, motors, barrel tube, PVC pipe and printed parts.
 
 *Table 1. Bill of materials by class with counts, no fasteners.*
 
-<!-- P7.2 --> The jig uses PLA for most printed parts, CF-PC for gears and shaft supports, PTFE sheet for washers, aluminum plate for the drill ring and 20 mm marine-grade plywood for the stabilizer ring.
+<!-- P7.2 --> The jig uses PLA for most printed parts, CF-PC for gears and shaft supports, PTFE sheet for washers, aluminum plate for the drill mounting ring and 20 mm marine-grade plywood for the sled base.
 
 <!-- P7.3 --> Every printed part fits the 360 mm build cube of the Prusa XL printer (Prusa Research, n.d.).
 
@@ -150,11 +134,11 @@ The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed
 
 <!-- PB.6 --> The electrical cut energy is the core-run trunk energy less the mean of the two air closes that bracket it.
 
-<!-- PB.7 --> The drill pull-out torque at the lowest DM556 current step of 2.1 A peak is 10.1 N m, above the 10 N m collet hold (Leadshine, 2009), so the logger stops all motors when the core holder torque reaches 9.0 N m.
+<!-- PB.7 --> The drill pull-out torque at the lowest DM556 current step is 10.1 N m, above the 10 N m collet hold. The lowest step is 2.1 A peak (Leadshine, 2009), and 10.1 N m is the combined torque of the three drill motors at the drill. So the logger stops all motors when the core holder torque reaches 9.0 N m.
 
 <!-- PB.8 --> The kerf is the 29,500 mm3 of spherical shell that the leaves sweep through the 100 mm core, between leaf faces at radii 67.58 and 70.75 mm.
 
-<!-- PB.9 --> The iris close takes at least 94 s to hold the depth of cut at 0.3 mm or less each time a leaf crosses the cut.
+<!-- PB.9 --> Each leaf crossing cuts 0.3 mm deep or less because the iris close takes at least 94 s.
 
 <!-- PB.10 --> Specific energy is the load-cell cut energy divided by the kerf volume.
 
@@ -172,14 +156,3 @@ Prusa Research. (n.d.). *Original Prusa XL+ single-tool* [Product page]. https:/
 
 Texas Instruments. (2022). *INA228 85-V, 20-bit, ultra-precise power/energy/charge monitor with I2C interface* (SLYS021A) [Data sheet].
 
-## Comment Disposition
-
-| # | Comment | Disposition | Paragraphs |
-|---|---|---|---|
-| C0 | Quinn, on old heading 7: one section for the top end, drill barrels and gearbox; describe the mechanism as a compound planetary gearbox and drop the old name. | Merged into 5 Drill in the order top end, gearbox, iris drive, drill barrels. The mechanism is the compound planetary gearbox, short form gearbox, throughout. | P5.1 to P5.21 |
-| C1 | Guest, on old P7.1: add "with a gear reduction ratio of 16 (in) to 1 (out)". | The gearbox lead paragraph states the ratio in those words. | P5.7 |
-| C2 | Guest, on old P7.1: ratio = (1 + Z_ring1/Z_sun1)(1 + Z_ring2/Z_sun2). | Tooth counts match the design: (1 + 100/60)(1 + 100/20) = (8/3)(6) = 16. | P5.7, P5.9, P5.10 |
-| C3 | Quinn, on old heading 8: the iris drive is part of the drill section. | The iris drive paragraphs sit in 5 Drill after the gearbox. | P5.13 to P5.18 |
-| C4 | Quinn, on old heading 2: the part is a core holder; one component of it is the collet holder. | Section 6 Core Holder. Names: core holder (assembly), collet holder (seats the collet), clamp sleeve (driven down the collet cone by the wing nut). Figure 1 and Table B1 captions carry the new names. | P6.1 to P6.5, PB.1, PB.3, PB.7, Figure 1, Table B1 |
-| F1 | Thesis fact flag: the gearbox "attaches to the inner drill barrel". | The gearbox sits in the back cap on the outer barrel; the output spider joins the inner barrel. Thesis text left for Quinn. | P1.1; P5.8, P5.18, P5.20 |
-| F2 | Thesis fact flag: "30-6060 aluminum extrusion and 3D-printed parts". | The list leaves out aluminum plate, plywood, barrel tube and PVC pipe. Thesis text left for Quinn. | P1.1; P7.1, P7.2 |

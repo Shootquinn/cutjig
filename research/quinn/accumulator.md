@@ -1,5 +1,5 @@
 # Accumulator: Core Cutter Test Jig
-## Last updated: 2026-12-20 (Step 14.9 close)
+## Last updated: 2026-12-20 (Step 14.9 r2 close)
 
 ### The Manager
 - Step 0 open: scoped as drafting variant; set launch order (Engineer, Software Engineer, then four parallel reviewers, Designer, Engineer revise); named Motor Designer, Space Resources Engineer, Recruiter as not needed, with revisit triggers (spindle drive in jig scope; TRL claim in report; ergonomic/tolerancing gap).
@@ -38,6 +38,8 @@
 - Step 14.9 (outline revamp from Quinn's DOCX): open wrote R1 to R9, wave Engineer, Editor, Writer, Engineer, and 11 done criteria; close READY 2026-12-20. 172 tests, tally and validator PASS, citation watch 0 flags in every prose stage. Items for Quinn: the two thesis fact flags only.
   Lesson: the cold-reader prompt carried its own 8 questions apart from the WD-C1 key, so key question 8 (iris throat) was never asked and scored 7 of 8. One test, one question set: the cold-reader prompt copies the key questions verbatim (routed to Step 19).
   Lesson: the Engineer's phase 1 thesis check found no fact error; the Editor found two by reading the thesis against the body paragraphs. A thesis fact check reads each claim against the section that details it.
+- Step 14.9 r2 (rerun on Quinn's 16:51 master): delta file instead of a new open; wave Engineer, Editor, Writer, cold reader, Writer, Engineer build. Close READY 2026-12-20: 171 tests (LM-03 retired), validator and tally PASS, citation watch 0 flags, cold read 7.5 of 8 on the verbatim WD-C1 key. Items for Quinn: F1, F2, F3, F5, F6.
+  Lesson: r1 ran on a stale DOCX because the newer save sat unsynced on another computer. An open that takes a Quinn DOCX records its core.xml modified time and author in the Inputs list.
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -148,13 +150,16 @@
   Corrections received: Fact-Checker trunk baseline 117.3 to 116.9 W and iris circulation -10.0 to -10.3 W; blank-PNG renders traced to saveImage before first paint (20 x updateGui/redraw before the grab).
 - Step 14.9.1 and 14.9.4: outline rebuilt to Quinn's DOCX (7 sections, Appendices A and B, References), PSRU and Christmas-tree names out, core holder, collet holder and clamp sleeve in, 16 to 1 checked from tooth counts; internal citations stripped; test plan 149 to 172 (10 retired, 33 added); adapted validator and tally with controls; citation_watch.py; DOCX and PDF rebuilt in Quinn's layout with the disposition table, openers NOTSAME 0. Accepted.
   Corrections received: kept the Zhang (2022) and Zhou (2017) rock-cutting citations in PB.9 and PB.10 against the cores ruling (noted, not removed); the Orchestrator removed them and emptied F-58 and F-59. Still relevant: a standing ruling outranks text in Quinn's DOCX when the DOCX predates the ruling; flag and apply.
+- Step 14.9 r2 phases 1 and 2: diffed the 16:51 master against 01:21 (sections 3 to 5 only), carried Quinn's rewritten paragraphs with grammar and unit fixes (one screw per column, 100-to-1, 3/4 in Schedule 40), renamed the sled terms through outline and test plan, retired LM-03, amended 17 tests and cold-read keys 4 and 7 with reasons; renumbered section 5 after the Editor's cut; DOCX with no comment parts and no disposition table, 4-page PDF, hashes recorded. Raised F3 (collar weight) and F5 (rounding) from the BOM read. Accepted.
 
 ### The Editor
 - Step 14.9.2 (editing mode, outline topic sentences): 18 sentences changed, no claim, number or citation moved; 8 plain-order fixes, 2 dangling participles, 2 elegant variations, 1 copula; plain-order FLAG 3 (PASSIVE in Quinn's thesis) left for the Writer. Found the two thesis fact flags (gearbox "attached to the inner drill barrel"; materials list short of plate, plywood, tube, PVC) and marked seven project-sense words for the Writer. Accepted.
+- Step 14.9 r2: 10 sentence rows in Quinn's sections 2 to 4 and the drill section; 4 plain-order fixes, 2 merge repeats cut (P5.2 outer-barrel link, old P5.5 pinion shafts), 3 redundancies; applied rulings 1 to 4 (leadscrew through text, test plan and validator; DL-02; 1 m in P3.3; repeats cut). Plain order FLAG 0. Accepted.
 
 ### The Writer
 - Step 14.9.3 (thesis within Quinn's content, topic sentences, phase A and B): 27 sentences in phase A (three which-clauses split, PASSIVE x3 fixed), 16 in phase B against 20 cold-reader marks; recount 0, plain order FLAG 0, openers NOTSAME 0. Accepted.
   Corrections received: the phase B PB.7 consequence "so the drill can turn the core in its collet" contradicted the Step 21 9.0 N m holder-torque trip; the Orchestrator replaced it with the logger stop. Still relevant: a consequence derived from two numbers in a sentence is a new claim; check it against the design record before writing it.
+- Step 14.9 r2 (phase A and B): 7 edits in Quinn's sections 2 to 4, thesis untouched; phase B fixed 11 of 13 cold-reader marks and logged F6; PB.7 split with the citation moved to the 2.1 A step and the combined-torque claim checked against the instrumentation plan (2.1 x 4.81 = 10.1 N m). Recount 0, plain order FLAG 0, openers NOTSAME 0. Accepted.
 
 ### The Fact-Checker
 - First run stopped for broad extraction (zip and wide source reading beyond the narrow lookup scope). Tightened rerun with named files succeeded.
@@ -190,3 +195,4 @@
 
 ### Cold reader (fresh agent, not a roster persona)
 - Step 14.9.3b: 20 marks (R 18, N 2), 8 of its own questions answered. Marks drove 16 fixes (undefined iris, top end, drill ring, spider, PSU1, leaf pass, torque-to-energy, kerf extent). Scored 7 of 8 against the WD-C1 key: its prompt carried a different question set, so key question 8 (iris throat) was never asked. Process fault in the prompt, not the reader.
+- Step 14.9 r2: 13 marks (R 11, N 2) on the 16:51 text; 8 WD-C1 key questions taken verbatim, all answered, scored 7.5 of 8 (question 1 half: Section 1 states no purpose, flag F6). Marks drove 11 fixes (capture stroke, top end, planet attachments, iris drive chain, idle, drilling guides, PB.7 split).

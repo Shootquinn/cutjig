@@ -1,6 +1,6 @@
 # Core Cutter Test Jig Design Report
 
-<!-- Step 14.9 topic-sentence outline, rebuilt from Quinn's DOCX of 2026-12-20. Contract: the report test plan. Each paragraph is its topic sentence on one line; the comment under it carries id, covers (test IDs) and facts (FACT test IDs for the numbers in the sentence). Own-design claims carry no source. External claims carry an APA in-text citation to the References section. Figure and table caption lines sit where they appear in the DOCX. -->
+<!-- Step 14.9 topic-sentence outline, rebuilt from Quinn's DOCX of 2026-12-20; r2 rebuild of sections 2 to 4 from his 16:51 master. Quinn's multi-sentence paragraphs sit whole on one line; the first sentence is the topic sentence. Contract: the report test plan. Each paragraph is its topic sentence on one line; the comment under it carries id, covers (test IDs) and facts (FACT test IDs for the numbers in the sentence). Own-design claims carry no source. External claims carry an APA in-text citation to the References section. Figure and table caption lines sit where they appear in the DOCX. -->
 
 Quinn Morley, Sean Keppler, Nikki Froyd, Carlos Eytan Gary
 <!-- id: P0.1 | covers: FB-13 | facts: none | front matter (byline) -->
@@ -15,65 +15,44 @@ The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed
 
 ## 2 Frame
 
-The frame holds the rails, the jackscrews and the core holder in fixed positions around the drill axis.
-<!-- id: P2.1 | covers: FR-01, AU-01, TH-04 | facts: none -->
+The frame consists of a free-standing base, three 1.5 m columns and three 1 m top bars that form the top triangle.
+<!-- id: P2.1 | covers: FR-01, F-12, F-13, F-16, AU-01, TH-04 | facts: F-12, F-13 | Quinn's P3.1 (16:51 master), unchanged -->
 
-The frame consists of a free-standing base, three 30-6060 extrusion columns 1540 mm long and three 980 mm top bars that form the top triangle.
-<!-- id: P2.2 | covers: FR-01, F-12, F-13, F-16 | facts: F-12, F-13 -->
+3D-printed brackets join the 30-6060 aluminum extrusion at every frame joint.
+<!-- id: P2.2 | covers: FR-02, F-14, F-15, CS-04 | facts: none | Quinn's P3.3 (16:51 master); "The material" names the frame, "3D printed" hyphenated; r2 Writer: "material ... bracketry" to "is ... brackets" (FR-02 wording); r2 Writer B: cold-read mark 2, brackets at every joint as the new fact (FR-02) -->
 
-Printed parts form every frame joint, so the columns stay whole and undrilled.
-<!-- id: P2.3 | covers: FR-02, F-15 | facts: none -->
-
-Printed corner brackets called Carlos's elbows join the top bars at the three corners of the top triangle.
-<!-- id: P2.4 | covers: FR-02, F-14, CS-04 | facts: F-14 -->
-
-The top triangle comes off for service.
-<!-- id: P2.5 | covers: FR-03 | facts: none -->
+The top triangle comes off for servicing the sled and drill.
+<!-- id: P2.3 | covers: FR-03 | facts: none | Quinn's P3.5 (16:51 master), unchanged -->
 
 ## 3 Linear Motion System
 
-The linear motion system moves the sled and the drill down over the core and back up.
-<!-- id: P3.1 | covers: LM-01, AU-01, TH-04 | facts: none -->
+The linear motion system lowers the sled and the drill into core-cutting position.
+<!-- id: P3.1 | covers: AU-01, TH-04 | facts: none | Quinn's P4.1 (16:51 master); "core-cutting" hyphenated; r2 Writer: "moves ..., and with it the drill, down" to "lowers the sled and the drill" -->
 
-One HGR15 rail line on the inboard face of each column guides the sled through two HGH15CA rail blocks.
-<!-- id: P3.2 | covers: LM-01, F-17, F-18 | facts: F-17, F-18 -->
+A linear rail attaches to each of the three vertical columns.
+<!-- id: P3.2 | covers: LM-01, F-17, F-18 | facts: F-17 | Quinn's P4.2 (16:51 master); passive "are attached" to "attach" (r2 Editor); r2 Writer: one rail per column stated (LM-01) -->
 
-Three 1 m Tr10x8 jackscrews, one beside each column, drive the sled through brass lead nuts in the stabilizer ring at the bottom of the sled.
-<!-- id: P3.3 | covers: LM-02, F-19 | facts: F-19 -->
-
-Each jackscrew hangs from a bearing in its top guide, and a geared NEMA 17 motor turns it from the bottom end.
-<!-- id: P3.4 | covers: LM-02, F-20, F-21, CS-05 | facts: none -->
-
-The three lift motors run as one axis so the sled stays level on its three rails.
-<!-- id: P3.5 | covers: LM-03 | facts: F-20, F-17 -->
-
-The lift motors' 100-to-1 gearheads hold the sled with the power off.
-<!-- id: P3.6 | covers: F-22 | facts: F-22 -->
+One 1 m leadscrew attaches to the side of each column. Three 100-to-1 geared NEMA 17 lift motors turn the leadscrews and hold the sled with the power off.
+<!-- id: P3.3 | covers: LM-02, F-19, F-20, F-21, F-22, CS-05, CS-08 | facts: F-19, F-20, F-22 | Quinn's P4.3 (16:51 master), three sentences kept whole on one line (P1.1 form); one leadscrew per column; 1 m from his thesis (CS-08); 100-to-1 house form; r2 Writer: sentences 2 and 3 joined on one subject; "lift motors" named at first use -->
 
 ## 4 Sled
 
-The sled carries the drill down over the core and back up through a 500 mm stroke.
-<!-- id: P4.1 | covers: DL-01, F-23, AU-01, TH-04 | facts: F-23 -->
+The sled carries the drill on the linear motion system through a 500 mm capture stroke, the drill's travel down over the core.
+<!-- id: P4.1 | covers: F-23, AU-01, TH-04 | facts: F-23 | Quinn's P5.1 (16:51 master); comma before "through" cut; r2 Writer B: mark 3, capture stroke defined -->
 
-The stabilizer ring at the bottom of the sled carries the rail-block brackets, the three lead nuts and the three V-wheels.
-<!-- id: P4.2 | covers: DL-01, F-25 | facts: F-25 -->
+The bottom of the sled is a plywood sled base on six brackets attached to the bearing blocks of the linear rails. Six lengths of 3/4 in Schedule 40 PVC pipe connect the sled base to the drill mounting ring, an aluminum plate at the top of the sled. The sled base also carries the lead nuts of the linear motion system and supports the stabilizer collar that limits drill runout during core capture.
+<!-- id: P4.2 | covers: DL-01, DL-03, F-24, F-25, F-26, F-27 | facts: F-27 | Quinn's P5.2 (16:51 master), three sentences kept whole on one line; grammar, units and P-COPULA fixes listed in the r2 disposition; r2 Writer: "lower" to "bottom of the sled"; passive pipe sentence to active; lead nuts before the collar provision so the collar leads into P4.3; r2 Writer B: mark 4, "provision for" to "supports" -->
 
-Six link pipes stand on the stabilizer ring in printed sockets and carry the drill ring, the aluminum plate that holds the top end, at their tops.
-<!-- id: P4.3 | covers: DL-01, F-27, F-24 | facts: F-27 -->
-
-The drill hangs from the sled with its flange bevel ring on the stub shafts of the drill-motor pinions.
-<!-- id: P4.4 | covers: DL-02 | facts: none -->
-
-The three V-wheels on the stabilizer ring bear on a V-ridge collar on the outer barrel and steady the drill below its flange.
-<!-- id: P4.5 | covers: DL-03, F-26 | facts: F-26 -->
+The drill hangs from the sled by the bevel ring gear on its flange. The ring gear connects to a large back cap, and the back cap attaches to the outer barrel, the main structure of the drill. The 12 mm pinion shafts carry most of the drill weight, and the stabilizer collar carries some.
+<!-- id: P4.3 | covers: DL-02, F-32, TE-01 | facts: F-32 | Quinn's P5.4 (16:51 master), three sentences kept whole on one line; "lower support collar" is the stabilizer collar (one name, r2 rule 2); fact flag F3 (collar support) open for Quinn; DL-02 accepts the collar statement (Orchestrator ruling 2026-12-20); covers F-32, DL-02 of cut P5.5 already here; TE-01 added (outer barrel, back cap, ring gear part of the stack); r2 Writer: which-clause split; "12 mm pinion shafts" (Quinn's term) -->
 
 ## 5 Drill
 
-The top end at the head of the drill turns the drill and carries a separate drive for the iris.
-<!-- id: P5.1 | covers: TE-01, AU-01, TH-04 | facts: none | drill section lead (old P6.1); old P9.1 folded into P5.19 -->
+The top end, the drive assembly at the head of the drill, turns the drill and carries a separate drive for the iris.
+<!-- id: P5.1 | covers: TE-01, AU-01, TH-04 | facts: none | drill section lead (old P6.1); old P9.1 folded into P5.18; r2 Writer B: mark 5, top end defined -->
 
-The top-end stack runs up from the drill tip through the outer barrel, the back cap that holds the gearbox and the flange bolted to the back cap's top face.
-<!-- id: P5.2 | covers: TE-01, F-33 | facts: none -->
+The back cap holds the gearbox, and the flange bolts to the back cap's top face.
+<!-- id: P5.2 | covers: TE-01, F-33 | facts: none | r2 Editor: outer barrel to back cap link cut, stated in P4.3 -->
 
 The drill bevel is a 96-tooth ring gear on the flange with its teeth facing down.
 <!-- id: P5.3 | covers: TE-01, F-28, F-29 | facts: F-28 -->
@@ -81,56 +60,53 @@ The drill bevel is a 96-tooth ring gear on the flange with its teeth facing down
 Three NEMA 23 motors drive the drill bevel through 16-tooth pinions that mesh from below at 120-degree spacing.
 <!-- id: P5.4 | covers: TE-02, F-28, F-30, CS-05 | facts: F-30, F-28 -->
 
-The pinion stub shafts carry the weight of the drill in bronze bushings.
-<!-- id: P5.5 | covers: F-32, DL-02 | facts: none -->
-
 The iris bevel is a second 96-tooth ring gear that faces up and turns about the flange on a ball race between the two bevels.
-<!-- id: P5.6 | covers: TE-03, F-31, F-29 | facts: F-31 -->
+<!-- id: P5.5 | covers: TE-03, F-31, F-29 | facts: F-31 -->
 
 The compound planetary gearbox in the back cap gives the iris drive a gear reduction ratio of 16 (in) to 1 (out).
-<!-- id: P5.7 | covers: PS-01, AU-03, AN-03, F-36 | facts: F-36 | comments C0, C1, C2; the old P7.1 clause on the motors turning the inner barrel slowly is folded into P5.18 -->
+<!-- id: P5.6 | covers: PS-01, AU-03, AN-03, F-36 | facts: F-36 | comments C0, C1, C2; the old P7.1 clause on the motors turning the inner barrel slowly is folded into P5.17 -->
 
 The gearbox has two helical planetary stages whose ring gears turn with the back cap and the outer barrel.
-<!-- id: P5.8 | covers: PS-01, F-37 | facts: F-37 -->
+<!-- id: P5.7 | covers: PS-01, F-37 | facts: F-37 -->
 
 The input stage has a 60-tooth sun, five 20-tooth planets and a 100-tooth ring.
-<!-- id: P5.9 | covers: F-34, PS-03, AN-03 | facts: F-34 -->
+<!-- id: P5.8 | covers: F-34, PS-03, AN-03 | facts: F-34 -->
 
 The output stage has a 20-tooth sun, three 40-tooth planets and a 100-tooth ring.
-<!-- id: P5.10 | covers: F-35, PS-03, AN-03 | facts: F-35 -->
+<!-- id: P5.9 | covers: F-35, PS-03, AN-03 | facts: F-35 -->
 
-The input spider, the input-stage planet carrier, prints in one piece with its planet pins, and M6 screws hold the planet attachments.
-<!-- id: P5.11 | covers: PS-02, F-38 | facts: none -->
+The input spider, the input-stage planet carrier, prints in one piece with its planet pins. M6 screws hold the five input planets on their pins.
+<!-- id: P5.10 | covers: PS-02, F-38 | facts: none | r2 Writer B: mark 6, planet attachments named as the screws holding the planets (Q-R5) -->
 
 The gearbox gears print in CF-PC and run on PTFE thrust washers cut from sheet.
-<!-- id: P5.12 | covers: F-39, PS-03 | facts: none -->
+<!-- id: P5.11 | covers: F-39, PS-03 | facts: none -->
 
 The iris at the drill tip severs the core and holds it in the drill during the lift.
-<!-- id: P5.13 | covers: IR-01, TH-04 | facts: none -->
+<!-- id: P5.12 | covers: IR-01, TH-04 | facts: none -->
 
 The inner barrel turns against the outer barrel to open and close the iris at their tip ends.
-<!-- id: P5.14 | covers: IR-01, F-40 | facts: none -->
+<!-- id: P5.13 | covers: IR-01, F-40 | facts: none -->
 
 The iris throat is 101.5 mm for the 100 mm core.
-<!-- id: P5.15 | covers: F-11 | facts: F-11 -->
+<!-- id: P5.14 | covers: F-11 | facts: F-11 -->
 
-Three NEMA 17 motors drive the gearbox input sun through pinions, the iris bevel and its flange, and a steel rod.
-<!-- id: P5.16 | covers: IR-03, F-40, F-41, F-30 | facts: F-30 -->
+Three NEMA 17 motors turn the iris bevel through pinions. The iris bevel's own flange carries a steel rod down inside the drill flange to the gearbox input sun.
+<!-- id: P5.15 | covers: IR-03, F-40, F-41, F-30 | facts: F-30 | r2 Writer B: mark 7, drive path in two sentences (IR-03 order kept) -->
 
-At idle the iris motors run in step with the drill, so the drill, gearbox and barrels turn as one.
-<!-- id: P5.17 | covers: IR-02 | facts: none -->
+The iris motors run in step with the drill while the iris holds its position, so the drill, gearbox and barrels turn as one.
+<!-- id: P5.16 | covers: IR-02 | facts: none | r2 Writer B: mark 8, "at idle" defined -->
 
 The iris closes when the iris motors slow, the input sun turns against the back cap and the output spider turns the inner barrel slowly against the outer barrel.
-<!-- id: P5.18 | covers: IR-02, F-40 | facts: none -->
+<!-- id: P5.17 | covers: IR-02, F-40 | facts: none -->
 
 The outer and inner barrels are aluminum tubes of 6.00 in and 5.5 in OD with 1/8 in walls and a PTFE sleeve between them.
-<!-- id: P5.19 | covers: DB-01, F-42 | facts: F-42 | old P9.2; old P9.1 folded here -->
+<!-- id: P5.18 | covers: DB-01, F-42 | facts: F-42 | old P9.2; old P9.1 folded here -->
 
 Radial M6 screws join the outer barrel to the back cap and the inner barrel to the output spider.
-<!-- id: P5.20 | covers: DB-01, DB-02 | facts: none -->
+<!-- id: P5.19 | covers: DB-01, DB-02 | facts: none -->
 
-Printed drill guides locate the radial screw holes in both barrels, and two printed saw cut jigs set the barrel lengths.
-<!-- id: P5.21 | covers: DB-03, F-44, F-43 | facts: F-44 -->
+Printed drilling guides locate the radial screw holes in both barrels, and two printed saw-cut jigs set the barrel lengths.
+<!-- id: P5.20 | covers: DB-03, F-44, F-43 | facts: F-44 | r2 Writer B: mark 9, "drilling guides" -->
 
 ## 6 Core Holder
 
@@ -140,8 +116,8 @@ The core holder holds the core vertical through the cut cycle and carries its we
 The core holder takes cores from 90 to 105 mm in diameter with seven collets, one for each 2.5 mm step.
 <!-- id: P6.2 | covers: ST-03, F-01, F-02, F-05 | facts: F-01 -->
 
-The wing nut drives the clamp sleeve down the collet's 10-degree cone to compress the collet on the core.
-<!-- id: P6.3 | covers: ST-02, F-03, F-07 | facts: F-03 -->
+A threaded wing nut drives a clamp sleeve down the collet's 10-degree cone to compress the collet on the core.
+<!-- id: P6.3 | covers: ST-02, F-03, F-07 | facts: F-03 | r2 Writer B: mark 10, wing nut and clamp sleeve introduced -->
 
 The wing nut's thread transfers enough compressive load to the collet to hold the core.
 <!-- id: P6.4 | covers: F-08, F-06, SR-05 | facts: none -->
@@ -151,13 +127,13 @@ The collet holder lifts out of two printed saddle halves on the base without too
 
 ## 7 Fabrication and Bill of Materials
 
-Table 1 counts the jig's extrusion, aluminum plate, marine-grade plywood, rails and blocks, jackscrews, motors, barrel tube, PVC pipe and printed parts.
+Table 1 counts the jig's extrusion, aluminum plate, marine-grade plywood, rails and blocks, leadscrews, motors, barrel tube, PVC pipe and printed parts.
 <!-- id: P7.1 | covers: FAB-01, WD-A3, CA-05 | facts: none -->
 
 *Table 1. Bill of materials by class with counts, no fasteners.*
 <!-- Table 1 (FAB-01): parts by class with design counts. Body claim P7.1. -->
 
-The jig uses PLA for most printed parts, CF-PC for gears and shaft supports, PTFE sheet for washers, aluminum plate for the drill ring and 20 mm marine-grade plywood for the stabilizer ring.
+The jig uses PLA for most printed parts, CF-PC for gears and shaft supports, PTFE sheet for washers, aluminum plate for the drill mounting ring and 20 mm marine-grade plywood for the sled base.
 <!-- id: P7.2 | covers: FAB-02, F-39, F-25 | facts: F-25 -->
 
 Every printed part fits the 360 mm build cube of the Prusa XL printer (Prusa Research, n.d.).
@@ -218,14 +194,14 @@ An INA228 measures the 36 V trunk energy through a 10 mOhm high-side shunt ahead
 The electrical cut energy is the core-run trunk energy less the mean of the two air closes that bracket it.
 <!-- id: PB.6 | covers: EB-03 | facts: none -->
 
-The drill pull-out torque at the lowest DM556 current step of 2.1 A peak is 10.1 N m, above the 10 N m collet hold (Leadshine, 2009), so the logger stops all motors when the core holder torque reaches 9.0 N m.
-<!-- id: PB.7 | covers: EB-04, F-56 | facts: F-56 -->
+The drill pull-out torque at the lowest DM556 current step is 10.1 N m, above the 10 N m collet hold. The lowest step is 2.1 A peak (Leadshine, 2009), and 10.1 N m is the combined torque of the three drill motors at the drill. So the logger stops all motors when the core holder torque reaches 9.0 N m.
+<!-- id: PB.7 | covers: EB-04, F-56 | facts: F-56 | r2 Writer B: mark 12, split; 10.1 N m is the three-motor total at the drill; citation on the 2.1 A step -->
 
 The kerf is the 29,500 mm3 of spherical shell that the leaves sweep through the 100 mm core, between leaf faces at radii 67.58 and 70.75 mm.
 <!-- id: PB.8 | covers: EB-05, EB-07, F-57 | facts: F-57 -->
 
-The iris close takes at least 94 s to hold the depth of cut at 0.3 mm or less each time a leaf crosses the cut.
-<!-- id: PB.9 | covers: EB-05, F-58 | facts: F-58 -->
+Each leaf crossing cuts 0.3 mm deep or less because the iris close takes at least 94 s.
+<!-- id: PB.9 | covers: EB-05, F-58 | facts: F-58 | r2 Writer B: mark 13, cause and effect in plain order -->
 
 Specific energy is the load-cell cut energy divided by the kerf volume.
 <!-- id: PB.10 | covers: EB-06, F-59 | facts: F-59 -->

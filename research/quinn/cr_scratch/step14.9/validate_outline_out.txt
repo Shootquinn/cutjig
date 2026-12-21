@@ -1,12 +1,12 @@
-tests 172, paragraphs 66, numbered sections 7, appendices 2, references 4, citations 5
+tests 171, paragraphs 58, numbered sections 7, appendices 2, references 4, citations 5
 orphan tests []; orphan paragraphs []; unknown IDs []
 external-citation problems []
 detector hits []
-detector hits kept with disposition [(('P1.1', 'P-TORQUE', 'torque'), "SR-05: Quinn's thesis (R4) says the bevel ring transmits torque; no number, no wing nut figure"), (('PB.1', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.3', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.7', 'P-TORQUE', 'torque'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'torque'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-STALE', '10 N m'), "CS-02: 10 N m is the collet hold that sets the drill current, in Quinn's DOCX")]
+detector hits kept with disposition [(('P1.1', 'P-TORQUE', 'torque'), "SR-05: Quinn's thesis (R4) says the bevel ring transmits torque; no number, no wing nut figure"), (('PB.1', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.3', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.7', 'P-TORQUE', 'torque'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'torque'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'torque'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: drill pull-out against the collet hold, Step 21 plan, in Quinn's DOCX"), (('PB.7', 'P-STALE', '10 N m'), "CS-02: 10 N m is the collet hold that sets the drill current, in Quinn's DOCX")]
 P-OLDNAME hits []
 P-INTCITE hits []
 control PASS: zero: full matrix no orphans
-control PASS: known-bad: delete P5.15 (iris throat) orphans F-11
+control PASS: known-bad: delete P5.14 (iris throat) orphans F-11
 control PASS: known-bad: planted paragraph with no test is orphan
 control PASS: known-bad: external claim F-54 with its citation removed fires
 control PASS: zero: own-design number with no source reads 0
@@ -19,17 +19,18 @@ control PASS: known-bad: planted internal citations fire (sentence and comment)
 control PASS: zero: clean sentence and comment read 0 internal citations
 control PASS: known-bad: P-OLDNAME fires on all five planted lines
 control PASS: zero and paraphrase: gearbox, collet holder, verb 'stand' read 0
-control PASS: leadscrew: once in P1.1 reads 0; in P3.3 fires; twice in P1.1 fires
+control PASS: leadscrew: P1.1 and P3.3 read 0; jackscrew in P3.3 fires
+control PASS: r2 sled names: stabilizer ring, lower support collar, drill ring fire; sled base, stabilizer collar, drill mounting ring read 0
 matrix:
 TH-01	WD	P1.1
 TH-02	WD	P1.1
-TH-04	WD	P2.1, P3.1, P4.1, P5.1, P5.13, P6.1
+TH-04	WD	P2.1, P3.1, P4.1, P5.1, P5.12, P6.1
 TH-05	WD	P1.1
 WD-C1	WD	cold read at Writer phase A (14.9.3)
 WD-C2	WD	P1.1
 AU-01	WD	P1.1, P2.1, P3.1, P4.1, P5.1, P6.1
 AU-02	WD	post-draft
-AU-03	WD	P5.7
+AU-03	WD	P5.6
 AU-04	WD	post-draft
 WD-A1	WD	post-draft
 WD-A2	WD	P1.1
@@ -42,11 +43,11 @@ CA-04	WD	post-draft
 CA-05	WD	P7.1
 CS-01	WD	post-draft
 CS-02	WD	post-draft
-CS-04	WD	P2.4
-CS-05	WD	P1.1, P3.4, P5.4, PA.2
+CS-04	WD	P2.2
+CS-05	WD	P1.1, P3.3, P5.4, PA.2
 CS-06	WD	post-draft
 CS-07	WD	P6.5
-CS-08	WD	P1.1
+CS-08	WD	P1.1, P3.3
 CS-09	WD	Step 14.9 run: P-OLDNAME
 CS-10	WD	Step 14.9 run: P-INTCITE
 PQ-01	WD	post-draft
@@ -92,32 +93,31 @@ FB-14	WD	post-draft
 CW-01	WD	Step 14.9 run: citation_watch.py --controls
 CW-02	WD	post-draft
 CW-03	WD	post-draft
-FR-01	SEC:FR	P2.1, P2.2
-FR-02	SEC:FR	P2.3, P2.4
-FR-03	SEC:FR	P2.5
-LM-01	SEC:LM	P3.1, P3.2
-LM-02	SEC:LM	P3.3, P3.4
-LM-03	SEC:LM	P3.5
+FR-01	SEC:FR	P2.1
+FR-02	SEC:FR	P2.2
+FR-03	SEC:FR	P2.3
+LM-01	SEC:LM	P3.2
+LM-02	SEC:LM	P3.3
 ST-01	SEC:CH	P6.1
 ST-02	SEC:CH	P6.3
 ST-03	SEC:CH	P6.2
 ST-04	SEC:CH	P6.5
-DL-01	SEC:DL	P4.1, P4.2, P4.3
-DL-02	SEC:DL	P4.4, P5.5
-DL-03	SEC:DL	P4.5
-TE-01	SEC:DR	P5.1, P5.2, P5.3
+DL-01	SEC:DL	P4.2
+DL-02	SEC:DL	P4.3
+DL-03	SEC:DL	P4.2
+TE-01	SEC:DR	P4.3, P5.1, P5.2, P5.3
 TE-02	SEC:DR	P5.4
-TE-03	SEC:DR	P5.6
-PS-01	SEC:DR	P5.7, P5.8
-PS-02	SEC:DR	P5.11
-PS-03	SEC:DR	P5.9, P5.10, P5.12
-IR-01	SEC:DR	P5.13, P5.14
-IR-02	SEC:DR	P5.17, P5.18
-IR-03	SEC:DR	P5.16
-DB-01	SEC:DR	P5.19, P5.20
-DB-02	SEC:DR	P5.20
-DB-03	SEC:DR	P5.21
-AN-03	SEC:DR	P5.7, P5.9, P5.10
+TE-03	SEC:DR	P5.5
+PS-01	SEC:DR	P5.6, P5.7
+PS-02	SEC:DR	P5.10
+PS-03	SEC:DR	P5.8, P5.9, P5.11
+IR-01	SEC:DR	P5.12, P5.13
+IR-02	SEC:DR	P5.16, P5.17
+IR-03	SEC:DR	P5.15
+DB-01	SEC:DR	P5.18, P5.19
+DB-02	SEC:DR	P5.19
+DB-03	SEC:DR	P5.20
+AN-03	SEC:DR	P5.6, P5.8, P5.9
 AN-04	WD	post-draft
 FAB-01	SEC:FAB	P7.1
 FAB-02	SEC:FAB	P7.2
@@ -144,40 +144,40 @@ F-07	SEC:CH	P6.3
 F-08	SEC:CH	P6.4
 F-09	SEC:CH	P6.1
 F-10	SEC:CH	P6.5
-F-11	SEC:DR	P5.15
-F-12	SEC:FR	P2.2
-F-13	SEC:FR	P2.2
-F-14	SEC:FR	P2.4
-F-15	SEC:FR	P2.3
-F-16	SEC:FR	P2.2
+F-11	SEC:DR	P5.14
+F-12	SEC:FR	P2.1
+F-13	SEC:FR	P2.1
+F-14	SEC:FR	P2.2
+F-15	SEC:FR	P2.2
+F-16	SEC:FR	P2.1
 F-17	SEC:LM	P3.2
 F-18	SEC:LM	P3.2
 F-19	SEC:LM	P3.3
-F-20	SEC:LM	P3.4
-F-21	SEC:LM	P3.4
-F-22	SEC:LM	P3.6
+F-20	SEC:LM	P3.3
+F-21	SEC:LM	P3.3
+F-22	SEC:LM	P3.3
 F-23	SEC:DL	P4.1
-F-24	SEC:DL	P4.3
+F-24	SEC:DL	P4.2
 F-25	SEC:DL	P4.2, P7.2
-F-26	SEC:DL	P4.5
-F-27	SEC:DL	P4.3
+F-26	SEC:DL	P4.2
+F-27	SEC:DL	P4.2
 F-28	SEC:DR	P5.3, P5.4
-F-29	SEC:DR	P5.3, P5.6
-F-30	SEC:DR	P5.4, P5.16
-F-31	SEC:DR	P5.6
-F-32	SEC:DR	P5.5
+F-29	SEC:DR	P5.3, P5.5
+F-30	SEC:DR	P5.4, P5.15
+F-31	SEC:DR	P5.5
+F-32	SEC:DR	P4.3
 F-33	SEC:DR	P5.2
-F-34	SEC:DR	P5.9
-F-35	SEC:DR	P5.10
-F-36	SEC:DR	P5.7
-F-37	SEC:DR	P5.8
-F-38	SEC:DR	P5.11
-F-39	SEC:DR	P5.12, P7.2
-F-40	SEC:DR	P5.14, P5.16, P5.18
-F-41	SEC:DR	P5.16
-F-42	SEC:DR	P5.19
-F-43	SEC:DR	P5.21
-F-44	SEC:DR	P5.21
+F-34	SEC:DR	P5.8
+F-35	SEC:DR	P5.9
+F-36	SEC:DR	P5.6
+F-37	SEC:DR	P5.7
+F-38	SEC:DR	P5.10
+F-39	SEC:DR	P5.11, P7.2
+F-40	SEC:DR	P5.13, P5.15, P5.17
+F-41	SEC:DR	P5.15
+F-42	SEC:DR	P5.18
+F-43	SEC:DR	P5.20
+F-44	SEC:DR	P5.20
 F-45	SEC:FAB	P7.3
 F-46	SEC:APXA	PA.1
 F-47	SEC:APXA	PA.2

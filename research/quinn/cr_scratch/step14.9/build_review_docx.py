@@ -1,12 +1,12 @@
-"""Build report_outline_review.docx from report_outline.md (Step 14.9.4).
+"""Build report_outline_review.docx from report_outline.md (Step 14.9.4, r2).
 
-Layout from Quinn's DOCX of 2026-12-20 (step14.9/report_outline_review_quinn_2026-12-20.docx):
+Layout from Quinn's 16:51 master of 2026-12-20 (step14.9/report_outline_review_quinn_2026-12-20_1651.docx):
 Letter, 1 in margins, Times New Roman 12 pt, spacing after 4 pt, line 259/240.
 Title bold 14 pt centred; byline centred, 12 pt after; headings "N. Title" bold, small caps,
 underlined, keep with next, 12 pt before; thesis paragraph tab-indented with no id; body
 paragraphs tab-indented "ID. sentence"; caption lines italic, no tab. References in APA 7
-with a 0.5 in hanging indent. Reader text only: HTML comments dropped. Ends with the comment
-disposition table (C0 to C4) and the two thesis fact flags (F1, F2).
+with a 0.5 in hanging indent. Reader text only: HTML comments dropped. No Word comments and no
+disposition table (r2 rule 4; the disposition is in step14.9_r2_comment_disposition.md).
 
 Usage (repo root):
     python -X utf8 research/quinn/cr_scratch/step14.9/build_review_docx.py
@@ -19,9 +19,7 @@ import sys
 from pathlib import Path
 
 from docx import Document
-from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
@@ -32,26 +30,6 @@ PLAN = ROOT / "report_test_plan.md"
 DOCX = ROOT / "report_outline_review.docx"
 TEXT = HERE / "review_docx_text.md"
 
-DISPOSITION = [
-    ("C0", "Quinn, on old heading 7: one section for the top end, drill barrels and gearbox; describe the mechanism as a compound planetary gearbox and drop the old name.",
-     "Merged into 5 Drill in the order top end, gearbox, iris drive, drill barrels. The mechanism is the compound planetary gearbox, short form gearbox, throughout.",
-     "P5.1 to P5.21"),
-    ("C1", "Guest, on old P7.1: add \"with a gear reduction ratio of 16 (in) to 1 (out)\".",
-     "The gearbox lead paragraph states the ratio in those words.", "P5.7"),
-    ("C2", "Guest, on old P7.1: ratio = (1 + Z_ring1/Z_sun1)(1 + Z_ring2/Z_sun2).",
-     "Tooth counts match the design: (1 + 100/60)(1 + 100/20) = (8/3)(6) = 16.", "P5.7, P5.9, P5.10"),
-    ("C3", "Quinn, on old heading 8: the iris drive is part of the drill section.",
-     "The iris drive paragraphs sit in 5 Drill after the gearbox.", "P5.13 to P5.18"),
-    ("C4", "Quinn, on old heading 2: the part is a core holder; one component of it is the collet holder.",
-     "Section 6 Core Holder. Names: core holder (assembly), collet holder (seats the collet), clamp sleeve (driven down the collet cone by the wing nut). Figure 1 and Table B1 captions carry the new names.",
-     "P6.1 to P6.5, PB.1, PB.3, PB.7, Figure 1, Table B1"),
-    ("F1", "Thesis fact flag: the gearbox \"attaches to the inner drill barrel\".",
-     "The gearbox sits in the back cap on the outer barrel; the output spider joins the inner barrel. Thesis text left for Quinn.",
-     "P1.1; P5.8, P5.18, P5.20"),
-    ("F2", "Thesis fact flag: \"30-6060 aluminum extrusion and 3D-printed parts\".",
-     "The list leaves out aluminum plate, plywood, barrel tube and PVC pipe. Thesis text left for Quinn.",
-     "P1.1; P7.1, P7.2"),
-]
 
 
 def parse(text):
@@ -142,35 +120,6 @@ def build(blocks):
             p.paragraph_format.left_indent = Inches(0.5)
             p.paragraph_format.first_line_indent = Inches(-0.5)
             add_runs(p, text)
-    p = doc.add_paragraph()
-    spacing(p, before=12)
-    p.paragraph_format.keep_with_next = True
-    r = p.add_run("Comment Disposition")
-    r.bold, r.font.small_caps, r.underline = True, True, True
-    t = doc.add_table(rows=1, cols=4)
-    t.style = "Table Grid"
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    widths = (Inches(0.45), Inches(2.25), Inches(2.6), Inches(1.2))
-    for c, h in zip(t.rows[0].cells, ("#", "Comment", "Disposition", "Paragraphs")):
-        c.text = ""
-        c.paragraphs[0].add_run(h).bold = True
-    for row in DISPOSITION:
-        cells = t.add_row().cells
-        for c, v in zip(cells, row):
-            c.text = v
-    t.autofit = False
-    for gc, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), widths):
-        gc.set(qn("w:w"), str(int(w.inches * 1440)))
-    for row in t.rows:
-        for c, w in zip(row.cells, widths):
-            c.width = w
-            for par in c.paragraphs:
-                for run in par.runs:
-                    run.font.size = Pt(10)
-    rpr = t.rows[0]._tr.get_or_add_trPr()
-    hdr = OxmlElement("w:tblHeader")
-    hdr.set(qn("w:val"), "true")
-    rpr.append(hdr)
     doc.save(DOCX)
 
 
@@ -219,7 +168,7 @@ def main():
     build(blocks)
     text = extract()
     n = {k: sum(1 for b in blocks if b[0] == k) for k in ("heading", "para", "caption", "ref")}
-    print(f"BUILD_OK {DOCX.name}: headings {n['heading']}, id paragraphs {n['para']}, captions {n['caption']}, references {n['ref']}, disposition rows {len(DISPOSITION)}")
+    print(f"BUILD_OK {DOCX.name}: headings {n['heading']}, id paragraphs {n['para']}, captions {n['caption']}, references {n['ref']}")
     bad = 0
     for name, rows in hits(text).items():
         print(f"{name} hits {len(rows)}")
