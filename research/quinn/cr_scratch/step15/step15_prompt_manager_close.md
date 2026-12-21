@@ -39,7 +39,7 @@ TASK (15.7, close): evaluate whether Step 15 is ready for Quinn's gate.
 3. Every number in a non-locked sentence traces to Quinn's locked text or to the source named beside its sentence in the 15.4 file; read the source file for each.
 4. Locked spans: `python -X utf8 scripts/lockspans.py report_reporting_copy.md --step 15 --report research/quinn/cr_scratch/step15/step15_manager_lockspans_close.md` exit 0, 51 spans, hashes identical to the outline's.
 5. Rerun the checks the copy brief names (check_ste --project, check_plain_order, openers --identical on --strip copies, citation_watch, step15 tally, step15 validate_outline), each with an explicit `--report` or redirect path into `step15/`, and record exit and counts.
-6. Check the Orchestrator's PB.7 edit and the validator control change above: correct or not, with the reason.
+6. Check the Orchestrator's PB.7 edit and the validator control change above: correct or not, with the reason. Also check the Orchestrator's 15.6 row 18 re-ruling (planet carrier concurred; your first ruling was SPIDER/HOLD) recorded in `step15/step15_manager_copy_squawk_ruling.md`, and the Orchestrator's decision to skip 15.6b (no alternative to apply, copy unchanged).
 7. Trick sentences and relation-verb trick (CLAUDE.md example 9) in non-locked sentences: list any with line numbers.
 8. Routing: list every item routed to a later step and confirm the gameplan step that spawns it carries it.
 9. Write accumulator entries (append to each persona's section of `research/quinn/accumulator.md`) for the personas that ran in Step 15: The Manager, The Software Engineer, The Engineer.
