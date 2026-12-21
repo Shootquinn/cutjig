@@ -70,7 +70,7 @@ A printed rail stop at the bottom of the rails on each column sets the bottom en
 <!-- LOCKED L11 -->
 The bottom of the sled is a plywood sled base on six brackets attached to the bearing blocks of the linear rails. Six lengths of 3/4 in Schedule 40 PVC pipe connect the sled base to the drill mounting ring, an aluminum plate at the top of the sled. The sled base also provides attachment locations for the lead nuts of the linear motion system and supports the stabilizer collar that limits drill runout during core capture.
 <!-- /LOCKED L11 -->
-The sled base is 599 mm by 587 mm, and the six PVC pipes are 722 mm long. Printed sockets with M5 screws attach each pipe end to the sled base or to the drill mounting ring. The stabilizer collar has two printed PLA parts that attach near the bottom end of the outer barrel. Four M5 screws attach the two parts of the stabilizer collar to the outer barrel. Three V-wheels on the sled base turn in a V groove on the stabilizer collar.
+The sled base is 599 mm by 587 mm, and the six PVC pipes are 722 mm long. Their lower ends are in three printed sockets on the sled base, and their top ends are in three sockets under the drill mounting ring. Two pipes are in each socket, and four M5 screws attach each socket to the sled base or to the drill mounting ring. The stabilizer collar has two printed PLA parts that attach near the bottom end of the outer barrel. Four M5 screws attach the two parts of the stabilizer collar to the outer barrel. Three V-wheels on the sled base turn in a V groove on the stabilizer collar.
 <!-- id: P4.2 | covers: DL-01, DL-03, F-25, F-27 | facts: F-27 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L12 -->
@@ -205,7 +205,7 @@ The wing nut turns on a threaded part of the collet holder. The wing nut is 230.
 | Supplied part | PVC pipe | 6 | PVC, 3/4 in Schedule 40, 722 mm |
 | Supplied part | Plywood sheet | 1 | Plywood, 914 mm by 914 mm |
 | Supplied part | Outer barrel | 1 | 6061-T6 aluminum tube, 790.5 mm |
-| Supplied part | Inner barrel | 1 | 6061-T6 aluminum tube |
+| Supplied part | Inner barrel | 1 | 6061-T6 aluminum tube, 732.4 mm |
 | Supplied part | Steel ball | 74 | Steel, 12.7 mm |
 | Supplied part | Bronze bushing | 12 | Bronze |
 | Supplied part | Sun shaft bushing | 1 | Bronze |
@@ -375,7 +375,7 @@ The inner face of each leaf has a radius of 67.5785 mm, and the outer face has a
 <!-- LOCKED L45 -->
 Specific energy is the load-cell cut energy divided by the kerf volume.
 <!-- /LOCKED L45 -->
-Specific energy has units of J/mm3, and 1 J/mm3 is equal to 1,000 MPa. Each sample comes with an unconfined compressive strength (UCS) value from a laboratory. The result table shows the UCS value adjacent to the specific energy.
+Specific energy has units of J/mm3, and 1 J/mm3 is equal to 1,000 MPa. Each sample comes with an unconfined compressive strength (UCS) value from a laboratory.
 <!-- id: PB.10 | covers: EB-06, F-59 | facts: F-59 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L46 -->
@@ -383,7 +383,7 @@ Specific energy has units of J/mm3, and 1 J/mm3 is equal to 1,000 MPa. Each samp
 <!-- /LOCKED L46 -->
 <!-- Table B1 (EB-07): signal, baseline, calibration and hardware rows for the two routes. Body claims PB.1 to PB.6. -->
 
-| Row | Load cell | 36 V trunk |
+| Row | Core holder reaction torque | 36 V trunk power |
 |---|---|---|
 | Signal | The load-cell force multiplied by the 0.050 m arm gives the reaction torque of the core holder. | The INA228 measures the 36 V trunk power through the shunt. |
 | Baseline | Zero in an air close, because no core turns the core holder. | The mean trunk energy of the air close before the cut and the air close after the cut. |

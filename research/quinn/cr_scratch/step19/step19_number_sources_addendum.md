@@ -109,3 +109,8 @@ QMOD = `CUT JIG - QMOD.step` from `step_zips/CUT JIG - QMOD.step.zip`, sha256 1a
 94. Calibration, load cell: 0.2, 1, 2, 4 and 8 kg on the 50 mm arm, before each series. [release/instrumentation_plan.md line 113]
 95. Calibration, 36 V trunk: one constant from a fit to all samples. [release/instrumentation_plan.md lines 115, 117, 120]
 96. Hardware: HX711, INA228, 10 mOhm shunt. [release/instrumentation_plan.md lines 183 to 188]
+
+### Step 19.8b additions (The Editor, 2026-12-21)
+
+97. Inner barrel: 732.4 mm. [QMOD INNER BARREL 732.41, step13_fact_check.md; Quinn's F-43 ruling 2026-12-18; step17_approved_numbers.md P5 item 3]
+98. Report line 73: three pipe sockets on the sled base, three under the drill mounting ring, two pipes per socket, four M5 screws per socket. [step19_engineer_figures_r2.md QMOD socket table (link_socket_90/210/330 bot and top); release/bom.md lines 129 to 131 (M5 heat-set insert, D6.4 bore, 4 per socket; M5 x 25 and M5 x 16 screws, 4 per socket)]
