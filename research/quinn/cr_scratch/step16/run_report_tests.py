@@ -1002,6 +1002,12 @@ def controls(plan, outline_text):
                              "a1_label")).finish()
     c("P-ABBR (WD-A1)", "paraphrase", "figure and table labels (Figure A1, Table B1) read 0", fl.status == "PASS",
       ", ".join(h[3] for h in fl.hits) or "0 hits")
+    dz = row_wd_a1(plan, fdoc("designation_abbr.md")).finish()
+    c("P-ABBR (WD-A1)", "zero", "designation_abbr.md: designations M3, M4, T6, E0, E1, PSU2, HIWIN read 0 (17.4b)",
+      dz.status == "PASS", ", ".join(h[3] for h in dz.hits) or "0 hits")
+    db = row_wd_a1(plan, fdoc("designation_abbr_bad.md")).finish()
+    c("P-ABBR (WD-A1)", "known-bad", "designation_abbr_bad.md: E0, E1, PSU2 read 0, undefined USB fires (17.4b)",
+      [h[3] for h in db.hits] == ["USB"], ", ".join(h[3] for h in db.hits) or "0 hits")
     # Echo-site audit (CS-01)
     ze = row_cs01(plan, zero).finish()
     c("Echo-site audit (CS-01)", "zero", "zero.md with echo_values.json: 0 mismatches, values located",

@@ -82,7 +82,7 @@ P-CITE     \(([A-Z][A-Za-z-]+( [A-Z][A-Za-z-]+)*( et al\.| & [A-Z][A-Za-z-]+)?, 
 
 P-STALE drops "load cell" at Step 14.9: the beam load cell is the Appendix B primary measurement (Step 21). Its "10 N m" stays as a stale value; Quinn's PB.7 states 9.0 N m (Step 15) and reads 0.
 
-P-ABBR allowed list (defined or exempt): PLA, CF-PC, PETG, PTFE, PVC, NEMA, HGR15, HGH15CA, Tr10x8, DOCX, PDF, ID, OD, M5, M6, CAD, STEP, ISO, DIN, XL, RAMPS, DM556, ULN2803A, LRS-350-36, HX711, INA228, S1, DB1, PSU1, U1. XL is the Prusa XL product name; RAMPS, DM556, ULN2803A, LRS-350-36, HX711 and INA228 are product designations; S1, DB1, PSU1 and U1 are reference designators on Figure A1. A hyphen joins a token only when a capital or digit follows it, so the V of V-wheel and V-ridge is not a token. Every other all-caps token is expanded at its first use in each section.
+P-ABBR allowed list (defined or exempt): PLA, CF-PC, PETG, PTFE, PVC, NEMA, HGR15, HGH15CA, Tr10x8, DOCX, PDF, ID, OD, M5, M6, CAD, STEP, ISO, DIN, XL, RAMPS, DM556, ULN2803A, LRS-350-36, HX711, INA228, S1, DB1, PSU1, U1, M3, M4, T6, E0, E1, PSU2, HIWIN. XL is the Prusa XL product name; RAMPS, DM556, ULN2803A, LRS-350-36, HX711 and INA228 are product designations; S1, DB1, PSU1 and U1 are reference designators on Figure A1; PSU2 is the 12 V supply label; M3 and M4 are metric screw sizes; T6 is the 6061 aluminum temper; E0 and E1 are Marlin stepper-driver positions on the RAMPS board; HIWIN is the rail maker's name (Step 17.4b). A hyphen joins a token only when a capital or digit follows it, so the V of V-wheel and V-ridge is not a token. Every other all-caps token is expanded at its first use in each section.
 
 ## Controls (Principle 9)
 
