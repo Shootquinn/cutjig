@@ -2625,6 +2625,32 @@
    "reason": "Technical noun (STE Rule 1.5): DIP switch 4 of the DM556 driver (Leadshine, 2009; release/electrical.md). SET is a verb and names no part.",
    "gloss": "Two-position control on a DM556 driver",
    "forms": []
+  },
+  {
+   "word": "V-wheel",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "19.1b (Orchestrator ruling per 19.1 index step 2)",
+   "reason": "Part name (STE Rule 1.5); release BOM. No approved word names it.",
+   "gloss": "Plastic wheel with a V-shaped rim that turns in a V groove (CR-10 eccentric V-wheel)",
+   "forms": [
+    "V-wheels"
+   ]
+  },
+  {
+   "word": "stepstick adapter",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "19.1b (Orchestrator ruling per 19.1 index step 2)",
+   "reason": "Part name (STE Rule 1.5); release BOM. No approved word names it.",
+   "gloss": "Board that connects a stepstick socket on the RAMPS board to an external stepper driver (HiLetgo)",
+   "forms": [
+    "stepstick adapters"
+   ]
   }
  ]
 }
