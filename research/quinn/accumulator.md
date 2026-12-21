@@ -49,6 +49,7 @@
   Step 20 close NOT READY 2026-12-21: D1, the DOCX/PDF rows were never rerun after the 19.8 rebuilds; on r3 WD-A3 fails (Figure A1 two pictures under one caption) and WD-A2 compares A1 to the old schematic file. Test defects, Software Engineer. D2 clerical gameplan quote of L50. Gate list 6 items.
   Lesson (common cause): a ruling that changes what a detector reads (figure structure, figure file) must route the detector update in the same brief, and every rebuild after the final run reruns the DOCX/PDF row script. Rebuild briefs that list only openers and greps let a regression through.
   Lesson: a post-ruling check can run on the wrong file (the "b" squawk check ran on `figure_labels.md`, not `_r2`); the close reruns each ruling's check on the file the ruling names.
+  Re-close READY 2026-12-21 (a62cf53): control red on the Step 19.5 detectors (65 PASS, 4 FAIL), green on the amended script (69 PASS); 52 of 52 DOCX/PDF rows PASS on r3; D2 Prusa quote in gameplan line 20; WD-A2 reader part covered by the 19.8a and 19.8c records (r2 script drawn-text grep 0, wiring unchanged, embedded hashes equal).
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -95,6 +96,7 @@
   Still relevant: his VERBATIM entry stayed in the validator after the Orchestrator's comment edit (EB-08 lists double coverage, no false pass); the Step 15 validator and tally copies in `step15/` are the test tools for Steps 16 and 17.
 - Steps 16.2, 17.4b, 19.3c, 19.5, 19.7b: runner `step16/run_report_tests.py` with 35 fixtures and the PQ-12 amendment; 7 designation rows TEST FIXED (WD-A1 allowed list); PQ-08 skips markdown table delimiter rows; final run 134 tests with `run_docx_pdf_rows.py` (64 controls); WD-C1 scored 7 of 7 with both controls. All red-first, accepted.
   Open at Step 20 (D1): `run_docx_pdf_rows.py` counts one picture per caption and points Figure A1 at `output/electrical/wiring_schematic.png`; after the 19.8 split into two report images under one caption, WD-A3 FAILs and WD-A2 flags the file. Fix the detector with a red control and rerun on the r3 build.
+  Step 20 D1 accepted: `picture_groups()` for WD-A3, per-picture file compare for WD-A2, four DOCX fixtures (zero, bad file, uncaptioned, stray); red first 65 of 69, then 69 PASS and 52 of 52 rows on r3; Manager re-close reproduced both counts. The `fig2_stray` control covers the stray picture the grouping rule admits.
 
 ### The Systems Engineer
 - Position: no load case, force loop ambiguous, release undefined, binding tolerance is core versus iris aperture, hard-stop load path runs through a printed nut, hand-off to upper assembly lacks an interface, test plan covers parts not the system, report overstates its thesis, about 60 tests suffice.

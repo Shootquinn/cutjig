@@ -100,3 +100,37 @@ Entries appended for The Manager, The Writer, The Editor, The Engineer, The Soft
 | D2 | Orchestrator | n/a (the fix is the gameplan edit) |
 
 The Manager, 2026-12-21.
+
+## Re-close (D1, D2), 2026-12-21
+
+Brief `step20/step20_prompt_manager_reclose.md` (Orchestrator addendum: WD-A2 reader part). HEAD a62cf53. Script `step19/run_docx_pdf_rows.py` sha256 b54f996a...11bdb (equal to the D1 record "after"). DOCX bbaf8d4c..., PDF 3f72a05d... before and after both runs (r3, equal to the Step 20 close).
+
+### Verdict: READY
+
+D1 and D2 closed. No defect.
+
+| Check | Command (repo root) | Exit | Result | Report |
+|---|---|---|---|---|
+| Control before the change | `python -X utf8 <scratchpad>/before_shim.py step19/run_docx_pdf_rows.py <97eef5e copy> step20/step20_manager_docx_pdf_rows_reclose.before.md`: current script and fixtures, `wd_a3`, `wd_a2` and `FIG_FILES` from 97eef5e (Step 19.5) | 1 | controls 65 PASS, 4 FAIL: WD-A3 `fig2_zero` ("figure captions 2, pictures 3"); WD-A2 `fig2_zero`, `fig2_badfile`, `fig2_stray` (each "embedded image differs from wiring_schematic.png"). Rows: WD-A3 1 hit, A-mode FAIL WD-A3 | `step20_manager_docx_pdf_rows_reclose.before.md`, `.before_stdout.txt` |
+| Control and rows after the change | `python -X utf8 research/quinn/cr_scratch/step19/run_docx_pdf_rows.py --report research/quinn/cr_scratch/step20/step20_manager_docx_pdf_rows_reclose.md` | 0 | controls 69 PASS, 0 FAIL; 52 rows 52 PASS (A 50, X 2); A-mode FAIL none; files unchanged True | `step20_manager_docx_pdf_rows_reclose.md`, `_stdout.txt` |
+| D2 | gameplan line 646 (Detail 15 to 20 line 20) | n/a | "locked L50: \"Original Prusa XL+ single-tool\"" present; rebuild-brief rule at the end of line 645 (Detail line 19); D1 text at the end of line 646 | `research/quinn/gameplan.md` |
+
+The red-before counts equal the D1 record (65 PASS, 4 FAIL); the green-after counts equal it (69 PASS, 52 of 52). The four new controls fire red on the Step 19.5 detectors and pass on the amended ones. The WD-A3 known-bad `fig2_uncaptioned` passed before on the count mismatch and passes after on "picture with no caption".
+
+WD-A2 figure table (after): Figure 1 `figure1_jig.png` 5ca5cb7b2667, Figure A1 (a) `figureA1a_report_r2.png` 2f13637ee198, Figure A1 (b) `figureA1b_report_r2.png` a45e12a4f5a4, Figure B1 `figureB1_iris_section.png` fce1542a53f0, each embedded equal, macro or script present.
+
+### WD-A2 reader part (addendum ruling): covered
+
+The embedded A1 images are the r2 PNGs (hashes above equal `step19_engineer_build_record_r2.md` Figures table and `figures/figureA1_log_r2.txt`, 99,646 and 143,998 bytes, sentinel FIGURE_A1_OK).
+
+| WD-A2 reader item | Evidence |
+|---|---|
+| 19.5 FIX hits (paths, "Source", "Drawn in FreeCAD", "(ASSUMED)" in the raster) | 19.8a: no title block, file paths, script names or "(ASSUMED)"; notes header "Instructions:". 19.8c: AST grep of every string constant in `build_figureA1_report_r2.py`: "release/", "(ASSUMED)", "ASSUMED", "params.yaml", "Source", "Drawn", "FreeCAD", ".md" 0 in drawn text; "output/", ".py", "build_", "cr_scratch", "Users" only in the docstring and path variables. Grep of the r2 script here: the only hit is the `import FreeCAD` line |
+| Labelled values match the design | 19.8a: no connection, value or part changed against `output/electrical/wiring_schematic.png` (Fact-Checker 19.6b row 1 VERIFIED on that sheet against `release/electrical.md` 27, 28). 19.8c: wiring, crop and scale unchanged; text changes are the split tags ("Figure A1 (a)", "(b)") and the sub-labels; labels check_ste FLAG 0 after the "b" squawk (`step20_manager_check_ste_figure_labels_r2.md`) |
+| FreeCAD schematic, script named, caption matches | Build script `figures/build_figureA1_report_r2.py` (FreeCAD Draft, GUI saveImage); caption "Figure A1. Motor wiring schematic." below image (b) |
+
+### Accumulator
+
+Lines appended for The Manager and The Software Engineer.
+
+The Manager, 2026-12-21.
