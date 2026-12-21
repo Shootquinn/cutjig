@@ -157,7 +157,7 @@ Sentences 27 (26 changed, plus line 247 for 18.2 row 1): VERIFIED 26, UNVERIFIED
 
 ## 7. Status
 
-SIGNED (2026-12-21, addendum 8). Line 34 sentence 5 VERIFIED against the MEASURED elbow read; 27 of 27 sentences and 93 of 93 table rows VERIFIED. Prior status: WITHHELD on line 34 sentence 5 (corner-bracket fasteners). Non-blocking: addendum item 15 gameplan citation (addendum 8).
+SIGNED (2026-12-21, addenda 8 and 9). Line 34 sentence 5 VERIFIED against the MEASURED elbow read (addendum 8); line 73 socket sentences VERIFIED against the CS-06 QMOD read and bom.md 129 to 131 (addendum 9); line 378 sentence 3 cut (addendum 9). 27 of 27 sentences and 93 of 93 table rows VERIFIED, plus 2 of 2 at 19.8. Non-blocking: addendum item 15 gameplan citation (addendum 8).
 
 The Fact-Checker, 2026-12-21.
 
@@ -170,5 +170,16 @@ The Fact-Checker, 2026-12-21.
 Citation: the Carlos elbow gameplan text ("Carlos elbow x3 replaces the 6 top gussets") is at `research/quinn/gameplan.md` line 1390 at this check; the elbow read (line 28) gives 1387, 19.3b rows 34 and Table 1 line 168 give 1385. The text moves as the gameplan grows; the content matches at line 1390.
 
 Counts after addendum: sentences 27, VERIFIED 27, UNVERIFIED 0, WRONG 0. Table rows 93, VERIFIED 93.
+
+The Fact-Checker, 2026-12-21.
+
+## 9. Addendum 2026-12-21: Step 19.8 (A.4 step 6)
+
+| line | sentence | claim | source and line | result | corrected text | owner |
+|---|---|---|---|---|---|---|
+| 73 | Their lower ends are in three printed sockets on the sled base, and their top ends are in three sockets under the drill mounting ring. | 3 bottom sockets on the sled base, 3 top sockets under the drill ring | `step19_engineer_figures_r2.md` lines 42 to 47 (MEASURED, QMOD: link_socket_90/210/330_bot z 1002.39 to 1047.39, contact SOLID001 sled base at 0.000; link_socket_90/210/330_top z 1699.39 to 1744.39, contact drill_ring z 1744.39 at 0.000); bom.md 24 (link_socket, 6, PLA) | VERIFIED | none | |
+| 73 | Two pipes are in each socket, and four M5 screws attach each socket to the sled base or to the drill mounting ring. | 2 pipes per socket; 4 x M5 per socket, both ends | `step19_engineer_figures_r2.md` lines 42 to 47 (2 pipe ends per socket), 49 (4 cylinder faces of 6.4 mm per socket); bom.md 129 (M5 heat-set insert, D6.4 bore, 24, 4 per socket), 130 (12 x M5 x 25, sockets to the stabilizer ring, 4 per socket), 131 (12 x M5 x 16, sockets to the drill ring, 4 per socket). The 6.4 mm QMOD holes are the insert bores (19.8a open item 3 closed). | VERIFIED | none | |
+
+Line 378 sentence 3, "The result table shows the UCS value adjacent to the specific energy." (`report_draft_final_pre_fix.md` line 378): cut, not rewritten. `report_draft_final.md` line 378 ends at "...(UCS) value from a laboratory."; grep for "result table shows" returns 0 hits in `report_draft_final.md`.
 
 The Fact-Checker, 2026-12-21.
