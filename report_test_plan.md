@@ -1,12 +1,12 @@
 # Report test plan: core cutter test jig design report
 
-Step 13 (gameplan Detail 13). Author: The Software Engineer, 2026-12-18. Amended Step 14.9.1 by The Engineer, 2026-12-20 (architecture migration to Quinn's DOCX, tdd_method Principle 6; record in `research/quinn/cr_scratch/step14.9/step14.9_engineer_comment_disposition.md`), and again at the r2 rerun on Quinn's 16:51 master (his rewrite of the frame, linear motion system and sled sections; record in `research/quinn/cr_scratch/step14.9/step14.9_r2_comment_disposition.md`). Amended Step 15.2 by The Software Engineer, 2026-12-21, to the outline rebuilt from Quinn's final DOCX at f9b7200 (record in `research/quinn/cr_scratch/step15/step15_software_engineer_signoff.md`). Method: `method/tdd_method.md` Prompt 1. Contract: every test below runs against the report build source and the built DOCX and PDF at Step 19. This plan is the team's check list only; reviewers and the Step 18 Fact-Checker never get it.
+Step 13 (gameplan Detail 13). Author: The Software Engineer, 2026-12-18. Amended Step 14.9.1 by The Engineer, 2026-12-20 (architecture migration to Quinn's DOCX, tdd_method Principle 6; record in `research/quinn/cr_scratch/step14.9/step14.9_engineer_comment_disposition.md`), and again at the r2 rerun on Quinn's 16:51 master (his rewrite of the frame, linear motion system and sled sections; record in `research/quinn/cr_scratch/step14.9/step14.9_r2_comment_disposition.md`). Method: `method/tdd_method.md` Prompt 1. Contract: every test below runs against the report build source and the built DOCX and PDF at Step 19. This plan is the team's check list only; reviewers and the Step 18 Fact-Checker never get it.
 
 ## Thesis statement
 
-The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed parts. The team developed a collet holder and a family of collets to hold cores from 90 to 105 mm in diameter. The drill attaches to a sled. The sled consists of custom fixturing to hold and actuate the drill and its core-severing iris mechanism. The sled attaches to a linear motion system. The linear motion system consists of three linear rails and three geared NEMA 17 motors attached to 1-meter-long leadscrews. Three NEMA 23 motors turn the drill through pinions on a 96-tooth bevel ring. The bevel ring is part of the drill flange. Three smaller NEMA 17 motors close the iris through a second bevel ring. The second bevel ring transmits torque to a compound planetary gearbox attached to the inner drill barrel. See Figure 1.
+The core cutter test jig is built from 30-6060 aluminum extrusion and 3D printed parts. A collet holder and a family of collets were developed to hold cores ranging in diameter from 90 to 105 mm. The drill is attached to a sled, which consists of custom fixturing to hold and actuate the drill and iris mechanism and is attached to a linear motion system. The linear motion system consists of three linear rails and three geared NEMA 17 motors attached to 1-meter-long leadscrews. Three NEMA 23 motors turn the drill through pinions on a 96-tooth bevel ring, which is part of the drill flange. Three smaller NEMA 17 motors close the iris through a second bevel ring, which transmits torque to a compound planetary gearbox attached to the inner drill barrel.
 
-The thesis is Quinn's final text, word for word from his DOCX at f9b7200 (locked span L2 of the outline; Step 15 R1). TH tests check against his claims. Its claims are our own design and carry no source (R5).
+The thesis is Quinn's text (Step 14.9 R4): grammar and clarity fixes only, his content and order. TH tests check against his claims. Its claims are our own design and carry no source (R5).
 
 ## Inputs and rulings encoded
 
@@ -31,8 +31,6 @@ The thesis is Quinn's final text, word for word from his DOCX at f9b7200 (locked
 | Step 14.9 R7: Summary, Analysis and Resolution stay cut | step14.9_manager_open.md R7, R8 | Retired tests |
 | Step 14.9 r2: Quinn's rewrite of the frame, linear motion system and sled sections is his content, cuts and order; his sled terms (sled base, drill mounting ring, stabilizer collar) run through the report | step14.9_r2_delta.md rules 1 and 2 | FR-01 to FR-03, LM-01, LM-02, DL-01 to DL-03, F-12 to F-14, F-17, F-19, F-24 to F-27, WD-A4, WD-C1 key 4 and 7 |
 | Step 14.9 r2 Orchestrator rulings: Quinn's term "leadscrew" throughout; DL-02 accepts his stabilizer collar support statement (flag F3 stays open); "1 m" carried into the leadscrew sentence | Orchestrator, Engineer r2 flags F3 and F4 | WD-A4, TH-01, TH-05, LM-02, FAB-01, F-19, DL-02, CS-08, WD-C1 key 4 |
-| Step 15 R1, R2: Quinn's DOCX at f9b7200 is the master, every body paragraph locked; 17 ids cut (P5.7 to P5.12, P5.14 to P5.17, P5.19, P5.20, P6.1, P6.4, P6.5, P7.1, PB.9); section 7 renamed Bill of Materials; no sentence calls out Table 1 | step15_manager_open.md R1, R2; Quinn's direction paragraph in the DOCX | Retired tests (Step 15), PQ-12, PQ-13, CS-02, TH-01 |
-| Step 15 R4: STE pilot; the reader-facing copy is written in STE approved words plus squawked project words | step15_manager_open.md R4; tdd_method.md STE test-group bullet | STE-01 to STE-04 |
 
 Superseded template items. Q-R4 and Q-R8 retire three items of the pre-Q-R Document Structure template (gameplan.md:53-56): page 1 "the verification result" and "what is deferred", and the resolution's "open items". The cold-read question set drops "what was verified", "what is not verified" and "what is deferred" for the same reason. WD-A2's "results JSON field" becomes a design value or a References entry, since the report carries no test data.
 
@@ -42,8 +40,8 @@ QMOD note. The QMOD assembly tree (STEP product structure, read 2026-12-18) has 
 
 Each test is one table row with eleven cells: ID, Scope, Group, What is tested, Pass/fail criterion, Evidence required, Mode, Severity, Primary source, Verification status, Baseline.
 
-- Scope: WD (whole document, run once on the finished draft) or SEC:<section>. Section codes (Step 14.9): FR 2 Frame; LM 3 Linear Motion System; DL 4 Sled; DR 5 Drill (top end, compound planetary gearbox, iris drive, drill barrels); CH 6 Core Holder (collet holder, collets, wing nut, clamp sleeve, saddle halves); FAB 7 Bill of Materials (Fabrication and Bill of Materials until Step 15); APXA Appendix A Electronics; APXB Appendix B Energy Measurement. Quinn's thesis (section 1) is checked by the WD tests TH-01, TH-02, TH-05, WD-C2 and CS-08. Test IDs keep their Step 13 prefixes (TE, PS, IR and DB tests sit in SEC:DR; ST tests sit in SEC:CH).
-- Group: STE Simplified Technical English (Step 15), TH thesis and lead-first, AU audience comprehension, CA communication architecture, CS consistency and echo sites, CW citation explosion watch, PQ prose-quality detectors, SR scope rulings, FB format and build, SEC section content, FACT claims of fact.
+- Scope: WD (whole document, run once on the finished draft) or SEC:<section>. Section codes (Step 14.9): FR 2 Frame; LM 3 Linear Motion System; DL 4 Sled; DR 5 Drill (top end, compound planetary gearbox, iris drive, drill barrels); CH 6 Core Holder (collet holder, collets, wing nut, clamp sleeve, saddle halves); FAB 7 Fabrication and Bill of Materials; APXA Appendix A Electronics; APXB Appendix B Energy Measurement. Quinn's thesis (section 1) is checked by the WD tests TH-01, TH-02, TH-05, WD-C2 and CS-08. Test IDs keep their Step 13 prefixes (TE, PS, IR and DB tests sit in SEC:DR; ST tests sit in SEC:CH).
+- Group: TH thesis and lead-first, AU audience comprehension, CA communication architecture, CS consistency and echo sites, CW citation explosion watch, PQ prose-quality detectors, SR scope rulings, FB format and build, SEC section content, FACT claims of fact.
 - Mode: A automated (script or grep), M manual (reader judgement with recorded evidence), X mixed (script finds candidates, reader disposes).
 - Severity: B blocking (Step 19 cannot ship with a failure), I important (fixed before Step 19 unless the Manager records a reason).
 - Primary source: on a FACT row about our own design, empty. We are the authority on our own design (Quinn 2026-12-20); the test checks the text against the design for consistency and names no source. On a FACT row whose claim rests on an external document, the References entry the report cites for that claim, with the page, table or equation. On a non-FACT row, the ruling or method that sets the requirement (gameplan rows cite the gameplan line and its Q-R label or anchor); it is never a fact source for the report.
@@ -81,7 +79,7 @@ P-ABBR     \b[A-Z](?:[A-Z0-9]|-(?=[A-Z0-9]))+\b
 P-CITE     \(([A-Z][A-Za-z-]+( [A-Z][A-Za-z-]+)*( et al\.| & [A-Z][A-Za-z-]+)?, (\d{4}[a-z]?|n\.d\.)(, p\. \d+)?)(; [A-Z][A-Za-z-]+( [A-Z][A-Za-z-]+)*( et al\.| & [A-Z][A-Za-z-]+)?, (\d{4}[a-z]?|n\.d\.)(, p\. \d+)?)*\)
 ```
 
-P-STALE drops "load cell" at Step 14.9: the beam load cell is the Appendix B primary measurement (Step 21). Its "10 N m" stays. Quinn's PB.7 at f9b7200 no longer states it; a "10 N m" collet hold stated in a PB.7 support sentence (F-56, EB-04) is dispositioned under CS-02.
+P-STALE drops "load cell" at Step 14.9: the beam load cell is the Appendix B primary measurement (Step 21). Its "10 N m" stays; the PB.7 hit is dispositioned under CS-02.
 
 P-ABBR allowed list (defined or exempt): PLA, CF-PC, PETG, PTFE, PVC, NEMA, HGR15, HGH15CA, Tr10x8, DOCX, PDF, ID, OD, M5, M6, CAD, STEP, ISO, DIN, XL, RAMPS, DM556, ULN2803A, LRS-350-36, HX711, INA228, S1, DB1, PSU1, U1. XL is the Prusa XL product name; RAMPS, DM556, ULN2803A, LRS-350-36, HX711 and INA228 are product designations; S1, DB1, PSU1 and U1 are reference designators on Figure A1. A hyphen joins a token only when a capital or digit follows it, so the V of V-wheel and V-ridge is not a token. Every other all-caps token is expanded at its first use in each section.
 
@@ -110,13 +108,12 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | P-CITE (FB-11) | `zero_cite.md`: three APA citations with matching references, one group author and one n.d. | `bad_cite.md`: one citation with no reference entry, one "(Morley 2026)" missing its comma | n/a |
 | check_plain_order.py (PQ-11) | `python -X utf8 scripts/check_plain_order.py --controls` exit 0 (2026-12-18 baseline: exit 0) | the same run: plain_* fixtures fire per plain_expected.json | plain_*_paraphrase fixtures |
 | check_outline_openers.py (PQ-12) | `python -X utf8 scripts/check_outline_openers.py --controls` exit 0 (2026-12-18 baseline: exit 0) | openers_bad, openers_missing, openers_extra fire | openers_paraphrase passes |
-| lockspans.py (PQ-13) | `python -X utf8 scripts/lockspans.py --controls` exit 0 (2026-12-18 baseline: exit 0); validator marker check on a paired span: 0 problems | lockspans_unclosed, lockspans_nested exit 2; validator marker check fires on an unpaired open marker, a close ID that differs and a marker with no ID | n/a |
-| check_ste.py (STE-01 to STE-04) | `python -X utf8 scripts/check_ste.py --controls`: ste_zero and paraphrase fixtures read 0 (2026-12-21 open: 25 PASS, 0 FAIL) | the same run: each ste_bad_* fixture fires its rule (NOTAPPROVED, UNLISTED, POS, ING, CONTRACTION, CLUSTER, SEMICOLON, LENGTH, PARAGRAPH); ste_locked reads 0 outside the span | ste_paraphrase reads 0 |
+| lockspans.py (PQ-13) | `python -X utf8 scripts/lockspans.py --controls` exit 0 (2026-12-18 baseline: exit 0) | lockspans_unclosed, lockspans_nested exit 2 | n/a |
 | citation_watch.py (CW-01) | built-in clean paragraph: 0 flags | built-in paragraph with one source twice in a sentence and on consecutive sentences: both flags fire | n/a |
 | Echo-site audit (CS-01) | the audit on `zero.md` with its value table: 0 mismatches | `bad_echo.md`: collet range 90 to 105 in one place, 85 to 105 in another | n/a |
 | Fact check (FACT group) | `zero_fact.md`: five sentences carrying the F-01, F-11, F-23, F-34 and F-42 values: 0 mismatches | `bad_fact.md`: the same sentences with the iris throat at 108.585 and five input planets changed to three: 2 mismatches | the same values worded differently: 0 mismatches |
 | Cold read (WD-C1) | an unrelated technical document scores 0 of 8 | the report with the core holder, collet and wing nut material deleted fails questions 2 and 3 | answers in the reader's own words score against the concept in the key |
-| Coverage matrix (CA-01) | the full matrix shows no orphans (Step 15 validator: delete P5.13 orphans F-11) | delete one paragraph: its tests show orphaned; plant a paragraph with no test: it shows orphaned | n/a |
+| Coverage matrix (CA-01) | the full matrix shows no orphans | delete one paragraph: its tests show orphaned; plant a paragraph with no test: it shows orphaned | n/a |
 
 ## Cold-read question set and answer key (WD-C1)
 
@@ -135,9 +132,9 @@ Each detector runs its controls before its output counts. The Software Engineer 
 
 | ID | Scope | Group | What is tested | Pass/fail criterion | Evidence required | Mode | Sev | Primary source | Status | Base |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TH-01 | WD | TH | Thesis on page 1 | Page 1 carries Quinn's thesis claims: 30-6060 aluminum extrusion and printed parts; a collet holder and a family of collets for cores from 90 to 105 mm; the drill on a sled that holds and actuates the drill and its core-severing iris, on a linear motion system of three rails and three geared NEMA 17 motors on 1 m leadscrews; three NEMA 23 motors turning the drill through pinions on a 96-tooth bevel ring that is part of the drill flange; three NEMA 17 motors closing the iris through a second bevel ring and a compound planetary gearbox on the inner barrel | Page 1 text against the thesis claim list | M | B | report_test_plan.md, Thesis statement | n/a | R |
+| TH-01 | WD | TH | Thesis on page 1 | Page 1 carries Quinn's thesis claims: 30-6060 aluminum extrusion and printed parts; a collet holder and seven-collet family for 90 to 105 mm cores; the drill on a sled on a linear motion system of three rails and three geared NEMA 17 motors on 1 m leadscrews; three NEMA 23 motors turning the drill through pinions on a 96-tooth bevel ring that is part of the drill flange; three NEMA 17 motors closing the iris through a second bevel ring and a compound planetary gearbox on the inner barrel | Page 1 text against the thesis claim list | M | B | report_test_plan.md, Thesis statement | n/a | R |
 | TH-02 | WD | TH | Lead-first order | The opening paragraph states what the jig is and does before any background; no paragraph of program history precedes it | First two paragraphs quoted | M | B | gameplan.md:53 (LDR) | VERIFIED | R |
-| TH-04 | WD | TH | Every section supports the thesis | Each section's first topic sentence maps to a claim or a subsystem Quinn's thesis names (Frame, Linear Motion System, Sled, Drill, Core Holder, Bill of Materials); each appendix opener maps to the drill and iris motors the thesis names | Section-to-claim table | M | I | tdd_method.md Prompt 2 | VERIFIED | R |
+| TH-04 | WD | TH | Every section supports the thesis | Each section's first topic sentence maps to a claim or a subsystem Quinn's thesis names (Frame, Linear Motion System, Sled, Drill, Core Holder, Fabrication); each appendix opener maps to the drill and iris motors the thesis names | Section-to-claim table | M | I | tdd_method.md Prompt 2 | VERIFIED | R |
 | TH-05 | WD | TH | Thesis is a contention | Quinn's thesis states what the design does, with numbers (90 to 105 mm, three rails, 1 m leadscrews, 96 teeth), in a form a cognizant reader could dispute; a topic with no claim fails | Thesis quoted with its claims marked | M | I | style.md "The thesis test" | VERIFIED | R |
 | WD-C1 | WD | AU | Cold read | Fresh-context reader given only the PDF text scores at least 7 of 8 against the answer key; runs twice only, on the concatenated topic sentences (Step 14) and on the final PDF (Step 19) | Reader transcript, scored key, zero and known-bad control scores | M | B | gameplan.md:581 | VERIFIED | R |
 | WD-C2 | WD | AU | Page 1 alone | Page 1 alone answers cold-read questions 3, 5 and 6 and names the subsystems Quinn's thesis names: collet holder and collets, sled, linear motion system, drill, iris, compound planetary gearbox | Page 1 text with answers marked | M | B | gameplan.md:582 (adapted, Q-R1); Step 14.9 R4 (Quinn's thesis is page 1) | VERIFIED | R |
@@ -147,13 +144,15 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | AU-04 | WD | AU | One-read sentences | Cold reader marks every sentence that needed a second read or told a cognizant reader nothing new; the last writing persona fixes each mark | Mark list with disposition | M | I | operational_guide.md A.4 step 4 | VERIFIED | R |
 | WD-A1 | WD | CA | Abbreviations | Every P-ABBR token outside the allowed list is expanded at first use in each section; zero undefined tokens | Script output, controls | A | B | gameplan.md:583 | VERIFIED | R |
 | WD-A2 | WD | CA | Figures | Each figure maps to a body claim, is a FreeCAD schematic with its macro named (no screen grabs), and carries a caption matching what it shows; every labelled value matches the design or a References entry | Figure table: figure, body claim, file, macro, caption | X | B | gameplan.md:584 (adapted); Progress Log "14 rulings" (no screen grabs, FreeCAD schematics) | VERIFIED | R |
+| WD-A3 | WD | CA | No orphan callouts | Every "Figure N" and "Table N" in the text resolves to an existing figure or table, and every figure and table is called out in the text | Script cross-reference list | A | B | gameplan.md:585 | VERIFIED | R |
 | WD-A4 | WD | CA | One term per part | Each part uses one name throughout, from the term list below; synonym grep counts read zero | Grep counts per synonym | A | I | gameplan.md:585; QMOD assembly tree | QMOD-OBJ | R |
 | CA-01 | WD | CA | Coverage matrix | Every section test is covered by an outline paragraph; every paragraph covers a test or is marked connective with a reason | report_outline_validation.md matrix, controls | A | B | gameplan.md:591-592 | VERIFIED | R |
 | CA-02 | WD | CA | Whole-jig figure | One FreeCAD schematic shows the whole jig with the core holder, frame, linear motion system, sled and drill identifiable | Figure and caption | M | B | QMOD top-level groups; Progress Log "14 rulings" (FreeCAD schematics) | QMOD-OBJ | R |
 | CA-03 | WD | CA | Data before inference | In each section the reader can tell data (dimensions, counts) from inference (ratios, load paths) and interpretation; a claim does not precede its number | Reader marks per section | M | I | reporting-copy.md "Data, Inference, and Interpretation" | VERIFIED | R |
 | CA-04 | WD | CA | Sections resolve | Each section opens, develops and resolves; no section ends on a caveat or a forward pointer | Last sentence of each section quoted | M | I | structure.md "Internal structure" | VERIFIED | R |
+| CA-05 | WD | CA | Tables earn their place | No table of three rows or fewer that prose carries; each table (Table 1, Table A1, Table B1) is called out once without restating its contents | Table list with row counts | M | I | signs_of_ai_writing.md 1.5, 7.5 | VERIFIED | R |
 | CS-01 | WD | CS | Echo-site audit | Every value stated in more than one place (collet range, iris throat, stroke, barrel sizes, gearbox tooth counts and the 16 to 1 reduction, 50 mm arm, drill current) matches the design value (own-design rows) or the References entry (external rows) at every location: text, captions, tables, figures | Echo table: value, design value or reference, locations, match; controls | X | B | operational_guide.md A.16 | VERIFIED | R |
-| CS-02 | WD | CS | No stale values | P-STALE reads zero; a "10 N m" collet hold stated in the PB.7 support sentences (F-56, EB-04: the collet hold that sets the drill current, Step 21 plan) is dispositioned KEEP | Grep output, controls | X | B | params.yaml:12; gameplan.md:1246; params.yaml:1074 | VERIFIED | INV |
+| CS-02 | WD | CS | No stale values | P-STALE reads zero; PB.7's "10 N m core hold" is the collet hold that sets the drill current (Step 21 plan, kept in Quinn's DOCX) and is dispositioned KEEP | Grep output, controls | X | B | params.yaml:12; gameplan.md:1246; params.yaml:1074 | VERIFIED | INV |
 | CS-04 | WD | CS | QMOD governs divergences | Where the repo model and the QMOD differ (top-corner joints, collet holder, part names), the report follows the QMOD | Divergence list with report wording | M | B | gameplan.md:1276 (Q-R3) | VERIFIED | R |
 | CS-05 | WD | CS | Motor counts consistent | Three NEMA 23 drill motors, three NEMA 17 iris motors and three NEMA 17 lift motors agree at every mention, Appendix A included (nine motors, six DM556 drivers) | Grep of NEMA mentions | A | B | release/topend/bom.md:48; release/bom.md:22 | VERIFIED | R |
 | CS-06 | WD | CS | No contradictory claims | No two sentences assign different numbers, materials or counts to one part | Reader cross-check list | M | B | tdd_method.md Prompt 1 | n/a | R |
@@ -172,8 +171,8 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | PQ-09 | WD | PQ | Performative epistemics | Zero sentences whose job is to assert the document's rigor, honesty or completeness | Reader marks | M | B | signs_of_ai_writing.md 1.1 to 1.4 | VERIFIED | INV |
 | PQ-10 | WD | PQ | Restated conclusions and changelog leakage | Zero sentences that repeat a number just given; each P-HISTORY hit dispositioned, design history kept only where the reader needs the replaced part to follow the design | Hit list with disposition | X | I | signs_of_ai_writing.md 1.2, 1.6 | VERIFIED | INV |
 | PQ-11 | WD | PQ | Plain-order report and disposition | A check_plain_order.py report exists for the final build source; the last writing persona fixed every FLAG row or wrote a kept-with-reason note agreed by the other writing persona; COLON, SEMI, PUNCT and PERSON rows are fixed; a FLAG count above zero passes | Report file under research/quinn/cr_scratch/, disposition notes, controls exit 0 | X | B | tdd_method.md Prompt 1 REQUIRED; operational_guide.md A.4 step 4; scripts/check_plain_order.py | VERIFIED | R |
-| PQ-12 | WD | PQ | Outline openers | `check_outline_openers.py` on the `lockspans.py --strip` copies of `report_outline.md` and the build source, with `--identical`, reports zero DIFFERS, EXTRA, MISSING, NOTSAME and PUNCT rows | Script output, controls exit 0 | A | B | operational_guide.md A.12.11 rule 6; scripts/check_outline_openers.py | VERIFIED | R |
-| PQ-13 | WD | PQ | Locked spans | `lockspans.py` exits 0 on `report_outline.md` and on each report text (reporting copy, Writer and Editor drafts, build source); the outline's locked text equals Quinn's DOCX paragraph text at f9b7200 (the 15.1 rebuild verify pass: 0 mismatches of 51 spans); each report text's spans are byte-identical to the outline's | Script output per file, rebuild verify line, openers `--identical` on the `--strip` copies, controls | A | B | scripts/lockspans.py; operational_guide.md A.12.3 | VERIFIED | INV |
+| PQ-12 | WD | PQ | Outline openers | `check_outline_openers.py report_outline.md <build source> --identical` reports zero DIFFERS, EXTRA, MISSING, NOTSAME and PUNCT rows | Script output, controls exit 0 | A | B | operational_guide.md A.12.11 rule 6; scripts/check_outline_openers.py | VERIFIED | R |
+| PQ-13 | WD | PQ | Locked spans | If the build source holds locked spans (quoted human rulings), lockspans.py exits 0 and each span is byte-identical to its source; with none, the test records "no spans" | Script output, diff against source, controls | A | I | scripts/lockspans.py; operational_guide.md A.12.3 | VERIFIED | INV |
 | PQ-14 | WD | PQ | Markdown and placeholder leakage | DOCX and PDF text hold zero "**", "##", "[cite", "TBD", "xx-xx", "[Describe", HTML comments or paragraph tags | Text extraction grep | A | B | signs_of_ai_writing.md 9.2 to 9.4 | VERIFIED | INV |
 | PQ-15 | WD | PQ | Topic sentences carry one claim | Every topic sentence carries one claim and no colon or semicolon outside an APA citation | Outline-opener PUNCT rows, reader marks | X | I | reporting-copy.md "Build each paragraph" | VERIFIED | R |
 | SR-01 | WD | SR | No hedging enumerations | Zero P-HEDGE hits; zero headings or blocks titled limitations, assumptions, stated assumptions, not verified, open items, exclusions, future work or scope | Grep output, heading list, controls | A | B | gameplan.md:1281 (Q-R8); gameplan.md:60 | VERIFIED | INV |
@@ -204,10 +203,6 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | CW-01 | WD | CW | Citation watch controls | citation_watch.py --controls exits 0: the zero control reads 0 flags and the known-bad control fires both flag types | Script output | A | I | Step 14.9 R5b (Quinn 2026-12-20) | n/a | R |
 | CW-02 | WD | CW | Citation watch recorded | Each step that writes prose runs citation_watch.py on its output and records citations per sentence and per paragraph and every flag in its step record; the watch records and does not gate | Step record lines | M | I | Step 14.9 R5b | n/a | R |
 | CW-03 | WD | CW | Root cause on firing | Each firing of the watch has a Manager root-cause entry naming the persona, the brief line and the check that drove it | Manager close entry | M | I | Step 14.9 R5b | n/a | R |
-| STE-01 | WD | STE | STE dictionary words | `python -X utf8 scripts/check_ste.py FILE --project ste_project.json` on the reader-facing report text reads FLAG 0 for NOTAPPROVED, UNLISTED and POS outside locked spans; each word not in the dictionary that the text keeps carries a Manager-concurred row in the step's squawk file and an entry in `ste_project.json` | Report file per run, header "Project words: N", squawk file, controls | A | B | tdd_method.md STE test-group bullet; ste.md; step15_manager_open.md R4 | n/a | R |
-| STE-02 | WD | STE | STE sentence and paragraph length | The same run reads FLAG 0 for LENGTH (over 25 words; over 20 in a numbered list item) and PARAGRAPH (over 6 sentences) outside locked spans | Report file, controls | A | B | tdd_method.md STE test-group bullet; ste.md | n/a | R |
-| STE-03 | WD | STE | STE noun clusters | The same run reads FLAG 0 for CLUSTER (4 or more words in a row with no article, preposition, conjunction, pronoun, verb form or punctuation) outside locked spans | Report file, controls | A | B | tdd_method.md STE test-group bullet; ste.md | n/a | R |
-| STE-04 | WD | STE | STE semicolons, contractions, -ing forms | The same run reads FLAG 0 for SEMICOLON, CONTRACTION and ING outside locked spans | Report file, controls | A | B | tdd_method.md STE test-group bullet; ste.md | n/a | R |
 | FR-01 | SEC:FR | SEC | Frame architecture | States the base, three columns and three top bars forming the top triangle, from the QMOD FRAME group; lengths, if stated, match the design to the precision stated | Paragraph quoted against QMOD FRAME children | M | B | QMOD FRAME (column_a to c, top_bar_a to c, t_stem, t_joint_0 and 1, foot_saddle_a to c, foot_saddle_top_a to c, Carlos) | QMOD-OBJ | R |
 | FR-02 | SEC:FR | SEC | Frame material and joints | States that the frame is 30-6060 extrusion with 3D-printed brackets at the joints; any joint named matches the QMOD FRAME group (foot saddles at the column feet and inverted as column-top caps, two T-joints at the base, a Carlos's elbow at each top-triangle corner); columns, if described, carry no drilled holes. Joint detail is if-stated: Quinn cut P3.2 and P3.4 in his 16:51 master, 2026-12-20 | Sentence quoted | M | B | gameplan.md:542, 547, 1276; params.yaml:1066; QMOD FRAME (foot_saddle_a to c, foot_saddle_top_a to c, t_joint_0 and 1, Carlos) | VERIFIED | R |
 | FR-03 | SEC:FR | SEC | Service access | States that the top triangle comes off for service of the sled and drill; if a reason is given, the sled base is wider than the top-triangle opening and the top end and drill lift out through the top triangle | Sentence quoted | M | I | gameplan.md:547 | VERIFIED | R |
@@ -218,9 +213,9 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | ST-03 | SEC:CH | SEC | Collet capability | States the collet family's range and step as the core holder's capability to hold a range of core sizes | Sentence quoted | M | B | params.yaml:21; gameplan.md:1281 (Q-R8 c) | VERIFIED | R |
 | ST-04 | SEC:CH | SEC | Collet holder removal | States that the collet holder sits in a printed saddle on the base and comes off without tools | Sentence quoted | M | I | research/sean/gameplan.md:85; QMOD stand_saddle_plus, stand_saddle_minus | VERIFIED | R |
 | DL-01 | SEC:DL | SEC | Sled composition | States what moves: the sled base, the brackets on the rail bearing blocks, the six PVC pipes and the drill mounting ring at the top of the sled, as the QMOD SLED group holds them; the sled base carries the brackets, the lead nuts and the stabilizer collar provision, and the PVC pipes connect it to the drill mounting ring | Paragraph quoted against QMOD SLED children | M | B | QMOD SLED (drill_ring, cage_block, cage_bracket, link_pipe, link_socket, vwheel, unnamed sled base plate SOLID001); params.yaml:1098, 1101, 1109; release/bom.md:30 | QMOD-OBJ | R |
-| DL-02 | SEC:DL | SEC | Drill hung by its ring gear | States that the drill hangs from the sled by its flange bevel ring on the pinion stub shafts; some support from the stabilizer collar, if stated, passes (Quinn's text, P4.3, DOCX f9b7200); no other drill support is described | Sentence quoted | M | B | gameplan.md:1222, 1247 | VERIFIED | R |
+| DL-02 | SEC:DL | SEC | Drill hung by its ring gear | States that the drill hangs from the sled by its flange bevel ring on the pinion stub shafts; some support from the stabilizer collar, if stated, passes (Quinn's design statement, Orchestrator ruling 2026-12-20; flag F3 open for Quinn); no other drill support is described | Sentence quoted | M | B | gameplan.md:1222, 1247 | VERIFIED | R |
 | DL-03 | SEC:DL | SEC | Runout limit | States the sled base provision for the stabilizer collar that limits drill runout during core capture; the mechanism, if stated, is the V-wheels on the sled base bearing on the collar on the outer barrel | Sentence quoted | M | I | gameplan.md:541 | VERIFIED | R |
-| TE-01 | SEC:DR | SEC | Top-end stack | States the stack from the tip: outer barrel, the compound planetary gearbox contained within the back cap, flange bolted to the back cap's aft face with the drill bevel ring integral and teeth down | Paragraph quoted | M | B | gameplan.md:1240 | VERIFIED | R |
+| TE-01 | SEC:DR | SEC | Top-end stack | States the stack from the tip: outer barrel, back cap holding the compound planetary gearbox, flange bolted to the back cap's aft face with the drill bevel ring integral and teeth down | Paragraph quoted | M | B | gameplan.md:1240 | VERIFIED | R |
 | TE-02 | SEC:DR | SEC | Drill drive | States three NEMA 23 pinions at 120 degrees meshing from below | Sentence quoted | M | B | gameplan.md:1214, 1240 | VERIFIED | R |
 | TE-03 | SEC:DR | SEC | Iris bevel and race | States the up-facing iris bevel ring turning about the flange on a V-groove ball race between the two bevels | Sentence quoted | M | B | gameplan.md:1223; params.yaml:750-751 | VERIFIED | R |
 | PS-01 | SEC:DR | SEC | Gearbox role and ratio | States that the compound planetary gearbox is two helical planetary stages in the back cap, that both ring gears turn with the outer barrel and back cap, and that its gear reduction ratio is 16 (in) to 1 (out) (comment C1) | Sentence quoted | M | B | gameplan.md:1231-1235, 1241 | VERIFIED | R |
@@ -231,9 +226,10 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | IR-03 | SEC:DR | SEC | Drive path | States the path: NEMA 17 motors, pinions, iris bevel, iris flange, steel rod, gearbox input sun | Sentence quoted | M | B | gameplan.md:1224; QMOD IRIS BEVEL GEAR (te_iris_flange), gearbox group (te_rod, te_sun_shaft) | VERIFIED | R |
 | DB-01 | SEC:DR | SEC | Barrel pair | States outer and inner aluminium barrels with a PTFE sleeve in the gap, the inner barrel fixed to the output spider and the outer barrel to the back cap | Paragraph quoted | M | B | gameplan.md:1241-1242; QMOD OUTER BARREL, INNER BARREL, TEFLON BARREL SLEEVE | VERIFIED | R |
 | DB-02 | SEC:DR | SEC | Barrel joints | States the radial M6 screw joints at the back cap and the output spider | Sentence quoted | M | I | release/topend/bom.md:57, 59 | VERIFIED | R |
+| DB-03 | SEC:DR | SEC | Barrel preparation tooling | States the printed drill guides and saw cut jigs used to drill and cut the barrels | Sentence quoted | M | I | gameplan.md:565-571 | VERIFIED | R |
 | AN-03 | SEC:DR | SEC | Gear reduction derived | The gearbox paragraphs give the stage tooth counts and the reduction (1 + 100/60)(1 + 100/20) = 16 (in) to 1 (out); the drill bevel ratio 96/16 = 6 part is retired (Quinn cut section 10, 2026-12-20) | Derivation lines | A | I | Comments C1, C2 (Quinn's DOCX 2026-12-20); Step 14.9 R2 | VERIFIED | R |
 | AN-04 | WD | SEC | No stress math on prints | Zero stress, safety-factor or deflection numbers for printed parts anywhere in the report | Grep of MPa, SF, stress, deflection | A | I | gameplan.md:547 ("no stress math on prints") | VERIFIED | INV |
-| FAB-01 | SEC:FAB | SEC | Bill of materials summary | Summarizes parts by class (extrusion, plate, rails and blocks, leadscrews, motors, tubes, PVC, printed) in Table 1 with design counts that match the release tables; no fastener purchase list; no sentence calls out Table 1 (Quinn's direction 2026-12-21) | Table 1 against the release tables | X | B | release/bom.md:13-41; release/topend/bom.md:11-64 | VERIFIED | R |
+| FAB-01 | SEC:FAB | SEC | Bill of materials summary | Summarizes parts by class (extrusion, plate, rails and blocks, leadscrews, motors, tubes, PVC, printed) in Table 1 with design counts that match the release tables; no fastener purchase list | Table 1 against the release tables | X | B | release/bom.md:13-41; release/topend/bom.md:11-64 | VERIFIED | R |
 | FAB-02 | SEC:FAB | SEC | Materials | States PLA default, CF-PC for gears and shaft supports, PTFE washers cut from sheet, aluminum plate for the drill mounting ring, marine-grade plywood for the sled base | Sentence quoted | M | I | gameplan.md:547; release/bom.md:17, 30; Quinn 2026-12-18 | VERIFIED | R |
 | FAB-03 | SEC:FAB | SEC | Printer envelope | If the print envelope is stated, it is the Prusa XL 360 mm cube, cited to its References entry (F-45) | Sentence quoted | M | I | gameplan.md:88 (Step 12.4 row) | VERIFIED | INV |
 | EA-01 | SEC:APXA | SEC | Controller | States nine stepper motors on one RAMPS 1.4 board on an Arduino Mega | Sentence quoted | M | B | release/electrical.md | n/a | R |
@@ -291,6 +287,7 @@ Each detector runs its controls before its output counts. The Software Engineer 
 | F-41 | SEC:DR | FACT | Rod-to-sun joint | If stated: axially free hex slip joint | Sentence against the design | A | I |  |  | INV |
 | F-42 | SEC:DR | FACT | Barrel sizes | Required: outer 6.00 in OD x 1/8 in wall (152.40 / 146.05 mm); inner 5.5 in OD, same wall (139.70 / 133.35 mm); PTFE sleeve in the gap | Sentence against the design | A | B |  |  | R |
 | F-43 | SEC:DR | FACT | Inner barrel length | If stated: 732.41 mm | Sentence against the design | A | I |  |  | INV |
+| F-44 | SEC:DR | FACT | Barrel tooling | If stated: printed PLA outer drill guide (12 radial holes), inner drill guide (6 radial holes) and two saw cut jigs | Sentence against the design | A | I |  |  | INV |
 | F-45 | SEC:FAB | FACT | Printer envelope | If stated: the Prusa XL build volume is a 360 mm cube; the sentence cites (Prusa Research, n.d.) | Sentence, citation and reference entry | A | I | References: Prusa Research (n.d.), build volume 360 x 360 x 360 mm | READ 2026-12-20 (Engineer, product page) | R |
 | F-46 | SEC:APXA | FACT | Controller | Required: nine stepper motors on one RAMPS 1.4 board on an Arduino Mega | Sentence against the design | A | B |  |  | R |
 | F-47 | SEC:APXA | FACT | Drivers | Required: six DM556 drivers, three for the NEMA 23 drill motors and three for the NEMA 17 iris motors; each group of three shares one step, direction and enable line | Sentence against the design | A | B |  |  | R |
@@ -322,15 +319,6 @@ Retired with Quinn's cuts of 2026-12-20. They are not counted in the tally.
 - RES-02 (SEC:RES, Ends on the design): Quinn cut section 12, 2026-12-20. CA-04 still bars a closing epigram or caveat at every section end.
 - RES-03 (SEC:RES, Synthesis): Quinn cut section 12, 2026-12-20. The cut cycle reads across P3.1, P5.12 and P6.3.
 - LM-03 (SEC:LM, Synchrony): Quinn cut P4.5 in his 16:51 master, 2026-12-20. No paragraph states that the lift motors run as one axis; PA.8 states the per-column homing that levels the sled.
-
-## Retired tests (Step 15)
-
-Retired at 15.2 (Quinn's DOCX f9b7200). They are not counted in the tally.
-
-- WD-A3 (WD, No orphan callouts): Quinn's direction 2026-12-21: no Table 1 call-out. Callouts of Figure 1 (P1.1), Figure A1 and Table A1 (EA-06), Table B1 and Figure B1 (EB-07) stay under those tests.
-- CA-05 (WD, Tables earn their place): Quinn's direction 2026-12-21: no Table 1 call-out.
-- DB-03 (SEC:DR, Barrel preparation tooling): Quinn cut P5.20, DOCX f9b7200, 2026-12-21 (section 7 renamed Bill of Materials).
-- F-44 (SEC:DR, Barrel tooling): Quinn cut P5.20, DOCX f9b7200, 2026-12-21.
 
 ## Term list (WD-A4)
 
@@ -370,7 +358,7 @@ Each step that writes prose runs it on its output and records the counts and eve
 
 ## Baseline run (Principle 10, 2026-12-18)
 
-No report, outline or DOCX exists. Every R test fails (target absent). Every INV test passes on the empty baseline; each carries a known-bad control in the Controls table, which must fire before its green result counts. Script controls run 2026-12-18: check_plain_order.py, check_outline_openers.py and lockspans.py `--controls` each exit 0. Step 14.9 r2 amendments (FR, LM, DL, F-12 to F-14, F-17, F-19, F-24 to F-27) follow Quinn's 16:51 rewrite; each keeps its baseline. Step 14.9 additions (CS-09, CS-10, CW-01 to CW-03, EA-01 to EA-06, EB-01 to EB-07, F-45 to F-59) are R: they fail on the Step 14 outline, which carries the old names, file:line facts entries and no appendix paragraphs. Step 15 additions STE-01 to STE-04 are R: no reporting copy exists at 15.2; `check_ste.py --controls` reads 25 PASS. PQ-13 stays INV: the rebuilt outline passes and lockspans_unclosed and lockspans_nested carry its weight.
+No report, outline or DOCX exists. Every R test fails (target absent). Every INV test passes on the empty baseline; each carries a known-bad control in the Controls table, which must fire before its green result counts. Script controls run 2026-12-18: check_plain_order.py, check_outline_openers.py and lockspans.py `--controls` each exit 0. Step 14.9 r2 amendments (FR, LM, DL, F-12 to F-14, F-17, F-19, F-24 to F-27) follow Quinn's 16:51 rewrite; each keeps its baseline. Step 14.9 additions (CS-09, CS-10, CW-01 to CW-03, EA-01 to EA-06, EB-01 to EB-07, F-45 to F-59) are R: they fail on the Step 14 outline, which carries the old names, file:line facts entries and no appendix paragraphs.
 
 ## Tally
 
@@ -381,8 +369,8 @@ Total tests: 171
 
 | Scope | Count |
 |---|---|
-| SEC | 97 |
-| WD | 74 |
+| SEC | 99 |
+| WD | 72 |
 
 | Section | Count |
 |---|---|
@@ -390,41 +378,40 @@ Total tests: 171
 | SEC:APXB | 14 |
 | SEC:CH | 13 |
 | SEC:DL | 8 |
-| SEC:DR | 29 |
+| SEC:DR | 31 |
 | SEC:FAB | 4 |
 | SEC:FR | 8 |
 | SEC:LM | 8 |
-| WD | 74 |
+| WD | 72 |
 
 | Group | Count |
 |---|---|
 | AU | 6 |
-| CA | 7 |
+| CA | 9 |
 | CS | 9 |
 | CW | 3 |
-| FACT | 57 |
+| FACT | 58 |
 | FB | 14 |
 | PQ | 15 |
-| SEC | 41 |
+| SEC | 42 |
 | SR | 11 |
-| STE | 4 |
 | TH | 4 |
 
 | Mode | Count |
 |---|---|
-| A | 91 |
-| M | 63 |
+| A | 89 |
+| M | 65 |
 | X | 17 |
 
 | Severity | Count |
 |---|---|
-| B | 103 |
-| I | 68 |
+| B | 99 |
+| I | 72 |
 
 | Baseline | Count |
 |---|---|
-| INV | 51 |
-| R | 120 |
+| INV | 52 |
+| R | 119 |
 
 Suite checks: PASS (0 problems)
 <!-- TALLY END -->

@@ -1,5 +1,5 @@
 # Accumulator: Core Cutter Test Jig
-## Last updated: 2026-12-21 (Step 15 close)
+## Last updated: 2026-12-20 (Step 14.9 r2 close)
 
 ### The Manager
 - Step 0 open: scoped as drafting variant; set launch order (Engineer, Software Engineer, then four parallel reviewers, Designer, Engineer revise); named Motor Designer, Space Resources Engineer, Recruiter as not needed, with revisit triggers (spindle drive in jig scope; TRL claim in report; ergonomic/tolerancing gap).
@@ -40,9 +40,6 @@
   Lesson: the Engineer's phase 1 thesis check found no fact error; the Editor found two by reading the thesis against the body paragraphs. A thesis fact check reads each claim against the section that details it.
 - Step 14.9 r2 (rerun on Quinn's 16:51 master): delta file instead of a new open; wave Engineer, Editor, Writer, cold reader, Writer, Engineer build. Close READY 2026-12-20: 171 tests (LM-03 retired), validator and tally PASS, citation watch 0 flags, cold read 7.5 of 8 on the verbatim WD-C1 key. Items for Quinn: F1, F2, F3, F5, F6.
   Lesson: r1 ran on a stale DOCX because the newer save sat unsynced on another computer. An open that takes a Quinn DOCX records its core.xml modified time and author in the Inputs list.
-- Step 15 (Engineer reporting copy, STE pilot): open corrected the brief (17 cut ids, not 21; no outline term list, WD-A4 used; openers run on `--strip` copies), wrote R1 to R7 and 10 done criteria; ruled 107 group and 21 copy squawks, all concurred, 0 alternatives, 3 min per pass; close READY 2026-12-21. Items for Quinn: locked-text grammar P3.3, P6.3; restored facts from his cut sentences.
-  Lesson: a stray root `cr_scratch/` came twice from one cause, the checker default report path (CR-Agents layout) plus prompt lines without `--report`. System problem: every checker call in a prompt names `--report`; tool gap logged for CR-Agents.
-  Lesson: a step on fully locked human text needs the opener and detector checks pointed at `--strip` copies at open, or they read nothing and pass.
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -85,8 +82,6 @@
 - Step 12.6.7: s7 baseline (8 red, all MISSING); TE-L5 amended to read te_mass.print_material.default with control test_ctrl_TE_L5_default_material_from_params red first (three cases, including a params default flip); support-box fixtures to CF-PC with reason; ALLOWED_P4_COMMIT for 7911a98 scoped to three source-text keys. Accepted. Corrected the brief: REL_FILES holds six files, renders.md is untested.
 - Step 12.6.8: one full run 154 passed, TE-X2 the only red; check results signed, rerun 155 passed. TE-B10 (495a5c1) and TE-B11 (20d5ebc) fixed with controls red first.
 - Step 21: test plan (IP 30, SC 11), red-first on the seed, controls on scripted checks only; signed before Wave 1. Outline check PASS; amended SC-6 to the ULN2803A with the 74HCT244 = 0 and "680 ohm" greps and reworded IP-12, 15, 18 for one trunk shunt. Accepted. IP-3, 7, 25, 26, 27 later retired by Quinn's ruling (recorded by the Manager at close).
-- Step 15.2: brought the test plan to the outline rebuilt from Quinn's DOCX: 4 retired with reasons (WD-A3, CA-05, DB-03, F-44), STE-01 to STE-04 added, 24 test moves off 17 cut ids, PQ-13 amended to the lock test; validator reads LOCKED markers with new controls, red first on the pre-15 plan (25 orphans); signed 01:57 before the copy. Accepted.
-  Still relevant: listed the Required content left by Quinn's cuts (F-11, PS-02/F-38, F-58, F-56, F-57, TE-02, F-03) for the copy; the list became the Quinn item at close. The validator takes plan and outline as positional arguments.
 
 ### The Systems Engineer
 - Position: no load case, force loop ambiguous, release undefined, binding tolerance is core versus iris aperture, hard-stop load path runs through a printed nut, hand-off to upper assembly lacks an interface, test plan covers parts not the system, report overstates its thesis, about 60 tests suffice.
@@ -156,8 +151,6 @@
 - Step 14.9.1 and 14.9.4: outline rebuilt to Quinn's DOCX (7 sections, Appendices A and B, References), PSRU and Christmas-tree names out, core holder, collet holder and clamp sleeve in, 16 to 1 checked from tooth counts; internal citations stripped; test plan 149 to 172 (10 retired, 33 added); adapted validator and tally with controls; citation_watch.py; DOCX and PDF rebuilt in Quinn's layout with the disposition table, openers NOTSAME 0. Accepted.
   Corrections received: kept the Zhang (2022) and Zhou (2017) rock-cutting citations in PB.9 and PB.10 against the cores ruling (noted, not removed); the Orchestrator removed them and emptied F-58 and F-59. Still relevant: a standing ruling outranks text in Quinn's DOCX when the DOCX predates the ruling; flag and apply.
 - Step 14.9 r2 phases 1 and 2: diffed the 16:51 master against 01:21 (sections 3 to 5 only), carried Quinn's rewritten paragraphs with grammar and unit fixes (one screw per column, 100-to-1, 3/4 in Schedule 40), renamed the sled terms through outline and test plan, retired LM-03, amended 17 tests and cold-read keys 4 and 7 with reasons; renumbered section 5 after the Editor's cut; DOCX with no comment parts and no disposition table, 4-page PDF, hashes recorded. Raised F3 (collar weight) and F5 (rounding) from the BOM read. Accepted.
-- Step 15.1, 15.4, 15.6: rebuilt `report_outline.md` from Quinn's DOCX by script (51 LOCKED spans, 0 mismatches); group squawk 107 rows; wrote `report_reporting_copy.md` (1,069 support words, Tables 1, A1, B1) in STE words; 6 check_ste runs to FLAG 0; plain order fixes LEFT 4, RIDDLE 1, THIS 1; pilot record complete. Accepted with no text change after the ruling.
-  Corrections received: two parse runs of `lockspans.py` without `--report` wrote a root `cr_scratch/` folder (prompt omission, now a Detail 16 and 17 line). Still relevant: flagged three source conflicts (BOM gussets, input planet pins, rod material) for an Orchestrator ruling; each was ruled.
 
 ### The Editor
 - Step 14.9.2 (editing mode, outline topic sentences): 18 sentences changed, no claim, number or citation moved; 8 plain-order fixes, 2 dangling participles, 2 elegant variations, 1 copula; plain-order FLAG 3 (PASSIVE in Quinn's thesis) left for the Writer. Found the two thesis fact flags (gearbox "attached to the inner drill barrel"; materials list short of plate, plywood, tube, PVC) and marked seven project-sense words for the Writer. Accepted.
