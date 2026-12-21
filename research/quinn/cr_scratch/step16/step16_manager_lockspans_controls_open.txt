@@ -1,0 +1,5 @@
+| Control | Expected | Observed | Result |
+|---|---|---|---|
+| lockspans_zero.md | exit 0, strip byte-equal | exit 0, strip byte-equal | PASS |
+| lockspans_unclosed.md | exit 2 | exit 2 | PASS |
+| lockspans_nested.md | exit 2 | exit 2 | PASS |

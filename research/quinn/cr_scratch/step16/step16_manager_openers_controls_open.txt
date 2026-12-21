@@ -1,0 +1,15 @@
+| Control | Expected | Observed | Result |
+|---|---|---|---|
+| zero | 0 | 0 | PASS |
+| known_bad_epigram | DIFFERS 1 | DIFFERS 1 | PASS |
+| paraphrase_typo_and_word | 0 | 0 | PASS |
+| known_bad_extra | EXTRA 1 | EXTRA 1 | PASS |
+| known_bad_missing | MISSING 1 | MISSING 1 | PASS |
+| identical_zero | 0 | 0 | PASS |
+| identical_bad_doc_word | NOTSAME 1 | NOTSAME 1 | PASS |
+| identical_bad_outline_word | NOTSAME 1 | NOTSAME 1 | PASS |
+| punct_colon_noun_list | PUNCT 1 | PUNCT 1 | PASS |
+| punct_semicolon | PUNCT 1 | PUNCT 1 | PASS |
+| punct_v1_1_0_02 | PUNCT 1 | PUNCT 1 | PASS |
+| punct_zero_tags_and_body | 0 | 0 | PASS |
+| punct_semicolon_outside_apa_citation | PUNCT 1 | PUNCT 1 | PASS |

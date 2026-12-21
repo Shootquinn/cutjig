@@ -1,0 +1,40 @@
+| Control | Expected | Observed | Result |
+|---|---|---|---|
+| plain_zero.md | 0 | 0 | PASS |
+| plain_p2.md | FRONTED 1 | FRONTED 1 | PASS |
+| plain_p3.md | PASSIVE 1 | PASSIVE 1 | PASS |
+| plain_p5.md | POINTER 1 | POINTER 1 | PASS |
+| plain_p6.md | NEGATED 1 | NEGATED 1 | PASS |
+| plain_p7.md | RIDDLE 1 | RIDDLE 1 | PASS |
+| plain_p8.md | CHAIN 1 | CHAIN 1 | PASS |
+| plain_p10.md | CLEFT 1 | CLEFT 1 | PASS |
+| plain_p11.md | THIS 1 | THIS 1 | PASS |
+| plain_p11_that.md | THIS 1 | THIS 1 | PASS |
+| plain_locked.md | 0 | 0 | PASS |
+| plain_left_zero.md | COLON 1 | COLON 1 | PASS |
+| plain_left1.md | LEFT 1 | LEFT 1 | PASS |
+| plain_left2.md | LEFT 1 | LEFT 1 | PASS |
+| plain_left3.md | LEFT 1 | LEFT 1 | PASS |
+| plain_left_stack.md | LEFT 1 | LEFT 1 | PASS |
+| plain_left_paraphrase.md | 0 | 0 | PASS |
+| plain_colon.md | COLON 1 | COLON 1 | PASS |
+| plain_colon_zero.md | 0 | 0 | PASS |
+| plain_p3_seed.md | PASSIVE 1 | PASSIVE 1 | PASS |
+| plain_colon2.md | COLON 1 | COLON 1 | PASS |
+| plain_colon1.md | COLON 1 | COLON 1 | PASS |
+| plain_colon_tail.md | COLON 1 | COLON 1 | PASS |
+| plain_colon_v1.md | COLON 1 | COLON 1 | PASS |
+| plain_tail_nocolon.md | 0 | 0 | PASS |
+| plain_semi.md | SEMI 1 | SEMI 1 | PASS |
+| plain_semi_tail.md | SEMI 1 | SEMI 1 | PASS |
+| plain_semi_paraphrase.md | 0 | 0 | PASS |
+| plain_colon_nounverb_zero.md | 0 | 0 | PASS |
+| plain_semi_nounverb_zero.md | 0 | 0 | PASS |
+| plain_colon_det_zero.md | 0 | 0 | PASS |
+| plain_locked_agentless.md | 0; locked PASSIVE 1 | 0; locked PASSIVE 1 | PASS |
+| plain_passive_v1.md | PASSIVE 1 | PASSIVE 1 | PASS |
+| plain_passive_by_nonagent.md | PASSIVE 4 | PASSIVE 4 | PASS |
+| plain_passive_paraphrase.md | 0 | 0 | PASS |
+| plain_passive_twoclause.md | PASSIVE 1 | PASSIVE 1 | PASS |
+| plain_person.md | PERSON 11 | PERSON 11 | PASS |
+| plain_person_zero.md | PASSIVE 2 | PASSIVE 2 | PASS |

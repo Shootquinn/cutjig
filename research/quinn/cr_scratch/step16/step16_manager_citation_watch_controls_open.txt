@@ -1,0 +1,4 @@
+control PASS: zero: clean text reads 0 flags
+control PASS: zero: citations counted (4 in clean text)
+control PASS: known-bad: (a) same source twice in one sentence fires
+control PASS: known-bad: (b) same source on consecutive sentences fires

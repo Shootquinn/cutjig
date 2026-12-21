@@ -1,0 +1,27 @@
+| Control | Expected | Observed | Result |
+|---|---|---|---|
+| ste_zero.md | 0 | 0 | PASS |
+| ste_notapproved.md | NOTAPPROVED 1 | NOTAPPROVED 1 | PASS |
+| ste_notapproved_noun.md | UNLISTED 1 | UNLISTED 1 | PASS |
+| ste_unlisted.md | UNLISTED 1 | UNLISTED 1 | PASS |
+| ste_project_zero.md | 0 | 0 | PASS |
+| ste_project_off.md | UNLISTED 1 | UNLISTED 1 | PASS |
+| ste_pos.md | POS 1 | POS 1 | PASS |
+| ste_pos_noun.md | POS 1 | POS 1 | PASS |
+| ste_ing.md | ING 1 | ING 1 | PASS |
+| ste_contraction.md | CONTRACTION 1 | CONTRACTION 1 | PASS |
+| ste_cluster.md | CLUSTER 1 | CLUSTER 1 | PASS |
+| ste_cluster_list_zero.md | 0 | 0 | PASS |
+| ste_phrase.md | NOTAPPROVED 1 | NOTAPPROVED 1 | PASS |
+| ste_phrase_zero.md | 0 | 0 | PASS |
+| ste_semicolon.md | SEMICOLON 1 | SEMICOLON 1 | PASS |
+| ste_semicolon_apa_zero.md | 0 | 0 | PASS |
+| ste_length.md | LENGTH 1 | LENGTH 1 | PASS |
+| ste_length_proc.md | LENGTH 1 | LENGTH 1 | PASS |
+| ste_length_paren_zero.md | 0 | 0 | PASS |
+| ste_paragraph.md | PARAGRAPH 1 | PARAGRAPH 1 | PASS |
+| ste_paraphrase.md | 0 | 0 | PASS |
+| ste_quote_zero.md | 0 | 0 | PASS |
+| ste_quote_split_zero.md | 0 | 0 | PASS |
+| ste_locked.md | 0; locked ING 1, NOTAPPROVED 1, UNLISTED 1 | 0; locked ING 1, NOTAPPROVED 1, UNLISTED 1 | PASS |
+| ste_missing_list | ListError (exit 2) | ListError: dictionary missing: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\scripts\controls\ste_no_such_wordlist.json | PASS |
