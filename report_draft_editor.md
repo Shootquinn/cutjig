@@ -203,7 +203,7 @@ The DM556 must have a minimum of 20 V (Leadshine, 2009). Thus, the 12 V supply c
 <!-- LOCKED L32 -->
 The 12 V 30 A supply from the old Creality printer feeds the RAMPS board and the three lift stepstick drivers.
 <!-- /LOCKED L32 -->
-Each lift stepstick draws 1 A, less than the 5 A limit of the motor input on the RAMPS board.
+The three lift stepsticks draw a total of 3 A, less than the 5 A limit of the motor input on the RAMPS board.
 <!-- id: PA.7 | covers: EA-04, F-51 | facts: F-51 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L33 -->

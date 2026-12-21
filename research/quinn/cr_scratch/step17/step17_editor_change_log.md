@@ -66,3 +66,9 @@ An earlier pass wrote "through a Universal Serial Bus (USB) cable" and "on the I
 ## Open item
 
 - PA.7 (L206): the source line (`release/electrical.md` Power) states the three stepsticks together stay inside the 5 A RAMPS motor input; the sentence compares one stepstick with the 5 A limit. True as written; the three-stepstick sum (3 A) is the stronger fact. Number change outside the Editor's scope; for the Step 18 Fact-Checker or the Writer.
+
+## Step 17.3 (Orchestrator ruling 1)
+
+| Line | Id | Before | After | Source |
+|---|---|---|---|---|
+| 206 | PA.7 | Each lift stepstick draws 1 A, less than the 5 A limit of the motor input on the RAMPS board. | The three lift stepsticks draw a total of 3 A, less than the 5 A limit of the motor input on the RAMPS board. | `release/electrical.md` line 14 (about 1 A each; three stay inside the 5 A input). Closes the open item above. |
