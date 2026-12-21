@@ -26,3 +26,6 @@ results/topend/clash.json.ckpt.jsonl.env/
 *.3mf
 *.bgcode
 *.gcode
+
+# ASD-STE100 spec: ASD copyright, licensed copy, never committed
+ASD-STE100*.pdf
