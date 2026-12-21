@@ -1,0 +1,29 @@
+# Orchestrator audit, 2026-12-21 (The Manager)
+
+**Verdict: FIXES NEEDED** (4 findings: 1 open instruction, 2 sentence corrections, 1 flag scope. Plus 1 reproducibility note.)
+
+| # | Item | Result | Evidence | Fix |
+|---|---|---|---|---|
+| 1a | Example 9 content | PASS | `git diff CLAUDE.md` in both repos: blob 0b006b2 to 21ce48d, +2 lines (example 9), 1 changed intro line | none |
+| 1b | Two files identical | PASS | `cmp cutjig/CLAUDE.md CR-Agents/CLAUDE.md`: byte-identical, both LF, 6436 bytes | none |
+| 1c | Format and intro sentence | PASS | Bad/Should be pair and "(label; label)" note match examples 1 to 3. New intro: "Examples 1 to 8 come from a technician's case study. Example 9 comes from a report outline." No semicolon, no banned construction | none |
+| 1d | Nothing else changed | PASS | Each diff has 2 hunks only | none |
+| 1e | CR-Agents term rule | PASS | "back cap" and "gearbox" are not on the term list. They are generic machine terms. Quinn approved the source | none |
+| 1f | Commit instruction | FINDING | Quinn: "do it and commit". `git status` in both repos: CLAUDE.md is ` M` (uncommitted) | Commit CLAUDE.md in cutjig and in CR-Agents, then push both (push-each-step rule) |
+| 2a | P5.1 | PASS | Comment 0 span: "and carries a separate drive for the iris". New: "The top end is the drive assembly at the head of the drill, with one drive for the drill and a separate drive for the iris." "carries" is removed. Agrees with P5.4 and P5.5 | none |
+| 2b | P5.2 | PASS | Comment 2 span: "The back cap holds the gearbox". New first clause is Quinn's text word for word. The unflagged clause ", and the bevel-gear flange bolts to the back cap." is unchanged. Agrees with P5.6 "gearbox in the back cap" | none |
+| 2c | PB.1 | FINDING | Comment 3 span: "its integral over drill rotation is the primary energy measurement." The rewrite removes the withheld subject but drops "primary". PB.5 still calls the INA228 "the cross-check". "the cut energy" is unqualified, and PB.6 and PB.10 define two cut energies (electrical, load-cell) | "PB.1. A beam load cell on a 50 mm arm under the core holder measures the cut torque. The logger integrates this torque over the drill rotation angle to get the load-cell cut energy, which is the primary energy measurement." |
+| 2d | PB.6 | FINDING | Comment 4 span ends "that bracket it". The rewrite removes "bracket". But "the 36 V trunk energy used to cut a core" names the gross value as cut energy, and the sentence then defines cut energy as gross minus baseline | "PB.6. The electrical cut energy is the 36 V trunk energy drawn during a core cut, minus the mean trunk energy of the air close before the cut and the air close after it." |
+| 2e | Other paragraphs | PASS | python-docx paragraph text lists, original 0025 DOCX against report_outline_review.docx: 63 = 63, only indices 18, 19, 47 and 52 differ. 0 tables in both. Run bold/italic unchanged (all None) | none |
+| 2f | Comment residue | PASS | document.xml: 0 commentRangeStart/End/Reference. comments.xml 0 entries (was 5), commentsExtended 0 (was 5), commentsIds 0 (was 5), commentsExtensible 0 (was 5). `docx.Document()` opens the file | none |
+| 2g | Reproducibility | NOTE | fix_trick_sentences.py strips comments.xml only. The companion-part strip was a separate step that is not in the repo, so the committed script does not rebuild the committed DOCX | Add the strip of commentsExtended, commentsIds and commentsExtensible to fix_trick_sentences.py |
+| 2h | P5.5 left for Quinn | PASS, scope too small | Not editing P5.5 was correct: no comment was anchored on it, so it was outside the authorized scope. Comment 0 lists "carries, held, holds" as the class. The same verbs also occur at P3.3 "hold the sled", P4.1 "The sled carries the drill", P4.2 "also carries the lead nuts", and P4.3 "carry most of the drill weight ... carries some of the load". P4.3 and P5.5 use carry with a load noun (load-path usage). P4.1 and P4.2 use carry with a part noun, which is the class of the old P5.1 | Send Quinn the full list (P3.3, P4.1, P4.2, P4.3, P5.5) with the load-noun and part-noun split, and edit only what he rules on |
+| 3a | Scope of edits | PASS | Edits are limited to the 4 paragraphs that hold comments 0 to 4. Comment 4 asked for the replacement in chat; the chat reply cannot be checked from files | none |
+| 3b | report_outline.md left alone | PASS | `git diff --stat`: 38+/18-, LOCKED L1 to L7 restore. mtime 2026-12-20 18:19:00, before this round (0025 DOCX save, commits 00:52 and 01:10 on 12-21). step14.9/report_outline_pre_r3_restore.md is equal to HEAD | none |
+| 4a | 55bbbc9 | PASS | `git show --stat`: .gitignore +3 only | none |
+| 4b | fa8b09e | PASS | `git show --stat`: report_outline_review.docx 31612 B, 0025 backup DOCX 37776 B, fix script 39 lines. No .FCBak, PDF, secrets or dictionary data, and no file over 100 MB | none |
+| 4c | Email | PASS | shootquinn@gmail.com occurs only in the author/committer fields. Email regex over all DOCX parts: 0 hits. people.xml keeps Quinn's name and a Windows Live userId (from his own save, not an email) | none |
+| 4d | ste_provisional.md | PASS | `git check-ignore -v`: .gitignore:34. `git ls-files`: 0. The file exists locally | none |
+| 5a | 695da2b files | PASS | 36 files. No PDF, no ste_project.json, no supplements/ste/ste_dictionary*.json. .gitignore adds `ASD-STE100*.pdf` and `supplements/ste/ste_dictionary*.json` | none |
+| 5b | Fixture data | PASS | ste_fixture_wordlist.json: 85 entries, all source "fixture", marked SYNTHETIC. ste_fixture_project.json: one word ("hatch"). Controls use generic pump/valve text | none |
+| 5c | Project terms | PASS | `git show 695da2b \| grep '^+' \| grep -iwE` with the term list plus back cap, gearbox, bevel, core, leadscrew and the team names: 0 hits | none |

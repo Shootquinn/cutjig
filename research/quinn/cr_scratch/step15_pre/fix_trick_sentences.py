@@ -5,8 +5,8 @@ src, dst = sys.argv[1], sys.argv[2]
 NEW = {
  "P5.1.": "P5.1. The top end is the drive assembly at the head of the drill, with one drive for the drill and a separate drive for the iris.",
  "P5.2.": "P5.2. The gearbox is contained within the back cap, and the bevel-gear flange bolts to the back cap.",
- "PB.1.": "PB.1. A beam load cell on a 50 mm arm under the core holder measures the cut torque, and the logger integrates this torque over the drill rotation angle to get the cut energy.",
- "PB.6.": "PB.6. The electrical cut energy is the 36 V trunk energy used to cut a core, minus the mean trunk energy of the air close before the cut and the air close after it.",
+ "PB.1.": "PB.1. A beam load cell on a 50 mm arm under the core holder measures the cut torque, and the logger integrates this torque over the drill rotation angle to get the load-cell cut energy.",
+ "PB.6.": "PB.6. The electrical cut energy is the 36 V trunk energy drawn during a core cut, minus the mean trunk energy of the air close before the cut and the air close after it.",
 }
 d = docx.Document(src)
 done = []
@@ -37,3 +37,17 @@ for rel in d.part.rels.values():
 assert len(done) == 4, done
 d.save(dst)
 print("replaced", done)
+
+# Strip the companion comment parts (commentsExtended, commentsIds, commentsExtensible) left orphaned above.
+import zipfile, re, os
+pat = {"word/commentsExtended.xml": r"<w15:commentEx [^>]*/>",
+       "word/commentsIds.xml": r"<w16cid:commentId [^>]*/>",
+       "word/commentsExtensible.xml": r"<w16cex:commentExtensible [^>]*?(?:/>|>.*?</w16cex:commentExtensible>)"}
+tmp = dst + ".tmp"
+with zipfile.ZipFile(dst) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+    for it in zin.infolist():
+        b = zin.read(it.filename)
+        if it.filename in pat:
+            b = re.sub(pat[it.filename], "", b.decode("utf8"), flags=re.S).encode("utf8")
+        zout.writestr(it, b)
+os.replace(tmp, dst)
