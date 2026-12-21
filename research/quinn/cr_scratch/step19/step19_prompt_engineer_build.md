@@ -1,3 +1,9 @@
+ORCHESTRATOR RULINGS 2026-12-21 (govern; do these first, before the build):
+1. 19.3b blocking row (`step19/step19_factcheck_changed.md`, `report_draft_final.md` line 34, "M6 screws in roll-in T-nuts attach each bracket to the slots of the base or of a top bar."): read the Carlos corner elbow in the QMOD extract (`C:\Users\QUINNM~1\AppData\Local\Temp\qmod19\`, from 19.1b; re-extract from `step_zips/CUT JIG - QMOD.step.zip` if gone) and measure its screw-hole diameter and the faces it sits on. Minutes only. Record MEASURED values in `step19/step19_engineer_elbow_read.md`. A hole of 6.4 to 6.8 mm clearance on faces against the top-bar slots verifies the sentence with no text change. Any other result: stop before the build and report it in that file.
+2. `step19/step19_number_sources_addendum.md` item 15 cites `gameplan.md` line 1383; the Carlos elbow text is at line 1385. Correct the citation and rebuild `step19/step19_approved_numbers.md` the same way 19.1b built it.
+3. PQ-08 is a TEST DEFECT fixed at 19.3c by the Software Engineer (record `step19/step19_software_engineer_pq08.md`); the build starts after that record exists.
+4. Spawn: background.
+
 ORCHESTRATOR RULINGS 2026-12-21 (govern): Figure 1 and every figure are FreeCAD renders (GUI macro, saveImage); DOCX in claude-docx-bundle house style; no file over 100 MB committed. Spawn: background (A.3.4; FreeCAD and the build run over 30 s). Record PID, log path and expected finish at launch.
 
 # Step 19.4 The Engineer: build source, figures, `CoreCutterTestJig_Report.docx` and `.pdf`
