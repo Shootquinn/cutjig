@@ -1,3 +1,10 @@
+ORCHESTRATOR RULINGS 2026-12-21, 19.8c REBUILD (govern; supersede the 19.4 rulings block below for this run):
+1. Rebuild from `report_draft_final.md` after the 19.8b fix round (record `step19/step19_fix_record.md`). Every output name in `step19/` gets the suffix `_r2`; `CoreCutterTestJig_Report.docx` and `.pdf` are overwritten; record both versions' sha256.
+2. Use the 19.8a figures and settings (`step19/step19_engineer_figures_r2.md`): Figure 1 cropped (5.5 in wide), Figure B1 with the Kerf label, Figure A1 as two images a and b each on its own portrait page under Quinn's one locked caption "Figure A1. Motor wiring schematic." (no caption added or edited; the image sub-labels read (a) and (b) and the split tags name "Figure A1 (a)" and "Figure A1 (b)"); PDF export with ReduceImageResolution=false and UseLosslessCompression=true.
+3. Do not redo the elbow read or the figure renders except to set the (a)/(b) sub-labels. Grep the image-level text list too: no paths, script names or "(ASSUMED)".
+4. Run the openers check on the DOCX text and the grep table as at 19.4; page count; hashes.
+5. Spawn: background.
+
 ORCHESTRATOR RULINGS 2026-12-21 (govern; do these first, before the build):
 1. 19.3b blocking row (`step19/step19_factcheck_changed.md`, `report_draft_final.md` line 34, "M6 screws in roll-in T-nuts attach each bracket to the slots of the base or of a top bar."): read the Carlos corner elbow in the QMOD extract (`C:\Users\QUINNM~1\AppData\Local\Temp\qmod19\`, from 19.1b; re-extract from `step_zips/CUT JIG - QMOD.step.zip` if gone) and measure its screw-hole diameter and the faces it sits on. Minutes only. Record MEASURED values in `step19/step19_engineer_elbow_read.md`. A hole of 6.4 to 6.8 mm clearance on faces against the top-bar slots verifies the sentence with no text change. Any other result: stop before the build and report it in that file.
 2. `step19/step19_number_sources_addendum.md` item 15 cites `gameplan.md` line 1383; the Carlos elbow text is at line 1385. Correct the citation and rebuild `step19/step19_approved_numbers.md` the same way 19.1b built it.

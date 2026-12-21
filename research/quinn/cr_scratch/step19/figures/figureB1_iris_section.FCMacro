@@ -90,6 +90,15 @@ try:
         a = math.radians(deg)
         return V(r * math.cos(a), yf, cz + r * math.sin(a))
 
+    # kerf band: annulus between the two spheres in the section plane, light fill
+    ring = Part.Face(Part.Wire(Part.makeCircle(R2, C, V(0, -1, 0)))).cut(
+        Part.Face(Part.Wire(Part.makeCircle(R1, C, V(0, -1, 0)))))
+    kb = doc.addObject("Part::Feature", "kerf_band")
+    kb.Shape = ring
+    kb.ViewObject.ShapeColor = (1.0, 0.80, 0.80)
+    kb.ViewObject.Transparency = 40
+    kb.ViewObject.LineWidth = 0.1
+    kb.ViewObject.LineColor = (1.0, 0.80, 0.80)
     circ(R1, red)
     circ(R2, red)
     # drill axis (dash-dot line, no label)
@@ -109,6 +118,7 @@ try:
     lf = [o for o in doc.Objects if o.Name.startswith("leaf")]
     # leaf leader to the right-hand cut leaf (largest x centre)
     rl = max(lf, key=lambda o: o.Shape.BoundBox.Center.x).Shape.BoundBox
+    label("Kerf", pt(0.5 * (R1 + R2), 135), V(-95, yf, cz + 62), just="Right")
     label("Leaf", V(rl.XMax - 1.5, yf, rl.Center.z), V(95, yf, cz + 40))
     doc.recompute()
     log("LABELS " + " | ".join(LABELS))

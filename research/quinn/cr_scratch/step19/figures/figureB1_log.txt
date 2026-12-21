@@ -2,6 +2,6 @@ LEAVES 4 centre Vector (0.0, 0.0, 127.85727781711)
 LEAF BCTJ2_assembly for Cutjig014 cut vol 3889 bb BoundBox (56.4396, -3.05311e-15, 95.6483, 70.5693, 31.6411, 165.122)
 LEAF BCTJ2_assembly for Cutjig015 cut vol 21032 bb BoundBox (-31.6411, 13.6995, 95.6483, 66.9922, 70.5693, 165.313)
 LEAF BCTJ2_assembly for Cutjig016 cut vol 17143 bb BoundBox (-70.5693, -1.48443e-14, 96.2945, -13.6995, 66.9698, 165.313)
-LABELS Inner face, R 67.5785 mm | Outer face, R 70.7535 mm | Leaf
-PNG figureB1_iris_section.png mtime 1797857898 size 192958
+LABELS Inner face, R 67.5785 mm | Outer face, R 70.7535 mm | Kerf | Leaf
+PNG figureB1_iris_section.png mtime 1797858929 size 201128
 FIGURE_B1_OK 6.4 s

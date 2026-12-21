@@ -1,0 +1,4 @@
+NOTE_LINES 14
+PNG figureA1a_report.png 2154 x 3300 crop x 6.0..192.0 y 8.0..293.0 mm size 99062
+PNG figureA1b_report.png 2526 x 3300 crop x 192.0..414.0 y 3.0..293.0 mm size 143613
+FIGURE_A1_OK
