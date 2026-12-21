@@ -624,7 +624,7 @@ Decisions only Quinn can make: none.
 - Process discipline (Quinn 2026-12-21): the method documents govern. A ruling the Orchestrator writes into this gameplan never contradicts `tdd_method.md` or the operational guide; where Quinn's words seem to call for that, the Orchestrator asks him before writing it. Every agent brief is saved in the step folder before the spawn.
 - Cut detail stays cut: the test plan follows Quinn's outline. Every test whose covering id was cut is retired, never remapped; every FACT test whose number is not in his text is retired; no sentence is written to satisfy a test. No copy sentence restates a cut sentence (`step15/step15_cut_ids_exclusion.md`, the 17 cut sentences). Superseded on the way: a first 15.4 list briefed to expect "none" and a partial 15.5 run on that brief (`step15/superseded_15.5_run1/`).
 - Quinn's text is copied, never edited; every DOCX body paragraph is a LOCKED span. Quinn's "(Claude: ...)" note: no Table 1 call-out in the text.
-- STE pilot: group squawk of project terms once, Manager ruling, `ste_project.json` at the repo root (committed); copy squawks ruled before revision. Record squawk count, check_ste hits per run, gate cycles, ruling times.
+- STE pilot (squawk rulings carry the HOLD/CARRY/CONTAIN/SUPPORT rule, Detail 15 to 20 line 16): group squawk of project terms once, Manager ruling, `ste_project.json` at the repo root (committed); copy squawks ruled before revision. Record squawk count, check_ste hits per run, gate cycles, ruling times.
 - Opener check `--identical` runs on `lockspans.py --strip` copies (it skips locked text, so on a fully locked outline it reads nothing).
 - Stray output: if an agent writes a report or file in the wrong place (for example a `cr_scratch/` folder at the repo root from a checker's default `--report` path), the Orchestrator moves it into the step folder (`research/quinn/cr_scratch/step15/`). No tool change, no finding (Quinn 2026-12-21).
 Sub-steps:
@@ -639,16 +639,16 @@ Sub-steps:
 
 **Detail 15 to 20. Report path (remaining document steps).** Live, queued.
 - 15: see Detail 15 (redo, 2026-12-21). Engineer writes reporting copy from Quinn's final outline, loading reporting-copy.md and ste.md. Our own design claims carry no source; external fact claims cite APA entries in the References section (Quinn 2026-12-20, Detail 14.9). Runs the Citation explosion watch and records the result. Output: `report_reporting_copy.md`.
-- 16: Writer composes from reporting copy plus outline (structure.md, style.md, ste.md; style-reference.md on demand). Quinn's locked text is copied, never edited; opener checks run on `--strip` copies. Output: `report_draft_writer.md`.
-- 17: Editor removes AI tells and tightens (signs_of_ai_writing.md, ste.md). Quinn's locked text is copied, never edited; opener checks run on `--strip` copies. Output: `report_draft_editor.md`.
+- 16: Writer composes from reporting copy plus outline (structure.md, style.md, ste.md; style-reference.md on demand). Quinn's locked text is copied, never edited; opener checks run on `--strip` copies. An STE substitution never uses HOLD, CARRY, CONTAIN or SUPPORT for a mounting or spatial relation; use ATTACH, IN, ON with the location (Step 15 close, CLAUDE.md example 9). Output: `report_draft_writer.md`.
+- 17: Editor removes AI tells and tightens (signs_of_ai_writing.md, ste.md). Quinn's locked text is copied, never edited; opener checks run on `--strip` copies. An STE substitution never uses HOLD, CARRY, CONTAIN or SUPPORT for a mounting or spatial relation; use ATTACH, IN, ON with the location (Step 15 close, CLAUDE.md example 9). Output: `report_draft_editor.md`.
 - 18: Wave 2: Designer (communication, echo-site audit), Fact-Checker in two passes (Quinn 2026-12-20): a triage pass splits the report text into (a) our own design claims, which leave her copy entirely, and (b) claims that cite an appendix or an external document (data sheets, manuals, papers, the vendor listing); the full check runs on (b) only, from the report text and its References section. She never gets the test plan. In a concise technical interim report on the test jig, (b) is short. Systems Engineer (interfaces, load path, limits). Outputs: `research/quinn/cr_scratch/step18_designer.md`, `step18_factcheck.md`, `step18_systems.md`.
-- 19: revise; build DOCX (claude-docx-bundle house style) and PDF; run the test plan; echo audit against the registry; final cold read. Outputs: `CoreCutterTestJig_Report.docx`, `.pdf`.
+- 19: revise; build DOCX (claude-docx-bundle house style) and PDF; run the test plan; echo audit against the registry; final cold read. An STE substitution never uses HOLD, CARRY, CONTAIN or SUPPORT for a mounting or spatial relation; use ATTACH, IN, ON with the location (Step 15 close, CLAUDE.md example 9). Outputs: `CoreCutterTestJig_Report.docx`, `.pdf`.
 - 20: close: accumulator, archive, gate to human.
 
 TDD stage for Steps 15 to 20:
 - 15: the test plan is pruned to Quinn's outline first (15.2, Detail 15); FACT tests cover numbers in his text; the copy's own numbers trace to their source files.
-- 16: the automated test groups (abbreviation, echo-site, AI-tell, format) run on the Writer draft; every failure is listed for the Editor.
-- 17: the same groups run after the edit; AI-tell and echo-site detectors carry their zero and known-bad controls (Principle 9).
+- 16: the automated test groups (abbreviation, echo-site, AI-tell, format) run on the Writer draft; every failure is listed for the Editor. Test runs use the pruned `report_test_plan.md` (134 tests) and the tally copy `research/quinn/cr_scratch/step15/tally_report_tests.py`; `scripts/tally_report_tests.py` flags the own-design FACT rows (open C1).
+- 17: the same groups run after the edit; AI-tell and echo-site detectors carry their zero and known-bad controls (Principle 9). Test runs use the pruned `report_test_plan.md` (134 tests) and the tally copy `research/quinn/cr_scratch/step15/tally_report_tests.py`; `scripts/tally_report_tests.py` flags the own-design FACT rows (open C1).
 - 18: Wave 2 reviews read the test plan results and the two cold-read results; no third cold read.
 - 19: final test plan run, all automated tests green, manual tests recorded with evidence, final cold read; the cold-reader prompt copies the 7 questions verbatim from the WD-C1 key (8 to 7 at 15.2; pass 6 of 7) in `report_test_plan.md` (Step 14.9 close).
 - 20: no new tests. The Manager verifies that the test plan record, the tally and every output named in Steps 13 to 19 exist.
@@ -859,11 +859,11 @@ Any test that reads an ASSUMED value checks the label is present. The report sta
 | 14.9.3 | Cold reader (fresh agent) | step14.9_prompt_cold_reader.md: CLAUDE.md and step14.9/cold_read_input.txt only |
 | 14.9.5 | The Manager | step14.9_manager_open.md, all step14.9 outputs, research/quinn/accumulator.md (Engineer, Editor, Writer, Manager sections) |
 | 15 | The Engineer | tdd_method.md Prompt 3, reporting-copy.md (full), ste.md (full; dictionary local), ste_project.json and `step15/step15_manager_ste_ruling.md`, report_outline.md (Quinn's locked outline), `step15/step15_cut_ids_exclusion.md`, design files (release/, params.yaml, ASSEMBLY.md, report_assumptions.md, BOMs) for support sentences with trace tags, external sources cited in References; no internal citations in the report for our own design claims (Quinn 2026-12-20) |
-| 16 | The Writer | structure.md, style.md, ste.md (full), style-reference.md (on demand), reporting copy, outline, ste_project.json |
-| 17 | The Editor | signs_of_ai_writing.md, ste.md (full), Writer draft, suite AI-writing criteria, ste_project.json |
+| 16 | The Writer | structure.md, style.md, ste.md (full), style-reference.md (on demand), reporting copy, outline, ste_project.json; the HOLD/CARRY/CONTAIN/SUPPORT rule (Detail 15 to 20 line 16) |
+| 17 | The Editor | signs_of_ai_writing.md, ste.md (full), Writer draft, suite AI-writing criteria, ste_project.json; the HOLD/CARRY/CONTAIN/SUPPORT rule (Detail 15 to 20 line 17) |
 | 18 | The Designer | diff since Step 17, full report, echo registry, cold-read results |
 | 18 | The Fact-Checker | triage pass: full report plaintext with its References section; full pass: the (b) claims (appendix or external citations) and the cited external documents and their context/literature/ summaries. Never the test plan (Quinn 2026-12-20, Detail 14.9) |
-| 18 | The Systems Engineer | report, ASSEMBLY.md, QMOD, release/, step 12.x records |
+| 18 | The Systems Engineer | report, ASSEMBLY.md, QMOD, release/, step 12.x records, ste_project.json |
 | 19 | The Engineer | edited draft, review outputs, claude-docx-bundle |
 | 19 | The Software Engineer | final PDF text, report_test_plan.md, checker scripts |
 | 20 | The Manager | gameplan, all step outputs |
