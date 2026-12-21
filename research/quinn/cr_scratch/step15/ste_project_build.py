@@ -3,9 +3,9 @@ E = "The Engineer"
 C = "15.3"
 LOCK = "Quinn's locked text"
 rows = []
-def t(word, pos, gloss, reason, forms=None, by=E):
+def t(word, pos, gloss, reason, forms=None, by=E, c=C):
     rows.append({"word": word, "pos": pos, "approved": True, "source": "project", "squawked_by": by,
-                 "manager_concurred": C, "reason": reason, "gloss": gloss, "forms": forms or []})
+                 "manager_concurred": c, "reason": reason, "gloss": gloss, "forms": forms or []})
 PN = "Part name (STE Rule 1.5); no approved word names it."
 IN = "Industry name (STE Rule 1.8); the approved alternative changes the meaning."
 UN = "Unit symbol or unit name (technical noun, STE Rule 1.5)."
@@ -133,6 +133,54 @@ t("d","n","Second letter of the APA no-date mark n.d.","APA citation notation n.
 for w,g in [("Avia","HX711 maker"),("Leadshine","DM556 maker"),("Marlin","Printer firmware on the RAMPS board"),
             ("Prusa","Prusa XL maker"),("Texas","INA228 maker (Texas Instruments)"),("Quinn","Author")]:
     t(w,"n",g,PR)
+# Step 15.6: copy squawks (step15_ste_squawks.md), Manager ruling
+def u(word, pos, gloss, reason, forms=None):
+    t(word, pos, gloss, reason, forms, c="15.6")
+NW = "Number word; 15.3 precedent (three, five, six, seven, nine concurred). Digits beside Quinn's locked number words break STE Rule 9.4."
+MT = "Material name (STE Rule 1.5); METAL (n) loses the material."
+u("two","adj","The number 2",NW)
+u("four","adj","The number 4",NW)
+u("eight","adj","The number 8",NW)
+u("degree","n","Unit of angle, 1/360 of a full turn",UN)
+u("screw","n","Threaded fastener that goes into a nut or a threaded hole",
+  PN+" Noun only. Verb screw is not approved: use TURN (v) or ATTACH (v).")
+u("roll-in","adj","T-nut that turns into the slot of an extrusion",IN+" The T-nut type sets the fit in the slot.")
+u("brass","n","Copper and zinc alloy",MT)
+u("socket","n","Printed part with a hole that a pipe end goes into",PN+" BRACKET (n) is a different frame part (STE Rule 1.11).")
+u("drill mounting ring","n","Aluminum plate at the top of the sled that holds the drill",
+  "Quinn's locked part name (L11, L24). RING (n) alone is also the bevel ring gear and the planetary ring.")
+u("support box","n","Printed housing on the drill mounting ring for a pinion shaft, a drill motor and an iris motor",PN,["support boxes"])
+u("box","n","Short name of the support box after first use",PN)
+u("bronze","n","Copper and tin alloy",MT)
+u("bushing","n","Tube in which a shaft turns",PN+" SLEEVE (n) is the PTFE barrel sleeve (STE Rule 1.11).")
+u("module","n","Pitch diameter of a gear divided by its number of teeth",IN+" DIMENSION (n) loses the gear standard.")
+u("flexible coupling","n","Flexible part that connects two shafts",PN)
+u("steel","n","Iron and carbon alloy",MT)
+u("ball","n","Steel sphere that turns between two grooves",PN)
+u("pitch diameter","n","Diameter of the circle through the centers of the balls",IN)
+u("planet carrier","n","The part of a planetary gear stage on which the planet gears turn",IN+" Quinn approved line 123 word for word (15.4 file line 87).")
+u("epoxy","n","Two-part resin that bonds parts","Material name (STE Rule 1.5); no approved noun names an adhesive.")
+u("script","n","Computer program that makes a CAD model",IN+" PROGRAM is not approved; SEQUENCE (n) loses the item.")
+u("CAD model","n","3D solid model of a part in CAD",IN+" DRAWING (n) loses the 3D solid.")
+u("jigsaw","n","Hand power saw with a reciprocal blade",PN+" SAW alone loses the tool type.")
+u("template","n","Full-size paper outline that the cut follows",PN)
+u("current","n","Flow of electrical charge, in A or mA","Technical noun (STE Rule 1.5); no approved noun names electrical current.")
+u("microstep","n","Part of one full motor step",IN+" STEP (n) is the full step.")
+u("line","n","Conductor that carries one signal",IN+" Quinn's locked 'enable line' (L28). SIGNAL (n) is the data.")
+u("channel","n","One input and output path of a device","Technical noun: the dictionary gives CHANNEL (TN).")
+u("mW","n","Milliwatt",UN)
+u("wire","n","Electrical conductor",PN+" Noun only. Verb wire is not approved: use ATTACH (v) or CONNECT (v).")
+u("force","n","Push or pull on a part, in N","Technical noun: the dictionary gives FORCE (TN). Noun only. Verb force is not approved: use PUSH (v).")
+u("marker","n","Text that Marlin sends to mark a time in the log",IN+" SIGNAL (n) is an electrical value.")
+u("rpm","n","Revolutions per minute",UN)
+u("kg","n","Kilogram",UN)
+u("mV","n","Millivolt",UN)
+u("address","n","Number that identifies a device on the I2C bus","Technical noun (STE Rule 1.5); no approved noun names a bus address.")
+u("radius","n","Distance from the center to the surface of a circle or sphere",
+  "Dimension name (technical noun, STE Rule 1.5). DIAMETER (n) changes the values. Irregular plural: form radii.",["radii"])
+u("laboratory","n","Facility that tests the rock samples","Technical noun (STE Rule 1.5); no approved noun names a test facility.")
+u("cut","n","One core capture by the drill: core cut, cut energy, cut torque",
+  IN+" Open since 15.3b. The dictionary approves CUT as a verb only; the noun names the measured event in Quinn's locked text (L37, L42) and the copy.")
 # Locked general words: stay as Quinn wrote them
 L = {"achieved":"v","actuate":"v","addition":"n","ahead":"adv","already":"adv","amount":"n","appropriately":"adv",
 "attachment":"n","been":"v","both":"adj","built":"v","carried":"v","carries":"v","carry":"v","class":"n",
