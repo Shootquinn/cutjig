@@ -1,0 +1,33 @@
+F-01	OK	90, 105, 2.5
+F-12	OK	1.5
+F-13	OK	1
+F-17	OK	
+F-19	OK	1, 1
+F-20	OK	
+F-22	OK	100, 1
+F-23	OK	500
+F-25	OK	20
+F-27	OK	3, 4, 40
+F-28	OK	96, 16, 6, 1
+F-30	OK	
+F-31	OK	96
+F-32	OK	12
+F-36	OK	16, 1, 1, 100, 60, 1, 100, 20
+F-39	OK	
+F-40	OK	
+F-42	OK	6.0, 5.5, 1, 8
+F-45	OK	360
+F-46	OK	
+F-47	OK	
+F-48	OK	18
+F-49	OK	680, 12, 9.0, 12
+F-50	OK	36, 1, 1
+F-51	OK	12, 30
+F-52	OK	100, 1
+F-53	OK	50
+F-54	OK	80
+F-55	OK	10, 36
+F-57	OK	29,500, 3
+F-59	OK	
+FACT rows with a number absent from Quinn's locked text: 0
+control (known-bad): the pre-Step-15 plan on the same check reads 27

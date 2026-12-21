@@ -1,0 +1,81 @@
+Total tests: 134
+
+| Scope | Count |
+|---|---|
+| SEC | 64 |
+| WD | 70 |
+
+| Section | Count |
+|---|---|
+| SEC:APXA | 13 |
+| SEC:APXB | 12 |
+| SEC:CH | 3 |
+| SEC:DL | 6 |
+| SEC:DR | 15 |
+| SEC:FAB | 4 |
+| SEC:FR | 5 |
+| SEC:LM | 6 |
+| WD | 70 |
+
+| Group | Count |
+|---|---|
+| AU | 6 |
+| CA | 8 |
+| CS | 8 |
+| CW | 3 |
+| FACT | 31 |
+| FB | 14 |
+| PQ | 15 |
+| SEC | 34 |
+| SR | 11 |
+| TH | 4 |
+
+| Mode | Count |
+|---|---|
+| A | 67 |
+| M | 50 |
+| X | 17 |
+
+| Severity | Count |
+|---|---|
+| B | 87 |
+| I | 47 |
+
+| Baseline | Count |
+|---|---|
+| INV | 33 |
+| R | 101 |
+
+Suite checks: FAIL (31 problems)
+- F-01: FACT row with no file:line or QMOD source
+- F-12: FACT row with no file:line or QMOD source
+- F-13: FACT row with no file:line or QMOD source
+- F-17: FACT row with no file:line or QMOD source
+- F-19: FACT row with no file:line or QMOD source
+- F-20: FACT row with no file:line or QMOD source
+- F-22: FACT row with no file:line or QMOD source
+- F-23: FACT row with no file:line or QMOD source
+- F-25: FACT row with no file:line or QMOD source
+- F-27: FACT row with no file:line or QMOD source
+- F-28: FACT row with no file:line or QMOD source
+- F-30: FACT row with no file:line or QMOD source
+- F-31: FACT row with no file:line or QMOD source
+- F-32: FACT row with no file:line or QMOD source
+- F-36: FACT row with no file:line or QMOD source
+- F-39: FACT row with no file:line or QMOD source
+- F-40: FACT row with no file:line or QMOD source
+- F-42: FACT row with no file:line or QMOD source
+- F-45: FACT row with no file:line or QMOD source
+- F-46: FACT row with no file:line or QMOD source
+- F-47: FACT row with no file:line or QMOD source
+- F-48: FACT row with no file:line or QMOD source
+- F-49: FACT row with no file:line or QMOD source
+- F-50: FACT row with no file:line or QMOD source
+- F-51: FACT row with no file:line or QMOD source
+- F-52: FACT row with no file:line or QMOD source
+- F-53: FACT row with no file:line or QMOD source
+- F-54: FACT row with no file:line or QMOD source
+- F-55: FACT row with no file:line or QMOD source
+- F-57: FACT row with no file:line or QMOD source
+- F-59: FACT row with no file:line or QMOD source
+shared exit 1

@@ -1,0 +1,152 @@
+import json, sys
+E = "The Engineer"
+C = "15.3"
+LOCK = "Quinn's locked text"
+rows = []
+def t(word, pos, gloss, reason, forms=None, by=E):
+    rows.append({"word": word, "pos": pos, "approved": True, "source": "project", "squawked_by": by,
+                 "manager_concurred": C, "reason": reason, "gloss": gloss, "forms": forms or []})
+PN = "Part name (STE Rule 1.5); no approved word names it."
+IN = "Industry name (STE Rule 1.8); the approved alternative changes the meaning."
+UN = "Unit symbol or unit name (technical noun, STE Rule 1.5)."
+PR = "Proper noun in a reference or byline; the checker reads it at the start of a sentence or cell."
+# Parts
+t("jig","n","Test rig that holds the core and the drill",PN)
+t("core cutter","n","Drill that cuts a rock core and closes the iris on it",PN)
+t("core","n","Cylinder of rock that the drill cuts",IN)
+t("frame","n","Extrusion structure that holds the columns and top triangle",PN)
+t("base","n","Lowest structure of the frame or of the sled",PN+" BOTTOM (n) names the location; base names the part.")
+t("column","n","Vertical 1.5 m extrusion of the frame",PN)
+t("top bar","n","1 m extrusion at the top of the frame",PN,["top bars"])
+t("top triangle","n","Three top bars that make the removable top of the frame",PN)
+t("bracket","n","Part that attaches two extrusions or a rail block to the sled",PN)
+t("linear motion system","n","Rails, leadscrews and lift motors that move the sled",IN+" MOVEMENT (n) is not the industry name.")
+t("rail","n","Linear guide rail on a column",PN)
+t("bearing block","n","Carriage that moves along a linear rail",PN,["bearing blocks"])
+t("leadscrew","n","Threaded shaft that lifts the sled",PN)
+t("lead nut","n","Nut on the sled base that the leadscrew turns in",PN,["lead nuts"])
+t("sled","n","Plywood base, pipes and mounting ring that carry the drill",PN)
+t("capture stroke","n","500 mm sled travel that takes one core",IN+" TRAVEL (n) is not the name of a set travel.")
+t("core capture","n","Drill travel and iris close that take a core",IN)
+t("pipe","n","Schedule 40 PVC pipe between the sled base and the mounting ring",PN)
+t("ring","n","Annular part: gear ring or drill mounting ring",PN)
+t("plate","n","Flat aluminum stock of the drill mounting ring",PN+" SHEET names thinner stock.")
+t("stabilizer collar","n","Ring on the sled base that limits drill runout",PN)
+t("pinion","n","16-tooth gear that turns a bevel ring",PN)
+t("shaft","n","12 mm shaft that carries a pinion",PN)
+t("support","n","Printed part that holds a pinion shaft",
+  "Technical noun: the dictionary gives SUPPORT (TN). Noun only. Verb support is not concurred: use HOLD (v) in new copy. Quinn's locked verb use (line 33, 'supports') reads as the noun plural.")
+t("drill","n","Core drill under test",PN)
+t("drive","n","Motor and gear train that turns a part",
+  "Technical noun for the drive train (STE Rule 1.5). Noun only. Verb drive is not concurred: use TURN (v) or OPERATE (v) in new copy. Quinn's locked verb uses (lines 45, 59, 77) read as the noun.")
+t("bolt","n","Threaded fastener",
+  "Part name (STE Rule 1.5). The squawk row gave v; the use at line 41 ('bolts to the back cap') is Quinn's locked text. Verb bolt is not concurred (STE Rule 1.7): use ATTACH (v) with bolts in new copy.")
+t("back cap","n","Housing at the drill top that contains the gearbox","Technical noun: the dictionary gives CAP (TN).")
+t("gearbox","n","Gear set in the back cap",PN)
+t("compound planetary gearbox","n","Two-stage planetary gearbox, 16 to 1",IN)
+t("bevel","n","Bevel gear",PN)
+t("gear","n","Toothed wheel",PN)
+t("tooth","n","Tooth of a gear",PN+" Irregular plural.",["teeth"])
+t("ball bearing","n","Ball bearing that carries vertical force between the bevel gears",PN)
+t("stage","n","One sun, planet and ring set",IN+" STEP (n) names a procedure step.")
+t("sun","n","Center gear of a planetary stage",PN)
+t("planet","n","Gear that turns between the sun and the ring",PN)
+t("spider","n","Output planet carrier that turns the inner barrel",PN)
+t("barrel","n","Inner or outer drill tube",PN)
+t("tube","n","Aluminum tube of a barrel",PN)
+t("wall","n","Wall of a barrel tube",PN)
+t("sleeve","n","Tube part on or between other parts",PN)
+t("clamp sleeve","n","Sleeve that compresses the collet",PN)
+t("iris","n","Leaves at the drill bottom that close to cut the core",PN)
+t("leaf","n","Iris part that closes to cut the core",PN+" Irregular plural: form leaves.",["leaves"])
+t("core holder","n","Collet holder at the jig bottom","Quinn's locked text. Part name.")
+t("collet holder","n","Holder for the core collets at the jig bottom","Quinn's locked text. Part name.")
+t("collet","n","Sleeve that grips a core of one diameter",PN)
+t("wing nut","n","Threaded nut with wings that drives the clamp sleeve",PN)
+t("nut","n","Threaded fastener part",PN)
+t("washer","n","Flat PTFE ring between parts",PN)
+t("fastener","n","Bolt, screw, nut or washer",PN)
+t("build cube","n","360 mm print volume of the Prusa XL",IN+" STRUCTURE (n) does not name a print volume.")
+t("printer","n","3D printer",PN)
+t("kerf","n","Rock volume that the iris leaves cut",IN)
+t("spherical shell","n","Shell between two spheres",IN,["spherical-shell"])
+# Materials
+t("aluminum","n","Aluminum","Material name (STE Rule 1.5).")
+t("extrusion","n","30-6060 aluminum T-slot profile","Material and stock name (STE Rule 1.5).")
+t("plywood","n","Wood sheet of glued layers","Material name (STE Rule 1.5).")
+t("marine-grade","adj","Plywood grade with waterproof glue",IN)
+t("printed","adj","Made on a 3D printer","Manufacturing process (STE Rule 1.5); no approved adjective names it.")
+# Units
+for w,g in [("m","Meter"),("mm","Millimeter"),("mA","Milliampere"),("ohm","Ohm"),("mOhm","Milliohm"),("s","Second")]:
+    t(w,"n",g,UN)
+t("diameter","n","Diameter","Dimension name (technical noun, STE Rule 1.5).")
+# Electrical and measurement
+t("motor","n","Electric motor","Technical noun (STE Rule 1.5); the dictionary lists motor only as a verb.")
+t("geared","adj","With a gearhead",IN)
+t("stepper motor","n","Motor that turns in steps",PN,["stepper motors"])
+t("board","n","Circuit board",PN)
+t("driver","n","Circuit that supplies current to a stepper motor",PN)
+t("stepstick","n","Plug-in stepper driver module",PN)
+t("enable line","n","Signal line that switches a driver on",IN+" LET (v) is a verb.")
+t("Darlington array","n","Chip with eight Darlington transistors",PN)
+t("opto input","n","Driver input through an optocoupler",PN,["opto inputs"])
+t("common-anode","adj","With all anodes on one supply",IN)
+t("series resistor","n","Resistor in line with an input",PN)
+t("resistor","n","Resistor",PN)
+t("draw","v","Take current or energy from a supply",IN+" MAKE (v) and PULL (v) do not name current draw.",["draws","drew","drawn"])
+t("feed","v","Send power to",LOCK+" (lines 81, 83). New copy: use SUPPLY (v).",["feeds","fed"])
+t("shunt","n","Low resistor that measures current",PN)
+t("distribution block","n","Terminal block that divides one supply to many wires",IN)
+t("fuse","n","Fuse",PN)
+t("firmware","n","Program on the controller board",PN)
+t("home","v","Move to the endstop to set the zero position","Technical verb (STE Rule 1.12); no approved verb names homing.",["homes","homed"])
+t("endstop","n","Switch that sets the zero position of a lift motor",PN)
+t("star point","n","One point where all grounds connect",IN)
+t("terminal","n","Wire connection point",PN)
+t("schematic","n","Diagram of parts and connections",IN)
+t("power","n","Electrical power","Technical noun (STE Rule 1.5); the dictionary lists power only as a verb. Noun only.")
+t("trunk","n","36 V line from PSU1 to the drivers",IN)
+t("logger","n","Computer that records the measurements",PN)
+t("load cell","n","Sensor that measures force",PN,["load cells","load-cell"])
+t("beam load cell","n","Load cell made as a bending beam",PN)
+t("load","n","Force on a part","Technical noun: the dictionary gives LOAD (TN).")
+t("amplifier","n","Circuit that increases a signal",PN)
+t("converter","n","Circuit that changes an analog signal to digital",PN)
+t("integrate","v","Sum a value over a range",IN+" ADD (v) does not name integration over an angle.",["integrates","integrated"])
+t("rotation angle","n","Angle that the drill turns",IN)
+t("energy","n","Energy","Technical noun (STE Rule 1.5).")
+t("specific energy","n","Cut energy divided by kerf volume",IN)
+t("air close","n","Iris close with no core in the drill",IN)
+t("cross-check","n","Second measurement that is compared with the first",IN)
+t("baseline","n","Reading with no cut load",IN)
+t("signal","n","Electrical value that carries a measurement","Technical noun (STE Rule 1.5).")
+t("pressure","n","Force per area","Technical noun (STE Rule 1.5).")
+t("runout","n","Radial movement of a turning part from its axis",IN)
+t("reaction force","n","Force that a part gives back against a load",IN,["reaction forces"])
+t("reaction torque","n","Torque that the core holder gives back",IN)
+t("reduction ratio","n","Input turns divided by output turns",IN)
+t("dead weight","n","Known mass for calibration",IN,["dead weights"])
+# Other
+t("bill of materials","n","List of parts with counts",IN)
+t("n","n","First letter of the APA no-date mark n.d.","APA citation notation n.d.; the checker reads it as the two words n and d.")
+t("d","n","Second letter of the APA no-date mark n.d.","APA citation notation n.d.; the checker reads it as the two words n and d.")
+for w,g in [("Avia","HX711 maker"),("Leadshine","DM556 maker"),("Marlin","Printer firmware on the RAMPS board"),
+            ("Prusa","Prusa XL maker"),("Texas","INA228 maker (Texas Instruments)"),("Quinn","Author")]:
+    t(w,"n",g,PR)
+# Locked general words: stay as Quinn wrote them
+L = {"achieved":"v","actuate":"v","addition":"n","ahead":"adv","already":"adv","amount":"n","appropriately":"adv",
+"attachment":"n","been":"v","both":"adj","built":"v","carried":"v","carries":"v","carry":"v","class":"n",
+"consists":"v","cover":"v","custom":"adj","designed":"v","developed":"v","even":"adv","every":"adj",
+"fabricated":"v","family":"n","figure":"n","five":"adj","form":"v","hardware":"n","integral":"adj",
+"interstitial":"adj","join":"v","labelled":"v","mean":"adj","nine":"adj","old":"adj","over":"prep","own":"adj",
+"page":"n","per":"prep","precise":"adj","provides":"v","reaches":"v","relative":"adj","rotate":"v","run":"v",
+"scales":"n","second":"adj","section":"n","separate":"adj","seven":"adj","share":"v","single":"adj","six":"adj",
+"size":"n","sized":"adj","spread":"n","sweep":"v","table":"n","takes":"v","team":"n","threaded":"adj",
+"three":"adj","ultra":"adj","under":"prep","whole":"adj","within":"prep","zero":"n"}
+for w,p in L.items():
+    rows.append({"word": w, "pos": p, "approved": True, "source": "project", "squawked_by": E,
+                 "manager_concurred": C, "reason": LOCK, "gloss": "", "forms": []})
+out = {"_about": "Project words for the core cutter test jig report: squawked by the team, concurred by the Manager. Read by scripts/check_ste.py --project.",
+       "entries": rows}
+open(sys.argv[1], "w", encoding="utf-8", newline="\n").write(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+print(len(rows), "entries;", sum(r["reason"] != LOCK for r in rows), "terms;", len(L), "locked")

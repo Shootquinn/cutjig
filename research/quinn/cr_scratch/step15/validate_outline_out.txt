@@ -1,0 +1,162 @@
+tests 134, paragraphs 41, caption comments 6, numbered sections 7, appendices 2, references 4, citations 4
+orphan tests []; orphan paragraphs []; unknown IDs []
+external-citation problems []
+detector hits []
+detector hits kept with disposition [(('P1.1', 'P-TORQUE', 'torque'), "SR-05: Quinn's thesis (R4) says the bevel ring transmits torque; no number, no wing nut figure"), (('P5.13', 'P-TORQUE', 'torque'), "SR-05: Quinn's locked text, gearbox output torque, no number, no wing nut figure"), (('PB.1', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.1', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.3', 'P-TORQUE', 'torque'), 'SR-05: holder reaction torque is the Appendix B measurand, no wing nut figure'), (('PB.7', 'P-TORQUE', 'torque'), "SR-05: logger stop at 9.0 N m core holder torque, Appendix B measurand, Quinn's locked text"), (('PB.7', 'P-TORQUE', 'N m'), "SR-05: logger stop at 9.0 N m core holder torque, Appendix B measurand, Quinn's locked text")]
+P-OLDNAME hits []
+P-INTCITE hits []
+control PASS: zero: full matrix no orphans
+control PASS: known-bad: delete P5.18 (barrel sizes) orphans F-42
+control PASS: known-bad: delete the Table 1 caption comment orphans FAB-01
+control PASS: known-bad: without EB-08 in the plan, PB.7 is an orphan paragraph
+control PASS: zero: EB-08 verbatim text equals Quinn's PB.7 span
+control PASS: known-bad: planted paragraph with no test is orphan
+control PASS: known-bad: external claim F-54 with its citation removed fires
+control PASS: zero: own-design number with no source reads 0
+control PASS: known-bad: citation with no References entry fires
+control PASS: known-bad: planted tells fire (NEGPAR, PROC, PUFF, ING, synonym)
+control PASS: paraphrase: clean sentence reads zero
+control PASS: zero: P-ABBR passes XL, V-wheel, V-ridge, CF-PC; citation stripped
+control PASS: known-bad: P-ABBR fires on undefined ICD
+control PASS: known-bad: planted internal citations fire (sentence and comment)
+control PASS: zero: clean sentence and comment read 0 internal citations
+control PASS: known-bad: P-OLDNAME fires on all five planted lines
+control PASS: zero and paraphrase: gearbox, collet holder, verb 'stand' read 0
+control PASS: leadscrew: P1.1 and P3.3 read 0; jackscrew in P3.3 fires
+control PASS: r2 sled names: stabilizer ring, lower support collar, drill ring fire; sled base, stabilizer collar, drill mounting ring read 0
+matrix:
+TH-01	WD	P1.1
+TH-02	WD	P1.1
+TH-04	WD	P2.1, P3.1, P4.1, P5.1
+TH-05	WD	P1.1
+WD-C1	WD	cold read at Step 19 on the pruned key
+WD-C2	WD	P1.1
+AU-01	WD	P1.1, P2.1, P3.1, P4.1, P5.1
+AU-02	WD	post-draft
+AU-03	WD	P5.6
+AU-04	WD	post-draft
+WD-A1	WD	post-draft
+WD-A2	WD	P1.1, Figure 1
+WD-A3	WD	P1.1
+WD-A4	WD	post-draft
+CA-01	WD	Step 15 run: this matrix
+CA-02	WD	P1.1, Figure 1
+CA-03	WD	post-draft
+CA-04	WD	post-draft
+CS-01	WD	post-draft
+CS-02	WD	post-draft
+CS-04	WD	P2.2
+CS-05	WD	P1.1, P3.3, P5.4, PA.2
+CS-06	WD	post-draft
+CS-08	WD	P1.1, P3.3
+CS-09	WD	Step 15 run: P-OLDNAME
+CS-10	WD	Step 15 run: P-INTCITE
+PQ-01	WD	post-draft
+PQ-02	WD	post-draft
+PQ-03	WD	post-draft
+PQ-04	WD	post-draft
+PQ-05	WD	post-draft
+PQ-06	WD	post-draft
+PQ-07	WD	post-draft
+PQ-08	WD	post-draft
+PQ-09	WD	post-draft
+PQ-10	WD	post-draft
+PQ-11	WD	post-draft
+PQ-12	WD	post-draft
+PQ-13	WD	post-draft
+PQ-14	WD	post-draft
+PQ-15	WD	Step 15 run: topic sentences, no colon or semicolon outside citations
+SR-01	WD	post-draft
+SR-02	WD	post-draft
+SR-03	WD	post-draft
+SR-04	WD	post-draft
+SR-05	WD	post-draft
+SR-06	WD	post-draft
+SR-07	WD	post-draft
+SR-08	WD	post-draft
+SR-09	WD	post-draft
+SR-10	WD	post-draft
+SR-11	WD	post-draft
+FB-01	WD	post-draft
+FB-02	WD	post-draft
+FB-03	WD	post-draft
+FB-04	WD	post-draft
+FB-05	WD	post-draft
+FB-06	WD	post-draft
+FB-07	WD	post-draft
+FB-08	WD	post-draft
+FB-09	WD	post-draft
+FB-10	WD	post-draft
+FB-11	WD	post-draft
+FB-12	WD	post-draft
+FB-13	WD	P0.1
+FB-14	WD	post-draft
+CW-01	WD	Step 15 run: citation_watch.py --controls
+CW-02	WD	post-draft
+CW-03	WD	post-draft
+FR-01	SEC:FR	P2.1
+FR-02	SEC:FR	P2.2
+FR-03	SEC:FR	P2.3
+LM-01	SEC:LM	P3.2
+LM-02	SEC:LM	P3.3
+ST-02	SEC:CH	P6.3
+ST-03	SEC:CH	P6.2
+DL-01	SEC:DL	P4.2
+DL-02	SEC:DL	P4.3
+DL-03	SEC:DL	P4.2
+TE-01	SEC:DR	P4.3, P5.1, P5.2, P5.3
+TE-02	SEC:DR	P5.4
+TE-03	SEC:DR	P5.5
+PS-01	SEC:DR	P5.6
+IR-01	SEC:DR	P5.13
+DB-01	SEC:DR	P5.18
+AN-03	SEC:DR	P5.6
+AN-04	WD	post-draft
+FAB-01	SEC:FAB	Table 1
+FAB-02	SEC:FAB	P7.2
+FAB-03	SEC:FAB	P7.3
+EA-01	SEC:APXA	PA.1
+EA-02	SEC:APXA	PA.2, PA.3
+EA-03	SEC:APXA	PA.4, PA.5
+EA-04	SEC:APXA	PA.6, PA.7
+EA-05	SEC:APXA	PA.8, PA.9
+EA-06	SEC:APXA	PA.1, Figure A1, Table A1
+EB-01	SEC:APXB	PB.1, PB.3, PB.4
+EB-02	SEC:APXB	PB.2
+EB-03	SEC:APXB	PB.5, PB.6
+EB-05	SEC:APXB	PB.8
+EB-06	SEC:APXB	PB.10
+EB-07	SEC:APXB	PB.1, PB.8, Table B1, Figure B1
+EB-08	SEC:APXB	PB.7 (verbatim)
+F-01	SEC:CH	P6.2
+F-12	SEC:FR	P2.1
+F-13	SEC:FR	P2.1
+F-17	SEC:LM	P3.2
+F-19	SEC:LM	P3.3
+F-20	SEC:LM	P3.3
+F-22	SEC:LM	P3.3
+F-23	SEC:DL	P4.1
+F-25	SEC:DL	P4.2, P7.2
+F-27	SEC:DL	P4.2
+F-28	SEC:DR	P5.3, P5.4
+F-30	SEC:DR	P5.4
+F-31	SEC:DR	P5.5
+F-32	SEC:DR	P4.3
+F-36	SEC:DR	P5.6
+F-39	SEC:DR	P7.2
+F-40	SEC:DR	P5.13
+F-42	SEC:DR	P5.18
+F-45	SEC:FAB	P7.3
+F-46	SEC:APXA	PA.1
+F-47	SEC:APXA	PA.2
+F-48	SEC:APXA	PA.4
+F-49	SEC:APXA	PA.5
+F-50	SEC:APXA	PA.6
+F-51	SEC:APXA	PA.7
+F-52	SEC:APXA	PA.8
+F-53	SEC:APXB	PB.1
+F-54	SEC:APXB	PB.2
+F-55	SEC:APXB	PB.5
+F-57	SEC:APXB	PB.8
+F-59	SEC:APXB	PB.10
+RESULT PASS

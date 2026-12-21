@@ -1,0 +1,60 @@
+## --controls
+control PASS: zero: own-design row, empty source and status -> []
+control PASS: zero: external row with References source and VERIFIED -> []
+control PASS: known-bad: internal file:line source fires -> ['F-92: FACT row with an internal-file source', 'F-92: FACT source is neither empty (own design) nor a References entry']
+control PASS: known-bad: QMOD object source fires -> ['F-93: FACT row with an internal-file source', 'F-93: FACT source is neither empty (own design) nor a References entry']
+control PASS: known-bad: external row with no status fires -> ['F-94: external FACT row with no VERIFIED or READ status']
+control PASS: known-bad: own-design row tagged DECLARED fires -> ["F-95: own-design FACT row carries a status tag 'DECLARED'"]
+control PASS: known-bad: length limit 'at most 12 pages' fires
+exit 0
+## --write
+Total tests: 134
+
+| Scope | Count |
+|---|---|
+| SEC | 64 |
+| WD | 70 |
+
+| Section | Count |
+|---|---|
+| SEC:APXA | 13 |
+| SEC:APXB | 12 |
+| SEC:CH | 3 |
+| SEC:DL | 6 |
+| SEC:DR | 15 |
+| SEC:FAB | 4 |
+| SEC:FR | 5 |
+| SEC:LM | 6 |
+| WD | 70 |
+
+| Group | Count |
+|---|---|
+| AU | 6 |
+| CA | 8 |
+| CS | 8 |
+| CW | 3 |
+| FACT | 31 |
+| FB | 14 |
+| PQ | 15 |
+| SEC | 34 |
+| SR | 11 |
+| TH | 4 |
+
+| Mode | Count |
+|---|---|
+| A | 67 |
+| M | 50 |
+| X | 17 |
+
+| Severity | Count |
+|---|---|
+| B | 87 |
+| I | 47 |
+
+| Baseline | Count |
+|---|---|
+| INV | 33 |
+| R | 101 |
+
+Suite checks: PASS (0 problems)
+exit 0

@@ -24,12 +24,12 @@ The core cutter test jig is built from 30-6060 aluminum extrusion and 3D-printed
 <!-- LOCKED L4 -->
 The frame consists of a free-standing base, three 1.5 m columns and three 1 m top bars that form the top triangle.
 <!-- /LOCKED L4 -->
-<!-- id: P2.1 | covers: FR-01, F-12, F-13, F-16, AU-01, TH-04 | facts: F-12, F-13 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P2.1 | covers: FR-01, F-12, F-13, AU-01, TH-04 | facts: F-12, F-13 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L5 -->
 3D-printed brackets join the 30-6060 aluminum extrusion at frame joints.
 <!-- /LOCKED L5 -->
-<!-- id: P2.2 | covers: FR-02, F-14, F-15, CS-04 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P2.2 | covers: FR-02, CS-04 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L6 -->
 The top triangle comes off for servicing the sled and drill.
@@ -46,12 +46,12 @@ The linear motion system lowers the sled and the drill into core-cutting positio
 <!-- LOCKED L8 -->
 A linear rail attaches to each of the three vertical columns.
 <!-- /LOCKED L8 -->
-<!-- id: P3.2 | covers: LM-01, F-17, F-18 | facts: F-17 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P3.2 | covers: LM-01, F-17 | facts: F-17 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L9 -->
 One 1 m leadscrew attaches to the side of each column. Three 100-to-1 geared NEMA 17 lift motors turn the leadscrews and hold the sled when the power is off.
 <!-- /LOCKED L9 -->
-<!-- id: P3.3 | covers: LM-02, F-19, F-20, F-21, F-22, CS-05, CS-08 | facts: F-19, F-20, F-22 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P3.3 | covers: LM-02, F-19, F-20, F-22, CS-05, CS-08 | facts: F-19, F-20, F-22 | DOCX final with grammar fix 2026-12-21, locked -->
 
 ## 4 Sled
 
@@ -63,7 +63,7 @@ The sled carries the drill on the linear motion system through a 500 mm capture 
 <!-- LOCKED L11 -->
 The bottom of the sled is a plywood sled base on six brackets attached to the bearing blocks of the linear rails. Six lengths of 3/4 in Schedule 40 PVC pipe connect the sled base to the drill mounting ring, an aluminum plate at the top of the sled. The sled base also provides attachment locations for the lead nuts of the linear motion system and supports the stabilizer collar that limits drill runout during core capture.
 <!-- /LOCKED L11 -->
-<!-- id: P4.2 | covers: DL-01, DL-03, F-24, F-25, F-26, F-27 | facts: F-27 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P4.2 | covers: DL-01, DL-03, F-25, F-27 | facts: F-27 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L12 -->
 The drill hangs from the sled by the bevel ring gear, on its flange. The 12 mm pinion shafts carry most of the drill weight, while the stabilizer collar carries some of the load.
@@ -80,12 +80,12 @@ The top end is the drive assembly at the head of the drill, with one drive for t
 <!-- LOCKED L14 -->
 The gearbox is contained within the back cap, and the bevel-gear flange bolts to the back cap.
 <!-- /LOCKED L14 -->
-<!-- id: P5.2 | covers: TE-01, F-33 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P5.2 | covers: TE-01 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L15 -->
 The drill bevel is a 96-tooth ring gear with an integral flange, with the gear teeth facing down.
 <!-- /LOCKED L15 -->
-<!-- id: P5.3 | covers: TE-01, F-28, F-29 | facts: F-28 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P5.3 | covers: TE-01, F-28 | facts: F-28 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L16 -->
 Three NEMA 23 motors drive the drill bevel gear with 16-tooth pinion gears.
@@ -95,7 +95,7 @@ Three NEMA 23 motors drive the drill bevel gear with 16-tooth pinion gears.
 <!-- LOCKED L17 -->
 The iris bevel gear is a second 96-tooth ring gear that faces up. Vertical reaction forces are carried by an integral ball bearing connecting the drill bevel gear and iris bevel gear.
 <!-- /LOCKED L17 -->
-<!-- id: P5.5 | covers: TE-03, F-31, F-29 | facts: F-31 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P5.5 | covers: TE-03, F-31 | facts: F-31 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L18 -->
 The compound planetary gearbox in the back cap gives the iris drive a gear reduction ratio of 16 (in) to 1 (out), in addition to the 6-to-1 gearing from the ring and pinion. The input stage has a 60-tooth sun, five 20-tooth planets and a 100-tooth ring. The output stage has a 20-tooth sun, three 40-tooth planets and a 100-tooth ring.
@@ -117,12 +117,12 @@ The outer and inner barrels are aluminum tubes of 6.0” and 5.5” OD with 1/8�
 <!-- LOCKED L21 -->
 The core holder takes cores from 90 to 105 mm in diameter, using an appropriately sized collet. Custom collets can easily be fabricated, while seven have been designed already to cover the size spread in 2.5 mm increments.
 <!-- /LOCKED L21 -->
-<!-- id: P6.2 | covers: ST-03, F-01, F-02, F-05 | facts: F-01 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P6.2 | covers: ST-03, F-01 | facts: F-01 | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L22 -->
 A threaded wing nut drives a clamp sleeve down to compress the collet and apply an even clamping pressure to the core.
 <!-- /LOCKED L22 -->
-<!-- id: P6.3 | covers: ST-02, F-03, F-07 | facts: F-03 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: P6.3 | covers: ST-02 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 ## 7 Bill of Materials
 
@@ -233,7 +233,7 @@ The electrical cut energy is the 36 V trunk energy drawn during a core cut, minu
 <!-- LOCKED L43 -->
 The logger stops all motors when the core holder torque reaches 9.0 N m.
 <!-- /LOCKED L43 -->
-<!-- id: PB.7 | covers: EB-04, F-56 | facts: F-56 | DOCX final with grammar fix 2026-12-21, locked -->
+<!-- id: PB.7 | covers: EB-08 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L44 -->
 The kerf is the 29,500 mm3 of spherical shell that the leaves sweep through.
