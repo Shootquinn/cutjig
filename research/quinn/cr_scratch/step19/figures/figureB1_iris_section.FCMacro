@@ -1,0 +1,141 @@
+# Figure B1: section through the iris leaves of BCTJ2_assembly for Cutjig.step (repo root, read only).
+# Run from anywhere:
+#   "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" research/quinn/cr_scratch/step19/figures/figureB1_iris_section.FCMacro
+# The four leaves (bodies with spherical faces R 67.5785 and 70.7535 mm, centre on the drill axis) are cut on the
+# plane y = 0 and the half at y < 0 is removed. Front view (camera on -y). The two spheres of the kerf shell are drawn
+# as circles in the section plane. Log figureB1_log.txt, sentinel FIGURE_B1_OK.
+import os
+import pathlib
+import time
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+ROOT = pathlib.Path("C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig")
+HERE = ROOT / "research" / "quinn" / "cr_scratch" / "step19" / "figures"
+STEP = ROOT / "BCTJ2_assembly for Cutjig.step"
+OUT = HERE / "figureB1_iris_section.png"
+LOG = open(HERE / "figureB1_log.txt", "w")
+R1, R2 = 67.5785, 70.7535
+V = App.Vector
+
+
+def log(s):
+    LOG.write(s + "\n")
+    LOG.flush()
+
+
+try:
+    import Draft
+    import Import
+    t0 = time.time()
+    src = App.newDocument("bctj_src")
+    Import.insert(str(STEP), src.Name)
+    leaves, centre = [], None
+    for o in src.Objects:
+        if o.TypeId == "App::Part" or not hasattr(o, "Shape") or o.Shape.isNull():
+            continue
+        s = o.Shape.copy()
+        s.Placement = o.getGlobalPlacement()
+        rad = sorted({round(f.Surface.Radius, 4) for f in s.Faces if isinstance(f.Surface, Part.Sphere)})
+        if R1 in rad and R2 in rad:
+            leaves.append((o.Label, s))
+            centre = [f.Surface.Center for f in s.Faces if isinstance(f.Surface, Part.Sphere)][0]
+    log("LEAVES %d centre %s" % (len(leaves), centre))
+    App.closeDocument(src.Name)
+
+    doc = App.newDocument("figB1")
+    cz = centre.z
+    keep = Part.makeBox(400, 400, 400, V(-200, 0, cz - 200))
+    for i, (lab, s) in enumerate(leaves):
+        cut = s.common(keep)
+        if cut.isNull() or cut.Volume < 1:
+            continue
+        o = doc.addObject("Part::Feature", "leaf%d" % i)
+        o.Shape = cut
+        o.ViewObject.ShapeColor = (0.55, 0.62, 0.72)
+        o.ViewObject.LineColor = (0.10, 0.10, 0.12)
+        o.ViewObject.LineWidth = 2.0
+        log("LEAF %s cut vol %.0f bb %s" % (lab, cut.Volume, cut.BoundBox))
+
+    rot = App.Rotation(V(1, 0, 0), 90)  # local XY to global XZ, normal toward -y (camera)
+    yf = -1.0                             # drawing plane in front of the cut faces
+    C = V(0, yf, cz)
+    red, blk = (0.75, 0.10, 0.10), (0.0, 0.0, 0.0)
+
+    def circ(r, col):
+        c = Draft.make_circle(r, placement=App.Placement(C, rot), face=False)
+        c.ViewObject.LineColor = col
+        c.ViewObject.LineWidth = 2.0
+        c.ViewObject.DrawStyle = "Dashed"
+        return c
+
+    def line(p, q, col=blk, w=1.5):
+        l = Draft.make_wire([p, q], closed=False, face=False)
+        l.ViewObject.LineColor = col
+        l.ViewObject.LineWidth = w
+        return l
+
+    def text(s, p, size=5.5, just="Left"):
+        t = Draft.make_text([s], App.Placement(p, rot))
+        t.ViewObject.FontSize = size
+        t.ViewObject.TextColor = blk
+        t.ViewObject.Justification = just
+        return t
+
+    import math
+    def pt(r, deg):
+        a = math.radians(deg)
+        return V(r * math.cos(a), yf, cz + r * math.sin(a))
+
+    circ(R1, red)
+    circ(R2, red)
+    # drill axis (dash-dot line, no label)
+    line(V(0, yf, cz - 95), V(0, yf, cz + 95), blk, 1.0).ViewObject.DrawStyle = "Dashdot"
+    # radius lines from the sphere centre
+    line(C, pt(R1, -60), red, 2.0)
+    line(C, pt(R2, -120), red, 2.0)
+    # labels with leaders
+    LABELS = []
+    def label(s, anchor, at, just="Left"):
+        line(anchor, at, blk, 1.0)
+        text(s, at + V(1.5 if just == "Left" else -1.5, 0, -1.4), just=just)
+        LABELS.append(s)
+
+    label("Inner face, R 67.5785 mm", pt(R1, -60), V(55, yf, cz - 88))
+    label("Outer face, R 70.7535 mm", pt(R2, -120), V(-55, yf, cz - 88), just="Right")
+    lf = [o for o in doc.Objects if o.Name.startswith("leaf")]
+    # leaf leader to the right-hand cut leaf (largest x centre)
+    rl = max(lf, key=lambda o: o.Shape.BoundBox.Center.x).Shape.BoundBox
+    label("Leaf", V(rl.XMax - 1.5, yf, rl.Center.z), V(95, yf, cz + 40))
+    doc.recompute()
+    log("LABELS " + " | ".join(LABELS))
+
+    gd = Gui.getDocument(doc.Name)
+    v = gd.ActiveView
+    Gui.Selection.clearSelection()
+    v.viewFront()
+    Gui.SendMsgToActiveView("ViewFit")
+    for _ in range(20):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    cam = v.getCameraNode()
+    try:
+        cam.height.setValue(235)
+    except Exception:  # noqa: BLE001
+        pass
+    cam.position.setValue(0, -500, cz - 5)
+    for _ in range(20):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    Gui.Selection.clearSelection(); Gui.updateGui(); v.redraw()
+    v.saveImage(str(OUT), 2400, 2000, "White")
+    log("PNG %s mtime %.0f size %d" % (OUT.name, OUT.stat().st_mtime, OUT.stat().st_size))
+    log("FIGURE_B1_OK %.1f s" % (time.time() - t0))
+except Exception:  # noqa: BLE001
+    log("ERROR\n" + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()):
+        App.closeDocument(d)
+    os._exit(0)

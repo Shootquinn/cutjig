@@ -1,0 +1,166 @@
+# Figure 1: the whole jig from the Fusion QMOD STEP export (outside the repo, read only), isometric view, one colour and
+# one label per QMOD top-level group: CHRISTMAS TREE STAND (core holder), FRAME, LINEAR MOTION SYSTEM, SLED, DRILL.
+# Run:
+#   "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" research/quinn/cr_scratch/step19/figures/figure1_jig.FCMacro
+# Env QSTEP overrides the STEP path. Log figure1_log.txt, sentinel FIGURE_1_OK.
+import os
+import pathlib
+import time
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = pathlib.Path("C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig")
+HERE = ROOT / "research" / "quinn" / "cr_scratch" / "step19" / "figures"
+STEP = os.environ.get("QSTEP", "C:/Users/Quinn Morley/AppData/Local/Temp/qmod19/CUT JIG - QMOD.step")
+OUT = HERE / "figure1_jig.png"
+LOG = open(HERE / "figure1_log.txt", "w")
+W, H = 2400, 2700
+V = App.Vector
+GROUPS = {  # QMOD group: (label, colour, side)
+    "CHRISTMAS TREE STAND": ("Core holder", (0.55, 0.30, 0.65), -1),
+    "FRAME": ("Frame", (0.62, 0.66, 0.72), -1),
+    "LINEAR MOTION SYSTEM": ("Linear motion system", (0.95, 0.55, 0.10), 1),
+    "SLED": ("Sled", (0.25, 0.60, 0.30), -1),
+    "DRILL": ("Drill", (0.78, 0.20, 0.18), 1),
+}
+
+
+def log(s):
+    LOG.write(s + "\n")
+    LOG.flush()
+
+
+def top_group(o):
+    p, chain = o, []
+    while True:
+        ins = [x for x in p.InList if x.TypeId == "App::Part"]
+        if not ins:
+            break
+        p = ins[0]
+        chain.append(p.Label)
+    for g in chain:
+        if g in GROUPS:
+            return g
+    return None
+
+
+try:
+    import Draft
+    import Import
+    t0 = time.time()
+    doc = App.newDocument("figure1")
+    Import.insert(STEP, doc.Name)
+    log("IMPORT_DONE %.1f s objects %d" % (time.time() - t0, len(doc.Objects)))
+    bodies = {g: [] for g in GROUPS}
+    for o in doc.Objects:
+        if o.TypeId in ("App::Part", "App::Origin", "App::Line", "App::Plane", "App::Point"):
+            if o.TypeId != "App::Part" and o.ViewObject:
+                o.ViewObject.Visibility = False
+            continue
+        if not hasattr(o, "Shape") or o.Shape.isNull():
+            continue
+        g = top_group(o)
+        if g is None:
+            continue
+        s = o.Shape.copy()
+        s.Placement = o.getGlobalPlacement()
+        bodies[g].append((o, s.BoundBox))
+        vo = o.ViewObject
+        if vo:
+            vo.ShapeColor = GROUPS[g][1]
+            vo.LineColor = (0.15, 0.15, 0.17)
+            vo.LineWidth = 1.0
+    for g, lst in bodies.items():
+        log("GROUP %s bodies %d" % (g, len(lst)))
+
+    Gui.Selection.clearSelection()
+    gd = Gui.getDocument(doc.Name)
+    v = gd.ActiveView
+    v.viewIsometric()
+    Gui.SendMsgToActiveView("ViewFit")
+    for _ in range(20):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    rot = v.getCameraOrientation()
+    right, up, back = rot.multVec(V(1, 0, 0)), rot.multVec(V(0, 1, 0)), rot.multVec(V(0, 0, 1))
+    log("CAMERA right %s up %s toward_camera %s" % (right, up, back))
+
+    allbb = None
+    for lst in bodies.values():
+        for _, bb in lst:
+            allbb = bb if allbb is None else allbb.united(bb)
+    C = allbb.Center
+
+    def anchor(g):
+        """Visible anchor point per group (orthographic view; leaders and text are drawn in front of the model)."""
+        lst = bodies[g]
+        pick = lambda xs, key: max(xs, key=key)
+        if g == "CHRISTMAS TREE STAND":
+            o, bb = [x for x in lst if x[0].Label == "holder"][0]
+            return o.Label, bb.Center
+        if g == "DRILL":
+            o, bb = [x for x in lst if x[0].Label.startswith("te_backcap")][0]
+            return o.Label, V(bb.Center.x, bb.Center.y, bb.ZMin + 60)
+        if g == "FRAME":  # front top bar
+            o, bb = pick([x for x in lst if x[0].Label.startswith("top_bar")], lambda x: (x[1].Center - C).dot(back))
+            return o.Label, bb.Center
+        if g == "SLED":  # sled base edge toward the camera
+            o, bb = [x for x in lst if x[0].Label == "SOLID001"][0] if any(x[0].Label == "SOLID001" for x in lst) else \
+                pick(lst, lambda x: x[1].XLength * x[1].YLength)
+            h = V(back.x, back.y, 0); h.normalize()
+            return o.Label, bb.Center + h * 200
+        # LINEAR MOTION SYSTEM: top guide on the left of the view
+        tg = [x for x in lst if x[0].Label.startswith("top_guide")] or lst
+        o, bb = pick(tg, lambda x: -(x[1].Center - C).dot(right))
+        return o.Label, bb.Center
+
+    SIDE = {"CHRISTMAS TREE STAND": -1, "FRAME": -1, "LINEAR MOTION SYSTEM": -1, "SLED": 1, "DRILL": 1}
+    DY = {"CHRISTMAS TREE STAND": 0, "FRAME": 120, "LINEAR MOTION SYSTEM": 0, "SLED": -60, "DRILL": 80}
+    LABELS = []
+    FRONT = 3000.0
+    for g, (lab, col, _) in GROUPS.items():
+        side = SIDE[g]
+        oname, p = anchor(g)
+        d = p - C
+        sx, sy, sz = d.dot(right), d.dot(up), d.dot(back)
+        lx = side * 760.0
+        at = C + right * lx + up * (sy + DY[g]) + back * FRONT
+        tip = C + right * sx + up * sy + back * FRONT
+        wl = Draft.make_wire([tip, at], closed=False, face=False)
+        wl.ViewObject.LineColor = (0, 0, 0)
+        wl.ViewObject.LineWidth = 2.5
+        dot = Draft.make_circle(9, placement=App.Placement(tip, rot), face=True)
+        dot.ViewObject.ShapeColor = (0, 0, 0)
+        dot.ViewObject.LineColor = (0, 0, 0)
+        tp = at + right * (side * 15.0) + up * (-18.0)
+        t = Draft.make_text([lab], App.Placement(tp, rot))
+        t.ViewObject.FontSize = 52
+        t.ViewObject.TextColor = (0, 0, 0)
+        t.ViewObject.Justification = "Left" if side > 0 else "Right"
+        LABELS.append(lab)
+        log("LABEL %s on %s (%s) anchor %s" % (lab, g, oname, p))
+    doc.recompute()
+    log("LABELS " + " | ".join(LABELS))
+
+    Gui.Selection.clearSelection()
+    v.viewIsometric()
+    cam = v.getCameraNode()
+    for _ in range(10):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    cam.height.setValue(2700)
+    pos = C + back * 6000 - right * 120
+    cam.position.setValue(pos.x, pos.y, pos.z)
+    for _ in range(20):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    Gui.Selection.clearSelection(); Gui.updateGui(); v.redraw()
+    v.saveImage(str(OUT), W, H, "White")
+    log("PNG %s mtime %.0f size %d" % (OUT.name, OUT.stat().st_mtime, OUT.stat().st_size))
+    log("FIGURE_1_OK %.1f s" % (time.time() - t0))
+except Exception:  # noqa: BLE001
+    log("ERROR\n" + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()):
+        App.closeDocument(d)
+    os._exit(0)

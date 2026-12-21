@@ -219,7 +219,7 @@ QMOD = `CUT JIG - QMOD.step` from `step_zips/CUT JIG - QMOD.step.zip`, sha256 1a
 12. Planet plate: 5, 2.0 mm. [release/topend/bom.md lines 29, 77 (TB-25, TB-47)]
 13. Column bracket: 6. [release/bom.md line 18 (foot_saddle)]
 14. Base T bracket: 2. [release/bom.md line 34 (t_joint)]
-15. Corner bracket: 3. [research/quinn/gameplan.md line 1383 (Carlos elbow x3); PLA default line 497]
+15. Corner bracket: 3. [research/quinn/gameplan.md line 1387 (Carlos elbow x3); PLA default line 497]
 16. Rail stop: 3. [release/bom.md line 27]
 17. Top guide: 3. [release/bom.md line 37]
 18. Screw support: 3. [release/bom.md line 29]
