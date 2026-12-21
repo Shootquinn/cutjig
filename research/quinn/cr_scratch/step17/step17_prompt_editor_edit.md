@@ -1,3 +1,8 @@
+ORCHESTRATOR RULINGS 2026-12-21 (govern; read with the 16.3 failure list `research/quinn/cr_scratch/step16/step16_engineer_test_run_report_draft_writer.md`, whose dispositions also carry the rulings in `step16/step16_prompt_engineer_test_run.md`):
+1. Table A1 call-out: in a non-locked support sentence of PA.1 (covers EA-06, the same id as Figure A1). Figure A1 also goes in PA.1. Parenthetical form, for example "(Table A1)"; no new sentence.
+2. Do not expand M3, M4, T6, E0, E1, PSU2, HIWIN; they are designations (TEST DEFECT, 17.4b).
+3. Spawn: background.
+
 # Step 17.1 The Editor: editing pass on the Writer draft
 Spawn: foreground or background (A.3.4); every script runs under 1 s. Runs after 16.3. Repo: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig. Paths are relative to the repo root.
 
