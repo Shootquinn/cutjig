@@ -2651,6 +2651,17 @@
    "forms": [
     "stepstick adapters"
    ]
+  },
+  {
+   "word": "b",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "19.8c (Orchestrator ruling)",
+   "reason": "Sub-figure identifier in the label \"(b)\" and the tag \"Figure A1 (b)\" (STE Rule 1.5: identifiers). Not a prose word.",
+   "gloss": "Second part of a figure that has two parts",
+   "forms": []
   }
  ]
 }
