@@ -157,6 +157,18 @@ Sentences 27 (26 changed, plus line 247 for 18.2 row 1): VERIFIED 26, UNVERIFIED
 
 ## 7. Status
 
-WITHHELD. Blocking row: line 34, "M6 screws in roll-in T-nuts attach each bracket to the slots of the base or of a top bar." No named source gives the fasteners of Carlos's corner elbow. The Engineer reads the elbow screw holes in the QMOD; if they take M6 into top-bar slots, the row is VERIFIED with no text change. Non-blocking: addendum item 15 line 1383 to 1385 (Engineer).
+SIGNED (2026-12-21, addendum 8). Line 34 sentence 5 VERIFIED against the MEASURED elbow read; 27 of 27 sentences and 93 of 93 table rows VERIFIED. Prior status: WITHHELD on line 34 sentence 5 (corner-bracket fasteners). Non-blocking: addendum item 15 gameplan citation (addendum 8).
+
+The Fact-Checker, 2026-12-21.
+
+## 8. Addendum 2026-12-21: line 34 re-check
+
+| line | sentence | claim | source and line | result | corrected text | owner |
+|---|---|---|---|---|---|---|
+| 34 | M6 screws in roll-in T-nuts attach each bracket to the slots of the base or of a top bar. | corner bracket (Carlos elbow): M6, into top-bar slots | `step19_engineer_elbow_read.md` lines 7, 13 to 15, 18, 22 to 24 (MEASURED, QMOD `FRAME/Carlos' Elbow`): 24 through holes, all 6.600 mm (M6 clearance); 8 per face on the top, bottom and inner side faces of top_bar_a and top_bar_b, 4 per bar per face; side holes at bar centre +/-15.0 mm, top and bottom pairs 30.0 mm apart across the bar normal (30-6060 slot pitch). Other three brackets: bom.md 102, 110, 114 (19.3b section 1). | VERIFIED | none | |
+
+Citation: the Carlos elbow gameplan text ("Carlos elbow x3 replaces the 6 top gussets") is at `research/quinn/gameplan.md` line 1390 at this check; the elbow read (line 28) gives 1387, 19.3b rows 34 and Table 1 line 168 give 1385. The text moves as the gameplan grows; the content matches at line 1390.
+
+Counts after addendum: sentences 27, VERIFIED 27, UNVERIFIED 0, WRONG 0. Table rows 93, VERIFIED 93.
 
 The Fact-Checker, 2026-12-21.
