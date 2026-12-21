@@ -634,8 +634,8 @@ Sub-steps:
 - 15.3 The Engineer squawks the project terms as a group; the Manager rules; `ste_project.json`.
 - 15.4 The Engineer writes, per paragraph, the support sentences after Quinn's text, each with its source, none restating a cut sentence. Brief `step15/step15_prompt_engineer_support_sentences.md`; output `step15/step15_engineer_support_sentences.md`. No Quinn gate. Spawned 2026-12-21 in the background; after compaction, if the output file exists with all 41 ids, go to 15.5; else respawn from the brief.
 - 15.5 The Engineer assembles `report_reporting_copy.md` from `step15/step15_prompt_engineer_copy.md` (amended header governs): Quinn's locked spans verbatim plus the 15.4 sentences; check_ste (--project), check_plain_order, lockspans, openers on --strip copies, citation_watch, tally.
-- 15.6 The Manager rules copy squawks; the Engineer reruns the checks.
-- 15.7 The Manager closes; checks that no copy sentence restates a cut sentence and that every number traces to Quinn's text or its source file; checks the Orchestrator's PB.7 id-comment edit (2953b03); accumulator entries.
+- 15.6 The Manager rules copy squawks (brief `step15/step15_prompt_manager_squawk_ruling.md`); 15.6b the Engineer applies the rulings and reruns the checks (brief `step15/step15_prompt_engineer_revision.md`).
+- 15.7 The Manager closes (brief `step15/step15_prompt_manager_close.md`); checks that no copy sentence restates a cut sentence and that every number traces to Quinn's text or its source file; checks the Orchestrator's PB.7 id-comment edit (2953b03); accumulator entries.
 
 **Detail 15 to 20. Report path (remaining document steps).** Live, queued.
 - 15: see Detail 15 (redo, 2026-12-21). Engineer writes reporting copy from Quinn's final outline, loading reporting-copy.md and ste.md. Our own design claims carry no source; external fact claims cite APA entries in the References section (Quinn 2026-12-20, Detail 14.9). Runs the Citation explosion watch and records the result. Output: `report_reporting_copy.md`.
