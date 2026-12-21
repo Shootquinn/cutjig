@@ -2,6 +2,8 @@
 
 Rows: FB-01 to FB-14 (FB-11 runs on the build source in run_report_tests.py), PQ-08, PQ-14, SR-07, SR-08,
 CS-09 and CS-10 on DOCX and PDF text, WD-A2 (script part), WD-A3 (DOCX and PDF text). CA-02 is a reader row.
+Step 20 D1: consecutive pictures directly above one figure caption form one figure (Figure A1 (a), (b), 19.8 ruling);
+a picture with no figure caption below it fails WD-A3; WD-A2 compares each picture to its file in FIG_FILES.
 
 Controls are built in a temp folder: zero_md.docx (zero.md, author "Quinn Morley"), zero.docx (zero.md plus a figure,
 two tables and a reference, house style), bad.docx (one planted defect per detector, address in the core properties),
@@ -26,7 +28,7 @@ from pathlib import Path
 from docx import Document
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt, Twips
+from docx.shared import Inches, Pt, Twips
 from pypdf import PdfReader, PdfWriter
 
 HERE = Path(__file__).resolve().parent
@@ -38,12 +40,13 @@ PLAN = REPO / "report_test_plan.md"
 ZERO_MD = CR / "step13_controls" / "zero.md"
 SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.com"
 PDFFONTS = shutil.which("pdffonts")
-FIG_FILES = {
-    "Figure 1": (HERE / "figures" / "figure1_jig.png", HERE / "figures" / "figure1_jig.FCMacro"),
-    "Figure A1": (REPO / "output" / "electrical" / "wiring_schematic.png",
-                  REPO / "output" / "electrical" / "build_wiring_schematic.py"),
-    "Figure B1": (HERE / "figures" / "figureB1_iris_section.png", HERE / "figures" / "figureB1_iris_section.FCMacro"),
+A1_PARTS = (HERE / "figures" / "figureA1a_report_r2.png", HERE / "figures" / "figureA1b_report_r2.png")
+FIG_FILES = {  # caption key: (picture files top to bottom above the caption, macro or build script)
+    "Figure 1": ((HERE / "figures" / "figure1_jig.png",), HERE / "figures" / "figure1_jig.FCMacro"),
+    "Figure A1": (A1_PARTS, HERE / "figures" / "build_figureA1_report_r2.py"),     # 19.8 ruling: (a), (b), one caption
+    "Figure B1": ((HERE / "figures" / "figureB1_iris_section.png",), HERE / "figures" / "figureB1_iris_section.FCMacro"),
 }
+A1B_OLD = HERE / "figures" / "figureA1b_report.png"     # 19.8a image (b), superseded by r2: known-bad file
 BYLINE = "Quinn Morley, Sean Keppler, Nikki Froyd, Carlos Eytan Gary"
 HEAD_RE = re.compile(r"^(?:\d+(?:\.\d+)*\.?|Appendix [A-Z]\.?)\s+[A-Z][^.]*$")
 NUM_HEAD_OK = re.compile(r"^(?:\d+(?:\.\d+)*\.|Appendix [A-Z]\.)\s")
@@ -448,42 +451,77 @@ def wd_a3(m=None, pdftxt=None):
         h.append("Table 1 called out")
     if m is not None:
         figs = sum(1 for c in caps if c.startswith("Figure"))
-        pics = sum(1 for p in m["paras"] if p.role == "picture")
+        groups, orphans = picture_groups(m)
+        pics = sum(len(g) for g, _ in groups)
         tabs = sum(1 for c in caps if c.startswith("Table"))
-        if figs != pics:
-            h.append(f"figure captions {figs}, pictures {pics}")
+        h += [f"picture with no caption: {len(g)} picture(s) above '{nxt}'" for g, nxt in orphans]
+        if figs != len(groups):
+            h.append(f"figure captions {figs}, captioned picture groups {len(groups)} ({pics} pictures)")
         if tabs != len(m["doc"].tables):
             h.append(f"table captions {tabs}, Word tables {len(m['doc'].tables)}")
     return h, sorted(caps), sorted(calls)
 
 
+def picture_groups(m):
+    """Consecutive picture paragraphs (empty paragraphs skipped) directly above a figure caption form one figure.
+    Returns ([(pictures, caption text)], [(pictures, next text)] for groups with no figure caption below)."""
+    paras = [p for p in m["paras"] if p.role != "empty"]
+    groups, orphans, cur = [], [], []
+    for p in paras + [None]:
+        if p is not None and p.role == "picture":
+            cur.append(p)
+            continue
+        if cur:
+            c = CAPTION_RE.match(p.text.strip()) if p is not None else None
+            if c and c.group(1) == "Figure":
+                groups.append((cur, p.text.strip()))
+            else:
+                orphans.append((cur, p.text.strip()[:40] if p is not None else "end of document"))
+            cur = []
+    return groups, orphans
+
+
+def pic_sha(m, p):
+    """sha256 of each image embedded in a picture paragraph, in document order."""
+    out = []
+    for b in p.p._p.findall(".//" + qn("a:blip")):
+        out.append(hashlib.sha256(m["doc"].part.related_parts[b.get(qn("r:embed"))].blob).hexdigest())
+    return out
+
+
 def wd_a2(m, check_files=True):
-    """Script part: each figure caption has a picture directly above it; embedded image equals the figure file;
+    """Script part: each figure caption has its picture or pictures directly above it (consecutive pictures form one
+    figure); the number of pictures equals the files on record; each embedded image equals its file, top to bottom;
     the figure's macro or build script exists."""
     h, rows = [], []
     paras = [p for p in m["paras"] if p.role != "empty"]
-    with zipfile.ZipFile(m["path"]) as z:
-        media = {hashlib.sha256(z.read(n)).hexdigest(): n for n in z.namelist() if n.startswith("word/media/")}
     for i, p in enumerate(paras):
         c = CAPTION_RE.match(p.text.strip())
         if not c or c.group(1) != "Figure":
             continue
         key = f"Figure {c.group(2)}"
-        above = i > 0 and paras[i - 1].role == "picture"
-        if not above:
+        j = i
+        while j > 0 and paras[j - 1].role == "picture":
+            j -= 1
+        group = paras[j:i]
+        if not group:
             h.append(f"{key}: no picture directly above its caption")
         if check_files:
-            png, macro = FIG_FILES.get(key, (None, None))
-            if png is None:
+            pngs, macro = FIG_FILES.get(key, (None, None))
+            if pngs is None:
                 h.append(f"{key}: no figure file on record")
                 continue
-            in_docx = sha(png) in media
-            if not in_docx:
-                h.append(f"{key}: embedded image differs from {png.name}")
+            if group and len(group) != len(pngs):
+                h.append(f"{key}: {len(group)} pictures above its caption, {len(pngs)} files on record")
             if not macro.exists():
                 h.append(f"{key}: macro {macro.name} missing")
-            rows.append((key, png.relative_to(REPO).as_posix(), sha(png)[:12], in_docx,
-                         macro.relative_to(REPO).as_posix(), macro.exists(), p.text.strip()))
+            for k, png in enumerate(pngs):
+                got = pic_sha(m, group[k]) if k < len(group) else []
+                equal = sha(png) in got
+                if not equal:
+                    h.append(f"{key}: picture {k + 1} of {len(pngs)} differs from {png.name}")
+                rows.append((f"{key} ({chr(97 + k)})" if len(pngs) > 1 else key, png.relative_to(REPO).as_posix(),
+                             sha(png)[:12], equal, macro.relative_to(REPO).as_posix(), macro.exists(), p.text.strip()))
     return h, rows
 
 
@@ -499,7 +537,7 @@ def house_doc(blocks, path, author="Quinn Morley"):
     bm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bm)
     bm.DOCX = Path(path)                      # never the repo report
-    bm.FIGS = {"Figure 1.": (FIG_FILES["Figure 1"][0], 2.0)}
+    bm.FIGS = {"Figure 1.": (FIG_FILES["Figure 1"][0][0], 2.0)}
     bm.build(blocks)
     d = Document(str(path))
     d.core_properties.author = author
@@ -583,7 +621,43 @@ def make_fixtures(tmp):
     w.add_metadata({"/Title": title, "/Producer": "pypdf"})
     with open(tmp / "notexported.pdf", "wb") as f:
         w.write(f)
+    make_fig2_fixtures(tmp)
     return r.returncode
+
+
+def add_pic_before(par, png):
+    q = par.insert_paragraph_before()
+    q.add_run().add_picture(str(png), width=Inches(2.0))
+    return q
+
+
+def make_fig2_fixtures(tmp):
+    """Step 20 D1: Figure A1 as two pictures (a), (b) under one caption. DOCX only (no PDF side change)."""
+    title, paras = zero_paras()
+    blocks = [("title", title), ("byline", BYLINE), ("heading", "1. Frame")] + [("para", p) for p in paras] + [
+        ("para", "Figure 1 shows the frame, and Figure A1 shows the motor wiring."),
+        ("caption", "Figure 1. Schematic of the frame."),
+        ("caption", "Figure A1. Motor wiring schematic."),
+    ]
+    variants = {  # name: (image a, image b, uncaptioned picture in the body, stray picture above Figure 1)
+        "fig2_zero": (A1_PARTS[0], A1_PARTS[1], False, False),
+        "fig2_badfile": (A1_PARTS[0], A1B_OLD, False, False),
+        "fig2_uncaptioned": (A1_PARTS[0], A1_PARTS[1], True, False),
+        "fig2_stray": (A1_PARTS[0], A1_PARTS[1], False, True),
+    }
+    for name, (a, b, unc, stray) in variants.items():
+        path = tmp / f"{name}.docx"
+        house_doc(blocks, path)
+        d = Document(str(path))
+        cap = [x for x in d.paragraphs if x.text.startswith("Figure A1.")][0]
+        add_pic_before(cap, a)
+        add_pic_before(cap, b)
+        if unc:
+            add_pic_before([x for x in d.paragraphs if x.text.startswith("\tFigure 1 shows")][0], A1_PARTS[0])
+        if stray:
+            pics = [x for x in d.paragraphs if x._p.findall(".//" + qn("w:drawing"))]
+            add_pic_before(pics[0], A1_PARTS[1])
+        d.save(str(path))
 
 
 # ---------------------------------------------------------------- controls
@@ -653,6 +727,20 @@ def controls(tmp):
     h, _, _ = wd_a3(pdftxt=pdf_text(bp)); c("WD-A3", "call-outs PDF", "known-bad", "bad.pdf fires", any("Figure 2" in x for x in h), h)
     h, _ = wd_a2(z); c("WD-A2", "figure placement and file", "zero", "Figure 1 picture above caption, file and macro match", not h, h or "0 hits")
     h, _ = wd_a2(b); c("WD-A2", "figure placement and file", "known-bad", "Figure 3 caption with no picture fires", any("Figure 3: no picture" in x for x in h), h)
+    # Step 20 D1: two pictures under one caption (Figure A1 (a), (b))
+    f2 = {k: model(tmp / f"{k}.docx") for k in ("fig2_zero", "fig2_badfile", "fig2_uncaptioned", "fig2_stray")}
+    h, _, _ = wd_a3(f2["fig2_zero"]); c("WD-A3", "pictures per caption DOCX", "zero",
+                                         "Figure A1 as two pictures under one caption; Figure 1 one picture", not h, h or "0 hits")
+    h, _, _ = wd_a3(f2["fig2_uncaptioned"]); c("WD-A3", "pictures per caption DOCX", "known-bad",
+                                                "one picture in the body with no caption anywhere fires", bool(h), h)
+    h, _ = wd_a2(f2["fig2_zero"]); c("WD-A2", "figure placement and file", "zero",
+                                     "Figure A1 pictures (a), (b) equal the r2 files; build script present", not h, h or "0 hits")
+    h, _ = wd_a2(f2["fig2_badfile"]); c("WD-A2", "figure placement and file", "known-bad",
+                                        "Figure A1 picture (b) is the superseded figureA1b_report.png: fires",
+                                        any("Figure A1" in x and "figureA1b_report_r2.png" in x for x in h), h)
+    h, _ = wd_a2(f2["fig2_stray"]); c("WD-A2", "figure placement and file", "known-bad",
+                                      "uncaptioned picture directly above Figure 1's picture fires",
+                                      any(x.startswith("Figure 1:") for x in h), h)
     fact_controls(c)
     return rows
 

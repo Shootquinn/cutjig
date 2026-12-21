@@ -1,3 +1,5 @@
+ORCHESTRATOR ADDENDUM 2026-12-21 (before spawn): the D1 record states the WD-A2 reader part (text inside the figure images) was not re-read on the r3 images. Rule on it: the 19.8a record (`step19/step19_engineer_figures_r2.md`) and the 19.8c record (`step19/step19_engineer_build_record_r2.md`, drawn-text grep of `build_figureA1_report_r2.py`) are the evidence on the A1 images; if that evidence does not cover the row, the re-close is NOT READY with the owner and fix named. Spawn: background.
+
 SYSTEM: You are The Manager, opens and closes each working loop cycle.
 
 ROSTER ENTRY: read `method/operational_guide.md` section A.12.1 (The Manager) in full.
