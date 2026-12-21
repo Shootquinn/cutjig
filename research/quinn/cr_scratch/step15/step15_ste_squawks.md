@@ -121,3 +121,55 @@ Ruling start 2026-12-21 01:52. Ruling end 2026-12-21 01:55.
 `ste_project.json` (repo root): 105 entries, `manager_concurred` "15.3", each with the squawk row id in `row`. Phrase entries (clamp sleeve, drill mounting ring, back cap, linear motion system, bearing block, lead nut, ball bearing, load cell, specific energy, air close, distribution block, star point) keep the not-approved part word (clamp, mounting, cap, motion, block, lead, bearing, load, specific, distribution) not approved outside the name. Phrase plurals and "load-cell" are `forms`. Irregular plurals teeth (G51) and leaves (G77) have their own entries. G13 and G45 need no entry of their own. arm, torque, cut (G69, G70, G74) add the noun to the approved verb.
 
 Check after the ruling: `check_ste.py research/quinn/cr_scratch/step15/outline_stripped.md --project ste_project.json`, report `step15_manager_check_ste_outline_project.md`: FLAG 176 (was 511). Project words: 105. NOTAPPROVED 36 (was 65), UNLISTED 107 (was 406), POS 1, ING 14, CLUSTER 8, LENGTH 9, PARAGRAPH 1. The remaining UNLISTED and NOTAPPROVED hits are general words in Quinn's locked text (for example three, six, consists, geared, capture, second, reduction, load as a noun on line 35, n.d.). They are not group-squawk terms. The copy (15.4) corrects or squawks each hit in its support sentences.
+
+## Copy squawks
+
+Step 15.4, The Engineer, 2026-12-21 02:06. Line numbers are lines of `report_reporting_copy.md` (SHA-256 dc821912374e84ffd9b5c805aa7eed068156bb2f2ddf462bd753d02e2ce32173), from gate run 5 (`step15_engineer_check_ste_reporting_copy_run5.md`). The 42 FLAG rows of run 5 are the 21 words below.
+
+| # | Word | Part of speech | Rule hit | First line | Cause | Approved alternative that does not work | Manager ruling |
+|---|---|---|---|---|---|---|---|
+| C1 | lift (in lift motor, lift driver) | n | POS (lift is approved as v) | 59 | Quinn's part name "lift motors" (P3.3, locked) and "lift stepstick drivers" (PA.7, locked); the copy uses the same name (STE 9.4) | LIFT (v): a clause ("the motor that lifts the sled") in place of the part name | Concur. Entry: lift motor, lift driver, lift stepstick driver (phrases; LIFT stays verb only). |
+| C2 | steel | n (material) | UNLISTED | 59 | Material of the lift-motor L-bracket (F-20 Required) | None. METAL is not in the dictionary | Concur. Entry: steel. |
+| C3 | module | n | UNLISTED | 98 | Gear tooth size of the drill bevel, module 3.5 (F-28 Required) | None | Concur. Entry: module. |
+| C4 | degree | n (unit) | UNLISTED | 104 | Unit of angle: 120-degree pinion intervals (TE-02), 10-degree half-angle (F-03) | None | Concur. Entry: degree. |
+| C5 | helical | adj | UNLISTED | 116 | Gear form of the 2 gearbox stages (PS-01) | None | Concur. Entry: helical (adj). |
+| C6 | pin | n | UNLISTED | 116 | Planet pins of the input spider (PS-02, F-38) | SHAFT (project n) is the name of the pinion shafts (STE 1.11) | Concur. Entry: pin. |
+| C7 | screw | n | UNLISTED | 116 | M6 screws on the input planets (F-38) and the radial barrel joints (DB-02) | FASTENER (project n) does not give the screw type that F-38 states; SCREW (v) is not approved | Concur. Entry: screw (n; SCREW v stays not approved). |
+| C8 | rod | n | UNLISTED | 122 | Part from the iris bevel to the input sun (IR-03) | SHAFT (project n) is the name of the pinion shafts (STE 1.11) | Concur. Entry: rod. |
+| C9 | cone | n | UNLISTED | 142 | Outer surface of the collet that the clamp sleeve moves down (F-03, ST-02) | None | Concur. Entry: cone. |
+| C10 | half-angle | n | UNLISTED (half) | 142 | Cone geometry, 10-degree half-angle (F-03 Required) | ANGLE (project n) alone reads as the 20-degree included angle | Concur. Entry: half-angle. |
+| C11 | V-wheel | n | UNLISTED (v, wheels) | 165 | Bought part name, eccentric V-wheel on the sled base (F-26), Table 1 | None. WHEEL is not in the dictionary | Concur. Entry: V-wheel. |
+| C12 | socket | n | UNLISTED | 186 | RAMPS driver sockets X, Y, Z, E0 and E1 (PA.1, PA.2, PA.7, Table A1) | None | Concur. Entry: socket. |
+| C13 | figure | n | UNLISTED | 186 | Call-outs of Figure A1 and Figure B1 (EA-06, EB-07); Quinn's captions use the word | None | Concur. Entry: figure. |
+| C14 | adapter | n | UNLISTED | 192 | Bought part name, HiLetgo stepstick adapter (PA.2, Table A1) | None | Concur. Entry: adapter. |
+| C15 | beam | n | UNLISTED | 266 | "beam load cell", Quinn's term (PB.1, locked); Tables A1 and B1 | None | Concur. Entry: beam load cell (phrase). |
+| C16 | force | n | UNLISTED (technical-noun candidate); NOTAPPROVED | 274 | Load-cell force in N: torque definition (PB.1), 180 N limit (PB.7), calibration (PB.4), Table B1 | PUSH (v) does not name a quantity; the dictionary gives FORCE (TN) | Concur. Entry: force (n, the dictionary FORCE TN; FORCE v stays not approved). |
+| C17 | kg | n (unit) | UNLISTED | 292 | Calibration masses 0.2 to 8 kg (PB.4, Table B1) | None. KILOGRAM is not in the dictionary | Concur. Entry: kg. |
+| C18 | table | n | UNLISTED | 304 | Call-out of Table B1 (EB-07); Quinn's captions use the word | None | Concur. Entry: table. |
+| C19 | current | n | UNLISTED | 310 | DM556 current step, 2.1 A (F-56 Required) | None | Concur. Entry: current (n). |
+| C20 | peak | adj | UNLISTED | 310 | "2.1 A peak", the DM556 rating form (F-56, Leadshine, 2009) | MAXIMUM (adj) is not the rating term and reads as a limit | Concur. Entry: peak (adj). |
+| C21 | radius | n | UNLISTED | 316 | Leaf face radii 67.58 and 70.75 mm (F-57 Required) | DIAMETER (project n) doubles the numbers that F-57 gives | Concur. Entry: radius, form radii. |
+
+## Manager ruling, sub-step 15.5
+
+Ruling start 2026-12-21 02:07. Ruling end 2026-12-21 02:10.
+
+21 rows: 21 concurred, 0 approved alternatives. Each word is a part, material, unit, gear-form, rating or call-out name from Quinn's locked text, the term list or a Required source (STE 1.5, 1.8). C1 and C15 are locked part names, so the copy keeps them (STE 9.4). C16: the dictionary gives FORCE (TN) as the alternative to FORCE (v). C20: the DM556 source rates the current as peak; MAXIMUM states a limit, a different claim.
+
+`ste_project.json`: 128 entries (105 + 23). The 23 new entries have `manager_concurred` "15.5" and the C row id in `row`. C1 gives 3 phrase entries (lift motor, lift driver, lift stepstick driver), so LIFT stays approved as a verb only outside the names. C15 is the phrase beam load cell. Plural forms: lift motors, lift drivers, lift stepstick drivers, V-wheels, beam load cells, radii.
+
+Check after the ruling, `check_ste.py --project ste_project.json research/quinn/cr_scratch/step15/copy_stripped.md`, report `step15_manager_check_ste_copy_project.md`: FLAG 168. Project words: 128. NOTAPPROVED 36, UNLISTED 99, POS 1, ING 14, CLUSTER 8, LENGTH 9, PARAGRAPH 1. The same command on `outline_stripped.md` gives FLAG 168 with the same rule counts, so all 168 hits are in Quinn's locked text. On `report_reporting_copy.md` (lock markers in place): FLAG 0, locked-span flags 168.
+
+## Source conflicts (copy record Items), Orchestrator rulings applied
+
+a. Printed-part count: Table 1 stays as built from `release/bom.md` (49). The Carlos's elbow is not raised.
+
+b. Input planet pins. `release/topend/bom.md` TB-19 (bought ISO 2338 steel pins) entered the file in commit 5519f39, 2026-12-12 20:39, and the line has not changed since (`git log -L`). The file's last commit, 6b85ffc 2026-12-19, changed the drill couplers only. F-38 and PS-02 cite `research/quinn/gameplan.md` Q-R5: Quinn's answer dated 2026-12-18, committed in c54bb92 2026-12-18 20:59 ("the input spider pins print as one piece with te_spider_in, and the planet attachments upgrade to M6 screws"). Q-R5 is the newer Quinn-side record and governs. The P5.6 support sentence stands as written: "The input spider and its planet pins are 1 printed part, and M6 screws attach the 5 input planets to their pins." The copy names no steel pin.
+
+c. Rod material: the copy names none. Stands.
+
+## Instructions for 15.6 (The Engineer)
+
+1. Alternative words to apply: none. All 21 copy squawk words are concurred and in `ste_project.json`. The support text needs no word change for STE.
+2. Input planet pins (2b): no change. Keep the P5.6 sentence above. Do not add a pin material.
+3. Run `check_ste.py --project ste_project.json report_reporting_copy.md` after each 15.6 edit. Expected: FLAG 0, locked-span flags 168, Project words: 128. Correct each new FLAG in support text, or squawk it as a new C row.

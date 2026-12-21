@@ -1190,6 +1190,277 @@
    "row": "G107",
    "reason": "Unit (STE 1.5); no approved word names it. SECOND is not in the dictionary.",
    "gloss": "Unit: second (samples/s)"
+  },
+  {
+   "word": "lift motor",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C1",
+   "reason": "Part name in Quinn's locked text (STE 1.8, 9.4). LIFT stays approved as a verb only outside the name.",
+   "gloss": "The NEMA 17 motor that turns a leadscrew",
+   "forms": [
+    "lift motors"
+   ]
+  },
+  {
+   "word": "lift driver",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C1",
+   "reason": "Part name in Quinn's locked text (STE 1.8, 9.4). LIFT stays approved as a verb only outside the name.",
+   "gloss": "The stepstick driver of a lift motor",
+   "forms": [
+    "lift drivers"
+   ]
+  },
+  {
+   "word": "lift stepstick driver",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C1",
+   "reason": "Part name in Quinn's locked text (PA.7) (STE 1.8, 9.4).",
+   "gloss": "The stepstick driver of a lift motor",
+   "forms": [
+    "lift stepstick drivers"
+   ]
+  },
+  {
+   "word": "steel",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C2",
+   "reason": "Material (STE 1.5); no approved word names it. METAL is not in the dictionary.",
+   "gloss": "Material of the lift-motor L-bracket"
+  },
+  {
+   "word": "module",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C3",
+   "reason": "Industry name (STE 1.8); no approved word names it.",
+   "gloss": "Gear tooth size (module 3.5)"
+  },
+  {
+   "word": "degree",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C4",
+   "reason": "Unit (STE 1.5); no approved word names it.",
+   "gloss": "Unit of angle"
+  },
+  {
+   "word": "helical",
+   "pos": "adj",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C5",
+   "reason": "Industry name (STE 1.8); no approved word names it.",
+   "gloss": "Gear form of the 2 gearbox stages"
+  },
+  {
+   "word": "pin",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C6",
+   "reason": "Industry name (STE 1.8); no approved word names it. SHAFT names the pinion shafts (STE 1.11).",
+   "gloss": "Planet pin of the input spider"
+  },
+  {
+   "word": "screw",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C7",
+   "reason": "Industry name (STE 1.8); no approved word names it. FASTENER does not give the type; SCREW (v) stays not approved.",
+   "gloss": "Threaded fastener (M6 screw)"
+  },
+  {
+   "word": "rod",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C8",
+   "reason": "Industry name (STE 1.8); no approved word names it. SHAFT names the pinion shafts (STE 1.11).",
+   "gloss": "Part from the iris bevel to the input sun"
+  },
+  {
+   "word": "cone",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C9",
+   "reason": "Industry name (STE 1.8); no approved word names it.",
+   "gloss": "Outer surface of the collet"
+  },
+  {
+   "word": "half-angle",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C10",
+   "reason": "Industry name (STE 1.8); no approved word names it. ANGLE alone reads as the included angle.",
+   "gloss": "Cone half-angle"
+  },
+  {
+   "word": "V-wheel",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C11",
+   "reason": "Bought part name (STE 1.8); WHEEL is not in the dictionary.",
+   "gloss": "Eccentric V-wheel on the sled base",
+   "forms": [
+    "V-wheels"
+   ]
+  },
+  {
+   "word": "socket",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C12",
+   "reason": "Industry name (STE 1.8); no approved word names it.",
+   "gloss": "RAMPS driver socket"
+  },
+  {
+   "word": "figure",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C13",
+   "reason": "Call-out word of Quinn's captions; no approved word names it.",
+   "gloss": "Report figure"
+  },
+  {
+   "word": "adapter",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C14",
+   "reason": "Bought part name (STE 1.8); no approved word names it.",
+   "gloss": "Stepstick adapter"
+  },
+  {
+   "word": "beam load cell",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C15",
+   "reason": "Quinn's term in locked text (PB.1) (STE 1.8, 9.4). BEAM is not approved outside the name.",
+   "gloss": "The load cell under the core holder",
+   "forms": [
+    "beam load cells"
+   ]
+  },
+  {
+   "word": "force",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C16",
+   "reason": "The dictionary gives FORCE (TN) as the alternative to FORCE (v). FORCE (v) stays not approved.",
+   "gloss": "Force in N"
+  },
+  {
+   "word": "kg",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C17",
+   "reason": "Unit (STE 1.5); KILOGRAM is not in the dictionary.",
+   "gloss": "Unit: kilogram"
+  },
+  {
+   "word": "table",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C18",
+   "reason": "Call-out word of Quinn's captions; no approved word names it.",
+   "gloss": "Report table"
+  },
+  {
+   "word": "current",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C19",
+   "reason": "Industry name (STE 1.8); no approved word names it.",
+   "gloss": "Electric current in A"
+  },
+  {
+   "word": "peak",
+   "pos": "adj",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C20",
+   "reason": "Rating term of the DM556 source (Leadshine, 2009) (STE 1.8). MAXIMUM reads as a limit.",
+   "gloss": "Peak value of a current rating"
+  },
+  {
+   "word": "radius",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "15.5",
+   "row": "C21",
+   "reason": "Industry name (STE 1.8); no approved word names it. DIAMETER doubles the source numbers.",
+   "gloss": "Radius of a leaf face",
+   "forms": [
+    "radii"
+   ]
   }
  ]
 }
