@@ -52,7 +52,7 @@ Each test is one table row with eleven cells: ID, Scope, Group, What is tested, 
 
 ## Detector patterns
 
-Case-insensitive, except P-ABBR and P-CITE, which run case-sensitive. Each pattern runs on the build source with locked spans, headings and the reference list excluded unless the test says otherwise. APA citations are removed from a sentence before the other patterns run on it. A hit is a candidate for X-mode tests and a failure for A-mode tests.
+Case-insensitive, except P-ABBR and P-CITE, which run case-sensitive. Each pattern runs on the build source with locked spans, headings and the reference list excluded unless the test says otherwise. APA citations are removed from a sentence before the other patterns run on it. A hit is a candidate for X-mode tests and a failure for A-mode tests. P-DASH skips a markdown table delimiter row (a line made only of `|`, `-`, `:` and spaces) and runs on every other line, table cells included (Step 19.3c).
 
 ```
 P-BANNED   Privately|Honest answer|Let me be clear|I want to be upfront|Two things I'm not doing|To be fair|It's important to flag|I hope this helps
@@ -90,7 +90,7 @@ Each detector runs its controls before its output counts. The Software Engineer 
 
 | Detector | Zero control (must read 0) | Known-bad control (must fire) | Paraphrase control (must pass) |
 |---|---|---|---|
-| P-BANNED, P-PUFF, P-ING, P-COPULA, P-DASH (PQ-01, PQ-05 to PQ-08) | `zero.md`: four plain paragraphs on the jig frame and core holder, written to the house style | `bad_tells.md`: one planted hit per pattern alternative | n/a (fixed-string bans) |
+| P-BANNED, P-PUFF, P-ING, P-COPULA, P-DASH (PQ-01, PQ-05 to PQ-08) | `zero.md`: four plain paragraphs on the jig frame and core holder, written to the house style | `bad_tells.md`: one planted hit per pattern alternative; P-DASH also `dash_table_zero.md` (three tables, delimiter rows only: 0 hits) and `dash_table_bad.md` (an em dash in a table cell and a prose `--` fire, the delimiter row reads 0) (Step 19.3c) | n/a (fixed-string bans) |
 | P-NEGPAR (PQ-02) | `zero.md` | `bad_negpar.md`: "The wing nut clamps the collet rather than the clamp sleeve." and "It is not just a holder, it is a fixture." | `para_negpar.md`: a contrast whose Y is a live option named in the disposition is dispositioned KEEP |
 | P-PROC (PQ-03) | `zero.md` | `bad_proc.md`: "We ensured the thread engages.", "The collet range was preserved." | n/a |
 | Trick sentences (PQ-04) | the eight "Should be" sentences of CLAUDE.md rewritten to jig content: 0 marks | the eight "Bad" forms of CLAUDE.md rewritten to jig content: 8 marks | a plain declarative sentence ending in a noun list after a colon: 0 marks |

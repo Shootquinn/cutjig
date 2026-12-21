@@ -53,6 +53,8 @@ ID_COMMENT = re.compile(r"<!--\s*id:\s*(\S+)\s*\|\s*covers:([^|]*)\|\s*facts:([^
 KEEP_RE = re.compile(r"<!--\s*KEEP\s+((?:[A-Z]{1,4}-\d{2}|WD-[A-Z]\d)(?:\s*,\s*(?:[A-Z]{1,4}-\d{2}|WD-[A-Z]\d))*)\s*:\s*(.*?)\s*-->", re.S)
 HEADING_RE = re.compile(r"^#{1,6}\s")
 CAPTION_RE = re.compile(r"^\*?(Figure|Table) ([A-Z]?\d+)\.")
+# A markdown table delimiter row: only |, -, : and spaces (P-DASH skips it, 19.3c).
+TABLE_DELIM_RE = re.compile(r"^(?=.*\|)(?=.*-)[|:\- ]+$")
 CALLOUT_RE = re.compile(r"\b(Figure|Table) ([A-Z]?\d+)\b")
 NUMWORD = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
            "nine": 9, "ten": 10, "eighteen": 18}
@@ -338,6 +340,8 @@ def pattern_hits(plan, name, units, doc=None, tid=None, res=None):
     rx = plan.rx[name]
     out = []
     for u in units:
+        if name == "P-DASH" and TABLE_DELIM_RE.match(u.text):
+            continue
         s = u.text if name == "P-CITE" else plan.strip_cites(u.text)
         for m in rx.finditer(s):
             h = (u.line, u.text, plan.label(name, s, m.start()), m.group(0))
@@ -896,6 +900,15 @@ def controls(plan, outline_text):
         miss = [a for a in alts if a not in fired]
         c(f"{name} ({tid})", "known-bad", f"bad_tells.md fires every alternative ({len(alts)})", not miss,
           f"{len(alts) - len(miss)} of {len(alts)} fired" + (f"; missing {miss}" if miss else ""))
+    # P-DASH table delimiter rows (19.3c)
+    dz = fdoc("dash_table_zero.md")
+    z = n_hits("P-DASH", dz)
+    c("P-DASH (PQ-08)", "zero", "dash_table_zero.md: three tables, delimiter rows only, read 0 (19.3c)", not z,
+      f"{len(z)} hits" + (f" on lines {sorted({h[0] for h in z})}" if z else ""))
+    db = n_hits("P-DASH", fdoc("dash_table_bad.md"))
+    got = sorted((h[0], h[3]) for h in db)
+    c("P-DASH (PQ-08)", "known-bad", "dash_table_bad.md: em dash in a table cell and prose -- fire, delimiter row reads 0 "
+      "(19.3c)", got == [(7, "—"), (10, "--"), (10, "--")], f"{len(got)} hits: {got}")
     # P-NEGPAR
     z = n_hits("P-NEGPAR", zero)
     c("P-NEGPAR (PQ-02)", "zero", "zero.md reads 0", not z, f"{len(z)} hits")
