@@ -1,3 +1,12 @@
+ORCHESTRATOR RULINGS 2026-12-21 (govern; source `release/instrumentation_plan.md`, read the lines named):
+1. Leaf thickness (mark input line 107): the radii come from plan line 133/138: R1 = 67.5785 mm, R2 = 70.7535 mm, difference 3.175 mm. Write the radii to that precision in the editable sentence so the subtraction gives 3.175 mm.
+2. Load-cell cut energy (mark input line 103 vs 93): plan lines 5 and 113 to 120 define the load-cell (holder) cut energy as reaction torque integrated over drill rotation; the constant k_e maps the electrical cut energy to an estimate of it (k_e = sum E_h / sum dE_el). If the line-103 sentence is EDITABLE, rewrite it so the electrical cut energy multiplied by the one constant gives an estimate of the load-cell cut energy, fitted over all samples (Table B1). If LOCKED, list it for Quinn.
+3. Calibration range (mark input line 99): plan line 113: the masses give 2.0 N to 78.5 N on the arm, 97 % of the 81 N top of the cut range; 180 N is the motor-stop trip (plan line 107), outside the cut range. Fix the editable sentence with these source facts; no new sentence unless one is needed for a second-read fix.
+4. Kerf sentence (input line 107, "The kerf is the 29,500 mm3 ...") is LOCKED: no action; the next sentence (100 mm core diameter) stands.
+5. A fix that adds a technical word not in `ste_project.json` carries a squawk row in `step17/step17_ste_squawks.md` (Manager 17.4 system note).
+6. Every number you write traces to the plan line named; record it in the log.
+7. Spawn: background.
+
 # Step 17.7 The Editor: fix the cold reader's marks and apply the rulings
 Spawn: foreground or background (A.3.4); every script runs under 1 s. Runs after 17.6. Repo: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig. Paths are relative to the repo root.
 
