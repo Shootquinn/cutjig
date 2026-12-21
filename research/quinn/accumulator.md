@@ -44,6 +44,7 @@
   Correction received: my first 15.6 row 18 alternative, "The output spider holds the planets", was the relation-verb trick; the Orchestrator re-ruled CONCUR on Quinn's approved sentence.
   Lesson (common cause): STE substitution pulls mounting and carrier relations toward HOLD; it happened twice in one step, once in my own ruling. Briefs that reword to STE carry the ban on HOLD, CARRY, CONTAIN or SUPPORT for a spatial relation.
   Lesson: the open's routing table named gameplan lines; at close two of three were absent. Route in the open, then check each line at the next sub-step, not at close.
+  Re-close READY 2026-12-21 (7a2a66e): D1 line 87 now "attach to each support box", one-line diff from ff7179f, run2 checks pass, lockspans 51; D2 routed lines present in the gameplan; D3 PB.7 comment is the one gate item for Quinn.
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.

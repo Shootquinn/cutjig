@@ -131,3 +131,19 @@ Non-locked lines 15 to 284 read against CLAUDE.md examples 1 to 9.
 ## 9. Accumulator
 
 Entries appended to `research/quinn/accumulator.md` under The Manager, The Software Engineer and The Engineer.
+
+## Re-close (15.7, after 15.6b)
+
+Date 2026-12-21. HEAD 7a2a66e.
+
+### Verdict: READY
+
+| # | Defect | Evidence | Result |
+|---|---|---|---|
+| D1 | Line 87 relation-verb trick | `report_reporting_copy.md` line 87 reads "One NEMA 23 drill motor and one NEMA 17 iris motor attach to each support box." `git diff ff7179f HEAD -- report_reporting_copy.md`: one line changed, line 87 only. 7a2a66e also changes `build_copy.py` P5.1 to the same sentence and adds the run2 reports. Run2 against the D1 pass conditions: check_ste `--project` FLAG 0 outside locked text, locked 27, project words 228 (`step15_engineer_check_ste_reporting_copy_run2.md`); plain order FLAG 6, rows at lines 59, 79, 248, 254, 260, 266 identical to `step15_manager_check_plain_order_close.md` (diff empty); numbers 132 tokens, FAIL 0 (`step15_engineer_copy_numbers_run2.txt`); lockspans PASS 51; span sha256 51 of 51 identical to the outline (`step15_engineer_locked_compare_run2.txt`); openers `--identical` 51 of 51 matched, NOTSAME 0, MISSING 0, EXTRA 0, DIFFERS 0, PUNCT 1 (Prusa URL colon, standing ruling). Manager rerun: `python -X utf8 scripts/lockspans.py report_reporting_copy.md --step 15 --report research/quinn/cr_scratch/step15/step15_manager_lockspans_reclose.md` exit 0, PASS 51 spans. | closed |
+| D2 | Routing | Gameplan at 9a48abd. (a) Detail 15 to 20 TDD stage lines 16 and 17 (gameplan lines 650, 651) carry "Test runs use the pruned `report_test_plan.md` (134 tests) and the tally copy `research/quinn/cr_scratch/step15/tally_report_tests.py`; `scripts/tally_report_tests.py` flags the own-design FACT rows (open C1)." (b) Context Recipes row 18, The Systems Engineer (line 866), lists `ste_project.json`. HOLD/CARRY/CONTAIN/SUPPORT rule: Detail 15 to 20 step lines 16, 17, 19 (lines 642, 643, 645); recipe rows 16 and 17 (lines 862, 863); squawk rulings in the Detail 15 STE pilot line (line 627). Every location in section 8 carries its item. | closed |
+| D3 | PB.7 id comment outside the 15.2 drop-only authorization | Orchestrator gate item. Gameplan current-step line (line 19) sends the PB.7 id-comment approval to Quinn's gate. Recorded below as the one gate item. | gate item |
+
+### Gate item for Quinn (one)
+
+1. The outline's PB.7 tracking comment (a hidden line, not your text) now names its one test, EB-08, which checks your 9.0 N m sentence word for word. Approve the comment, or the comment goes back to 'covers: none' and the validator keeps the link.
