@@ -2581,6 +2581,50 @@
    "reason": "Technical noun 'unconfined compressive strength' (UCS), the laboratory rock property; industry name, STE Rule 1.8. Orchestrator ruling 2 at 16.3 (WD-A1) orders the expansion at first use.",
    "gloss": "The stress at which a material breaks",
    "forms": []
+  },
+  {
+   "word": "top guide",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Systems Engineer",
+   "manager_concurred": "19.1",
+   "reason": "Part name (STE Rule 1.5); release/bom.md top_guide. SUPPORT names a load relation and BRACKET names the carriage and frame brackets.",
+   "gloss": "Printed part near the top of each column with the upper ball bearing of the leadscrew in it",
+   "forms": []
+  },
+  {
+   "word": "shaft collar",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Systems Engineer",
+   "manager_concurred": "19.1",
+   "reason": "Part name (STE Rule 1.5); release/bom.md DIN 705 A 10. RING and WASHER name other parts; stabilizer collar is a different part.",
+   "gloss": "Steel ring clamped on the leadscrew that is on the ball bearing of the top guide",
+   "forms": []
+  },
+  {
+   "word": "rotary mount",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Designer",
+   "manager_concurred": "19.1",
+   "reason": "Part name (STE Rule 1.5); release/instrumentation_plan.md section 3. No approved word names it.",
+   "gloss": "Bearing mount under the collet holder that lets the holder turn against the load-cell arm",
+   "forms": []
+  },
+  {
+   "word": "switch",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Manager",
+   "manager_concurred": "19.1",
+   "reason": "Technical noun (STE Rule 1.5): DIP switch 4 of the DM556 driver (Leadshine, 2009; release/electrical.md). SET is a verb and names no part.",
+   "gloss": "Two-position control on a DM556 driver",
+   "forms": []
   }
  ]
 }
