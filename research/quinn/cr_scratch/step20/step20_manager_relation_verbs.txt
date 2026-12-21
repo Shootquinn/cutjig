@@ -1,0 +1,7 @@
+79	support	Each of the three pinion shafts turns in two bronze bushings with flanges in a printed support box. Each support box attaches to the drill mounting ring with four M6 screws. Thus, most of the drill weight goes from the b
+79	support	Each of the three pinion shafts turns in two bronze bushings with flanges in a printed support box. Each support box attaches to the drill mounting ring with four M6 screws. Thus, most of the drill weight goes from the b
+79	support	Each of the three pinion shafts turns in two bronze bushings with flanges in a printed support box. Each support box attaches to the drill mounting ring with four M6 screws. Thus, most of the drill weight goes from the b
+87	support	One NEMA 23 drill motor and one NEMA 17 iris motor attach to each support box.
+137	holds	The collet holder attaches to the 644 mm extrusion of the base T. Each collet holds cores from 1.5 mm under to 1.0 mm over its size. Each collet is a printed PLA part with slots and a length of 112 mm. A script makes the
+171	support	| Printed part | Screw support | 3 | CF-PC |
+175	Support	| Printed part | Support box | 3 | CF-PC |

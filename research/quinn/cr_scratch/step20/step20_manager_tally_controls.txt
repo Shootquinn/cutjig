@@ -1,0 +1,7 @@
+control PASS: zero: own-design row, empty source and status -> []
+control PASS: zero: external row with References source and VERIFIED -> []
+control PASS: known-bad: internal file:line source fires -> ['F-92: FACT row with an internal-file source', 'F-92: FACT source is neither empty (own design) nor a References entry']
+control PASS: known-bad: QMOD object source fires -> ['F-93: FACT row with an internal-file source', 'F-93: FACT source is neither empty (own design) nor a References entry']
+control PASS: known-bad: external row with no status fires -> ['F-94: external FACT row with no VERIFIED or READ status']
+control PASS: known-bad: own-design row tagged DECLARED fires -> ["F-95: own-design FACT row carries a status tag 'DECLARED'"]
+control PASS: known-bad: length limit 'at most 12 pages' fires
