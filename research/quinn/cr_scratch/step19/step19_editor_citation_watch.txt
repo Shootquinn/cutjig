@@ -1,0 +1,13 @@
+control PASS: zero: clean text reads 0 flags
+control PASS: zero: citations counted (4 in clean text)
+control PASS: known-bad: (a) same source twice in one sentence fires
+control PASS: known-bad: (b) same source on consecutive sentences fires
+report_draft_final.md: citations 8; paragraphs with citations 8; flags 0
+  paragraph 120: sentences 1, citations 1, per sentence [1]
+  paragraph 128: sentences 3, citations 1, per sentence [1, 0, 0]
+  paragraph 129: sentences 1, citations 1, per sentence [1]
+  paragraph 132: sentences 4, citations 1, per sentence [1, 0, 0, 0]
+  paragraph 157: sentences 1, citations 1, per sentence [1]
+  paragraph 163: sentences 1, citations 1, per sentence [1]
+  paragraph 164: sentences 5, citations 1, per sentence [0, 1, 0, 0, 0]
+  paragraph 166: sentences 5, citations 1, per sentence [1, 0, 0, 0, 0]
