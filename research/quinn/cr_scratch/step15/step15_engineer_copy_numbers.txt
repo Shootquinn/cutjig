@@ -1,0 +1,418 @@
+# Step 15.5 number check (check_copy_numbers.py)
+
+## Copy: report_reporting_copy.md (exit 0)
+
+# check_copy_numbers.py: report_reporting_copy.md
+
+Outline: report_outline.md. Approved list: research/quinn/cr_scratch/step15/step15_engineer_support_sentences.md.
+
+Number tokens outside LOCKED spans, comments and headings: 132. FAIL: 0.
+
+- LOCKED: 65
+- APPROVED: 67
+- SOURCE: 0
+- FAIL: 0
+
+| Line | Token | Tier |
+|---|---|---|
+| 28 | 1540 | APPROVED |
+| 28 | 980 | APPROVED |
+| 28 | 120 | APPROVED |
+| 28 | 30 | LOCKED |
+| 28 | 6060 | LOCKED |
+| 28 | 952 | APPROVED |
+| 28 | 644 | APPROVED |
+| 28 | 914 | APPROVED |
+| 28 | 914 | APPROVED |
+| 34 | 6 | LOCKED |
+| 40 | 0.3 | APPROVED |
+| 53 | 1200 | APPROVED |
+| 53 | 15 | APPROVED |
+| 53 | 200 | APPROVED |
+| 53 | 15 | APPROVED |
+| 53 | 4 | APPROVED |
+| 59 | 10 | LOCKED |
+| 59 | 8 | APPROVED |
+| 59 | 8 | APPROVED |
+| 59 | 100 | LOCKED |
+| 59 | 1 | LOCKED |
+| 59 | 0.08 | APPROVED |
+| 59 | 3 | LOCKED |
+| 73 | 599 | APPROVED |
+| 73 | 587 | APPROVED |
+| 73 | 722 | APPROVED |
+| 73 | 5 | APPROVED |
+| 79 | 6 | LOCKED |
+| 87 | 23 | LOCKED |
+| 87 | 17 | LOCKED |
+| 93 | 236 | APPROVED |
+| 99 | 336.5 | APPROVED |
+| 99 | 3.5 | APPROVED |
+| 105 | 120 | APPROVED |
+| 105 | 12 | LOCKED |
+| 105 | 16 | LOCKED |
+| 105 | 96 | LOCKED |
+| 105 | 6 | LOCKED |
+| 105 | 1 | LOCKED |
+| 111 | 74 | APPROVED |
+| 111 | 12.7 | APPROVED |
+| 111 | 302 | APPROVED |
+| 111 | 90 | LOCKED |
+| 117 | 2.667 | APPROVED |
+| 117 | 1 | LOCKED |
+| 117 | 6 | LOCKED |
+| 117 | 1 | LOCKED |
+| 117 | 2.667 | APPROVED |
+| 117 | 6 | LOCKED |
+| 117 | 16 | LOCKED |
+| 129 | 3.0 | APPROVED |
+| 129 | 0.175 | APPROVED |
+| 129 | 790.5 | APPROVED |
+| 129 | 732.4 | APPROVED |
+| 137 | 1.5 | LOCKED |
+| 137 | 1.0 | LOCKED |
+| 137 | 112 | APPROVED |
+| 143 | 230 | APPROVED |
+| 156 | 12 | LOCKED |
+| 156 | 6061 | APPROVED |
+| 156 | 6 | LOCKED |
+| 162 | 336.5 | APPROVED |
+| 162 | 360 | LOCKED |
+| 170 | 0 | APPROVED |
+| 170 | 1 | LOCKED |
+| 176 | 2.1 | APPROVED |
+| 176 | 2.7 | APPROVED |
+| 176 | 1/8 | LOCKED |
+| 176 | 1,600 | APPROVED |
+| 188 | 556 | LOCKED |
+| 188 | 7 | APPROVED |
+| 188 | 16 | LOCKED |
+| 188 | 48 | APPROVED |
+| 188 | 2009 | LOCKED |
+| 188 | 2803 | LOCKED |
+| 194 | 12 | LOCKED |
+| 194 | 0.9 | APPROVED |
+| 194 | 5 | APPROVED |
+| 194 | 680 | LOCKED |
+| 194 | 9.0 | LOCKED |
+| 194 | 7 | APPROVED |
+| 194 | 16 | LOCKED |
+| 194 | 55 | APPROVED |
+| 200 | 556 | LOCKED |
+| 200 | 20 | LOCKED |
+| 200 | 12 | LOCKED |
+| 200 | 2009 | LOCKED |
+| 200 | 9.7 | APPROVED |
+| 200 | 349 | APPROVED |
+| 200 | 255 | APPROVED |
+| 200 | 5 | APPROVED |
+| 200 | 3 | LOCKED |
+| 206 | 1 | LOCKED |
+| 206 | 5 | APPROVED |
+| 218 | 556 | LOCKED |
+| 218 | 1 | LOCKED |
+| 218 | 1 | LOCKED |
+| 218 | 12 | LOCKED |
+| 218 | 2 | LOCKED |
+| 236 | 0.050 | APPROVED |
+| 248 | 30 | LOCKED |
+| 248 | 2.2 | APPROVED |
+| 254 | 0.2 | APPROVED |
+| 254 | 1 | LOCKED |
+| 254 | 2 | LOCKED |
+| 254 | 4 | APPROVED |
+| 254 | 8 | APPROVED |
+| 254 | 711 | LOCKED |
+| 260 | 9.7 | APPROVED |
+| 260 | 97 | APPROVED |
+| 260 | 163.84 | APPROVED |
+| 260 | 228 | LOCKED |
+| 260 | 2022 | LOCKED |
+| 260 | 228 | LOCKED |
+| 260 | 2 | LOCKED |
+| 260 | 0 | APPROVED |
+| 260 | 40 | LOCKED |
+| 266 | 556 | LOCKED |
+| 266 | 2009 | LOCKED |
+| 272 | 180 | APPROVED |
+| 272 | 50 | LOCKED |
+| 272 | 180 | APPROVED |
+| 278 | 67.58 | APPROVED |
+| 278 | 70.75 | APPROVED |
+| 278 | 3.175 | APPROVED |
+| 278 | 29,500 | LOCKED |
+| 278 | 3 | LOCKED |
+| 278 | 100 | LOCKED |
+| 284 | 3 | LOCKED |
+| 284 | 1 | LOCKED |
+| 284 | 3 | LOCKED |
+| 284 | 1,000 | APPROVED |
+
+## Control, known-bad: attempt-1 copy, git show 7555912:report_reporting_copy.md (exit 1, fires)
+
+# check_copy_numbers.py: C:/Users/Quinn Morley/AppData/Local/Temp/claude/s/548801345784/scratchpad/attempt1_copy.md
+
+Outline: report_outline.md. Approved list: research/quinn/cr_scratch/step15/step15_engineer_support_sentences.md.
+
+Number tokens outside LOCKED spans, comments and headings: 237. FAIL: 8.
+
+- LOCKED: 180
+- APPROVED: 43
+- SOURCE: 6
+- FAIL: 8
+
+| Line | Token | Tier |
+|---|---|---|
+| 27 | 1540 | APPROVED |
+| 27 | 980 | APPROVED |
+| 27 | 2 | LOCKED |
+| 27 | 3/4 | LOCKED |
+| 53 | 1 | LOCKED |
+| 53 | 15 | APPROVED |
+| 53 | 200 | APPROVED |
+| 53 | 1200 | APPROVED |
+| 53 | 2 | LOCKED |
+| 53 | 15 | APPROVED |
+| 73 | 12 | LOCKED |
+| 73 | 6061 | APPROVED |
+| 73 | 6 | LOCKED |
+| 73 | 3 | LOCKED |
+| 92 | 236 | APPROVED |
+| 98 | 1 | LOCKED |
+| 98 | 3.5 | APPROVED |
+| 98 | 336.5 | APPROVED |
+| 104 | 3 | LOCKED |
+| 104 | 120 | APPROVED |
+| 104 | 96 | LOCKED |
+| 104 | 16 | LOCKED |
+| 104 | 6 | LOCKED |
+| 104 | 1 | LOCKED |
+| 116 | 1 | LOCKED |
+| 116 | 100/60 | SOURCE |
+| 116 | 2.667 | APPROVED |
+| 116 | 1 | LOCKED |
+| 116 | 100/20 | SOURCE |
+| 116 | 6 | LOCKED |
+| 116 | 2 | LOCKED |
+| 116 | 2 | LOCKED |
+| 116 | 1 | LOCKED |
+| 116 | 6 | LOCKED |
+| 116 | 5 | APPROVED |
+| 122 | 1 | LOCKED |
+| 122 | 2 | LOCKED |
+| 122 | 101.5 | FAIL |
+| 122 | 100 | LOCKED |
+| 128 | 6 | LOCKED |
+| 128 | 732.41 | SOURCE |
+| 136 | 2 | LOCKED |
+| 142 | 10 | LOCKED |
+| 154 | 30 | LOCKED |
+| 154 | 6060 | LOCKED |
+| 154 | 8 | APPROVED |
+| 155 | 6061 | APPROVED |
+| 155 | 6 | LOCKED |
+| 155 | 12 | LOCKED |
+| 155 | 1 | LOCKED |
+| 156 | 20 | LOCKED |
+| 156 | 1 | LOCKED |
+| 157 | 3/4 | LOCKED |
+| 157 | 1 | LOCKED |
+| 158 | 15 | APPROVED |
+| 158 | 3 | LOCKED |
+| 158 | 1200 | APPROVED |
+| 158 | 3 | LOCKED |
+| 158 | 200 | APPROVED |
+| 158 | 6 | LOCKED |
+| 159 | 15 | APPROVED |
+| 159 | 6 | LOCKED |
+| 160 | 10 | LOCKED |
+| 160 | 8 | APPROVED |
+| 160 | 1000 | SOURCE |
+| 160 | 3 | LOCKED |
+| 161 | 3 | LOCKED |
+| 162 | 3 | LOCKED |
+| 162 | 17 | LOCKED |
+| 162 | 3 | LOCKED |
+| 162 | 23 | LOCKED |
+| 162 | 3 | LOCKED |
+| 162 | 17 | LOCKED |
+| 162 | 9 | FAIL |
+| 163 | 2 | LOCKED |
+| 164 | 3/4 | LOCKED |
+| 164 | 40 | LOCKED |
+| 164 | 722 | APPROVED |
+| 164 | 6 | LOCKED |
+| 165 | 3 | LOCKED |
+| 166 | 21 | SOURCE |
+| 167 | 49 | FAIL |
+| 168 | 26 | FAIL |
+| 173 | 2 | LOCKED |
+| 173 | 2 | LOCKED |
+| 186 | 0 | APPROVED |
+| 186 | 1 | LOCKED |
+| 186 | 1 | LOCKED |
+| 186 | 1 | LOCKED |
+| 192 | 3 | LOCKED |
+| 192 | 556 | LOCKED |
+| 192 | 1 | LOCKED |
+| 198 | 3 | LOCKED |
+| 204 | 1 | LOCKED |
+| 204 | 2803 | LOCKED |
+| 204 | 3 | LOCKED |
+| 210 | 18 | LOCKED |
+| 210 | 1 | LOCKED |
+| 210 | 18 | LOCKED |
+| 210 | 1 | LOCKED |
+| 216 | 1 | LOCKED |
+| 216 | 3 | LOCKED |
+| 216 | 5 | APPROVED |
+| 216 | 4 | APPROVED |
+| 216 | 6 | LOCKED |
+| 216 | 3 | LOCKED |
+| 222 | 0 | APPROVED |
+| 222 | 1 | LOCKED |
+| 228 | 1 | LOCKED |
+| 228 | 3 | LOCKED |
+| 234 | 556 | LOCKED |
+| 234 | 1 | LOCKED |
+| 247 | 1 | LOCKED |
+| 249 | 23 | LOCKED |
+| 249 | 1 | LOCKED |
+| 249 | 3 | LOCKED |
+| 249 | 3 | LOCKED |
+| 250 | 17 | LOCKED |
+| 250 | 4 | APPROVED |
+| 250 | 6 | LOCKED |
+| 250 | 3 | LOCKED |
+| 251 | 17 | LOCKED |
+| 251 | 100 | LOCKED |
+| 251 | 1 | LOCKED |
+| 251 | 3 | LOCKED |
+| 252 | 556 | LOCKED |
+| 252 | 1 | LOCKED |
+| 252 | 3 | LOCKED |
+| 252 | 1 | LOCKED |
+| 252 | 3 | LOCKED |
+| 252 | 6 | LOCKED |
+| 253 | 3 | LOCKED |
+| 253 | 0 | APPROVED |
+| 253 | 1 | LOCKED |
+| 254 | 2 | LOCKED |
+| 254 | 556 | LOCKED |
+| 255 | 1.4 | LOCKED |
+| 255 | 1 | LOCKED |
+| 256 | 2803 | LOCKED |
+| 256 | 1 | LOCKED |
+| 256 | 1 | LOCKED |
+| 256 | 556 | LOCKED |
+| 257 | 680 | LOCKED |
+| 257 | 1/4 | FAIL |
+| 257 | 1 | LOCKED |
+| 257 | 18 | LOCKED |
+| 257 | 18 | LOCKED |
+| 257 | 556 | LOCKED |
+| 258 | 350 | LOCKED |
+| 258 | 36 | LOCKED |
+| 258 | 36 | LOCKED |
+| 258 | 1 | LOCKED |
+| 258 | 1 | LOCKED |
+| 258 | 556 | LOCKED |
+| 259 | 12 | LOCKED |
+| 259 | 30 | LOCKED |
+| 259 | 2 | LOCKED |
+| 259 | 1 | LOCKED |
+| 260 | 10 | LOCKED |
+| 260 | 2 | LOCKED |
+| 260 | 1 | LOCKED |
+| 260 | 1 | LOCKED |
+| 260 | 36 | LOCKED |
+| 261 | 1 | LOCKED |
+| 261 | 6 | LOCKED |
+| 261 | 1 | LOCKED |
+| 261 | 1 | LOCKED |
+| 261 | 36 | LOCKED |
+| 262 | 5 | APPROVED |
+| 262 | 3 | LOCKED |
+| 262 | 1 | LOCKED |
+| 262 | 6 | LOCKED |
+| 262 | 6 | LOCKED |
+| 262 | 1 | LOCKED |
+| 262 | 556 | LOCKED |
+| 263 | 3 | LOCKED |
+| 263 | 1 | LOCKED |
+| 264 | 228 | LOCKED |
+| 264 | 2 | LOCKED |
+| 264 | 1 | LOCKED |
+| 265 | 711 | LOCKED |
+| 265 | 3 | LOCKED |
+| 265 | 1 | LOCKED |
+| 266 | 1 | LOCKED |
+| 266 | 1 | LOCKED |
+| 267 | 4 | APPROVED |
+| 267 | 1 | LOCKED |
+| 267 | 1 | LOCKED |
+| 274 | 50 | LOCKED |
+| 280 | 711 | LOCKED |
+| 280 | 2 | LOCKED |
+| 286 | 2.2 | APPROVED |
+| 286 | 2 | LOCKED |
+| 292 | 0.2 | APPROVED |
+| 292 | 1 | LOCKED |
+| 292 | 2 | LOCKED |
+| 292 | 4 | APPROVED |
+| 292 | 8 | APPROVED |
+| 292 | 5 | APPROVED |
+| 292 | 711 | LOCKED |
+| 304 | 2.2 | APPROVED |
+| 304 | 29 | SOURCE |
+| 304 | 1 | LOCKED |
+| 304 | 2 | LOCKED |
+| 310 | 556 | LOCKED |
+| 310 | 2.1 | APPROVED |
+| 310 | 2009 | LOCKED |
+| 310 | 3 | LOCKED |
+| 310 | 10.1 | FAIL |
+| 310 | 10 | LOCKED |
+| 310 | 9.0 | LOCKED |
+| 310 | 180 | APPROVED |
+| 310 | 50 | LOCKED |
+| 316 | 67.58 | APPROVED |
+| 316 | 70.75 | APPROVED |
+| 316 | 100 | LOCKED |
+| 316 | 94 | FAIL |
+| 316 | 0.3 | APPROVED |
+| 316 | 1 | LOCKED |
+| 322 | 3 | LOCKED |
+| 322 | 1 | LOCKED |
+| 322 | 3 | LOCKED |
+| 322 | 1,000 | APPROVED |
+| 322 | 1 | LOCKED |
+| 330 | 36 | LOCKED |
+| 332 | 50 | LOCKED |
+| 332 | 80 | LOCKED |
+| 332 | 228 | LOCKED |
+| 332 | 58 | FAIL |
+| 333 | 2 | LOCKED |
+| 334 | 0.2 | APPROVED |
+| 334 | 8 | APPROVED |
+| 334 | 50 | LOCKED |
+| 334 | 1 | LOCKED |
+| 335 | 711 | LOCKED |
+| 335 | 228 | LOCKED |
+| 335 | 1 | LOCKED |
+
+## Control, zero: report_outline.md as its own copy (exit 0)
+
+# check_copy_numbers.py: report_outline.md
+
+Outline: report_outline.md. Approved list: research/quinn/cr_scratch/step15/step15_engineer_support_sentences.md.
+
+Number tokens outside LOCKED spans, comments and headings: 0. FAIL: 0.
+
+- LOCKED: 0
+- APPROVED: 0
+- SOURCE: 0
+- FAIL: 0
+
+| Line | Token | Tier |
+|---|---|---|
