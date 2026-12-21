@@ -1,3 +1,11 @@
+ORCHESTRATOR RULINGS 2026-12-21 (govern; made after Step 18 returned):
+1. Designer F1 (16 to 1 gearbox ratio in Quinn's locked text vs iris ratio 6 in `release/instrumentation_plan.md` line 43): LOCKED, to the Step 20 list for Quinn, with the Systems Engineer's fact additions (full iris drive chain; input spider has no output joint). The report keeps Quinn's text.
+2. Fact-Checker Prusa References title (locked L50): LOCKED, to the Step 20 list.
+3. Designer N1 and N2, Systems Engineer N2 addition and SE-9: Engineer FIX rows on the release files (`release/bom.md` line 81 and `release/cut_list.md` line 17 inner barrel to the QMOD 732.41 mm; `release/bom.md` line 30 and `ASSEMBLY.md` line 24 sled base to marine-grade plywood; `ASSEMBLY.md` lines 58, 71 and `release/assembly_order.md` lines 78, 109 to the 100:1 gearbox holding the sled with the power off). QMOD values govern (Quinn's Fusion QMOD is the design authority since 2026-12-16).
+4. Systems Engineer SE-1 (core holder rotary mount for the load-cell route) and SE-6 (iris position on the barrels): one Engineer QMOD read sub-step, background spawn, answers both from the QMOD geometry (bodies and positions only; no redesign; check budget minutes). Its result decides the Editor rows that depend on it (Designer F5, F7; SE-1). If the QMOD has no rotary mount under the core holder, that is a Step 20 list item for Quinn and the report text on the load-cell route stands as written.
+5. Table 1 call-out (Designer F6): Quinn's note forbids a Table 1 call-out; "class" may be defined in a non-call-out sentence or the caption stays as is (caption is locked).
+6. Squawks: Designer "rotary mount"; Systems Engineer "top guide", "shaft collar" (`step18/step18_ste_squawks.md`); rule them in task 1.
+
 SYSTEM: You are The Manager, opens and closes each working loop cycle.
 
 ROSTER ENTRY: read `method/operational_guide.md` section A.12.1 (The Manager) in full.
