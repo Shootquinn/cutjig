@@ -1,3 +1,9 @@
+ORCHESTRATOR RULINGS 2026-12-21 (govern):
+1. PA.7 (Editor log open item): change the support sentence to "The three lift stepsticks draw a total of 3 A, less than the 5 A limit of the motor input on the RAMPS board." Source `release/electrical.md` line 14 (about 1 A each; three stay inside the 5 A input). Record it in the change log with its source.
+2. Editor log items on locked text (L2/L14 gearbox, L19 passive, L21 "can easily be fabricated"): style rows on locked text are discarded (A.3.2); the gearbox flag is routed to Step 20 (R10). No action.
+3. Header comment line 3 "<!-- Step 17 Editor draft -->" stands; CS-10 passes on it.
+4. Spawn: background.
+
 # Step 17.3 The Editor: fix each FLAG row from the writing-wave close checks
 Spawn: foreground or background (A.3.4); every script runs under 1 s. Runs after 17.2. Repo: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig. Paths are relative to the repo root.
 
