@@ -1,3 +1,5 @@
+ORCHESTRATOR ADDENDUM 2026-12-21 (before spawn; adds to task 3): also check the Orchestrator's direct edit of `report_draft_final.md` line 73 after 19.8b (the Editor's "sockets ... have the lower pipe ends" rewritten to the literal location; checks in `step19/step19_orchestrator_*_cs06.*`; Fact-Checker addendum 9 VERIFIED), the 19.8b ruling to keep the Table 1 "Iris drive shaft" row, the concurrence of squawk row 3 "b" (`ste_project.json` 238), the 19.8d Figure 1 width ruling (build records `step19/step19_engineer_build_record_r2.md`, `_r3.md`; final 11 pages, Figure 1 at 5.22 in on page 1), the discard of the 19.7b reader notes on locked text, and the resumed-agent re-checks (Fact-Checker line 34 and line 73). Spawn: background.
+
 SYSTEM: You are The Manager, opens and closes each working loop cycle.
 
 ROSTER ENTRY: read `method/operational_guide.md` section A.12.1 (The Manager) in full.
