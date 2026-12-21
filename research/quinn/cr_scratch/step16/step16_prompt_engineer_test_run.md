@@ -1,3 +1,12 @@
+ORCHESTRATOR RULINGS 2026-12-21 (after 16.2; these govern; copy each into the failure list as the disposition for its row):
+1. M3, M4, T6, E0, E1, PSU2, HIWIN are designations (screw size, temper, Marlin port, supply label, maker name). List each WD-A1 row as TEST DEFECT, owner 17.4b Software Engineer (adds them to the plan's allowed list). The Editor does not expand them.
+2. USB, I2C, UCS: the Editor expands each at first use in the body (lines near 242, 260, 284 of the Writer draft): Universal Serial Bus (USB), Inter-Integrated Circuit (I2C), unconfined compressive strength (UCS). The References entry (locked) is untouched.
+3. WD-A3: the Editor adds one call-out each for Figure A1, Table A1, Table B1 and Figure B1, as a parenthetical, for example "(Figure A1)", inside an existing non-locked sentence of a paragraph the figure's comment names. No new sentence. Never a Table 1 call-out (Quinn's note).
+4. CS-10: the file header comment at line 3 names `report_outline.md`; the Editor deletes that comment in `report_draft_editor.md`. It is not reader text.
+5. Support sentences in PA.4, PA.6 and PB.6 that cite Leadshine (2009) with no FACT row: no test row is added. The Step 18 Fact-Checker checks every external citation.
+6. CA-01 runs its coverage-matrix part only on a full draft (16.2 record). Accepted for Steps 16 and 17; record it as such.
+7. Spawn: background.
+
 # Step 16.3 The Engineer: Step 16 TDD test-group run on the Writer draft
 Spawn: foreground or background (A.3.4); every script runs under 30 s. Runs after 16.1 and 16.2 are both done. Repo: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig. Paths are relative to the repo root.
 

@@ -1,0 +1,30 @@
+{
+  "_note": "CS-01 value table (report_test_plan.md CS-01): own-design values from Quinn's locked text. context: a sentence must match it (case-insensitive); extract: each match is one location; allowed: the design value(s) as normalized keys. scale: unit group to mm. noun_map: tooth count allowed per noun.",
+  "values": [
+    {"name": "collet range", "design": "90 to 105 mm",
+     "context": "\\b(collets?|cores?|core holder)\\b",
+     "extract": "(\\d+(?:\\.\\d+)?)\\s*(?:to|-|–)\\s*(\\d+(?:\\.\\d+)?)\\s*mm\\b",
+     "allowed": ["90-105"]},
+    {"name": "capture stroke", "design": "500 mm",
+     "context": "\\bstroke\\b",
+     "extract": "(\\d+(?:\\.\\d+)?)\\s*mm\\s+(?:capture\\s+)?stroke|stroke of (\\d+(?:\\.\\d+)?)\\s*mm",
+     "allowed": ["500"]},
+    {"name": "barrel sizes", "design": "outer 6.0 in OD, inner 5.5 in OD, 1/8 in walls",
+     "context": "\\b(barrels?|tubes?)\\b",
+     "extract": "(\\d+/\\d+|\\d+(?:\\.\\d+)?)\\s*(?:”|\"|-?in\\b|-?inch(?:es)?\\b)",
+     "allowed": ["6", "5.5", "1/8", "0.125"]},
+    {"name": "gearbox tooth counts", "design": "input 60-tooth sun, 20-tooth planets, 100-tooth ring; output 20-tooth sun, 40-tooth planets, 100-tooth ring; 96-tooth bevel rings; 16-tooth pinions",
+     "context": "tooth",
+     "extract": "(\\d+)-tooth\\s+(sun|planet|ring|bevel|pinion)",
+     "noun_map": {"sun": ["60", "20"], "planet": ["20", "40"], "ring": ["100", "96"], "bevel": ["96"], "pinion": ["16"]}},
+    {"name": "16 to 1 reduction", "design": "16 (in) to 1 (out)",
+     "context": ".",
+     "extract": "(\\d+(?:\\.\\d+)?)\\s*\\(in\\)\\s*to\\s*1\\b|gear reduction ratio (?:of |is )?(\\d+(?:\\.\\d+)?)",
+     "allowed": ["16"]},
+    {"name": "50 mm arm", "design": "50 mm",
+     "context": "\\barm\\b",
+     "extract": "(\\d+(?:\\.\\d+)?)\\s*(mm|m)\\s+arm\\b",
+     "scale": {"mm": 1, "m": 1000},
+     "allowed": ["50"]}
+  ]
+}
