@@ -1,3 +1,5 @@
+AMENDED 2026-12-21 (Quinn: "my outline and thesis are locked, not the copy"; no sentence-level review, hands off until the step gate). Gameplan Detail 15 governs. There is no Quinn 15.4 gate. Wherever this file says "approved list", "approved items", "his approved support facts" or "Quinn's 15.4 ruling", read: `step15/step15_engineer_support_sentences.md` (the Engineer's 15.4 support sentences, all of them). The number check passes a number that is in Quinn's locked text or in the source named beside its sentence. The cut-detail check reads `step15/step15_cut_ids_exclusion.md`.
+
 RELEASE CONDITION (Orchestrator): this prompt is written at 15.0 and released only after Quinn's 15.4 ruling is recorded in `research/quinn/cr_scratch/step15/step15_engineer_support_facts.md` (each item marked approve or strike), or after Quinn rules that the copy adds nothing beyond his text. Before release, the Orchestrator writes the ruling date and form at the line "QUINN 15.4 RULING" below.
 
 QUINN 15.4 RULING: 2026-12-21, items approved: 1 of 1 (P5.13 output spider sentence; Quinn "ok sounds good").

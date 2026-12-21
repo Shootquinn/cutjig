@@ -1,3 +1,5 @@
+AMENDED 2026-12-21 (Quinn: "my outline and thesis are locked, not the copy"; no sentence-level review, hands off until the step gate). Gameplan Detail 15 governs. There is no Quinn 15.4 gate. Wherever this file says "approved list", "approved items", "his approved support facts" or "Quinn's 15.4 ruling", read: `step15/step15_engineer_support_sentences.md` (the Engineer's 15.4 support sentences, all of them). The number check passes a number that is in Quinn's locked text or in the source named beside its sentence. The cut-detail check reads `step15/step15_cut_ids_exclusion.md`.
+
 # Step 15 (redo) Manager open: Engineer reporting copy
 
 Date 2026-12-21. Contract: gameplan Detail 15 (Quinn approved the corrected plan 2026-12-21; the 15.4 support-fact checkpoint stays as written). Step folder: `research/quinn/cr_scratch/step15/`.
