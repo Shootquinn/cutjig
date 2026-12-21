@@ -2548,6 +2548,39 @@
    "reason": "Quinn's locked text",
    "gloss": "",
    "forms": []
+  },
+  {
+   "word": "unconfined",
+   "pos": "adj",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Editor",
+   "manager_concurred": "17.4",
+   "reason": "Technical noun 'unconfined compressive strength' (UCS), the laboratory rock property; industry name, STE Rule 1.8. Orchestrator ruling 2 at 16.3 (WD-A1) orders the expansion at first use.",
+   "gloss": "Not held at the sides during the compression",
+   "forms": []
+  },
+  {
+   "word": "compressive",
+   "pos": "adj",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Editor",
+   "manager_concurred": "17.4",
+   "reason": "Technical noun 'unconfined compressive strength' (UCS), the laboratory rock property; industry name, STE Rule 1.8. Orchestrator ruling 2 at 16.3 (WD-A1) orders the expansion at first use.",
+   "gloss": "Of compression",
+   "forms": []
+  },
+  {
+   "word": "strength",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Editor",
+   "manager_concurred": "17.4",
+   "reason": "Technical noun 'unconfined compressive strength' (UCS), the laboratory rock property; industry name, STE Rule 1.8. Orchestrator ruling 2 at 16.3 (WD-A1) orders the expansion at first use.",
+   "gloss": "The stress at which a material breaks",
+   "forms": []
   }
  ]
 }
