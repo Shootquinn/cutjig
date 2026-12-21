@@ -84,7 +84,7 @@ The three support boxes are printed parts. Each support box attaches to the dril
 <!-- LOCKED L13 -->
 The top end is the drive assembly at the head of the drill, with one drive for the drill and a separate drive for the iris.
 <!-- /LOCKED L13 -->
-Each support box holds one NEMA 23 drill motor and one NEMA 17 iris motor.
+One NEMA 23 drill motor and one NEMA 17 iris motor attach to each support box.
 <!-- id: P5.1 | covers: TE-01, AU-01, TH-04 | facts: none | DOCX final with grammar fix 2026-12-21, locked -->
 
 <!-- LOCKED L14 -->

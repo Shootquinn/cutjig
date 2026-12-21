@@ -77,7 +77,7 @@ Item = number in `step15_engineer_support_sentences.md`. A repeated item number 
 | P4.3 | 1 | Each support box attaches to the drill mounting ring with four M6 screws. |
 | P4.3 | 2 | Each pinion shaft turns in two bronze bushings with flanges in a support box. |
 | P4.3 | 3 | The drill weight goes from the bevel ring gear through the pinions, the shafts and the support boxes to the drill mounting ring. |
-| P5.1 | 1 | Each support box holds one NEMA 23 drill motor and one NEMA 17 iris motor. |
+| P5.1 | 1 | One NEMA 23 drill motor and one NEMA 17 iris motor attach to each support box. (15.6b, D1; 15.5 read "Each support box holds ...") |
 | P5.2 | 1 | The back cap is one printed PLA part with an outer diameter of 236 mm. |
 | P5.3 | 1 | The drill bevel has an outer diameter of 336.5 mm and a module of 3.5 mm. |
 | P5.4 | 1 | The three pinions are 120 degrees apart around the drill bevel. |
@@ -144,3 +144,20 @@ Item = number in `step15_engineer_support_sentences.md`. A repeated item number 
 | PB.8 | 3 | The logger calculates the kerf volume of each sample from the measured radius of its core. |
 | PB.10 | 1 | Specific energy has units of J/mm3, and 1 J/mm3 is equal to 1,000 MPa. |
 | PB.10 | 2 | Each sample comes with a UCS value from a laboratory, and the result table shows this value adjacent to the specific energy. |
+
+## Run 2 (15.6b revision, D1)
+
+Revision: one sentence. `report_reporting_copy.md` line 87, P5.1, "Each support box holds one NEMA 23 drill motor and one NEMA 17 iris motor." is now "One NEMA 23 drill motor and one NEMA 17 iris motor attach to each support box." Source change: `build_copy.py` SUPPORT entry P5.1; the rebuilt copy differs from ff7179f on line 87 only (`git diff`, 1 line) (MEASURED). The 15.6 ruling has 0 approved alternatives, so D1 is the only change (DECLARED).
+
+| # | Command | Exit | Result |
+|---|---|---|---|
+| 1 | `build_copy.py` | 0 | 39 ids with support text, 94 sentences (MEASURED) |
+| 2 | `check_ste.py report_reporting_copy.md --step 15 --project ste_project.json --report .../step15_engineer_check_ste_reporting_copy_run2.md` | 0 | FLAG 0 outside locked text; locked-span flags 27; project words 228 (MEASURED) |
+| 3 | `check_plain_order.py report_reporting_copy.md --step 15 --report .../step15_engineer_check_plain_order_reporting_copy_run2.md` | 0 | FLAG 6 outside locked text: FRONTED 1, PASSIVE 1, RIDDLE 1, LEFT 3 (lines 59, 79, 248, 254, 260, 266, same rows and reasons as run 1); COLON 0, SEMI 0, PUNCT 0, PERSON 0; locked-span flags 6 (MEASURED) |
+| 4 | `check_copy_numbers.py report_reporting_copy.md report_outline.md step15_engineer_support_sentences.md --out .../step15_engineer_copy_numbers_run2.txt` | 0 | 132 tokens, FAIL 0 (MEASURED) |
+| 5 | `lockspans.py report_reporting_copy.md --step 15 --report .../step15_engineer_lockspans_reporting_copy_run2.md` | 0 | PASS, 51 spans (MEASURED) |
+| 6 | sha256 per span, outline against copy (`step15_engineer_locked_compare_run2.txt`) | 0 | 51 of 51 identical (MEASURED) |
+| 7 | `lockspans.py --strip` on outline and copy (`outline_stripped_run2.md`, `copy_stripped_run2.md`) | 0, 0 | written |
+| 8 | `check_outline_openers.py --identical outline_stripped_run2.md copy_stripped_run2.md > .../step15_engineer_check_outline_openers_reporting_copy_run2.md` | 1 | 51 of 51 matched; NOTSAME 0, MISSING 0, EXTRA 0, DIFFERS 0, PUNCT 1 (Prusa URL colon, standing ruling) (MEASURED) |
+
+FLAG rows outside locked text left by check_ste run 2: 0. Plain-order rows kept: the 6 rows in "Kept plain-order rows" above. No `cr_scratch/` folder at the repo root after the runs (MEASURED).

@@ -68,7 +68,7 @@ SUPPORT = {
         ("2", "Each pinion shaft turns in two bronze bushings with flanges in a support box."),
         ("3", "The drill weight goes from the bevel ring gear through the pinions, the shafts and the support boxes to the drill mounting ring."),
     ],
-    "P5.1": [("1", "Each support box holds one NEMA 23 drill motor and one NEMA 17 iris motor.")],
+    "P5.1": [("1", "One NEMA 23 drill motor and one NEMA 17 iris motor attach to each support box.")],
     "P5.2": [("1", "The back cap is one printed PLA part with an outer diameter of 236 mm.")],
     "P5.3": [("1", "The drill bevel has an outer diameter of 336.5 mm and a module of 3.5 mm.")],
     "P5.4": [
