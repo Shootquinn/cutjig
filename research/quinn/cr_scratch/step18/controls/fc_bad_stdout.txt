@@ -1,0 +1,2 @@
+spans removed 1; spans kept 0; lines out 3; hits 1; kept spans missing 0
+HIT L1: The frame consists of a free-standing base and three columns.
