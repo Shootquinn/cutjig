@@ -29,3 +29,6 @@ results/topend/clash.json.ckpt.jsonl.env/
 
 # ASD-STE100 spec: ASD copyright, licensed copy, never committed
 ASD-STE100*.pdf
+
+# Local provisional note on the CR-Agents STE change (not for the repo)
+research/quinn/ste_provisional.md
