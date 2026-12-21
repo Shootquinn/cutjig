@@ -8,6 +8,7 @@ Report: `CoreCutterTestJig_Report.docx` and `.pdf` (11 pages). Items 1 to 3 are 
 - Section 5 (your text): "The gearbox is contained within the back cap, and the bevel-gear flange bolts to the back cap." The next sentence says the ring of each stage attaches to the back cap.
 - Release top-end BOM (`release/topend/bom.md` line 59): six M6 screws join the inner barrel to the output spider. No other gearbox part has a fastener to the inner barrel (Systems Engineer, Step 18.3).
 - Decision: keep the thesis wording, or change it to place the gearbox in the back cap.
+- **Quinn 2026-12-21: CLOSED, keep.** The gearbox attaches to both the back cap and the inner barrel. The thesis names the inner barrel because the gearbox's job is to turn it; Section 5 gives the back-cap attachment. No conflict.
 
 ## 2. Gearbox ratio: 16 to 1 or 6 to 1
 
