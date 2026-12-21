@@ -621,6 +621,7 @@ Decisions only Quinn can make: none.
 
 **Detail 15. Engineer reporting copy, redo (Quinn 2026-12-21).** The first attempt was reverted (febed71): the Software Engineer remapped tests from Quinn's cut ids to surviving paragraphs and the Engineer wrote the cut detail back as support sentences. Quinn: that detail "was only added to pump up the test plan". Rulings for the redo:
 - Quinn's outline decides the content; the test plan follows it. Every test whose covering id was cut is retired, never remapped. Every FACT test whose number is not in Quinn's text is retired. The copy adds no fact to satisfy a test. No fact from a cut id enters the copy.
+- Quinn 2026-12-21: "my outline and thesis are locked, not the copy." His sentences are the topic sentences, copied verbatim; the reporting copy develops each paragraph with support sentences after them. The first 15.4 run (one sentence for the whole report) was briefed to expect "none" and is superseded; its approved output spider sentence stands. 15.4 rerun lists support sentences per id with sources, checked against `step15/step15_cut_ids_exclusion.md` (the 17 cut sentences). The partial 15.5 run on the wrong brief is in `step15/superseded_15.5_run1/`.
 - Quinn's text is copied, never edited; every DOCX body paragraph is a LOCKED span. Quinn's "(Claude: ...)" note: no Table 1 call-out in the text.
 - STE pilot: group squawk of project terms once, Manager ruling, `ste_project.json` at the repo root (committed); copy squawks ruled before revision. Record squawk count, check_ste hits per run, gate cycles, ruling times.
 - Opener check `--identical` runs on `lockspans.py --strip` copies (it skips locked text, so on a fully locked outline it reads nothing).
@@ -630,7 +631,7 @@ Sub-steps:
 - 15.1 Outline rebuilt word for word from the DOCX: DONE (df77ff0, script `step15_r2/rebuild_outline_from_docx.py`, 51 LOCKED spans, 41 ids kept, 17 cut: P5.7 to P5.12, P5.14 to P5.17, P5.19, P5.20, P6.1, P6.4, P6.5, P7.1, PB.9). The id comments still list pre-Step-15 tests; 15.2 prunes them.
 - 15.2 The Software Engineer prunes `report_test_plan.md` and `report_outline_validation.md` to Quinn's outline (retire per the rulings; update word-for-word copies; id comments in `report_outline.md` updated, locked text untouched); `validate_outline.py` passes; signs. Beside 15.3.
 - 15.3 The Engineer squawks the project terms as a group; the Manager rules; `ste_project.json`.
-- 15.4 The Engineer lists, per paragraph, any support fact the copy would add, each with its source, nothing from a cut id. Gate: Quinn strikes or approves before any copy is written (unless Quinn rules the copy adds nothing beyond his text).
+- 15.4 The Engineer writes, per paragraph, the support sentences the copy adds after Quinn's text, each with its source, nothing from a cut id. Gate: Quinn strikes or approves before any copy is written (unless Quinn rules the copy adds nothing beyond his text).
 - 15.5 The Engineer writes `report_reporting_copy.md` from the outline plus the approved list only; check_ste (--project), check_plain_order, lockspans, openers on --strip copies, citation_watch, tally.
 - 15.6 The Manager rules copy squawks; the Engineer reruns the checks.
 - 15.7 The Manager closes; adds a check that every number in the copy is in Quinn's text or on his approved list; accumulator entries.

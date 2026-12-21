@@ -1,0 +1,55 @@
+# check_copy_numbers.py, Step 15.5
+
+## Control known-bad: attempt-1 copy (git show 7555912:report_reporting_copy.md) against report_outline.md
+line 27: 1540 | The columns are 1540 mm long, and the top bars are 980 mm long. The base is 2 extrusions in a T shape on a 3/4 in plywoo
+line 27: 980 | The columns are 1540 mm long, and the top bars are 980 mm long. The base is 2 extrusions in a T shape on a 3/4 in plywoo
+line 53: 15 | Each column has 1 line of HIWIN HGR15 rail, with a 200 mm bottom length and a 1200 mm top length. Each rail line has 2 H
+line 53: 200 | Each column has 1 line of HIWIN HGR15 rail, with a 200 mm bottom length and a 1200 mm top length. Each rail line has 2 H
+line 53: 1200 | Each column has 1 line of HIWIN HGR15 rail, with a 200 mm bottom length and a 1200 mm top length. Each rail line has 2 H
+line 53: 15 | Each column has 1 line of HIWIN HGR15 rail, with a 200 mm bottom length and a 1200 mm top length. Each rail line has 2 H
+line 73: 6061 | The drill mounting ring is 12 mm 6061-T6 aluminum plate. The sled base has 3 V-wheels that turn against the stabilizer c
+line 92: 236 | The back cap is a printed PLA part with an OD of 236 mm. The back cap attaches to the top of the outer barrel.
+line 98: 3.5 | The drill bevel and its flange are 1 printed CF-PC part. The drill bevel has a module of 3.5 and an OD of 336.5 mm.
+line 98: 336.5 | The drill bevel and its flange are 1 printed CF-PC part. The drill bevel has a module of 3.5 and an OD of 336.5 mm.
+line 104: 120 | The 3 pinions engage the drill bevel from below, at intervals of 120 degrees. The gear ratio from the pinions to the dri
+line 116: 2.667 | The input stage ratio is 1 + 100/60, or 2.667, and the output stage ratio is 1 + 100/20, or 6. The 2 stages have helical
+line 122: 101.5 | The iris motors turn the iris bevel through pinions, and a rod connects the iris bevel to the input sun. The drill, the 
+line 128: 732.41 | Radial M6 screws attach the outer barrel to the back cap and the inner barrel to the output spider. The inner barrel is 
+line 155: 6061 | | Aluminum plate, 6061-T6, 12 mm | Drill mounting ring | 1 |
+line 158: 15 | | Linear rails, HIWIN HGR15 | 3 rails of 1200 mm and 3 rails of 200 mm | 6 |
+line 158: 1200 | | Linear rails, HIWIN HGR15 | 3 rails of 1200 mm and 3 rails of 200 mm | 6 |
+line 158: 200 | | Linear rails, HIWIN HGR15 | 3 rails of 1200 mm and 3 rails of 200 mm | 6 |
+line 159: 15 | | Bearing blocks, HIWIN HGH15CA | Sled | 6 |
+line 160: 1000 | | Leadscrews, Tr10x8, 1000 mm | Linear motion system | 3 |
+line 162: 9 | | Motors | 3 NEMA 17 lift motors, 3 NEMA 23 drill motors and 3 NEMA 17 iris motors | 9 |
+line 164: 722 | | PVC pipe, 3/4 in Schedule 40, 722 mm | Sled | 6 |
+line 166: 21 | | PTFE sheet parts | Washers and the barrel sleeve | 21 |
+line 167: 49 | | Printed parts, PLA and CF-PC | Frame, linear motion system, sled and core holder | 49 |
+line 168: 26 | | Printed parts, PLA and CF-PC | Top end | 26 |
+line 186: 0 | The drill motors use socket X, the iris motors use socket Y, and the lift motors use sockets Z, E0 and E1. Figure A1 sho
+line 222: 0 | The lift drivers are in sockets Z, E0 and E1 of the RAMPS board.
+line 253: 0 | | Stepstick driver | | 3 | Lift drivers in RAMPS sockets Z, E0 and E1 |
+line 286: 2.2 | An air close occurs before and after each core cut, at the same drill speed. A core cut with more than 2.2 J of load-cel
+line 292: 0.2 | The calibration weights are 0.2, 1, 2, 4 and 8 kg. The 5 points give a line that changes the HX711 output into force.
+line 304: 2.2 | The smallest load-cell cut energy that the logger can find is 2.2 J for each close. The smallest electrical cut energy i
+line 304: 29 | The smallest load-cell cut energy that the logger can find is 2.2 J for each close. The smallest electrical cut energy i
+line 310: 2.1 | The lowest current step of the DM556 is 2.1 A peak (Leadshine, 2009). At this step, the 3 drill motors can apply a maxim
+line 310: 10.1 | The lowest current step of the DM556 is 2.1 A peak (Leadshine, 2009). At this step, the 3 drill motors can apply a maxim
+line 310: 180 | The lowest current step of the DM556 is 2.1 A peak (Leadshine, 2009). At this step, the 3 drill motors can apply a maxim
+line 316: 67.58 | The inner face of each leaf has a radius of 67.58 mm, and the outer face has a radius of 70.75 mm. The kerf volume is fo
+line 316: 70.75 | The inner face of each leaf has a radius of 67.58 mm, and the outer face has a radius of 70.75 mm. The kerf volume is fo
+line 316: 94 | The inner face of each leaf has a radius of 67.58 mm, and the outer face has a radius of 70.75 mm. The kerf volume is fo
+line 316: 0.3 | The inner face of each leaf has a radius of 67.58 mm, and the outer face has a radius of 70.75 mm. The kerf volume is fo
+line 322: 1,000 | The unit of specific energy is J/mm3, and 1 J/mm3 is 1,000 MPa. Each core cut gives 1 value of specific energy.
+line 332: 58 | | Signal | Load cell force on the 50 mm arm, 80 samples/s | INA228 power and energy, 58 values/s |
+line 334: 0.2 | | Calibration | Weights of 0.2 to 8 kg on the 50 mm arm | 1 value for each drill speed, from the load-cell energy |
+HITS 42
+exit 1
+
+## Control zero: outline_stripped_15.5.md against report_outline.md
+HITS 0
+exit 0
+
+## Run: report_reporting_copy.md against report_outline.md
+HITS 0
+exit 0

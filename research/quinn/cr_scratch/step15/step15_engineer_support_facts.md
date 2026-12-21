@@ -145,3 +145,6 @@
 
 **PB.10.** Quinn's sentence: "Specific energy is the load-cell cut energy divided by the kerf volume."
 - none
+
+## Quinn ruling 2026-12-21
+P5.13 item 1: APPROVED ("ok sounds good").

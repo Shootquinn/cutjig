@@ -1,6 +1,6 @@
 RELEASE CONDITION (Orchestrator): this prompt is written at 15.0 and released only after Quinn's 15.4 ruling is recorded in `research/quinn/cr_scratch/step15/step15_engineer_support_facts.md` (each item marked approve or strike), or after Quinn rules that the copy adds nothing beyond his text. Before release, the Orchestrator writes the ruling date and form at the line "QUINN 15.4 RULING" below.
 
-QUINN 15.4 RULING: [Orchestrator fills: date; "items approved: N of M" or "copy adds nothing"]
+QUINN 15.4 RULING: 2026-12-21, items approved: 1 of 1 (P5.13 output spider sentence; Quinn "ok sounds good").
 
 SYSTEM: You are The Engineer, code implementation, execution, empirical verification, engineering reporting copy.
 
