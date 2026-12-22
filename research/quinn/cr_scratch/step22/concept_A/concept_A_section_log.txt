@@ -1,0 +1,18 @@
+EMPTY te_planet_in_234
+EMPTY te_planet_in_306
+EMPTY te_planet_out_270
+EMPTY te_race_ball_00
+EMPTY te_thrust_washer_in_hi_c
+EMPTY te_thrust_washer_in_hi_d
+EMPTY te_thrust_washer_in_lo_c
+EMPTY te_thrust_washer_in_lo_d
+EMPTY te_thrust_washer_out_hi_c
+EMPTY te_thrust_washer_out_lo_c
+SUNLO vol 30520.3
+EMPTY pin_234
+EMPTY csk_234
+EMPTY pin_306
+EMPTY csk_306
+BODIES 42
+PNG concept_A_section.png size 146701
+SECTION_OK 60.2 s

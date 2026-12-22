@@ -1,0 +1,138 @@
+# Step 22.1 Engineer A: half section of concept A1 (lower input carrier plate on the input pins, floating output sun with hex drive).
+# Source: qmod_topend.FCStd (QMOD 2026-12-21 extract, global coordinates). Cut plane through the drill axis and the input pin at theta 18 deg
+# (all bodies turned -18 deg about Z, then the y = 0.05 plane, half at y < 0.05 removed, front view). Changed parts are simple solids.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" <this file>. Log concept_A_section_log.txt, sentinel SECTION_OK.
+import os, pathlib, time, traceback, math
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+HERE = pathlib.Path('C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/concept_A')
+SRC = 'C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd'
+OUT = HERE / 'concept_A_section.png'
+LOG = open(HERE / 'concept_A_section_log.txt', 'w')
+V = App.Vector
+def log(s): LOG.write(s + '\n'); LOG.flush()
+TH = 18.0
+ROT = App.Placement(V(0, 0, 0), App.Rotation(V(0, 0, 1), -TH))
+DROP = ('te_sun_shaft',)
+DROP_PRE = ('te_retainer_in', 'te_planet_pin_in')
+COL = {'te_rod': (0.85, 0.20, 0.20), 'te_spider_in': (0.20, 0.55, 0.85), 'te_spider_out': (0.15, 0.35, 0.65),
+       'SOLID010': (0.45, 0.70, 0.40), 'te_backcap': (0.80, 0.80, 0.80), 'te_iris_flange': (0.65, 0.45, 0.75),
+       'SOLID004': (0.65, 0.45, 0.75), 'SOLID007': (0.90, 0.85, 0.55), 'INNER BARREL': (0.55, 0.55, 0.60),
+       'SOLID006': (0.40, 0.40, 0.45), 'te_carrier_out_top': (0.15, 0.35, 0.65)}
+NEWC = (0.90, 0.15, 0.55)
+def hexprism(af, z0, h):
+    rc = af / math.sqrt(3.0)
+    pts = [V(rc * math.cos(math.radians(60 * i)), rc * math.sin(math.radians(60 * i)), z0) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, 0, h))
+def cyl(r, z0, h, x=0.0, y=0.0): return Part.makeCylinder(r, h, V(x, y, z0))
+def ann(ro, ri, z0, h): return cyl(ro, z0, h).cut(cyl(ri, z0 - 1, h + 2))
+try:
+    import Draft
+    t0 = time.time()
+    src = App.openDocument(SRC)
+    doc = App.newDocument('secA')
+    keep = Part.makeBox(800, 400, 230, V(-400, 0.05, 1675))
+    made = {}
+    def add(key, shp, c, rot=True):
+        s = shp.copy()
+        if rot: s.Placement = ROT.multiply(s.Placement)
+        cut = s.common(keep)
+        if (cut.isNull() or cut.Volume < 0.5) and not rot: cut = s.common(Part.makeBox(800, 400, 230, V(-400, 0.5, 1675)))
+        if cut.isNull() or cut.Volume < 0.5: log('EMPTY %s' % key); return
+        n = doc.addObject('Part::Feature', 'p%d' % len(made)); n.Shape = cut
+        n.ViewObject.ShapeColor = c; n.ViewObject.LineColor = (0.1, 0.1, 0.12); n.ViewObject.LineWidth = 1.0
+        made[key] = cut
+    sun = None
+    for o in src.Objects:
+        if not hasattr(o, 'Shape') or o.Shape.isNull(): continue
+        bb = o.Shape.BoundBox
+        if bb.ZMax < 1675 or bb.ZMin > 1905: continue
+        key = o.Label
+        if key == 'te_sun_shaft': sun = o.Shape.copy()
+        if key in DROP or key.startswith(DROP_PRE): continue
+        c = COL.get(key)
+        if c is None:
+            if key.startswith('te_planet_in'): c = (0.30, 0.75, 0.90)
+            elif key.startswith('te_planet_out'): c = (0.20, 0.50, 0.75)
+            elif 'washer' in key: c = (0.95, 0.95, 0.75)
+            elif 'bushing' in key: c = (0.75, 0.55, 0.25)
+            else: c = (0.70, 0.70, 0.72)
+        try: add(key, o.Shape, c)
+        except Exception as e: log('CUTERR %s %s' % (key, e))
+    App.closeDocument(src.Name)
+    # changed parts (DERIVED dimensions, see step22_engineer_concept_A.md)
+    sun_in = sun.common(Part.makeBox(200, 200, 45, V(-100, -100, 1776.19)))
+    add('te_sun_in', sun_in, (0.95, 0.60, 0.10))
+    sun_lo = sun.common(Part.makeBox(200, 200, 33.09, V(-100, -100, 1727.0)))
+    log('SUNLO vol %.1f' % sun_lo.Volume)
+    add('te_sun_out', sun_lo, (1.0, 0.80, 0.20), rot=False)
+    add('te_sun_out_hex', cyl(26.0, 1760.09, 7.20).fuse(hexprism(40.0, 1767.29, 5.00)), (1.0, 0.80, 0.20))
+    plate = cyl(95.0, 1767.29, 7.70)
+    plate = plate.cut(cyl(66.5, 1766.0, 5.29).cut(cyl(53.5, 1765.0, 8.0)))
+    plate = plate.cut(hexprism(40.6, 1766.0, 7.29))
+    for a in (18, 90, 162, 234, 306):
+        x, y = 80 * math.cos(math.radians(a)), 80 * math.sin(math.radians(a))
+        plate = plate.cut(cyl(8.0, 1769.99, 6.0, x, y)).cut(cyl(2.25, 1766.0, 5.0, x, y))
+        plate = plate.cut(Part.makeCone(4.48, 2.25, 2.23, V(x, y, 1767.29)))
+        add('pin_%d' % a, cyl(8.0, 1769.99, 45.0, x, y), (0.55, 0.55, 0.58))
+        add('csk_%d' % a, Part.makeCone(4.48, 2.0, 2.48, V(x, y, 1767.29)).fuse(cyl(2.0, 1767.29, 10.0, x, y)), (0.30, 0.30, 0.32))
+    add('te_carrier_in_low', plate, NEWC)
+    add('ptfe_sun_in', ann(30.0, 10.0, 1774.99, 1.0), (0.95, 0.95, 0.75))
+    log('BODIES %d' % len(made))
+    LAB = [('te_rod', '16 mm hex rod, unchanged', 0.85, -300, 1890),
+           ('SOLID007', 'Drill bevel', 0.5, 300, 1880),
+           ('te_spider_in', 'Input spider, unchanged (pin tops, sun bushing)', 0.5, -300, 1850),
+           ('te_sun_in', 'Input sun 60T: te_sun_shaft cut at z 1776.19 (reprint)', 0.6, -300, 1815),
+           ('pin_18', 'Input pin ISO 2338 D16 x 45 (was x 40)', 0.75, 300, 1840),
+           ('te_planet_in_018', 'Input planet 20T', 0.5, 300, 1815),
+           ('ptfe_sun_in', 'PTFE D60/D20 x 1 (new)', 0.5, -300, 1790),
+           ('te_carrier_in_low', 'Lower input carrier plate D190 x 7.7, CF-PC (new)', 0.5, 300, 1790),
+           ('csk_18', 'M4 x 10 ISO 10642 into pin end (was retainer)', 0.5, 300, 1765),
+           ('te_sun_out', 'Output sun 20T (new): cone nose, M6 tie kept; tube D52, hex 40 A/F', 0.55, -300, 1765),
+           ('SOLID010', 'Ring gears 100T + 100T, unchanged', 0.5, 300, 1740),
+           ('te_carrier_out_top', 'Output carrier plate', 0.5, -300, 1740),
+           ('te_spider_out', 'Output spider to inner barrel', 0.3, 300, 1715),
+           ('te_backcap', 'Back cap, unchanged', 0.2, 300, 1695)]
+    rot = App.Rotation(V(1, 0, 0), 90); yf = -150.0; blk = (0, 0, 0)
+    def line(p, q, w=1.0):
+        l = Draft.make_wire([p, q], closed=False, face=False); l.ViewObject.LineColor = blk; l.ViewObject.LineWidth = w; return l
+    def text(s, p, just='Left'):
+        t = Draft.make_text([s], App.Placement(p, rot)); t.ViewObject.FontSize = 4.5; t.ViewObject.TextColor = blk; t.ViewObject.Justification = just; return t
+    ax = line(V(0, yf, 1680), V(0, yf, 1900)); ax.ViewObject.DrawStyle = 'Dashdot'
+    text('Concept A1, half section through the axis and the input pin at theta 18 deg. Magenta = new carrier plate.', V(-330, yf, 1915))
+    for body, s, fr, lx, lz in LAB:
+        if body not in made: log('NOLABEL %s' % body); continue
+        bb = made[body].BoundBox
+        az = bb.ZMin + fr * bb.ZLength
+        if lx > 0: axx = min(bb.XMax - 1, 90.0) if body in ('te_carrier_in_low',) else bb.XMax - 1
+        else: axx = bb.XMin + 1 if bb.XMin < 0 else bb.XMin + 1
+        if body == 'te_rod': axx = -4.0
+        if body == 'te_sun_in': axx = -40.0
+        if body == 'te_sun_out': axx = -15.0; az = 1750
+        if body == 'ptfe_sun_in': axx = -20.0
+        if body == 'ptfe_sun_out': axx = -8.0
+        if body == 'te_carrier_out_top': axx = -70.0
+        if body == 'te_carrier_in_low': axx = 60.0
+        if body in ('pin_18', 'csk_18'): axx = 80.0
+        lx2 = 150 if lx > 0 else -150
+        line(V(axx, yf, az), V(lx2, yf, lz))
+        text(s, V(lx2 + (2 if lx > 0 else -2), yf, lz - 1.5), 'Left' if lx > 0 else 'Right')
+    doc.recompute()
+    gd = Gui.getDocument(doc.Name); v = gd.ActiveView
+    Gui.Selection.clearSelection(); v.viewFront(); Gui.SendMsgToActiveView('ViewFit')
+    for _ in range(20): Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    cam = v.getCameraNode()
+    try: cam.height.setValue(420)
+    except Exception: pass
+    cam.position.setValue(0, -800, 1800)
+    for _ in range(20): Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    v.saveImage(str(OUT), 3000, 1800, 'White')
+    log('PNG %s size %d' % (OUT.name, OUT.stat().st_size))
+    log('SECTION_OK %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)
