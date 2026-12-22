@@ -1,0 +1,19 @@
+te_sun_in face groups Target 21 production 21, keys equal True
+  te_sun_in group ('BSplineSurface', 1776.19, 1778.79): faces 300 / 300, area Target 1813.1274 production 1813.1470, difference -0.0196 mm2 (1.08e-05 relative)
+  te_sun_in group ('BSplineSurface', 1789.59, 1792.19): faces 300 / 300, area Target 1813.1274 production 1813.1470, difference -0.0196 mm2 (1.08e-05 relative)
+  te_sun_in group ('Cone', 1776.19, 1776.69): faces 60 / 60, area Target 64.9382 production 64.8808, difference 0.0574 mm2 (8.85e-04 relative)
+  te_sun_in group ('Cone', 1791.69, 1792.19): faces 60 / 60, area Target 64.9382 production 64.8808, difference 0.0574 mm2 (8.85e-04 relative)
+te_sun_in area Target 40348.4263 production 40348.3507 (1.88e-06 relative); edge length sum 12437.866704 / 12437.866704 (2.08e-13 relative); vertices 2428 / 2428, largest sorted-coordinate difference 0.0e+00 mm
+te_sun_out face groups Target 73 production 73, keys equal True
+  te_sun_out group ('BSplineSurface', 1744.09, 1745.09): faces 140 / 140, area Target 243.7754 production 243.7943, difference -0.0189 mm2 (7.75e-05 relative)
+  te_sun_out group ('BSplineSurface', 1759.09, 1760.09): faces 140 / 140, area Target 243.7754 production 243.7943, difference -0.0189 mm2 (7.75e-05 relative)
+  te_sun_out group ('Cone', 1744.09, 1744.59): faces 20 / 20, area Target 19.9139 production 19.8730, difference 0.0409 mm2 (2.06e-03 relative)
+  te_sun_out group ('Cone', 1759.59, 1760.09): faces 20 / 20, area Target 19.9139 production 19.8730, difference 0.0409 mm2 (2.06e-03 relative)
+te_sun_out area Target 14074.7077 production 14074.6647 (3.06e-06 relative); edge length sum 9805.076682 / 9805.076682 (3.96e-13 relative); vertices 1905 / 1905, largest sorted-coordinate difference 0.0e+00 mm
+SENTINEL_DONE check_sun_faces, 24.9 s
+te_sun_in cone group z 1776.19 to 1776.69: faces 60 / 60; largest difference of cone angle, radius, apex, axis 0.00e+00; largest edge-length difference of one face 6.85e-10 mm; face area Target 1.08230 to 1.08230, production 1.08135 to 1.08135; edges per face [4, 5] / [4, 5]; valid True / True
+  first face Target (0.785398163, 61.5, 0.0, 0.0, 1714.69, 1.0, 1.0823027037446502, (2.28945282481288, 2.318216792851149, -3.37633e-12, 0.7011594262645394), 4, 4.610039469946607, True)
+  first face production (0.785398163, 61.5, 0.0, 0.0, 1714.69, 1.0, 1.081346134469449, (3.7555293964881895, 3.7842933645264067, -2.21069e-12, 0.7011594262765375), 4, 4.6100394701378935, True)
+te_sun_out cone group z 1744.09 to 1744.59: faces 20 / 20; largest difference of cone angle, radius, apex, axis 0.00e+00; largest edge-length difference of one face 9.33e-10 mm; face area Target 0.99570 to 0.99570, production 0.99365 to 0.99365; edges per face [4, 5] / [4, 5]; valid True / True
+  first face Target (0.785398163, 21.5, 0.0, 0.0, 1722.59, 1.0, 0.9956960184315442, (3.730496425660317, 3.809325942955337, -6.27786e-12, 0.7025618154930523), 4, 4.4011886677441545, True)
+  first face production (0.785398163, 21.5, 0.0, 0.0, 1722.59, 1.0, 0.993651410248067, (4.044655691019518, 4.123485208314428, -2.65283e-12, 0.702561815408006), 4, 4.401188667584464, True)

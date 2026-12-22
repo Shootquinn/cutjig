@@ -1,0 +1,81 @@
+QMOD IMPORT C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/CUT JIG - QMOD.step: 44.5 s, 370 objects
+QMOD bodies 244, tree nodes 14, other object types {}, measure 36.3 s, loose boxes 0
+TARGET IMPORT C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/CUT JIG - QMOD - gearbox R.step: 49.4 s, 363 objects
+TARGET bodies 237, tree nodes 14, other object types {}, measure 44.2 s, loose boxes 0
+TASK1 body count QMOD 244, Target 237, expected 244 - 12 + 5 = 237
+TASK1 repeated (path, label) keys: QMOD 0, Target 0
+TASK1 in QMOD, not in Target: 11
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_pin_in_a  vol 7956.947
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_pin_in_b  vol 7956.947
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_pin_in_c  vol 7956.947
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_pin_in_d  vol 7956.947
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_pin_in_e  vol 7956.947
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_retainer_in_a  vol 728.457
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_retainer_in_b  vol 728.457
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_retainer_in_c  vol 728.457
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_retainer_in_d  vol 728.457
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_retainer_in_e  vol 728.457
+  QMOD only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_sun_shaft  vol 283633.095
+TASK1 in Target, not in QMOD: 4
+  Target only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_carrier_in_low  vol 215384.585
+  Target only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_ptfe_sun_mid  vol 2827.433
+  Target only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_sun_in  vol 219664.642
+  Target only: CUT JIG - QMOD/DRILL/PSRU UNIT / te_sun_out  vol 55892.939
+TASK1 names only in QMOD equal the removed list less te_spider_in: True; names only in Target equal the added list less te_spider_in: True
+TASK1 tree nodes QMOD 14, Target 14; only in QMOD []; only in Target []
+  node CUT JIG - QMOD: 5 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/CHRISTMAS TREE STAND: 15 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL: 8 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR: 2 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR: 2 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/IRIS WORKINGS103: 103 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/MOTOR BOX: 13 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/OUTER BARREL: 3 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a: 2 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/DRILL/PSRU UNIT: QMOD 30 children, Target 23; order of the unchanged children equal: True; placement difference 0.0e+00
+    QMOD order: te_spider_out, te_spider_in, te_sun_shaft, te_planet_in_162, te_planet_in_306, te_planet_out_150, te_planet_in_090, te_planet_in_018, te_planet_in_234, te_planet_out_030, te_planet_pin_in_a, te_planet_out_270, te_planet_pin_in_c, te_planet_pin_in_e, te_planet_pin_in_d, te_planet_pin_in_b, te_carrier_out_top, te_retainer_in_a, te_retainer_in_b, te_retainer_in_c, te_retainer_in_e, te_retainer_in_d, te_ptfe_sun_tie, te_ptfe_washer_aft, te_ptfe_washer_sun_upper, te_sun_bushing_upper, te_rod, te_thrust_washer_out_lo_a, te_ptfe_washer_bottom, SOLID010
+    Target order: te_spider_out, te_spider_in, te_sun_in, te_ptfe_sun_mid, te_carrier_in_low, te_sun_out, te_planet_in_162, te_planet_in_306, te_planet_out_150, te_planet_in_090, te_planet_in_018, te_planet_in_234, te_planet_out_030, te_planet_out_270, te_carrier_out_top, te_ptfe_sun_tie, te_ptfe_washer_aft, te_ptfe_washer_sun_upper, te_sun_bushing_upper, te_rod, te_thrust_washer_out_lo_a, te_ptfe_washer_bottom, SOLID010
+  node CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a: 16 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/FRAME: 17 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/LINEAR MOTION SYSTEM: 30 children, same order, placement difference 0.0e+00
+  node CUT JIG - QMOD/SLED: 11 children, same order, placement difference 0.0e+00
+TASK2 unchanged bodies checked 232
+TASK2 largest relative volume difference 3.157e-05 (CUT JIG - QMOD/DRILL/PSRU UNIT / SOLID010); largest centre of mass difference 8.853e-04 mm (CUT JIG - QMOD/DRILL/OUTER BARREL / te_backcap); largest box difference 1.000e-07 mm (CUT JIG - QMOD/LINEAR MOTION SYSTEM / top_guide_c)
+TASK2 misses: volume over 1e-6: 23; volume over 5e-5: 0; centre of mass over 1e-3 mm: 0; box over 1e-3 mm: 0; face or solid count: 0; edge or vertex count: 3
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / SOLID010  3.157e-05  Target 463328.369 QMOD 463342.996 (-14.627 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_in_018  2.313e-05  Target 22391.490 QMOD 22390.972 (0.518 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_in_162  2.313e-05  Target 22391.490 QMOD 22390.972 (0.518 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_in_090  2.313e-05  Target 22391.490 QMOD 22390.972 (0.518 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_in_306  2.313e-05  Target 22391.490 QMOD 22390.972 (0.518 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_in_234  2.313e-05  Target 22391.490 QMOD 22390.972 (0.518 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/OUTER BARREL / te_backcap  1.229e-05  Target 1808951.398 QMOD 1808973.634 (-22.236 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR / SOLID004  1.098e-05  Target 615204.633 QMOD 615197.875 (6.757 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_out_270  1.004e-05  Target 103452.019 QMOD 103450.980 (1.039 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_out_030  1.004e-05  Target 103452.019 QMOD 103450.980 (1.039 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_planet_out_150  1.004e-05  Target 103452.019 QMOD 103450.980 (1.039 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS WORKINGS103 / IRIS WORKINGS001  7.876e-06  Target 195065.034 QMOD 195066.571 (-1.536 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS WORKINGS103 / IRIS WORKINGS  5.152e-06  Target 75827.826 QMOD 75828.217 (-0.391 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS WORKINGS103 / IRIS WORKINGS017  3.773e-06  Target 21031.956 QMOD 21031.876 (0.079 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS WORKINGS103 / IRIS WORKINGS014  3.773e-06  Target 21031.956 QMOD 21031.876 (0.079 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS WORKINGS103 / IRIS WORKINGS015  3.773e-06  Target 21031.956 QMOD 21031.876 (0.079 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/IRIS WORKINGS103 / IRIS WORKINGS016  3.773e-06  Target 21031.956 QMOD 21031.876 (0.079 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR / SOLID007  3.354e-06  Target 1521648.833 QMOD 1521643.729 (5.104 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/PSRU UNIT / te_spider_out  3.288e-06  Target 514850.407 QMOD 514848.715 (1.693 mm3)
+  volume over 1e-6: CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a / te_barrel_collar_b  2.755e-06  Target 212036.191 QMOD 212036.775 (-0.584 mm3)
+  volume over 1e-6: CUT JIG - QMOD/FRAME / foot_saddle_top_b  1.729e-06  Target 689177.045 QMOD 689178.237 (-1.192 mm3)
+  volume over 1e-6: CUT JIG - QMOD/FRAME / foot_saddle_top_a  1.729e-06  Target 689177.045 QMOD 689178.237 (-1.192 mm3)
+  volume over 1e-6: CUT JIG - QMOD/FRAME / foot_saddle_top_c  1.729e-06  Target 689177.045 QMOD 689178.237 (-1.192 mm3)
+  edge or vertex count: CUT JIG - QMOD/LINEAR MOTION SYSTEM / screw_support_a FOR 6000-2RS BEARING  edges Target 135 QMOD 134, vertices 75 75
+  edge or vertex count: CUT JIG - QMOD/LINEAR MOTION SYSTEM / screw_support_b FOR 6000-2RS BEARING  edges Target 135 QMOD 134, vertices 75 75
+  edge or vertex count: CUT JIG - QMOD/LINEAR MOTION SYSTEM / screw_support_c FOR 6000-2RS BEARING  edges Target 135 QMOD 134, vertices 75 75
+TASK2 sum of volumes of the unchanged bodies: Target 41596359.309, QMOD 41596381.225
+TASK3 production model: 42 bodies
+TASK3 te_sun_in | path CUT JIG - QMOD/DRILL/PSRU UNIT, copies 1 | volume Target 219664.642 production 219663.085 relative 7.088e-06 | centre of mass (-0.0000, 0.0000, 1787.1261) difference 2.069e-05 mm | box difference 1.749e-10 mm, z 1776.190 to 1817.690 | faces 1944 / 1944, edges 4365 / 4365, vertices 2428 / 2428 | valid True, solids 1 | at 1e-6 MISS, at 5e-5 PASS
+TASK3 te_sun_out | path CUT JIG - QMOD/DRILL/PSRU UNIT, copies 1 | volume Target 55892.939 production 55892.496 relative 7.928e-06 | centre of mass (-0.0015, -0.0006, 1755.5840) difference 4.438e-05 mm | box difference 4.547e-13 mm, z 1727.590 to 1774.990 | faces 1571 / 1571, edges 3468 / 3468, vertices 1905 / 1905 | valid True, solids 1 | at 1e-6 MISS, at 5e-5 PASS
+TASK3 te_carrier_in_low | path CUT JIG - QMOD/DRILL/PSRU UNIT, copies 1 | volume Target 215384.585 production 215384.548 relative 1.699e-07 | centre of mass (0.0000, -0.0001, 1774.1932) difference 1.164e-05 mm | box difference 1.819e-12 mm, z 1767.290 to 1808.690 | faces 386 / 386, edges 1062 / 1062, vertices 697 / 697 | valid True, solids 1 | at 1e-6 PASS, at 5e-5 PASS
+TASK3 te_spider_in | path CUT JIG - QMOD/DRILL/PSRU UNIT, copies 1 | volume Target 331380.574 production 331380.574 relative 4.435e-11 | centre of mass (-0.0000, -0.0000, 1812.1865) difference 8.781e-09 mm | box difference 4.690e-13 mm, z 1806.190 to 1818.190 | faces 29 / 29, edges 57 / 57, vertices 36 / 36 | valid True, solids 1 | at 1e-6 PASS, at 5e-5 PASS
+TASK3 te_ptfe_sun_mid | path CUT JIG - QMOD/DRILL/PSRU UNIT, copies 1 | volume Target 2827.433 production 2827.433 relative 0.000e+00 | centre of mass (0.0000, 0.0000, 1775.4900) difference 0.000e+00 mm | box difference 0.000e+00 mm, z 1774.990 to 1775.990 | faces 3 / 3, edges 3 / 3, vertices 2 / 2 | valid True, solids 1 | at 1e-6 PASS, at 5e-5 PASS
+TASK3 new bodies inside the ruling tolerances: 5 of 5
+TASK3 te_spider_in in the QMOD (removed body): volume 327269.852, faces 22
+TASK4 gearbox model from the Target: 42 of 42 production labels found, absent []; largest relative volume difference to the production model 3.157e-05 (SOLID010); file C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/check_gearbox_from_target.FCStd
+SENTINEL_DONE check_assembly, 220.3 s

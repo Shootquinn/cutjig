@@ -1,0 +1,135 @@
+QMOD C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/CUT JIG - QMOD.step: 145547828 characters, read 0.9 s
+QMOD entity counts: PRODUCT 147, PRODUCT_DEFINITION_FORMATION 147, PRODUCT_DEFINITION 147, NEXT_ASSEMBLY_USAGE_OCCURRENCE 146, PRODUCT_DEFINITION_SHAPE 293, SHAPE_DEFINITION_REPRESENTATION 147, SHAPE_REPRESENTATION 147, ADVANCED_BREP_SHAPE_REPRESENTATION 142, SHAPE_REPRESENTATION_RELATIONSHIP 142, MANIFOLD_SOLID_BREP 244, STYLED_ITEM 244, PRESENTATION_STYLE_ASSIGNMENT 6, SURFACE_STYLE_USAGE 6, SURFACE_SIDE_STYLE 6, SURFACE_STYLE_FILL_AREA 6, FILL_AREA_STYLE 6, FILL_AREA_STYLE_COLOUR 6, COLOUR_RGB 6
+QMOD products 147, roots ['CUT JIG - QMOD'], solids 244, solids with a product 244, styled solids 244, styled items on other entities 0
+QMOD colour ('Steel - Satin', (0.627450980392157, 0.627450980392157, 0.627450980392157)): 223 solids
+QMOD colour ('Aluminum - Satin', (0.96078431372549, 0.96078431372549, 0.964705882352941)): 11 solids
+QMOD colour ('PA 12 - Nylon - PA 603-CF (with EOS P 3D Printers)', (0.247058823529412, 0.247058823529412, 0.247058823529412)): 4 solids
+QMOD colour ('Acetal Resin (White)', (0.972549019607843, 0.968627450980392, 0.929411764705882)): 3 solids
+QMOD colour ('PA 12 - PA 2200 - 120\\X\\B5m - Balance (with EOS 3D printers)', (0.964705882352941, 0.964705882352941, 0.952941176470588)): 2 solids
+QMOD colour ('Pine', (0.0, 0.0, 0.0)): 1 solids
+QMOD solid names: 104 distinct; 'Body1' x140, 'Body2' x2, 'Stabilizer Ring 20 mm Marine Plywood' x1, 'Body3' x1, 'Body4' x1, 'Body5' x1
+TARGET C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/CUT JIG - QMOD - gearbox R.step: 145479877 characters, read 1.0 s
+TARGET entity counts: PRODUCT 148, PRODUCT_DEFINITION_FORMATION 148, PRODUCT_DEFINITION 148, NEXT_ASSEMBLY_USAGE_OCCURRENCE 147, PRODUCT_DEFINITION_SHAPE 295, SHAPE_DEFINITION_REPRESENTATION 148, SHAPE_REPRESENTATION 14, ADVANCED_BREP_SHAPE_REPRESENTATION 134, MANIFOLD_SOLID_BREP 237, STYLED_ITEM 237, PRESENTATION_STYLE_ASSIGNMENT 237, SURFACE_STYLE_USAGE 237, SURFACE_SIDE_STYLE 237, SURFACE_STYLE_FILL_AREA 237, FILL_AREA_STYLE 237, FILL_AREA_STYLE_COLOUR 237, COLOUR_RGB 11, DRAUGHTING_PRE_DEFINED_COLOUR 1
+TARGET products 148, roots ['CUT JIG - QMOD'], solids 237, solids with a product 237, styled solids 237, styled items on other entities 0
+TARGET colour ('', (0.627451011593, 0.627451011593, 0.627451011593)): 211 solids
+TARGET colour ('', (0.960784305148, 0.960784305148, 0.964705886078)): 11 solids
+TARGET colour ('', (0.247058826301, 0.247058826301, 0.247058826301)): 4 solids
+TARGET colour ('', (0.97254901356, 0.968627457133, 0.929411760963)): 3 solids
+TARGET colour ('', (0.964705886078, 0.964705886078, 0.952941189437)): 2 solids
+TARGET colour ('', (0.950000001282, 0.55000000909, 0.09999999991362)): 1 solids
+TARGET colour ('', (0.850000012718, 0.199999998682, 0.55000000909)): 1 solids
+TARGET colour ('', (0.55000000909, 0.300000011149, 0.850000012718)): 1 solids
+TARGET colour ('predefined black', (0.0, 0.0, 0.0)): 1 solids
+TARGET colour ('', (0.950000001282, 0.850000012718, 0.150000005922)): 1 solids
+TARGET colour ('', (0.449999985486, 0.899999968064, 0.449999985486)): 1 solids
+TARGET solid names: 1 distinct; '' x237
+QMOD tree nodes (product occurrences) 147, solids in the tree 244, empty leaf nodes ['te_planet_pin_out_c', 'te_planet_pin_out_a', 'te_planet_pin_out_b']
+QMOD top-level nodes: LINEAR MOTION SYSTEM (29 children, 1 loose solids) | SLED (10 children, 1 loose solids) | CHRISTMAS TREE STAND (14 children, 1 loose solids) | FRAME (16 children, 1 loose solids) | DRILL (8 children, 0 loose solids)
+QMOD nodes with loose solids and child nodes: LINEAR MOTION SYSTEM (1), SLED (1), CHRISTMAS TREE STAND (1), FRAME (1), DRILL/IRIS BEVEL GEAR (1), DRILL/OUTER BARREL (1), DRILL/OUTER BARREL/te_barrel_collar_a (1), DRILL/DRILL BEVEL GEAR (1), DRILL/MOTOR BOX (1), DRILL/PSRU UNIT (1), DRILL/PSRU UNIT/te_thrust_washer_out_lo_a (1)
+TARGET tree nodes (product occurrences) 148, solids in the tree 237, empty leaf nodes []
+TARGET top-level nodes: LINEAR MOTION SYSTEM (30 children, 0 loose solids) | SLED (11 children, 0 loose solids) | CHRISTMAS TREE STAND (15 children, 0 loose solids) | FRAME (17 children, 0 loose solids) | DRILL (8 children, 0 loose solids)
+TARGET nodes with loose solids and child nodes: none
+PATHS in QMOD, not in Target: 14
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_a
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_b
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_c
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_d
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_e
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_out_a
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_out_b
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_out_c
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_a
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_b
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_c
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_d
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_e
+  QMOD only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_shaft
+PATHS in Target, not in QMOD: 15
+  Target only x1: CUT JIG - QMOD/CHRISTMAS TREE STAND/SOLID002
+  Target only x1: CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR/SOLID007
+  Target only x1: CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR/SOLID004
+  Target only x1: CUT JIG - QMOD/DRILL/MOTOR BOX/SOLID008
+  Target only x1: CUT JIG - QMOD/DRILL/OUTER BARREL/SOLID006
+  Target only x1: CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a/SOLID005
+  Target only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/SOLID010
+  Target only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_carrier_in_low
+  Target only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_ptfe_sun_mid
+  Target only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_in
+  Target only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_out
+  Target only x1: CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/SOLID009
+  Target only x1: CUT JIG - QMOD/FRAME/SOLID003
+  Target only x1: CUT JIG - QMOD/LINEAR MOTION SYSTEM/SOLID
+  Target only x1: CUT JIG - QMOD/SLED/SOLID001
+COMMON paths 133: same solid count and same colours 121; solid count differs 11; colour differs 1; child list differs 11
+  solid count: CUT JIG - QMOD/CHRISTMAS TREE STAND  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/MOTOR BOX  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/OUTER BARREL  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/PSRU UNIT  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/FRAME  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/LINEAR MOTION SYSTEM  QMOD 1, Target 0
+  solid count: CUT JIG - QMOD/SLED  QMOD 1, Target 0
+  colour: CUT JIG - QMOD/DRILL/PSRU UNIT/te_spider_in  QMOD [(0.627450980392157, 0.627450980392157, 0.627450980392157)], Target [(0.55000000909, 0.300000011149, 0.850000012718)]
+  children: CUT JIG - QMOD/CHRISTMAS TREE STAND
+    QMOD: stand_saddle_plus, stand_saddle_minus, washer, wingnut, holder, collet_100p0, saddle_bar_minus, saddle_bar_plus, collet_105p0, collet_092p5, collet_095p0, collet_097p5, collet_090p0, collet_102p5
+    Target: stand_saddle_plus, stand_saddle_minus, washer, wingnut, holder, collet_100p0, saddle_bar_minus, saddle_bar_plus, collet_105p0, collet_092p5, collet_095p0, collet_097p5, collet_090p0, collet_102p5, SOLID002
+  children: CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR
+    QMOD: te_race_ball_00
+    Target: te_race_ball_00, SOLID007
+  children: CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR
+    QMOD: te_iris_flange
+    Target: te_iris_flange, SOLID004
+  children: CUT JIG - QMOD/DRILL/MOTOR BOX
+    QMOD: te_stub_shaft_iris_90, te_stub_shaft_drill_90, te_motor_envelope_n23_90, te_motor_envelope_n17_90, te_bushing_drill_90_in, te_bushing_drill_90_out, te_bushing_iris_90_in, te_bushing_iris_90_out, te_jaw_coupling_drill_90, te_jaw_coupling_iris_90, te_pinion_iris_090, te_pinion_drill_090
+    Target: te_stub_shaft_iris_90, te_stub_shaft_drill_90, te_motor_envelope_n23_90, te_motor_envelope_n17_90, te_bushing_drill_90_in, te_bushing_drill_90_out, te_bushing_iris_90_in, te_bushing_iris_90_out, te_jaw_coupling_drill_90, te_jaw_coupling_iris_90, te_pinion_iris_090, te_pinion_drill_090, SOLID008
+  children: CUT JIG - QMOD/DRILL/OUTER BARREL
+    QMOD: te_backcap, te_barrel_collar_a
+    Target: te_backcap, te_barrel_collar_a, SOLID006
+  children: CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a
+    QMOD: te_barrel_collar_b
+    Target: te_barrel_collar_b, SOLID005
+  children: CUT JIG - QMOD/DRILL/PSRU UNIT
+    QMOD: te_spider_out, te_spider_in, te_sun_shaft, te_planet_pin_out_c, te_planet_in_162, te_planet_in_306, te_planet_out_150, te_planet_in_090, te_planet_in_018, te_planet_in_234, te_planet_out_030, te_planet_pin_in_a, te_planet_out_270, te_planet_pin_in_c, te_planet_pin_out_a, te_planet_pin_out_b, te_planet_pin_in_e, te_planet_pin_in_d, te_planet_pin_in_b, te_carrier_out_top, te_retainer_in_a, te_retainer_in_b, te_retainer_in_c, te_retainer_in_e, te_retainer_in_d, te_ptfe_sun_tie, te_ptfe_washer_aft, te_ptfe_washer_sun_upper, te_sun_bushing_upper, te_rod, te_thrust_washer_out_lo_a, te_ptfe_washer_bottom
+    Target: te_spider_out, te_spider_in, te_sun_in, te_ptfe_sun_mid, te_carrier_in_low, te_sun_out, te_planet_in_162, te_planet_in_306, te_planet_out_150, te_planet_in_090, te_planet_in_018, te_planet_in_234, te_planet_out_030, te_planet_out_270, te_carrier_out_top, te_ptfe_sun_tie, te_ptfe_washer_aft, te_ptfe_washer_sun_upper, te_sun_bushing_upper, te_rod, te_thrust_washer_out_lo_a, te_ptfe_washer_bottom, SOLID010
+  children: CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a
+    QMOD: te_thrust_washer_out_lo_b, te_thrust_washer_in_lo_a, te_thrust_washer_in_hi_d, te_thrust_washer_out_hi_b, te_thrust_washer_in_hi_b, te_thrust_washer_in_hi_a, te_thrust_washer_in_lo_c, te_thrust_washer_out_hi_c, te_thrust_washer_in_hi_c, te_thrust_washer_in_lo_b, te_thrust_washer_in_hi_e, te_thrust_washer_in_lo_d, te_thrust_washer_in_lo_e, te_thrust_washer_out_lo_c, te_thrust_washer_out_hi_a
+    Target: te_thrust_washer_out_lo_b, te_thrust_washer_in_lo_a, te_thrust_washer_in_hi_d, te_thrust_washer_out_hi_b, te_thrust_washer_in_hi_b, te_thrust_washer_in_hi_a, te_thrust_washer_in_lo_c, te_thrust_washer_out_hi_c, te_thrust_washer_in_hi_c, te_thrust_washer_in_lo_b, te_thrust_washer_in_hi_e, te_thrust_washer_in_lo_d, te_thrust_washer_in_lo_e, te_thrust_washer_out_lo_c, te_thrust_washer_out_hi_a, SOLID009
+  children: CUT JIG - QMOD/FRAME
+    QMOD: t_joint_0, t_joint_1, t_stem, top_bar_a, top_bar_b, top_bar_c, column_a, column_b, column_c, foot_saddle_a, foot_saddle_c, foot_saddle_top_b, foot_saddle_b, foot_saddle_top_a, foot_saddle_top_c, Carlos' Elbow
+    Target: t_joint_0, t_joint_1, t_stem, top_bar_a, top_bar_b, top_bar_c, column_a, column_b, column_c, foot_saddle_a, foot_saddle_c, foot_saddle_top_b, foot_saddle_b, foot_saddle_top_a, foot_saddle_top_c, Carlos' Elbow, SOLID003
+  children: CUT JIG - QMOD/LINEAR MOTION SYSTEM
+    QMOD: motor_bracket_a, motor_bracket_c, motor_bracket_b, lift_coupling_a, lift_coupling_b, lift_coupling_c, jackscrew_a, lift_nut_c, jackscrew_b, jackscrew_c, lift_nut_a, lift_nut_b, liftmotor_c, liftmotor_a, liftmotor_b, rail_low_b, rail_low_c, rail_up_c, rail_stop_b, rail_up_b, rail_stop_c, rail_stop_a, rail_up_a, screw_support_b FOR 6000-2RS BEARING, screw_support_a FOR 6000-2RS BEARING, screw_support_c FOR 6000-2RS BEARING, top_guide_c, top_guide_a, top_guide_b
+    Target: motor_bracket_a, motor_bracket_c, motor_bracket_b, lift_coupling_a, lift_coupling_b, lift_coupling_c, jackscrew_a, lift_nut_c, jackscrew_b, jackscrew_c, lift_nut_a, lift_nut_b, liftmotor_c, liftmotor_a, liftmotor_b, rail_low_b, rail_low_c, rail_up_c, rail_stop_b, rail_up_b, rail_stop_c, rail_stop_a, rail_up_a, screw_support_b FOR 6000-2RS BEARING, screw_support_a FOR 6000-2RS BEARING, screw_support_c FOR 6000-2RS BEARING, top_guide_c, top_guide_a, top_guide_b, SOLID
+  children: CUT JIG - QMOD/SLED
+    QMOD: cage_block_up_c, cage_block_low_c, cage_bracket, vwheel_a, link_socket_330_bot, link_socket_330_top, link_pipe_330_0, link_pipe_330_1, drill_ring, cage_bracket(Mirror)
+    Target: cage_block_up_c, cage_block_low_c, cage_bracket, vwheel_a, link_socket_330_bot, link_socket_330_top, link_pipe_330_0, link_pipe_330_1, drill_ring, cage_bracket(Mirror), SOLID001
+TARGET-ONLY node CUT JIG - QMOD/LINEAR MOTION SYSTEM/SOLID: 1 solids, colours [(0.627451011593, 0.627451011593, 0.627451011593)]
+TARGET-ONLY node CUT JIG - QMOD/SLED/SOLID001: 1 solids, colours [(0.0, 0.0, 0.0)]
+TARGET-ONLY node CUT JIG - QMOD/CHRISTMAS TREE STAND/SOLID002: 1 solids, colours [(0.627451011593, 0.627451011593, 0.627451011593)]
+TARGET-ONLY node CUT JIG - QMOD/FRAME/SOLID003: 1 solids, colours [(0.960784305148, 0.960784305148, 0.964705886078)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR/SOLID004: 1 solids, colours [(0.97254901356, 0.968627457133, 0.929411760963)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a/SOLID005: 1 solids, colours [(0.627451011593, 0.627451011593, 0.627451011593)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/OUTER BARREL/SOLID006: 1 solids, colours [(0.960784305148, 0.960784305148, 0.964705886078)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR/SOLID007: 1 solids, colours [(0.247058826301, 0.247058826301, 0.247058826301)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/MOTOR BOX/SOLID008: 1 solids, colours [(0.247058826301, 0.247058826301, 0.247058826301)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_in: 1 solids, colours [(0.950000001282, 0.55000000909, 0.09999999991362)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/PSRU UNIT/te_ptfe_sun_mid: 1 solids, colours [(0.449999985486, 0.899999968064, 0.449999985486)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/PSRU UNIT/te_carrier_in_low: 1 solids, colours [(0.850000012718, 0.199999998682, 0.55000000909)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_out: 1 solids, colours [(0.950000001282, 0.850000012718, 0.150000005922)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/SOLID009: 1 solids, colours [(0.627451011593, 0.627451011593, 0.627451011593)]
+TARGET-ONLY node CUT JIG - QMOD/DRILL/PSRU UNIT/SOLID010: 1 solids, colours [(0.627451011593, 0.627451011593, 0.627451011593)]
+QMOD loose solids in CUT JIG - QMOD/LINEAR MOTION SYSTEM: 1, colours [(0.627450980392157, 0.627450980392157, 0.627450980392157)]
+QMOD loose solids in CUT JIG - QMOD/SLED: 1, colours [(0.0, 0.0, 0.0)]
+QMOD loose solids in CUT JIG - QMOD/CHRISTMAS TREE STAND: 1, colours [(0.627450980392157, 0.627450980392157, 0.627450980392157)]
+QMOD loose solids in CUT JIG - QMOD/FRAME: 1, colours [(0.96078431372549, 0.96078431372549, 0.964705882352941)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR: 1, colours [(0.972549019607843, 0.968627450980392, 0.929411764705882)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/OUTER BARREL: 1, colours [(0.96078431372549, 0.96078431372549, 0.964705882352941)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a: 1, colours [(0.627450980392157, 0.627450980392157, 0.627450980392157)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR: 1, colours [(0.247058823529412, 0.247058823529412, 0.247058823529412)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/MOTOR BOX: 1, colours [(0.247058823529412, 0.247058823529412, 0.247058823529412)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/PSRU UNIT: 1, colours [(0.627450980392157, 0.627450980392157, 0.627450980392157)]
+QMOD loose solids in CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a: 1, colours [(0.627450980392157, 0.627450980392157, 0.627450980392157)]
+SENTINEL_DONE check_step_tree, 1.9 s
