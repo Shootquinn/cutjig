@@ -1,0 +1,12 @@
+OVERLAP te_carrier_in_low (new, CF-PC) | screws 561.5597
+OVERLAP screws | te_planet_pin_in_a 25.2843
+OVERLAP screws | te_planet_pin_in_b 25.2843
+OVERLAP screws | te_planet_pin_in_c 25.2843
+OVERLAP screws | te_planet_pin_in_d 25.2843
+OVERLAP screws | te_planet_pin_in_e 25.2843
+OVERLAP screws | te_carrier_in_low (new, CF-PC) 561.5597
+CHECK_DONE 164.7 s
+BODIES 39
+NOLABEL te_sun_out (new, CF-PC)
+PNG size 149305
+SECTION_OK 210.3 s

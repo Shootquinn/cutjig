@@ -1,0 +1,162 @@
+# Step 22.1 Engineer C: concept C2 (post cage) half section + neighbour overlap check.
+# Source: C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd (QMOD 2026-12-21 extract, global coords).
+# Scene rotated -54 deg about Z so that one cage post (54 deg) and the opposite input planet (234 deg) lie in the cut plane y = 0.05.
+# Log concept_C_log.txt, sentinel SECTION_OK.
+import os, math, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/concept_C/'
+SRC = 'C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd'
+OUT = HERE + 'concept_C_section.png'
+LOG = open(HERE + 'concept_C_log.txt', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+def big(z0, z1): return Part.makeBox(800, 800, z1 - z0, V(-400, -400, z0))
+def hexprism(af, z0, z1):
+    R = af / math.sqrt(3)
+    pts = [V(R * math.cos(math.radians(30 + 60 * i)), R * math.sin(math.radians(30 + 60 * i)), z0) for i in range(7)]
+    return Part.Face(Part.makePolygon(pts)).extrude(V(0, 0, z1 - z0))
+try:
+    import Draft
+    t0 = time.time()
+    src = App.openDocument(SRC)
+    S = {o.Label: o.Shape.copy() for o in src.Objects if hasattr(o, 'Shape') and not o.Shape.isNull()}
+    App.closeDocument(src.Name)
+    # ---- new and changed parts (original angles) ----
+    sun = S.pop('te_sun_shaft')
+    Z_PL0, Z_PL1 = 1767.29, 1774.99          # lower carrier plate
+    Z_SPI = 1806.19                          # spider underside
+    new = {}
+    new['te_sun_in (new, CF-PC)'] = sun.common(big(1776.19, 1820))
+    so = sun.common(big(1700.0, 1767.29))   # output sun keeps the exported nose on the spider cone and the M6 tie bore
+    new['te_sun_out (new, CF-PC)'] = so
+    new['te_sun_out hex boss'] = hexprism(40.0, 1767.29, Z_PL1)
+    plate = Part.makeCylinder(94.0, Z_PL1 - Z_PL0, V(0, 0, Z_PL0)).cut(hexprism(40.2, Z_PL0 - 1, Z_PL1 + 1))
+    pin_ang = [18, 90, 162, 234, 306]
+    post_ang = [54, 126, 198, 270, 342]
+    for a in pin_ang:
+        c = V(80 * math.cos(math.radians(a)), 80 * math.sin(math.radians(a)), 0)
+        plate = plate.cut(Part.makeCylinder(4.0, 4.0, c + V(0, 0, Z_PL0)))           # M4 head counterbore D8 x 4
+        plate = plate.cut(Part.makeCylinder(2.25, 10, c + V(0, 0, Z_PL0 - 1)))        # D4.5 through
+    for a in post_ang:
+        c = V(80 * math.cos(math.radians(a)), 80 * math.sin(math.radians(a)), 0)
+        plate = plate.fuse(Part.makeCylinder(10.0, Z_SPI - Z_PL1, c + V(0, 0, Z_PL1)))
+    plate = plate.removeSplitter()
+    for a in post_ang:
+        c = V(80 * math.cos(math.radians(a)), 80 * math.sin(math.radians(a)), 0)
+        plate = plate.cut(Part.makeCylinder(2.5, 16, c + V(0, 0, Z_SPI - 16)))        # M6 tap drill, 16 deep
+    new['te_carrier_in_low (new, CF-PC)'] = plate
+    sp = S.pop('te_spider_in')
+    scr = []
+    for a in post_ang:
+        c = V(80 * math.cos(math.radians(a)), 80 * math.sin(math.radians(a)), 0)
+        sp = sp.cut(Part.makeCylinder(3.3, 14, c + V(0, 0, Z_SPI - 1)))
+        sp = sp.cut(Part.makeCone(3.3, 6.6, 3.3, c + V(0, 0, 1818.19 - 3.3)))
+        scr.append(Part.makeCylinder(3.0, 25 - 3.3, c + V(0, 0, 1818.19 - 25)).fuse(Part.makeCone(3.0, 6.0, 3.3, c + V(0, 0, 1818.19 - 3.3))))
+        # M4 x 10 at pins
+    for a in pin_ang:
+        c = V(80 * math.cos(math.radians(a)), 80 * math.sin(math.radians(a)), 0)
+        scr.append(Part.makeCylinder(3.5, 4.0, c + V(0, 0, Z_PL0)).fuse(Part.makeCylinder(2.0, 10, c + V(0, 0, Z_PL0 + 4.0))))
+    new['te_spider_in (reprint, CF-PC)'] = sp
+    new['screws'] = Part.makeCompound(scr)
+    new['te_ptfe_sun_mid (new)'] = Part.makeCylinder(30.0, 1.0, V(0, 0, Z_PL1))
+    for k in list(S):
+        if k.startswith('te_retainer_in'): S.pop(k)
+    # ---- neighbour overlap check (overlap volume, mm3) ----
+    nb = [k for k in S if k.startswith(('te_planet_in', 'te_planet_pin_in', 'te_thrust_washer_in', 'te_carrier_out_top', 'SOLID010', 'te_rod', 'te_sun_bushing', 'te_ptfe_washer_sun_upper', 'te_spider_out', 'te_planet_out', 'te_thrust_washer_out', 'SOLID007', 'te_ptfe_washer_aft'))]
+    for nk, ns in (new.items() if not os.environ.get('SKIPCHECK') else []):
+        for k in nb + [x for x in new if x != nk]:
+            o = S.get(k) or new.get(k)
+            if not ns.BoundBox.intersect(o.BoundBox): continue
+            try:
+                v = ns.common(o).Volume
+            except Exception as e:
+                log('CHKERR %s | %s %s' % (nk, k, e)); continue
+            if v > 1e-3: log('OVERLAP %s | %s %.4f' % (nk, k, v))
+    log('CHECK_DONE %.1f s' % (time.time() - t0))
+    # ---- section scene ----
+    rot = App.Placement(V(0, 0, 0), App.Rotation(V(0, 0, 1), -54))
+    keep = Part.makeBox(800, 400, 230, V(-400, 0.05, 1675))
+    doc = App.newDocument('secC')
+    COL = {'te_rod': (0.85, 0.20, 0.20), 'SOLID010': (0.45, 0.70, 0.40), 'te_backcap': (0.80, 0.80, 0.80),
+           'te_iris_flange': (0.65, 0.45, 0.75), 'SOLID004': (0.65, 0.45, 0.75), 'SOLID007': (0.90, 0.85, 0.55),
+           'te_spider_out': (0.15, 0.35, 0.65), 'te_carrier_out_top': (0.15, 0.35, 0.65)}
+    NEWC = {'te_sun_in (new, CF-PC)': (0.95, 0.55, 0.10), 'te_sun_out (new, CF-PC)': (0.95, 0.75, 0.20), 'te_sun_out hex boss': (0.95, 0.75, 0.20),
+            'te_carrier_in_low (new, CF-PC)': (0.85, 0.25, 0.55), 'te_spider_in (reprint, CF-PC)': (0.55, 0.30, 0.75),
+            'screws': (0.15, 0.15, 0.15), 'te_ptfe_sun_mid (new)': (1.0, 1.0, 0.6), 'te_ptfe_sun_tie (moved)': (1.0, 1.0, 0.6)}
+    made = {}
+    for k, s in list(S.items()) + list(new.items()):
+        bb = s.BoundBox
+        if bb.ZMax < 1675 or bb.ZMin > 1905: continue
+        s2 = s.copy(); s2.Placement = rot.multiply(s2.Placement)
+        kk = keep
+        if k.startswith('te_sun_out (new'):  # OCCT common of the rotated sun shaft returns empty; drawn as simple solids (tip r, hub, nose, waist, M6 bore)
+            s2 = Part.makeCylinder(11.41, 4.33, V(0, 0, 1727.26)).fuse([Part.makeCylinder(16.0, 12.5, V(0, 0, 1731.59)),
+                 Part.makeCylinder(21.996, 16.0, V(0, 0, 1744.09)), Part.makeCylinder(26.0, 7.2, V(0, 0, 1760.09))]).cut(
+                 Part.makeCylinder(2.467, 47.0, V(0, 0, 1727.59))).removeSplitter()
+        try: cut = s2.common(kk)
+        except Exception as e: log('CUTERR %s %s' % (k, e)); continue
+        if cut.isNull() or cut.Volume < 0.5: continue
+        n = doc.addObject('Part::Feature', 'p%d' % len(made)); n.Shape = cut
+        c = NEWC.get(k) or COL.get(k)
+        if c is None:
+            if k.startswith('te_planet_in'): c = (0.30, 0.75, 0.90)
+            elif k.startswith('te_planet_out'): c = (0.20, 0.50, 0.75)
+            elif 'washer' in k or 'tie' in k: c = (0.95, 0.95, 0.75)
+            elif 'bushing' in k: c = (0.75, 0.55, 0.25)
+            elif k.startswith('te_planet_pin'): c = (0.55, 0.55, 0.58)
+            else: c = (0.72, 0.72, 0.74)
+        n.ViewObject.ShapeColor = c; n.ViewObject.LineColor = (0.1, 0.1, 0.12); n.ViewObject.LineWidth = 1.0
+        made[k] = cut
+    log('BODIES %d' % len(made))
+    LAB = [('te_rod', '16 mm hex rod (unchanged)', 0.85, -1, 1890),
+           ('te_spider_in (reprint, CF-PC)', 'Input spider: reprint, 5 countersunk M6 holes', 0.5, -1, 1845),
+           ('te_sun_in (new, CF-PC)', 'Input sun 60T: new part, driven by rod hex', 0.6, -1, 1815),
+           ('te_ptfe_sun_mid (new)', 'PTFE washer D60 x 1: new', 0.5, -1, 1783),
+           ('te_carrier_in_low (new, CF-PC)', 'Lower input carrier: plate + 5 posts, new', 0.15, -1, 1765),
+           ('te_sun_out (new, CF-PC)', 'Output sun 20T: new part, hex 40 A/F into plate', 0.4, -1, 1740),
+           ('te_ptfe_sun_tie', 'Sun nose on spider cone, M6 tie (as exported)', 0.5, -1, 1715),
+           ('SOLID007', 'Drill bevel', 0.5, 1, 1880),
+           ('screws', 'M6 countersunk into post; M4 x 10 into pin', 0.8, 1, 1850),
+           ('te_planet_in_234', 'Input planet 20T on pin (unchanged)', 0.5, -1, 1800),
+           ('SOLID010', 'Ring gears 100T + 100T (fixed)', 0.5, 1, 1795),
+           ('te_carrier_out_top', 'Output carrier plate (unchanged)', 0.5, 1, 1770),
+           ('te_planet_out_150', 'Output planet 40T', 0.5, 1, 1745),
+           ('te_spider_out', 'Output spider to inner barrel (unchanged)', 0.3, 1, 1720),
+           ('te_backcap', 'Back cap (unchanged)', 0.2, 1, 1695)]
+    rotT = App.Rotation(V(1, 0, 0), 90); yf = -150.0
+    def line(p, q):
+        l = Draft.make_wire([p, q], closed=False, face=False); l.ViewObject.LineColor = (0, 0, 0); l.ViewObject.LineWidth = 1.0; return l
+    def text(s, p, just):
+        t = Draft.make_text([s], App.Placement(p, rotT)); t.ViewObject.FontSize = 5.0; t.ViewObject.TextColor = (0, 0, 0); t.ViewObject.Justification = just
+    ax = line(V(0, yf, 1680), V(0, yf, 1900)); ax.ViewObject.DrawStyle = 'Dashdot'
+    for body, s, fr, side, lz in LAB:
+        if body not in made: log('NOLABEL %s' % body); continue
+        bb = made[body].BoundBox
+        az = bb.ZMin + fr * bb.ZLength
+        if side > 0: axx = bb.XMax - 2
+        else: axx = bb.XMin + 2 if bb.XMin < -3 else -3.0
+        if body == 'te_rod': axx = -4.0
+        if body == 'screws': axx = 80.0; az = 1800
+        if body.startswith('te_carrier_in_low'): axx = -40.0; az = 1771
+        lx2 = 185 * side
+        line(V(axx, yf, az), V(lx2, yf, lz))
+        text(s, V(lx2 + 2 * side, yf, lz - 1.5), 'Left' if side > 0 else 'Right')
+    doc.recompute()
+    v = Gui.getDocument(doc.Name).ActiveView
+    v.viewFront(); Gui.SendMsgToActiveView('ViewFit')
+    for _ in range(20): Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    cam = v.getCameraNode()
+    try: cam.height.setValue(380)
+    except Exception: pass
+    cam.position.setValue(0, -800, 1790)
+    for _ in range(20): Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    Gui.Selection.clearSelection(); Gui.updateGui(); v.redraw()
+    v.saveImage(OUT, 3000, 1800, 'White')
+    log('PNG size %d' % os.path.getsize(OUT))
+    log('SECTION_OK %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)
