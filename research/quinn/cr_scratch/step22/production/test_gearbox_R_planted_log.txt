@@ -1,0 +1,17 @@
+MODEL C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/models/concept_R.FCStd: 49 solids, degenerate []
+REF C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd: 53 solids, degenerate ['SOLID005', 'te_barrel_collar_b']
+PLANTED ctl_planted_bar
+NEW (not identical to an extract solid): 16: ['ctl_planted_bar', 'te_carrier_in_low', 'te_planet_pin_in_a (D16x45)', 'te_planet_pin_in_b (D16x45)', 'te_planet_pin_in_c (D16x45)', 'te_planet_pin_in_d (D16x45)', 'te_planet_pin_in_e (D16x45)', 'te_ptfe_sun_mid', 'te_screw_m6_csk_a', 'te_screw_m6_csk_b', 'te_screw_m6_csk_c', 'te_screw_m6_csk_d', 'te_screw_m6_csk_e', 'te_spider_in (reprint)', 'te_sun_in', 'te_sun_out']
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_a 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_b 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_c 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_d 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_e 112.312
+T7 OVERLAP ctl_planted_bar | SOLID010 520.203
+T7 OVERLAP ctl_planted_bar | te_backcap 245.210
+T7 OVERLAP ctl_planted_bar | te_carrier_in_low 2954.226
+T7 OVERLAP ctl_planted_bar | te_sun_out 800.000
+T7 FAIL | overlap | 16 new parts, 130 neighbour pairs, 4 overlaps outside threads (largest listed above), 5 thread pairs | 230.1 s
+T8 FAIL | print envelope and validity | new parts 16, largest box side 400.00 (limit 360), over ['ctl_planted_bar 400.0']; solids 50, not one valid closed shell [], degenerate [] | 18.6 s
+SUMMARY pass [] | fail ['T7', 'T8']
+SENTINEL_DONE test_gearbox_R: 2 tests run of 9, 0 PASS, 2 FAIL, 313.2 s

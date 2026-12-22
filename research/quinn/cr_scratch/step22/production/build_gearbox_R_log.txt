@@ -1,0 +1,28 @@
+hex boss valid True vol 10646.78
+hex bore end edges 12
+plate with posts valid True vol 218779.59 solids 1
+thread void valid True vol 697.300 z 1734.961..1764.290
+thread mode: modelled (copied from te_spider_out post at r 60, 270 deg)
+spider filled vol 336148.65 (QMOD 327269.85)
+BUILD_DONE 30.7 s
+NEW te_sun_in vol 219663.09 bbox 124.000 x 124.000 x 42.500 z 1775.190..1817.690 valid True solids 1 shells 1 closed True faces 1944 (bbox loose, helical faces)
+NEW te_sun_out vol 55892.50 bbox 52.000 x 52.000 x 47.729 z 1727.261..1774.990 valid True solids 1 shells 1 closed True faces 1571 (bbox loose, helical faces)
+NEW te_carrier_in_low vol 215378.67 bbox 188.000 x 188.000 x 41.400 z 1767.290..1808.690 valid True solids 1 shells 1 closed True faces 368 (bbox optimal)
+NEW te_spider_in vol 331380.57 bbox 192.000 x 192.000 x 12.000 z 1806.190..1818.190 valid True solids 1 shells 1 closed True faces 29 (bbox optimal)
+NEW te_ptfe_sun_mid vol 2827.43 bbox 60.000 x 60.000 x 1.000 z 1774.990..1775.990 valid True solids 1 shells 1 closed True faces 3 (bbox optimal)
+FIT plate to te_carrier_out_top 1.0000
+FIT plate to te_thrust_washer_in_lo_a 0.1990
+FIT PTFE to te_sun_in (axial float) 0.2000
+FIT locating ring top to te_sun_in 0.6000
+FIT plate rim to housing lip (r 97.000) 3.0000
+FIT post top to spider recess roof 0.0000
+FIT hex per flat 0.3000
+FIT te_sun_out shoulder under plate: plate bottom 1767.290, shoulder 1767.290
+FIT spider top to drill bevel at r 80: 6.2000
+CHECK gearbox_R_production: 200 pairs, 0 overlaps, 95.3 s
+STEP assembly 115656524 bytes, 12.9 s
+SENTINEL gearbox_R_production OK: 39 solids (5 new, 34 grey), 31608141 bytes, bad [], missing [], pins or retainers []
+IMAGE gearbox_R_half_section.png 144169 bytes
+IMAGE input_carrier_exploded.png 279851 bytes
+IMAGES_DONE 40.8 s
+ALL_DONE 228.1 s

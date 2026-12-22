@@ -1,0 +1,14 @@
+MODEL C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd: 53 solids, degenerate ['SOLID005', 'te_barrel_collar_b']
+REF C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd: 53 solids, degenerate ['SOLID005', 'te_barrel_collar_b']
+NEW (not identical to an extract solid): 0: []
+T1 FAIL | kinematics | rod to inner barrel 6.00 (want 16.00); teeth in 60/20/100 out 20/40/100; input sun te_sun_shaft, output sun te_sun_shaft driven by rod (one body with the input sun); input carrier speed 0.3750, output sun speed 1.0000 of rod; rows used 6 | 90.3 s
+T2 PASS | fixed parts | 17 of 17 identical to the extract; largest dV 0.0000 mm3, dbox 0.00000 mm; not identical: [] | 31.4 s
+T3 FAIL | no dowel pins | te_planet_pin_in 5, te_retainer_in 5, separate D16 cylinder solids 5 ['te_planet_pin_in_a', 'te_planet_pin_in_b', 'te_planet_pin_in_c', 'te_planet_pin_in_d', 'te_planet_pin_in_e'] | 1.0 s
+T4 FAIL | M6 pattern | MISSING te_carrier_in_low | 0.0 s
+T5 FAIL | hex backlash | MISSING te_carrier_in_low | 0.0 s
+T6 FAIL | running fits | a planet bore on post radial ['none', 'none', 'none', 'none', 'none'] (QMOD output value 0.150): FAIL ; b MISSING te_sun_in: FAIL ; c MISSING te_carrier_in_low: FAIL ; d MISSING te_carrier_in_low: FAIL | 1.7 s
+T7 FAIL | overlap | no new part in the model | 0.0 s
+T8 FAIL | print envelope and validity | no new part in the model | 0.0 s
+T9 FAIL | sun split | MISSING te_sun_in: FAIL ; MISSING te_sun_out: FAIL | 0.0 s
+SUMMARY pass ['T2'] | fail ['T1', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9']
+SENTINEL_DONE test_gearbox_R: 9 tests run of 9, 1 PASS, 8 FAIL, 195.9 s

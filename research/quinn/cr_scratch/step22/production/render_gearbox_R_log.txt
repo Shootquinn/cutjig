@@ -1,0 +1,2 @@
+SECTION INNER BARREL vol 17964.8 of 36005.2, plane x -0.29 rot 0.0
+SECTION SOLID010 vol 231264.0 of 463343.0, plane x -0.29 rot 0.0

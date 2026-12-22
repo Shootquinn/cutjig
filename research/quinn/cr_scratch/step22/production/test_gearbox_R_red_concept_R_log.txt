@@ -1,0 +1,19 @@
+MODEL C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/models/concept_R.FCStd: 49 solids, degenerate []
+REF C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd: 53 solids, degenerate ['SOLID005', 'te_barrel_collar_b']
+NEW (not identical to an extract solid): 15: ['te_carrier_in_low', 'te_planet_pin_in_a (D16x45)', 'te_planet_pin_in_b (D16x45)', 'te_planet_pin_in_c (D16x45)', 'te_planet_pin_in_d (D16x45)', 'te_planet_pin_in_e (D16x45)', 'te_ptfe_sun_mid', 'te_screw_m6_csk_a', 'te_screw_m6_csk_b', 'te_screw_m6_csk_c', 'te_screw_m6_csk_d', 'te_screw_m6_csk_e', 'te_spider_in (reprint)', 'te_sun_in', 'te_sun_out']
+T1 PASS | kinematics | rod to inner barrel 16.00 (want 16.00); teeth in 60/20/100 out 20/40/100; input sun te_sun_in, output sun te_sun_out driven by input carrier; input carrier speed 0.3750, output sun speed 0.3750 of rod; rows used 9 | 80.8 s
+T2 FAIL | fixed parts | 14 of 17 identical to the extract; largest dV 0.0000 mm3, dbox 0.00000 mm; not identical: ['te_iris_flange MISSING', 'SOLID004 MISSING', 'SOLID007 MISSING'] | 27.8 s
+T3 FAIL | no dowel pins | te_planet_pin_in 5, te_retainer_in 0, separate D16 cylinder solids 5 ['te_planet_pin_in_a (D16x45)', 'te_planet_pin_in_b (D16x45)', 'te_planet_pin_in_c (D16x45)', 'te_planet_pin_in_d (D16x45)', 'te_planet_pin_in_e (D16x45)'] | 1.0 s
+T4 FAIL | M6 pattern | posts D16 at r 80 on planet axes 0 of 5, tapped M6 0 of 5 (window z 1798.19 to 1804.19), spider clearance holes 0 of 5; 18.0 deg r 80.000 post D 0.00 M6 core 0.00 mm3 thread band 0.00 spider D6 pin 90.5 mm3 hole D none ; 90.0 deg r 80.000 post D 0.00 M6 core 0.00 mm3 thread band 0.00 spider D6 pin 90.5 mm3 hole D none ; 162.0 deg r 80.000 post D 0.00 M6 core 0.00 mm3 thread band 0.00 spider D6 pin 90.5 mm3 hole D none ; 234.0 deg r 80.000 post D 0.00 M6 core 0.00 mm3 thread band 0.00 spider D6 pin 90.5 mm3 hole D none ; 306.0 deg r 80.000 post D 0.00 M6 core 0.00 mm3 thread band 0.00 spider D6 pin 90.5 mm3 hole D none | 0.6 s
+T5 FAIL | hex backlash | bore A/F 40.200 (6 flat directions), boss A/F 40.000 (6), difference 0.200 (want 0.60 +/- 0.02), 0.100 per flat, flats engaged over 7.70 | 0.3 s
+T6 FAIL | running fits | a planet bore on post radial ['none', 'none', 'none', 'none', 'none'] (QMOD output value 0.150): FAIL ; b float under input sun 0.200 (sun bottom z 1776.190, te_ptfe_sun_mid top z 1775.990; want 0.20): PASS ; c plate above te_carrier_out_top 1.000 (want 1.00): PASS ; d head sweep r 54.75 to 65.25 x 3.3 high: overlap 0.000 mm3, clearance 1.250: PASS | 3.0 s
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_a 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_b 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_c 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_d 112.312
+T7 THREAD te_carrier_in_low | te_screw_m6_csk_e 112.312
+T7 PASS | overlap | 15 new parts, 126 neighbour pairs, 0 overlaps outside threads (largest listed above), 5 thread pairs | 233.6 s
+T8 PASS | print envelope and validity | new parts 15, largest box side 192.00 (limit 360), over []; solids 49, not one valid closed shell [], degenerate [] | 17.2 s
+T9 PASS | sun split | te_sun_in: bottom z 1776.190 (split 1776.19), face groups differing 0 of 20 [], volume minus QMOD above split 0.000 mm3, teeth 60 tip r 61.996 root r 57.417: PASS ; te_sun_out: nose z minus QMOD 0.000, face groups differing below z 1760.39 0 of 23 [], volume below z 1760.24 minus QMOD -0.000 mm3, teeth 20 tip r 21.996 root r 17.282: PASS | 35.8 s
+SUMMARY pass ['T1', 'T7', 'T8', 'T9'] | fail ['T2', 'T3', 'T4', 'T5', 'T6']
+SENTINEL_DONE test_gearbox_R: 9 tests run of 9, 4 PASS, 5 FAIL, 464.4 s
