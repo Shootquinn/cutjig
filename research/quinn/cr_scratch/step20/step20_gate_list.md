@@ -16,6 +16,8 @@ Report: `CoreCutterTestJig_Report.docx` and `.pdf` (11 pages). Items 1 to 3 are 
 - `release/instrumentation_plan.md` line 43 and the Step 12.1b kinematics: the iris ratio from the sun shaft to the inner barrel is 6. Both suns are one printed part (TB-18, `release/topend/bom.md` line 25), and the input spider (TB-15) has no fastener to the output stage, the inner barrel or the rod. The input carrier turns free, so the 2.667 stage carries no torque. The iris bevel drives the sun shaft through 6 D4 dowels, the iris flange, a D3 cross pin and a 16 A/F hex rod.
 - Decision: which ratio the report states. If 6 to 1, the Section 5 sentence and the stage-ratio sentence after it change.
 
+- **Quinn 2026-12-21: CLOSED, report stands.** The 16-to-96 bevels (ring and pinion) give 6 to 1; the gearbox gives 16 to 1 (2.667 x 6). The instrumentation plan's sun-shaft-to-inner-barrel ratio of 6 comes from the pre-takeover release top end (TB-18 puts both suns on one shaft, so the input stage idles); it is release drift, the same class as item 5.
+
 ## 3. Prusa reference title
 
 - References entry (your text): "Prusa Research. (n.d.). *Original Prusa XL+ single-tool* [Product page]." with the prusa3d.com URL.
@@ -27,6 +29,8 @@ Report: `CoreCutterTestJig_Report.docx` and `.pdf` (11 pages). Items 1 to 3 are 
 - Report and QMOD: inner barrel 732.41 mm (report 732.4 mm, Section 5 and Table 1).
 - `release/bom.md` line 81 and `release/cut_list.md` line 17: saw 736.91 mm. The value comes from `params.yaml` `te_barrel.in` (12.8 spigot change, 2026-12-15); a release regenerate writes 736.91 mm again.
 - Decision: the length to cut the inner tube to. Confirm it before the tube is cut.
+
+- **Quinn 2026-12-21: CLOSED, no action.**
 
 ## 5. Other release text that disagrees with the QMOD
 
