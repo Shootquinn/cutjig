@@ -1,0 +1,115 @@
+# Step 22.6a Engineer: QMOD with gearbox R. Reads CUT JIG - QMOD.step (GUI importer, tree, names, colours), removes 12 bodies
+# from PSRU UNIT, adds the 5 production bodies in PSRU UNIT at the same global coordinates, exports one STEP assembly.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" integrate_build.FCMacro
+# Log integrate_build_log.txt, sentinel line SENTINEL integrate_build.
+import os, sys, json, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part, ImportGui
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/'
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+QMOD = ROOT + 'CUT JIG - QMOD.step'
+PROD = HERE + 'gearbox_R_production.FCStd'
+TARGET = HERE + 'CUT JIG - QMOD - gearbox R.step'
+sys.path.insert(0, HERE); import integrate_lib as L
+LOG = open(HERE + 'integrate_build_log.txt', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+REMOVE = ['te_sun_shaft', 'te_spider_in'] + ['te_planet_pin_in_' + c for c in 'abcde'] + ['te_retainer_in_' + c for c in 'abcde']
+COL = {'te_sun_in': (0.95, 0.55, 0.10), 'te_sun_out': (0.95, 0.85, 0.15), 'te_carrier_in_low': (0.85, 0.20, 0.55),
+       'te_spider_in': (0.55, 0.30, 0.85), 'te_ptfe_sun_mid': (0.45, 0.90, 0.45)}
+AT = {'te_spider_in': ['te_spider_in'], 'te_sun_shaft': ['te_sun_in', 'te_ptfe_sun_mid', 'te_carrier_in_low', 'te_sun_out']}   # new bodies take the tree positions of these
+t0 = time.time()
+ok = False
+try:
+    hp = App.ParamGet('User parameter:BaseApp/Preferences/Mod/Import')
+    log('IMPORT PREFS ' + json.dumps({k[1]: k[2] for k in hp.GetContents() or []}))
+    log('IMPORT PREFS hSTEP ' + json.dumps({k[1]: k[2] for k in hp.GetGroup('hSTEP').GetContents() or []}))
+    doc = App.newDocument('q')
+    ImportGui.insert(QMOD, 'q')
+    log('IMPORT_DONE %.1f s, %d objects, importer ImportGui.insert (GUI)' % (time.time() - t0, len(doc.Objects)))
+    bodies, nodes = L.walk(doc)
+    rows = [L.measure(b) for b in bodies]
+    json.dump({'bodies': rows, 'nodes': nodes}, open(HERE + 'integrate_qmod_bodies.json', 'w'), indent=0)
+    for b in bodies: b['shape'] = None
+    log('QMOD bodies %d, tree nodes %d, %.1f s' % (len(rows), len(nodes), time.time() - t0))
+    types = {}
+    for o in doc.Objects: types[o.TypeId] = types.get(o.TypeId, 0) + 1
+    log('QMOD object types ' + json.dumps(types))
+    # ---- the swap
+    psru = [o for o in doc.Objects if o.TypeId == 'App::Part' and o.Label == 'PSRU UNIT']
+    assert len(psru) == 1, 'PSRU UNIT nodes %d' % len(psru)
+    psru = psru[0]
+    Pg = psru.getGlobalPlacement()
+    log('PSRU UNIT global placement %s, children %d' % (Pg, len(psru.Group)))
+    grp = list(psru.Group); order = [o.Label for o in grp]
+    log('PSRU UNIT order before: ' + ', '.join(order))
+    pd = App.openDocument(PROD)
+    NEW = {}
+    for k in COL:
+        m = [o for o in pd.Objects if o.Label == k and o.TypeId == 'Part::Feature']
+        assert len(m) == 1, '%s in production model: %d' % (k, len(m))
+        s = m[0].Shape.copy(); s.Placement = m[0].getGlobalPlacement()
+        NEW[k] = s
+    App.closeDocument(pd.Name); App.setActiveDocument(doc.Name)
+    slot = {}
+    for lab in REMOVE:
+        m = [o for o in grp if o.Label == lab]
+        assert len(m) == 1, 'remove %s: %d found in PSRU UNIT' % (lab, len(m))
+        o = m[0]; assert o.TypeId != 'App::Part', lab + ' is a node'
+        slot[lab] = grp.index(o)
+        log('REMOVE %s (%s, %s) vol %.3f' % (lab, o.Name, o.TypeId, o.Shape.Volume))
+    newgrp = []
+    made = {}
+    for o in grp:
+        if o.Label in REMOVE:
+            for k in AT.get(o.Label, []):
+                n = doc.addObject('Part::Feature', k + '_R'); made[k] = n; newgrp.append(n)
+        else: newgrp.append(o)
+    dead = [o for o in grp if o.Label in REMOVE]
+    psru.Group = newgrp
+    for o in dead:
+        tgt = o.LinkedObject if o.TypeId == 'App::Link' else None
+        doc.removeObject(o.Name)
+        if tgt is not None and not tgt.InList: doc.removeObject(tgt.Name)
+    for k, n in made.items():
+        s = NEW[k].copy(); s.Placement = Pg.inverse().multiply(s.Placement)
+        n.Shape = s; n.Label = k
+        assert n.Label == k, 'label %s became %s' % (k, n.Label)
+        n.ViewObject.ShapeColor = COL[k]; n.ViewObject.DiffuseColor = [COL[k] + (0.0,)]
+        log('ADD %s (%s) vol %.3f colour %s' % (k, n.Name, n.Shape.Volume, COL[k]))
+    doc.recompute()
+    log('PSRU UNIT order after: ' + ', '.join(o.Label for o in psru.Group))
+    b2, n2 = L.walk(doc)
+    log('MODEL after swap: bodies %d (QMOD %d - 12 + 5 = %d)' % (len(b2), len(rows), len(rows) - 12 + 5))
+    # ---- IRIS WORKINGS: the QMOD component has 103 bodies and no child component. The importer makes it a node named
+    # 'IRIS WORKINGS103' with 103 body objects. Exported as is, Fusion reads a component 'IRIS WORKINGS103' with 103 child
+    # components. One compound body named 'IRIS WORKINGS' exports as one product with 103 solids, as in the QMOD.
+    iw = [o for o in doc.Objects if o.TypeId == 'App::Part' and o.Label == 'IRIS WORKINGS103']
+    assert len(iw) == 1, 'IRIS WORKINGS103 nodes %d' % len(iw)
+    iw = iw[0]; par = [p for p in iw.InList if p.TypeId == 'App::Part' and iw in p.Group][0]
+    kids = list(iw.Group); assert all(k.TypeId == 'Part::Feature' for k in kids)
+    shp = []; cols = []
+    for k in kids:
+        s = k.Shape.copy(); s.Placement = iw.Placement.multiply(k.Placement); shp.append(s)
+        c = tuple(k.ViewObject.DiffuseColor[0]); cols += [c] * len(s.Faces)
+    comp = Part.makeCompound(shp)
+    pg = list(par.Group); i = pg.index(iw)
+    n = doc.addObject('Part::Feature', 'IRIS_WORKINGS_C'); pg[i] = n; par.Group = pg
+    iw.removeObjectsFromDocument(); doc.removeObject(iw.Name)
+    n.Shape = comp; n.Label = 'IRIS WORKINGS'; assert n.Label == 'IRIS WORKINGS', n.Label
+    assert len(n.Shape.Faces) == len(cols)
+    n.ViewObject.DiffuseColor = cols
+    doc.recompute()
+    log('IRIS WORKINGS: %d bodies in one compound body, %d solids, vol %.3f, face colours %d, unique %s' % (len(kids), len(comp.Solids), comp.Volume, len(cols), sorted(set(tuple(round(x, 4) for x in c[:3]) for c in cols))))
+    log('DRILL order: ' + ', '.join(o.Label for o in par.Group))
+    for _ in range(5): Gui.updateGui()
+    roots = [o for o in doc.RootObjects]
+    log('ROOTS ' + ', '.join('%s (%s)' % (o.Label, o.TypeId) for o in roots))
+    t1 = time.time()
+    ImportGui.export(roots, TARGET)
+    log('EXPORT %s %d bytes, %.1f s' % (os.path.basename(TARGET), os.path.getsize(TARGET), time.time() - t1))
+    ok = True
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    log('SENTINEL integrate_build %s, %.1f s' % ('OK' if ok else 'FAIL', time.time() - t0))
+    LOG.close()
+    os._exit(0)

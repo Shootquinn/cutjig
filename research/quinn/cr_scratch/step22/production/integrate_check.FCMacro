@@ -1,0 +1,97 @@
+# Step 22.6a Engineer: self-check on a fresh re-import of the Target (GUI importer). Body list, production bodies, neighbour overlap (D5), half section PNG.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" integrate_check.FCMacro
+# Log integrate_check_log.txt, sentinel line SENTINEL integrate_check. Numbers are compared by integrate_compare.py.
+import os, sys, json, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part, ImportGui
+V = App.Vector
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/'
+PROD = HERE + 'gearbox_R_production.FCStd'
+TARGET = HERE + 'CUT JIG - QMOD - gearbox R.step'
+sys.path.insert(0, HERE); import integrate_lib as L
+LOG = open(HERE + 'integrate_check_log.txt', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+NEWN = ['te_sun_in', 'te_sun_out', 'te_carrier_in_low', 'te_spider_in', 'te_ptfe_sun_mid']
+t0 = time.time(); ok = False
+try:
+    doc = App.newDocument('t')
+    ImportGui.insert(TARGET, 't')
+    log('IMPORT_DONE %.1f s, %d objects, %d bytes' % (time.time() - t0, len(doc.Objects), os.path.getsize(TARGET)))
+    bodies, nodes = L.walk(doc)
+    rows = [L.measure(b) for b in bodies]
+    pd = App.openDocument(PROD)
+    prow = []
+    for k in NEWN:
+        m = [o for o in pd.Objects if o.Label == k and o.TypeId == 'Part::Feature']
+        s = m[0].Shape.copy(); s.Placement = m[0].getGlobalPlacement()
+        prow.append(L.measure({'path': 'production', 'label': k, 'name': m[0].Name, 'type': m[0].TypeId, 'shape': s, 'obj': m[0]}, with_colour=False))
+    App.closeDocument(pd.Name); App.setActiveDocument(doc.Name)
+    json.dump({'bodies': rows, 'nodes': nodes, 'production': prow}, open(HERE + 'integrate_target_bodies.json', 'w'), indent=0)
+    log('TARGET bodies %d, tree nodes %d, %.1f s' % (len(rows), len(nodes), time.time() - t0))
+    # ---- D5: each new body against its neighbours (PSRU UNIT bodies and the back cap), neighbour clipped to the new body's box, then common
+    t1 = time.time()
+    new = [b for b in bodies if b['label'] in NEWN and 'PSRU UNIT' in b['path']]
+    nb = [b for b in bodies if 'PSRU UNIT' in b['path'].split('/') or b['label'] == 'te_backcap']
+    pairs = 0; over = []; done = set()
+    for a in new:
+        ba = a['shape'].BoundBox
+        box = Part.makeBox(ba.XLength + 1.0, ba.YLength + 1.0, ba.ZLength + 1.0, V(ba.XMin - 0.5, ba.YMin - 0.5, ba.ZMin - 0.5))
+        for b in nb:
+            if b is a or (b['label'], a['label']) in done: continue
+            bb = b['shape'].BoundBox
+            if bb.XMin > ba.XMax + 0.5 or bb.XMax < ba.XMin - 0.5 or bb.YMin > ba.YMax + 0.5 or bb.YMax < ba.YMin - 0.5 or bb.ZMin > ba.ZMax + 0.5 or bb.ZMax < ba.ZMin - 0.5: continue
+            done.add((a['label'], b['label'])); pairs += 1
+            try:
+                c = b['shape'].common(box)
+                v = a['shape'].common(c).Volume if not c.isNull() and c.Volume > 0 else 0.0
+            except Exception as e:
+                v = -1.0; log('D5 ERROR %s | %s: %s' % (a['label'], b['label'], e))
+            log('D5 PAIR %s | %s %.6f mm3' % (a['label'], b['label'], v))
+            if v > 0.001 or v < 0: over.append((a['label'], b['label'], v))
+    log('D5 %s | %d new bodies, %d neighbour pairs, %d overlaps over 0.001 mm3, 0 thread pairs (no screw bodies) | %.1f s' % ('PASS' if len(new) == 5 and not over else 'FAIL', len(new), pairs, len(over), time.time() - t1))
+    json.dump({'new': len(new), 'pairs': pairs, 'over': over}, open(HERE + 'integrate_d5.json', 'w'))
+    # ---- half section of the gearbox region, plane x = -0.29, view from +x, colours as re-imported
+    t2 = time.time()
+    items = []
+    for b in bodies:
+        if 'DRILL' not in b['path'].split('/'): continue
+        sh = b['shape']; bb = sh.BoundBox
+        if bb.ZMax < 1700 or bb.ZMin > 1900 or bb.XMin > 0 or bb.YMin > 160 or bb.YMax < -160: continue
+        c = None; how = ''
+        for off, rot in ((-0.29, 0), (-0.05, 0), (-0.61, 0), (-1.1, 0), (-0.29, 0.4), (-0.29, -0.7), (-0.29, 1.5), (-2.0, 0)):
+            keep = Part.makeBox(400, 320, 215, V(-400 + off, -160, 1690))
+            if rot: keep.rotate(V(0, 0, 0), V(0, 0, 1), rot)
+            try: c = sh.common(keep)
+            except Exception: c = None
+            if c is not None and not c.isNull() and c.Volume > 1e-6: how = 'x %.2f rot %.1f' % (off, rot); break
+            c = None
+        if c is None:
+            try:
+                keep = Part.makeBox(400, 320, 215, V(-400 - 0.29, -160, 1690)).cut(Part.makeCylinder(3.3, 60, V(0, 0, 1715)))
+                c = sh.common(keep); how = 'x -0.29, tie thread shown as a D6.6 bore'
+                if c.isNull() or c.Volume < 1e-6: c = None
+            except Exception: c = None
+        if c is None: log('SECTION no half for %s' % b['label']); continue
+        vo = b['obj'].ViewObject
+        col = tuple(vo.DiffuseColor[0][:3]) if len(vo.DiffuseColor) else tuple(vo.ShapeColor[:3])
+        items.append((b['label'], c, col, 70 if b['label'] in ('te_backcap', 'SOLID010', 'INNER BARREL', 'OUTER BARREL') else 0))
+        log('SECTION %s vol %.1f, plane %s, colour %s' % (b['label'], c.Volume, how, tuple(round(x, 3) for x in col)))
+    d = App.newDocument('qmod_gearbox_R_half_section')
+    for k, sh, col, tr in items:
+        o = d.addObject('Part::Feature', 'p'); o.Label = k; o.Shape = sh
+        o.ViewObject.ShapeColor = col; o.ViewObject.Transparency = tr
+    d.recompute()
+    Gui.setActiveDocument(d.Name)
+    av = Gui.getDocument(d.Name).ActiveView
+    av.setCameraType('Orthographic'); av.viewRight()
+    for _ in range(10): Gui.updateGui()
+    av.fitAll()
+    for _ in range(20): Gui.updateGui(); av.redraw()
+    av.saveImage(HERE + 'qmod_gearbox_R_half_section.png', 3000, 2000, 'White')
+    log('IMAGE qmod_gearbox_R_half_section.png %d bytes, %d bodies, %.1f s' % (os.path.getsize(HERE + 'qmod_gearbox_R_half_section.png'), len(items), time.time() - t2))
+    ok = True
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    log('SENTINEL integrate_check %s, %.1f s' % ('OK' if ok else 'FAIL', time.time() - t0))
+    LOG.close()
+    os._exit(0)

@@ -1,0 +1,31 @@
+IMPORT PREFS {}
+IMPORT PREFS hSTEP {}
+IMPORT_DONE 53.9 s, 370 objects, importer ImportGui.insert (GUI)
+QMOD bodies 244, tree nodes 14, 102.4 s
+QMOD object types {"Part::Feature": 244, "App::Part": 14, "App::Origin": 14, "App::Line": 42, "App::Plane": 42, "App::Point": 14}
+PSRU UNIT global placement Placement [Pos=(0,0,1832.39), Yaw-Pitch-Roll=(0,0,0)], children 30
+PSRU UNIT order before: te_spider_out, te_spider_in, te_sun_shaft, te_planet_in_162, te_planet_in_306, te_planet_out_150, te_planet_in_090, te_planet_in_018, te_planet_in_234, te_planet_out_030, te_planet_pin_in_a, te_planet_out_270, te_planet_pin_in_c, te_planet_pin_in_e, te_planet_pin_in_d, te_planet_pin_in_b, te_carrier_out_top, te_retainer_in_a, te_retainer_in_b, te_retainer_in_c, te_retainer_in_e, te_retainer_in_d, te_ptfe_sun_tie, te_ptfe_washer_aft, te_ptfe_washer_sun_upper, te_sun_bushing_upper, te_rod, te_thrust_washer_out_lo_a, te_ptfe_washer_bottom, SOLID010
+REMOVE te_sun_shaft (Part__Feature201, Part::Feature) vol 283633.095
+REMOVE te_spider_in (Part__Feature200, Part::Feature) vol 327269.852
+REMOVE te_planet_pin_in_a (Part__Feature209, Part::Feature) vol 7956.947
+REMOVE te_planet_pin_in_b (Part__Feature214, Part::Feature) vol 7956.947
+REMOVE te_planet_pin_in_c (Part__Feature211, Part::Feature) vol 7956.947
+REMOVE te_planet_pin_in_d (Part__Feature213, Part::Feature) vol 7956.947
+REMOVE te_planet_pin_in_e (Part__Feature212, Part::Feature) vol 7956.947
+REMOVE te_retainer_in_a (Part__Feature216, Part::Feature) vol 728.457
+REMOVE te_retainer_in_b (Part__Feature217, Part::Feature) vol 728.457
+REMOVE te_retainer_in_c (Part__Feature218, Part::Feature) vol 728.457
+REMOVE te_retainer_in_d (Part__Feature220, Part::Feature) vol 728.457
+REMOVE te_retainer_in_e (Part__Feature219, Part::Feature) vol 728.457
+ADD te_spider_in (te_spider_in_R) vol 331380.574 colour (0.55, 0.3, 0.85)
+ADD te_sun_in (te_sun_in_R) vol 219663.085 colour (0.95, 0.55, 0.1)
+ADD te_ptfe_sun_mid (te_ptfe_sun_mid_R) vol 2827.433 colour (0.45, 0.9, 0.45)
+ADD te_carrier_in_low (te_carrier_in_low_R) vol 215384.548 colour (0.85, 0.2, 0.55)
+ADD te_sun_out (te_sun_out_R) vol 55892.496 colour (0.95, 0.85, 0.15)
+PSRU UNIT order after: te_spider_out, te_spider_in, te_sun_in, te_ptfe_sun_mid, te_carrier_in_low, te_sun_out, te_planet_in_162, te_planet_in_306, te_planet_out_150, te_planet_in_090, te_planet_in_018, te_planet_in_234, te_planet_out_030, te_planet_out_270, te_carrier_out_top, te_ptfe_sun_tie, te_ptfe_washer_aft, te_ptfe_washer_sun_upper, te_sun_bushing_upper, te_rod, te_thrust_washer_out_lo_a, te_ptfe_washer_bottom, SOLID010
+MODEL after swap: bodies 237 (QMOD 244 - 12 + 5 = 237)
+IRIS WORKINGS: 103 bodies in one compound body, 103 solids, vol 410038.890, face colours 520, unique [(0.6275, 0.6275, 0.6275)]
+DRILL order: IRIS BEVEL GEAR, INNER BARREL, TEFLON BARREL SLEEVE, IRIS WORKINGS, OUTER BARREL, DRILL BEVEL GEAR, MOTOR BOX, PSRU UNIT
+ROOTS CUT JIG - QMOD (App::Part)
+EXPORT CUT JIG - QMOD - gearbox R.step 145479877 bytes, 18.6 s
+SENTINEL integrate_build OK, 138.5 s

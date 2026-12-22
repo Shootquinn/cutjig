@@ -1,0 +1,47 @@
+D1 PASS | body count | QMOD 244, Target 237, expected 237
+D2 FAIL | unchanged bodies | 232 checked, 0 absent from the Target, 0 extra in the Target, 23 out of tolerance; largest: volume 3.16e-05 relative, centre of mass 8.85e-04 mm, box 1.00e-07 mm
+  D2 MISS ('CUT JIG - QMOD/FRAME', 'foot_saddle_top_b') | volume 1.73e-06 relative (1.192 mm3), centre of mass 6.66e-05 mm, box 1.00e-07 mm, faces 268/268 | vertex and edge counts equal True, edge length sum 2.31e-13 relative, vertex coordinate sum 8.15e-10 mm
+  D2 MISS ('CUT JIG - QMOD/FRAME', 'foot_saddle_top_a') | volume 1.73e-06 relative (1.192 mm3), centre of mass 6.66e-05 mm, box 1.00e-07 mm, faces 268/268 | vertex and edge counts equal True, edge length sum 2.31e-13 relative, vertex coordinate sum 8.15e-10 mm
+  D2 MISS ('CUT JIG - QMOD/FRAME', 'foot_saddle_top_c') | volume 1.73e-06 relative (1.192 mm3), centre of mass 6.66e-05 mm, box 0.00e+00 mm, faces 268/268 | vertex and edge counts equal True, edge length sum 2.30e-13 relative, vertex coordinate sum 4.66e-10 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR', 'SOLID004') | volume 1.10e-05 relative (6.757 mm3), centre of mass 2.74e-05 mm, box 1.43e-11 mm, faces 519/519 | vertex and edge counts equal True, edge length sum 1.98e-14 relative, vertex coordinate sum 4.72e-09 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS WORKINGS103', 'IRIS WORKINGS') | volume 5.15e-06 relative (0.391 mm3), centre of mass 9.59e-05 mm, box 2.74e-12 mm, faces 186/186 | vertex and edge counts equal True, edge length sum 5.98e-15 relative, vertex coordinate sum 4.66e-10 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS WORKINGS103', 'IRIS WORKINGS001') | volume 7.88e-06 relative (1.536 mm3), centre of mass 1.22e-04 mm, box 0.00e+00 mm, faces 59/59 | vertex and edge counts equal True, edge length sum 7.15e-15 relative, vertex coordinate sum 8.01e-12 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS WORKINGS103', 'IRIS WORKINGS014') | volume 3.77e-06 relative (0.079 mm3), centre of mass 1.15e-04 mm, box 9.98e-13 mm, faces 23/23 | vertex and edge counts equal True, edge length sum 9.04e-15 relative, vertex coordinate sum 7.28e-11 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS WORKINGS103', 'IRIS WORKINGS015') | volume 3.77e-06 relative (0.079 mm3), centre of mass 1.15e-04 mm, box 2.39e-12 mm, faces 23/23 | vertex and edge counts equal True, edge length sum 8.54e-15 relative, vertex coordinate sum 1.99e-10 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS WORKINGS103', 'IRIS WORKINGS016') | volume 3.77e-06 relative (0.079 mm3), centre of mass 1.15e-04 mm, box 6.79e-13 mm, faces 23/23 | vertex and edge counts equal True, edge length sum 1.07e-14 relative, vertex coordinate sum 1.13e-10 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/IRIS WORKINGS103', 'IRIS WORKINGS017') | volume 3.77e-06 relative (0.079 mm3), centre of mass 1.15e-04 mm, box 2.27e-12 mm, faces 23/23 | vertex and edge counts equal True, edge length sum 8.67e-15 relative, vertex coordinate sum 1.16e-10 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/OUTER BARREL', 'te_backcap') | volume 1.23e-05 relative (22.236 mm3), centre of mass 8.85e-04 mm, box 1.00e-07 mm, faces 521/521 | vertex and edge counts equal True, edge length sum 5.31e-14 relative, vertex coordinate sum 4.07e-09 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a', 'te_barrel_collar_b') | volume 2.76e-06 relative (0.584 mm3), centre of mass 4.47e-05 mm, box 9.85e-11 mm, faces 54/54 | vertex and edge counts equal True, edge length sum 3.01e-14 relative, vertex coordinate sum 5.68e-10 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR', 'SOLID007') | volume 3.35e-06 relative (5.104 mm3), centre of mass 7.83e-06 mm, box 2.27e-13 mm, faces 733/733 | vertex and edge counts equal True, edge length sum 8.85e-15 relative, vertex coordinate sum 4.81e-09 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_spider_out') | volume 3.29e-06 relative (1.693 mm3), centre of mass 3.95e-05 mm, box 2.27e-13 mm, faces 601/601 | vertex and edge counts equal True, edge length sum 2.17e-14 relative, vertex coordinate sum 1.63e-08 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_in_162') | volume 2.31e-05 relative (0.518 mm3), centre of mass 1.07e-04 mm, box 5.23e-12 mm, faces 1496/1496 | vertex and edge counts equal True, edge length sum 4.94e-15 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_in_306') | volume 2.31e-05 relative (0.518 mm3), centre of mass 1.07e-04 mm, box 5.23e-12 mm, faces 1496/1496 | vertex and edge counts equal True, edge length sum 4.94e-15 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_out_150') | volume 1.00e-05 relative (1.039 mm3), centre of mass 4.37e-05 mm, box 4.77e-12 mm, faces 2013/2013 | vertex and edge counts equal True, edge length sum 2.70e-14 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_in_090') | volume 2.31e-05 relative (0.518 mm3), centre of mass 1.07e-04 mm, box 5.23e-12 mm, faces 1496/1496 | vertex and edge counts equal True, edge length sum 4.78e-15 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_in_018') | volume 2.31e-05 relative (0.518 mm3), centre of mass 1.07e-04 mm, box 5.23e-12 mm, faces 1496/1496 | vertex and edge counts equal True, edge length sum 4.94e-15 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_in_234') | volume 2.31e-05 relative (0.518 mm3), centre of mass 1.07e-04 mm, box 5.23e-12 mm, faces 1496/1496 | vertex and edge counts equal True, edge length sum 4.94e-15 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_out_030') | volume 1.00e-05 relative (1.039 mm3), centre of mass 4.37e-05 mm, box 4.77e-12 mm, faces 2013/2013 | vertex and edge counts equal True, edge length sum 2.70e-14 relative, vertex coordinate sum 0.00e+00 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'te_planet_out_270') | volume 1.00e-05 relative (1.039 mm3), centre of mass 4.37e-05 mm, box 4.77e-12 mm, faces 2013/2013 | vertex and edge counts equal True, edge length sum 2.70e-14 relative, vertex coordinate sum 9.09e-13 mm
+  D2 MISS ('CUT JIG - QMOD/DRILL/PSRU UNIT', 'SOLID010') | volume 3.16e-05 relative (14.627 mm3), centre of mass 2.93e-04 mm, box 4.32e-12 mm, faces 4931/4931 | vertex and edge counts equal True, edge length sum 1.15e-13 relative, vertex coordinate sum 1.33e-09 mm
+D2 SUPPORT | all 232 unchanged bodies: vertex and edge counts equal 229 of 232; largest edge length sum difference 1.21e-10 relative; largest vertex coordinate sum difference 1.63e-08 mm
+D2 NOTE | 23 of the 23 misses are on the volume number alone (centre of mass, box and face count inside tolerance); largest volume difference 3.16e-05 relative
+D3 PASS | names | removed names present []; new name counts {'te_sun_in': 1, 'te_sun_out': 1, 'te_carrier_in_low': 1, 'te_spider_in': 1, 'te_ptfe_sun_mid': 1}; te_spider_in volume 331380.574 (QMOD PLA body 327269.852)
+  D4 SUPPORT te_sun_in | vertex and edge counts equal True, edge length sum 2.08e-13 relative, vertex coordinate sum 5.97e-13 mm
+  D4 MISS te_sun_in | volume 219664.642 (production 219663.085, 7.09e-06 relative), centre of mass 2.07e-05 mm, box 1.75e-10 mm, faces 1944/1944, z 1776.190 to 1817.690, valid True
+  D4 SUPPORT te_sun_out | vertex and edge counts equal True, edge length sum 3.96e-13 relative, vertex coordinate sum 6.05e-09 mm
+  D4 MISS te_sun_out | volume 55892.939 (production 55892.496, 7.93e-06 relative), centre of mass 2.83e-05 mm, box 4.55e-13 mm, faces 1571/1571, z 1727.590 to 1774.990, valid True
+  D4 SUPPORT te_carrier_in_low | vertex and edge counts equal True, edge length sum 2.51e-14 relative, vertex coordinate sum 1.21e-08 mm
+  D4 OK te_carrier_in_low | volume 215384.585 (production 215384.548, 1.70e-07 relative), centre of mass 9.78e-06 mm, box 1.82e-12 mm, faces 386/386, z 1767.290 to 1808.690, valid True
+  D4 SUPPORT te_spider_in | vertex and edge counts equal True, edge length sum 3.33e-15 relative, vertex coordinate sum 6.00e-11 mm
+  D4 OK te_spider_in | volume 331380.574 (production 331380.574, 4.43e-11 relative), centre of mass 8.78e-09 mm, box 4.69e-13 mm, faces 29/29, z 1806.190 to 1818.190, valid True
+  D4 SUPPORT te_ptfe_sun_mid | vertex and edge counts equal True, edge length sum 0.00e+00 relative, vertex coordinate sum 0.00e+00 mm
+  D4 OK te_ptfe_sun_mid | volume 2827.433 (production 2827.433, 0.00e+00 relative), centre of mass 0.00e+00 mm, box 0.00e+00 mm, faces 3/3, z 1774.990 to 1775.990, valid True
+D4 FAIL | new bodies equal the production bodies | 5 of 5
+D5 PASS | overlap, new bodies against PSRU UNIT bodies and te_backcap | 5 new bodies, 68 pairs, 0 overlaps over 0.001 mm3 [], 0 thread pairs (no screw bodies in the QMOD or the Target)
+D6 PASS | colours and names after the round trip | tree nodes 14/14, node names that differ [], child counts that differ [('CUT JIG - QMOD/DRILL/PSRU UNIT', 30, 23)]; unchanged bodies with a colour change 0 of 232; new bodies off their set colour 0 of 5; distinct colours in the Target 11
+  D6 NEW te_sun_in colour [[0.95, 0.55, 0.1]]
+  D6 NEW te_sun_out colour [[0.95, 0.85, 0.15]]
+  D6 NEW te_carrier_in_low colour [[0.85, 0.2, 0.55]]
+  D6 NEW te_spider_in colour [[0.55, 0.3, 0.85]]
+  D6 NEW te_ptfe_sun_mid colour [[0.45, 0.9, 0.45]]
+SENTINEL integrate_compare: 4 PASS of 6, FAIL ['D2', 'D4']

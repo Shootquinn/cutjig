@@ -1,0 +1,111 @@
+IMPORT_DONE 59.6 s, 363 objects, 145675725 bytes
+TARGET bodies 237, tree nodes 14, 134.7 s
+D5 PAIR te_spider_in | te_backcap 0.000000 mm3
+D5 PAIR te_spider_in | te_sun_in 0.000000 mm3
+D5 PAIR te_spider_in | te_carrier_in_low 0.000000 mm3
+D5 PAIR te_spider_in | te_ptfe_washer_aft 0.000000 mm3
+D5 PAIR te_spider_in | te_ptfe_washer_sun_upper 0.000000 mm3
+D5 PAIR te_spider_in | te_sun_bushing_upper 0.000000 mm3
+D5 PAIR te_spider_in | te_rod 0.000000 mm3
+D5 PAIR te_spider_in | te_thrust_washer_in_hi_d 0.000000 mm3
+D5 PAIR te_spider_in | te_thrust_washer_in_hi_b 0.000000 mm3
+D5 PAIR te_spider_in | te_thrust_washer_in_hi_a 0.000000 mm3
+D5 PAIR te_spider_in | te_thrust_washer_in_hi_c 0.000000 mm3
+D5 PAIR te_spider_in | te_thrust_washer_in_hi_e 0.000000 mm3
+D5 PAIR te_sun_in | te_backcap 0.000000 mm3
+D5 PAIR te_sun_in | te_ptfe_sun_mid 0.000000 mm3
+D5 PAIR te_sun_in | te_carrier_in_low 0.000000 mm3
+D5 PAIR te_sun_in | te_sun_out 0.000000 mm3
+D5 PAIR te_sun_in | te_planet_in_162 0.000000 mm3
+D5 PAIR te_sun_in | te_planet_in_306 0.000000 mm3
+D5 PAIR te_sun_in | te_planet_in_090 0.000000 mm3
+D5 PAIR te_sun_in | te_planet_in_018 0.000000 mm3
+D5 PAIR te_sun_in | te_planet_in_234 0.000000 mm3
+D5 PAIR te_sun_in | te_ptfe_washer_aft 0.000000 mm3
+D5 PAIR te_sun_in | te_ptfe_washer_sun_upper 0.000000 mm3
+D5 PAIR te_sun_in | te_sun_bushing_upper 0.000000 mm3
+D5 PAIR te_sun_in | te_rod 0.000000 mm3
+D5 PAIR te_sun_in | te_thrust_washer_in_hi_d 0.000000 mm3
+D5 PAIR te_sun_in | te_thrust_washer_in_hi_b 0.000000 mm3
+D5 PAIR te_sun_in | te_thrust_washer_in_lo_c 0.000000 mm3
+D5 PAIR te_sun_in | te_thrust_washer_in_hi_c 0.000000 mm3
+D5 PAIR te_sun_in | te_thrust_washer_in_hi_e 0.000000 mm3
+D5 PAIR te_sun_in | te_thrust_washer_in_lo_d 0.000000 mm3
+D5 PAIR te_sun_in | SOLID010 0.000000 mm3
+D5 PAIR te_ptfe_sun_mid | te_backcap 0.000000 mm3
+D5 PAIR te_ptfe_sun_mid | te_carrier_in_low 0.000000 mm3
+D5 PAIR te_ptfe_sun_mid | te_sun_out 0.000000 mm3
+D5 PAIR te_ptfe_sun_mid | SOLID010 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_backcap 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_sun_out 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_planet_in_162 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_planet_in_306 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_planet_in_090 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_planet_in_018 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_planet_in_234 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_ptfe_washer_sun_upper 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_sun_bushing_upper 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_rod 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_lo_a 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_hi_d 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_hi_b 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_hi_a 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_lo_c 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_hi_c 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_lo_b 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_hi_e 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_lo_d 0.000000 mm3
+D5 PAIR te_carrier_in_low | te_thrust_washer_in_lo_e 0.000000 mm3
+D5 PAIR te_carrier_in_low | SOLID010 0.000000 mm3
+D5 PAIR te_sun_out | te_backcap 0.000000 mm3
+D5 PAIR te_sun_out | te_spider_out 0.000000 mm3
+D5 PAIR te_sun_out | te_planet_out_150 0.000000 mm3
+D5 PAIR te_sun_out | te_planet_out_030 0.000000 mm3
+D5 PAIR te_sun_out | te_planet_out_270 0.000000 mm3
+D5 PAIR te_sun_out | te_carrier_out_top 0.000000 mm3
+D5 PAIR te_sun_out | te_thrust_washer_out_lo_b 0.000000 mm3
+D5 PAIR te_sun_out | te_thrust_washer_out_hi_b 0.000000 mm3
+D5 PAIR te_sun_out | te_thrust_washer_out_hi_a 0.000000 mm3
+D5 PAIR te_sun_out | SOLID009 0.000000 mm3
+D5 PAIR te_sun_out | SOLID010 0.000000 mm3
+D5 PASS | 5 new bodies, 68 neighbour pairs, 0 overlaps over 0.001 mm3, 0 thread pairs (no screw bodies) | 59.8 s
+SECTION te_iris_flange vol 213735.4, plane x -0.29 rot 0.0, colour (0.973, 0.969, 0.929)
+SECTION SOLID004 vol 299610.6, plane x -2.00 rot 0.0, colour (0.973, 0.969, 0.929)
+SECTION INNER BARREL vol 17964.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_backcap vol 606624.6, plane x -0.29 rot 0.0, colour (0.247, 0.247, 0.247)
+SECTION SOLID007 vol 753152.1, plane x -0.29 rot 0.0, colour (0.247, 0.247, 0.247)
+SECTION te_stub_shaft_iris_90 vol 490.3, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_stub_shaft_drill_90 vol 1138.7, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_pinion_iris_090 vol 17950.3, plane x -0.29 rot 0.0, colour (0.973, 0.969, 0.929)
+SECTION te_pinion_drill_090 vol 20129.0, plane x -0.29 rot 0.0, colour (0.247, 0.247, 0.247)
+SECTION te_spider_out vol 256103.7, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_spider_in vol 165173.4, plane x -0.29 rot 0.0, colour (0.55, 0.3, 0.85)
+SECTION te_sun_in vol 109140.6, plane x -0.29 rot 0.0, colour (0.95, 0.55, 0.1)
+SECTION te_ptfe_sun_mid vol 1396.3, plane x -0.29 rot 0.0, colour (0.45, 0.9, 0.45)
+SECTION te_carrier_in_low vol 107153.6, plane x -0.29 rot 0.0, colour (0.85, 0.2, 0.55)
+SECTION te_sun_out vol 27164.5, plane x -0.29, tie thread shown as a D6.6 bore, colour (0.95, 0.85, 0.15)
+SECTION te_planet_in_162 vol 22391.5, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_planet_out_150 vol 103452.0, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_planet_in_090 vol 11038.3, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_planet_in_234 vol 22391.5, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_planet_out_270 vol 51310.9, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_carrier_out_top vol 57686.0, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_ptfe_sun_tie vol 42.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_ptfe_washer_aft vol 2474.5, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_ptfe_washer_sun_upper vol 1128.2, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_sun_bushing_upper vol 2496.1, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_rod vol 10630.6, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_out_lo_b vol 2447.3, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_in_lo_a vol 87.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_out_hi_b vol 2447.3, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_in_hi_b vol 505.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_in_hi_a vol 248.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_in_lo_c vol 179.1, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_out_hi_c vol 1212.6, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_in_hi_c vol 505.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_in_lo_b vol 179.1, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_thrust_washer_out_lo_c vol 1212.6, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION te_ptfe_washer_bottom vol 12048.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+SECTION SOLID010 vol 231259.8, plane x -0.29 rot 0.0, colour (0.627, 0.627, 0.627)
+IMAGE qmod_gearbox_R_half_section.png 123685 bytes, 38 bodies, 53.3 s
+SENTINEL integrate_check OK, 247.8 s

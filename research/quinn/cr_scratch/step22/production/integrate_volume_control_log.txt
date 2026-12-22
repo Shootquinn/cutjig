@@ -1,0 +1,6 @@
+CONTROL SOLID010 | volume 463342.995901, after trip 1 463328.369299 (3.16e-05 relative), after trip 2 463328.369669 (7.99e-10 relative to trip 1) | edge length sum 47282.202494, 47282.202494, 47282.202494 | faces 4931, 4931, 4931
+CONTROL te_planet_in_018 | volume 22390.972471, after trip 1 22391.490430 (2.31e-05 relative), after trip 2 22391.490431 (3.12e-11 relative to trip 1) | edge length sum 5892.344849, 5892.344850, 5892.344850 | faces 1496, 1496, 1496
+CONTROL te_carrier_out_top | volume 115674.260675, after trip 1 115674.260675 (1.01e-15 relative), after trip 2 115674.260675 (0.00e+00 relative to trip 1) | edge length sum 2271.690298, 2271.690298, 2271.690298 | faces 19, 19, 19
+CONTROL te_sun_out | volume 55892.495909, after trip 1 55892.939046 (7.93e-06 relative), after trip 2 55892.902088 (6.61e-07 relative to trip 1) | edge length sum 9805.076682, 9805.076682, 9805.076682 | faces 1571, 1571, 1571
+CONTROL te_sun_in | volume 219663.085009, after trip 1 219664.642042 (7.09e-06 relative), after trip 2 219664.642042 (6.89e-15 relative to trip 1) | edge length sum 12437.866704, 12437.866704, 12437.866704 | faces 1944, 1944, 1944
+SENTINEL integrate_volume_control DONE

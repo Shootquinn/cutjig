@@ -1,0 +1,251 @@
+CUT JIG - QMOD
+  LINEAR MOTION SYSTEM
+    motor_bracket_a
+    motor_bracket_c
+    motor_bracket_b
+    lift_coupling_a
+    lift_coupling_b
+    lift_coupling_c
+    jackscrew_a
+    lift_nut_c
+    jackscrew_b
+    jackscrew_c
+    lift_nut_a
+    lift_nut_b
+    liftmotor_c
+    liftmotor_a
+    liftmotor_b
+    rail_low_b
+    rail_low_c
+    rail_up_c
+    rail_stop_b
+    rail_up_b
+    rail_stop_c
+    rail_stop_a
+    rail_up_a
+    screw_support_b FOR 6000-2RS BEARING
+    screw_support_a FOR 6000-2RS BEARING
+    screw_support_c FOR 6000-2RS BEARING
+    top_guide_c
+    top_guide_a
+    top_guide_b
+    SOLID
+  SLED
+    cage_block_up_c
+    cage_block_low_c
+    cage_bracket
+    vwheel_a
+    link_socket_330_bot
+    link_socket_330_top
+    link_pipe_330_0
+    link_pipe_330_1
+    drill_ring
+    cage_bracket(Mirror)
+    SOLID001
+  CHRISTMAS TREE STAND
+    stand_saddle_plus
+    stand_saddle_minus
+    washer
+    wingnut
+    holder
+    collet_100p0
+    saddle_bar_minus
+    saddle_bar_plus
+    collet_105p0
+    collet_092p5
+    collet_095p0
+    collet_097p5
+    collet_090p0
+    collet_102p5
+    SOLID002
+  FRAME
+    t_joint_0
+    t_joint_1
+    t_stem
+    top_bar_a
+    top_bar_b
+    top_bar_c
+    column_a
+    column_b
+    column_c
+    foot_saddle_a
+    foot_saddle_c
+    foot_saddle_top_b
+    foot_saddle_b
+    foot_saddle_top_a
+    foot_saddle_top_c
+    Carlos'' Elbow
+    SOLID003
+  DRILL
+    IRIS BEVEL GEAR
+      te_iris_flange
+      SOLID004
+    INNER BARREL
+    TEFLON BARREL SLEEVE
+    IRIS WORKINGS103
+      IRIS WORKINGS
+      IRIS WORKINGS001
+      IRIS WORKINGS002
+      IRIS WORKINGS003
+      IRIS WORKINGS004
+      IRIS WORKINGS005
+      IRIS WORKINGS006
+      IRIS WORKINGS007
+      IRIS WORKINGS008
+      IRIS WORKINGS009
+      IRIS WORKINGS010
+      IRIS WORKINGS011
+      IRIS WORKINGS012
+      IRIS WORKINGS013
+      IRIS WORKINGS014
+      IRIS WORKINGS015
+      IRIS WORKINGS016
+      IRIS WORKINGS017
+      IRIS WORKINGS018
+      IRIS WORKINGS019
+      IRIS WORKINGS020
+      IRIS WORKINGS021
+      IRIS WORKINGS022
+      IRIS WORKINGS023
+      IRIS WORKINGS024
+      IRIS WORKINGS025
+      IRIS WORKINGS026
+      IRIS WORKINGS027
+      IRIS WORKINGS028
+      IRIS WORKINGS029
+      IRIS WORKINGS030
+      IRIS WORKINGS031
+      IRIS WORKINGS032
+      IRIS WORKINGS033
+      IRIS WORKINGS034
+      IRIS WORKINGS035
+      IRIS WORKINGS036
+      IRIS WORKINGS037
+      IRIS WORKINGS038
+      IRIS WORKINGS039
+      IRIS WORKINGS040
+      IRIS WORKINGS041
+      IRIS WORKINGS042
+      IRIS WORKINGS043
+      IRIS WORKINGS044
+      IRIS WORKINGS045
+      IRIS WORKINGS046
+      IRIS WORKINGS047
+      IRIS WORKINGS048
+      IRIS WORKINGS049
+      IRIS WORKINGS050
+      IRIS WORKINGS051
+      IRIS WORKINGS052
+      IRIS WORKINGS053
+      IRIS WORKINGS054
+      IRIS WORKINGS055
+      IRIS WORKINGS056
+      IRIS WORKINGS057
+      IRIS WORKINGS058
+      IRIS WORKINGS059
+      IRIS WORKINGS060
+      IRIS WORKINGS061
+      IRIS WORKINGS062
+      IRIS WORKINGS063
+      IRIS WORKINGS064
+      IRIS WORKINGS065
+      IRIS WORKINGS066
+      IRIS WORKINGS067
+      IRIS WORKINGS068
+      IRIS WORKINGS069
+      IRIS WORKINGS070
+      IRIS WORKINGS071
+      IRIS WORKINGS072
+      IRIS WORKINGS073
+      IRIS WORKINGS074
+      IRIS WORKINGS075
+      IRIS WORKINGS076
+      IRIS WORKINGS077
+      IRIS WORKINGS078
+      IRIS WORKINGS079
+      IRIS WORKINGS080
+      IRIS WORKINGS081
+      IRIS WORKINGS082
+      IRIS WORKINGS083
+      IRIS WORKINGS084
+      IRIS WORKINGS085
+      IRIS WORKINGS086
+      IRIS WORKINGS087
+      IRIS WORKINGS088
+      IRIS WORKINGS089
+      IRIS WORKINGS090
+      IRIS WORKINGS091
+      IRIS WORKINGS092
+      IRIS WORKINGS093
+      IRIS WORKINGS094
+      IRIS WORKINGS095
+      IRIS WORKINGS096
+      IRIS WORKINGS097
+      IRIS WORKINGS098
+      IRIS WORKINGS099
+      IRIS WORKINGS100
+      IRIS WORKINGS101
+      IRIS WORKINGS102
+    OUTER BARREL
+      te_backcap
+      te_barrel_collar_a
+        te_barrel_collar_b
+        SOLID005
+      SOLID006
+    DRILL BEVEL GEAR
+      te_race_ball_00
+      SOLID007
+    MOTOR BOX
+      te_stub_shaft_iris_90
+      te_stub_shaft_drill_90
+      te_motor_envelope_n23_90
+      te_motor_envelope_n17_90
+      te_bushing_drill_90_in
+      te_bushing_drill_90_out
+      te_bushing_iris_90_in
+      te_bushing_iris_90_out
+      te_jaw_coupling_drill_90
+      te_jaw_coupling_iris_90
+      te_pinion_iris_090
+      te_pinion_drill_090
+      SOLID008
+    PSRU UNIT
+      te_spider_out
+      te_spider_in
+      te_sun_in
+      te_ptfe_sun_mid
+      te_carrier_in_low
+      te_sun_out
+      te_planet_in_162
+      te_planet_in_306
+      te_planet_out_150
+      te_planet_in_090
+      te_planet_in_018
+      te_planet_in_234
+      te_planet_out_030
+      te_planet_out_270
+      te_carrier_out_top
+      te_ptfe_sun_tie
+      te_ptfe_washer_aft
+      te_ptfe_washer_sun_upper
+      te_sun_bushing_upper
+      te_rod
+      te_thrust_washer_out_lo_a
+        te_thrust_washer_out_lo_b
+        te_thrust_washer_in_lo_a
+        te_thrust_washer_in_hi_d
+        te_thrust_washer_out_hi_b
+        te_thrust_washer_in_hi_b
+        te_thrust_washer_in_hi_a
+        te_thrust_washer_in_lo_c
+        te_thrust_washer_out_hi_c
+        te_thrust_washer_in_hi_c
+        te_thrust_washer_in_lo_b
+        te_thrust_washer_in_hi_e
+        te_thrust_washer_in_lo_d
+        te_thrust_washer_in_lo_e
+        te_thrust_washer_out_lo_c
+        te_thrust_washer_out_hi_a
+        SOLID009
+      te_ptfe_washer_bottom
+      SOLID010
