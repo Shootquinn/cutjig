@@ -1,0 +1,204 @@
+# Step 22.5b Engineer: production build of concept R (proposal). Source: qmod_topend.FCStd (QMOD 2026-12-21 extract, global z, mm).
+# New parts: te_sun_in, te_sun_out, te_carrier_in_low, te_spider_in, te_ptfe_sun_mid. No dowel pins, no retainers, no screw bodies.
+# Run (GUI, colours): "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" build_gearbox_R.FCMacro
+# Run (geometry and checks only): freecadcmd.exe build_gearbox_R.FCMacro
+import os, math, time, traceback
+import FreeCAD as App, Part
+GUI = bool(App.GuiUp)
+if GUI: import FreeCADGui as Gui
+V = App.Vector
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/'
+SRC = 'C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd'
+LOG = open(HERE + ('build_gearbox_R_log.txt' if GUI else 'build_gearbox_R_cmd_log.txt'), 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+def cyl(r, z0, z1, x=0.0, y=0.0): return Part.makeCylinder(r, z1 - z0, V(x, y, z0))
+def big(z0, z1): return Part.makeBox(400, 400, z1 - z0, V(-200, -200, z0))
+def pol(r, a): return (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+def hexprism(af, z0, z1, a0=30.0):
+    R = af / math.sqrt(3)
+    pts = [V(R * math.cos(math.radians(a0 + 60 * i)), R * math.sin(math.radians(a0 + 60 * i)), z0) for i in range(7)]
+    return Part.Face(Part.makePolygon(pts)).extrude(V(0, 0, z1 - z0))
+def rev(pts, x=0.0, y=0.0):                      # closed (r, z) polygon revolved about the vertical axis through (x, y)
+    w = Part.makePolygon([V(x + r, y, z) for r, z in pts] + [V(x + pts[0][0], y, pts[0][1])])
+    return Part.Face(w).revolve(V(x, y, 0), V(0, 0, 1), 360)
+
+# ---- numbers. Q = read from Quinn's output carrier in the extract (probe_pattern_log.txt); D = declared here.
+ANG = [18, 90, 162, 234, 306]                    # planet angles (te_planet_in_018 ...), posts on them
+R_ORB = 80.0                                     # input planet orbit radius
+Z_PB, Z_PT = 1767.29, 1774.99                    # plate band (common brief)
+R_PLATE = 94.0                                   # D188; housing lip r 97.000
+R_POST = 8.0                                     # D16 post; input planet bore r 8.150 -> 0.150 radial (Q: output planet r 10.150 on r 10.000)
+Z_SPB, Z_SPT = 1806.19, 1818.19                  # te_spider_in faces
+RECESS = 2.50                                    # Q: te_carrier_out_top post recess depth 1761.29..1763.79, D = post D (line to line)
+Z_POST_TOP = Z_SPB + RECESS                      # 1808.69, post top on the recess roof (Q: post top 1763.79 = recess roof)
+THREAD_DEPTH = 28.50                             # Q: M6 thread 1735.29..1763.79 in the D20 planet posts
+R_CLEAR = 3.10                                   # Q: D6.2 screw holes in te_carrier_out_top
+ROOT_R = 0.50                                    # Q: planet-post root relief 0.50 x 45 deg below the plate face; here an undercut fillet r 0.50, same depth
+LEAD = 0.50                                      # D: lead chamfer, posts, hex boss, hex bore
+CSK_R = 6.30                                     # D: 90 deg countersink D12.6 at the spider top (Q: 90 deg countersinks at the r 80 holes of te_carrier_out_top)
+HEX_BOSS, HEX_BORE = 40.0, 40.6                  # 0.30 per flat (Quinn ruling 3)
+GROOVE = (53.5, 66.5, 3.6)                       # underside groove (common brief)
+PTFE_R, RING_IN, RING_OUT, RING_H = 30.0, 30.25, 32.0, 0.6   # D: locating ring for the PTFE D60 disc on the plate top
+EDGE = 0.5
+GREY = (0.72, 0.72, 0.74)
+COL = {'te_sun_in': (0.95, 0.55, 0.10), 'te_sun_out': (0.95, 0.85, 0.15), 'te_carrier_in_low': (0.85, 0.20, 0.55),
+       'te_spider_in': (0.55, 0.30, 0.85), 'te_ptfe_sun_mid': (0.45, 0.90, 0.45)}
+KEEP_PRE = ('te_backcap', 'SOLID010', 'te_spider_out', 'te_carrier_out_top', 'te_planet_in_', 'te_planet_out_', 'te_rod', 'INNER BARREL',
+            'te_thrust_washer', 'te_sun_bushing_upper', 'te_ptfe_washer', 'te_ptfe_sun_tie', 'te_iris_flange', 'SOLID004', 'SOLID007')
+t0 = time.time()
+try:
+    src = App.openDocument(SRC)
+    S = {o.Label: o.Shape.copy() for o in src.Objects if hasattr(o, 'Shape') and not o.Shape.isNull()}
+    App.closeDocument(src.Name)
+    OLD = {k: v for k, v in S.items() if k.startswith(KEEP_PRE)}
+    OLD['INNER BARREL'] = S['INNER BARREL'].common(big(1690, 1720))
+    CHECK_ONLY = {}                              # check-only envelopes, not saved in the model
+    for i, (x, y) in enumerate([(0.0, -60.0), (51.96, 30.0), (-51.96, 30.0)]):      # ISO 7380 M6 head envelope: dk 10.5, k 3.3
+        CHECK_ONLY['head_envelope_r60_%d' % i] = cyl(5.25, 1766.29, 1769.59, x, y)
+    sun = S['te_sun_shaft']
+    NEW = {}
+
+    # ---- te_sun_in: QMOD geometry above the split
+    NEW['te_sun_in'] = sun.common(big(1776.19, 1820))
+
+    # ---- te_sun_out: QMOD geometry below z 1767.29 plus the 40 A/F hex boss (corners r 1.5, top lead chamfer)
+    hb = hexprism(HEX_BOSS, Z_PB, Z_PT)
+    hb = hb.makeFillet(1.5, [e for e in hb.Edges if abs(e.Vertexes[0].Z - e.Vertexes[1].Z) > 1.0])
+    hb = hb.makeChamfer(LEAD, [e for e in hb.Edges if all(abs(v.Z - Z_PT) < 1e-6 for v in e.Vertexes)])
+    NEW['te_sun_out'] = sun.common(big(1720, Z_PB)).fuse(hb).removeSplitter()
+    log('hex boss valid %s vol %.2f' % (hb.isValid(), hb.Volume))
+
+    # ---- te_carrier_in_low
+    g0, g1, gd = GROOVE; gm = 0.4
+    pl = rev([(0, Z_PB), (g0 - gm, Z_PB), (g0, Z_PB + gm), (g0, Z_PB + gd), (g1, Z_PB + gd), (g1, Z_PB + gm), (g1 + gm, Z_PB),
+              (R_PLATE - EDGE, Z_PB), (R_PLATE, Z_PB + EDGE), (R_PLATE, Z_PT - EDGE), (R_PLATE - EDGE, Z_PT),
+              (RING_OUT, Z_PT), (RING_OUT - RING_H, Z_PT + RING_H), (RING_IN, Z_PT + RING_H), (RING_IN, Z_PT), (0, Z_PT)])
+    pl = pl.cut(hexprism(HEX_BORE, Z_PB - 1, Z_PT + 1))
+    he = [e for e in pl.Edges if len(e.Vertexes) == 2 and abs(e.Vertexes[0].Z - e.Vertexes[1].Z) < 1e-6
+          and (abs(e.Vertexes[0].Z - Z_PB) < 1e-6 or abs(e.Vertexes[0].Z - Z_PT) < 1e-6)
+          and math.hypot(e.Vertexes[0].X, e.Vertexes[0].Y) < 24 and e.Curve.TypeId == 'Part::GeomLine']
+    log('hex bore end edges %d' % len(he))
+    pl = pl.makeChamfer(LEAD, he)
+    for a in ANG:
+        x, y = pol(R_ORB, a)
+        # undercut root fillet: half-round groove r ROOT_R, tangent to the post wall at the plate face
+        arc = Part.Arc(V(x + R_POST, y, Z_PT), V(x + R_POST + ROOT_R, y, Z_PT - ROOT_R), V(x + R_POST + 2 * ROOT_R, y, Z_PT)).toShape()
+        w = Part.Wire([arc] + Part.makePolygon([V(x + R_POST + 2 * ROOT_R, y, Z_PT), V(x + R_POST + 2 * ROOT_R, y, Z_PT + 0.5),
+                                                V(x + R_POST, y, Z_PT + 0.5), V(x + R_POST, y, Z_PT)]).Edges)
+        pl = pl.cut(Part.Face(w).revolve(V(x, y, 0), V(0, 0, 1), 360))
+        pl = pl.fuse(rev([(0, Z_PT - 3), (R_POST, Z_PT - 3), (R_POST, Z_POST_TOP - LEAD), (R_POST - LEAD, Z_POST_TOP), (0, Z_POST_TOP)], x, y))
+    pl = pl.removeSplitter()
+    log('plate with posts valid %s vol %.2f solids %d' % (pl.isValid(), pl.Volume, len(pl.Solids)))
+    # M6 thread: the modelled thread void of Quinn's D20 post at (0, -60), moved to each post
+    thread_mode = 'modelled (copied from te_spider_out post at r 60, 270 deg)'
+    try:
+        so = S['te_spider_out'].common(Part.makeBox(8, 8, 32, V(-4, -64, 1733)))
+        void = cyl(3.3, 1735.0, 1763.79 + 0.5, 0.0, -60.0).cut(so)
+        void = max(void.Solids, key=lambda s: s.Volume)
+        log('thread void valid %s vol %.3f z %.3f..%.3f' % (void.isValid(), void.Volume, void.BoundBox.ZMin, void.BoundBox.ZMax))
+        pt = pl
+        for a in ANG:
+            x, y = pol(R_ORB, a)
+            v = void.copy(); v.translate(V(x - 0.0, y + 60.0, Z_POST_TOP - 1763.79))
+            pt = pt.cut(v)
+        if not pt.isValid() or len(pt.Solids) != 1 or not (0 < pl.Volume - pt.Volume < 5 * 1.2 * void.Volume): raise RuntimeError('thread cut check failed, vol %.2f' % pt.Volume)
+        pl = pt
+    except Exception as e:
+        log('THREAD FALLBACK: %s' % e); thread_mode = 'plain bore at the M6 minor diameter 4.934'
+        for a in ANG: pl = pl.cut(cyl(2.467, Z_POST_TOP - THREAD_DEPTH, Z_POST_TOP + 1, *pol(R_ORB, a)))
+    log('thread mode: ' + thread_mode)
+    NEW['te_carrier_in_low'] = pl
+
+    # ---- te_spider_in: QMOD spider, dowel holes filled, post recesses, D6.2 holes, 90 deg countersinks, OD edge breaks
+    sp = S['te_spider_in']
+    for a in ANG: sp = sp.fuse(cyl(9.0, Z_SPB, 1816.0, *pol(R_ORB, a)))
+    sp = sp.removeSplitter()
+    log('spider filled vol %.2f (QMOD %.2f)' % (sp.Volume, S['te_spider_in'].Volume))
+    for a in ANG:
+        x, y = pol(R_ORB, a)
+        sp = sp.cut(cyl(R_POST, Z_SPB - 1, Z_POST_TOP, x, y)).cut(cyl(R_CLEAR, Z_POST_TOP - 0.5, Z_SPT + 1, x, y))
+        sp = sp.cut(Part.makeCone(R_CLEAR, CSK_R + 1.0, CSK_R - R_CLEAR + 1.0, V(x, y, Z_SPT - (CSK_R - R_CLEAR))))
+    ro = 96.0
+    sp = sp.cut(rev([(ro - EDGE - 0.1, Z_SPB - 0.1), (ro + 0.1, Z_SPB + EDGE + 0.1), (ro + 0.6, Z_SPB + EDGE + 0.1), (ro + 0.6, Z_SPB - 0.1)]))
+    sp = sp.cut(rev([(ro - EDGE - 0.1, Z_SPT + 0.1), (ro + 0.1, Z_SPT - EDGE - 0.1), (ro + 0.6, Z_SPT - EDGE - 0.1), (ro + 0.6, Z_SPT + 0.1)]))
+    NEW['te_spider_in'] = sp.removeSplitter()
+
+    # ---- PTFE D60 x 1.0 under the input sun
+    NEW['te_ptfe_sun_mid'] = cyl(PTFE_R, Z_PT, Z_PT + 1.0)
+    log('BUILD_DONE %.1f s' % (time.time() - t0))
+    for k, v in NEW.items():
+        bb = v.BoundBox; ob = v.optimalBoundingBox(True, False) if len(v.Faces) < 1000 else bb
+        log('NEW %s vol %.2f bbox %.3f x %.3f x %.3f z %.3f..%.3f valid %s solids %d shells %d closed %s faces %d (bbox %s)' % (
+            k, v.Volume, ob.XLength, ob.YLength, ob.ZLength, ob.ZMin, ob.ZMax, v.isValid(), len(v.Solids), len(v.Shells), all(s.isClosed() for s in v.Shells), len(v.Faces), 'optimal' if len(v.Faces) < 1000 else 'loose, helical faces'))
+
+    # ---- fits, measured on the built solids
+    def dist(a, b): return a.distToShape(b)[0]
+    P = NEW['te_carrier_in_low']
+    log('FIT plate to te_carrier_out_top %.4f' % dist(P, OLD['te_carrier_out_top']))
+    log('FIT plate to te_thrust_washer_in_lo_a %.4f' % dist(P.common(big(1760, Z_PT + 0.001)), OLD['te_thrust_washer_in_lo_a']))
+    log('FIT PTFE to te_sun_in (axial float) %.4f' % dist(NEW['te_ptfe_sun_mid'], NEW['te_sun_in'].common(cyl(31, 1776, 1777))))
+    log('FIT locating ring top to te_sun_in %.4f' % (1776.19 - (Z_PT + RING_H)))
+    log('FIT plate rim to housing lip (r 97.000) %.4f' % (97.0 - R_PLATE))
+    log('FIT post top to spider recess roof %.4f' % (Z_POST_TOP - (Z_SPB + RECESS)))
+    log('FIT hex per flat %.4f' % ((HEX_BORE - HEX_BOSS) / 2))
+    log('FIT te_sun_out shoulder under plate: plate bottom %.3f, shoulder %.3f' % (P.BoundBox.ZMin, Z_PB))
+    log('FIT spider top to drill bevel at r 80: %.4f' % dist(cyl(6.3, Z_SPT - 0.01, Z_SPT, *pol(R_ORB, 90)), S['SOLID007'].common(Part.makeBox(30, 30, 30, V(-15, 65, 1810)))))
+
+    # ---- overlap check, each new part against its neighbours
+    def ov(a, b):
+        bb = App.BoundBox(a.BoundBox); bb.enlarge(0.5)
+        if not bb.intersect(b.BoundBox): return 0.0
+        clip = Part.makeBox(bb.XLength, bb.YLength, bb.ZLength, V(bb.XMin, bb.YMin, bb.ZMin))
+        bc = b.common(clip)
+        if bc.isNull() or bc.Volume < 1e-6: return 0.0
+        return a.common(bc).Volume
+    t1 = time.time(); nk = list(NEW); fails = []; npairs = 0
+    for i, a in enumerate(nk):
+        for b, sb in list(OLD.items()) + list(CHECK_ONLY.items()) + [(b, NEW[b]) for b in nk[i + 1:]]:
+            try: v = ov(NEW[a], sb)
+            except Exception as e: log('CHKERR %s | %s %s' % (a, b, e)); fails.append((a, b, -1)); continue
+            npairs += 1
+            if v > 1e-3: fails.append((a, b, v)); log('OVERLAP %s | %s %.4f' % (a, b, v))
+    log('CHECK gearbox_R_production: %d pairs, %d overlaps, %.1f s' % (npairs, len(fails), time.time() - t1))
+
+    # ---- model
+    doc = App.newDocument('gearbox_R_production')
+    gu = doc.addObject('App::DocumentObjectGroup', 'Unchanged'); gu.Label = 'unchanged (grey)'
+    gn = doc.addObject('App::DocumentObjectGroup', 'New'); gn.Label = 'new or changed'
+    for k in sorted(OLD):
+        o = doc.addObject('Part::Feature', 'u'); o.Label = k; o.Shape = OLD[k]; gu.addObject(o)
+        if GUI:
+            o.ViewObject.ShapeColor = GREY
+            if k in ('te_backcap', 'SOLID010', 'INNER BARREL'): o.ViewObject.Transparency = 70
+    for k in sorted(NEW):
+        o = doc.addObject('Part::Feature', 'n'); o.Label = k; o.Shape = NEW[k]; gn.addObject(o)
+        if GUI: o.ViewObject.ShapeColor = COL[k]
+    doc.recompute()
+    if GUI:
+        v = Gui.getDocument(doc.Name).ActiveView; v.viewIsometric(); v.fitAll()
+        for _ in range(5): Gui.updateGui()
+    fn = HERE + 'gearbox_R_production.FCStd'
+    doc.saveAs(fn)
+    # ---- one STEP assembly: new parts and unchanged neighbours, named, at their QMOD positions
+    import Import
+    t3 = time.time(); sfn = HERE + 'gearbox_R_production.step'
+    Import.export([o for o in doc.Objects if o.TypeId == 'Part::Feature'], sfn)
+    log('STEP assembly %d bytes, %.1f s' % (os.path.getsize(sfn), time.time() - t3))
+    App.closeDocument(doc.Name)
+    d2 = App.openDocument(fn)
+    objs = [o for o in d2.Objects if o.TypeId == 'Part::Feature']
+    bad = [o.Label for o in objs if o.Label in NEW and (o.Shape.isNull() or not o.Shape.isValid())]
+    miss = [k for k in NEW if not d2.getObjectsByLabel(k)]
+    pins = [o.Label for o in objs if o.Label.startswith(('te_planet_pin_in', 'te_retainer_in', 'te_sun_shaft'))]
+    App.closeDocument(d2.Name)
+    log('SENTINEL gearbox_R_production %s: %d solids (%d new, %d grey), %d bytes, bad %s, missing %s, pins or retainers %s' % (
+        'OK' if not bad and not miss and not pins else 'FAIL', len(objs), len(NEW), len(OLD), os.path.getsize(fn), bad, miss, pins))
+
+    # images: render_gearbox_R.FCMacro
+    log('ALL_DONE %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)

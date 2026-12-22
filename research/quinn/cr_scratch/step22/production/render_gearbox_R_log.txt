@@ -1,2 +1,37 @@
 SECTION INNER BARREL vol 17964.8 of 36005.2, plane x -0.29 rot 0.0
+SECTION SOLID004 vol 305398.1 of 615197.9, plane x -2.00 rot 0.0
+SECTION SOLID007 vol 759188.8 of 1521643.7, plane x -0.29 rot 0.0
 SECTION SOLID010 vol 231264.0 of 463343.0, plane x -0.29 rot 0.0
+SECTION te_backcap vol 902858.2 of 1808973.6, plane x -0.29 rot 0.0
+SECTION te_carrier_out_top vol 57686.0 of 115674.3, plane x -0.29 rot 0.0
+SECTION te_iris_flange vol 213735.4 of 428595.3, plane x -0.29 rot 0.0
+SECTION te_planet_in_090 vol 11038.1 of 22391.0, plane x -0.29 rot 0.0
+SECTION te_planet_in_162 vol 22391.0 of 22391.0, plane x -0.29 rot 0.0
+SECTION te_planet_in_234 vol 22391.0 of 22391.0, plane x -0.29 rot 0.0
+SECTION te_planet_out_150 vol 103451.0 of 103451.0, plane x -0.29 rot 0.0
+SECTION te_planet_out_270 vol 51310.5 of 103451.0, plane x -0.29 rot 0.0
+SECTION te_ptfe_sun_tie vol 42.8 of 89.3, plane x -0.29 rot 0.0
+SECTION te_ptfe_washer_aft vol 2474.5 of 4994.7, plane x -0.29 rot 0.0
+SECTION te_ptfe_washer_bottom vol 12048.8 of 24146.3, plane x -0.29 rot 0.0
+SECTION te_ptfe_washer_sun_upper vol 1128.2 of 2275.9, plane x -0.29 rot 0.0
+SECTION te_rod vol 10630.6 of 22332.1, plane x -0.29 rot 0.0
+SECTION te_spider_out vol 256102.9 of 514848.7, plane x -0.29 rot 0.0
+SECTION te_sun_bushing_upper vol 2496.1 of 5052.7, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_in_hi_a vol 248.8 of 505.8, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_in_hi_b vol 505.8 of 505.8, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_in_hi_c vol 505.8 of 505.8, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_in_lo_a vol 87.8 of 179.1, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_in_lo_b vol 179.1 of 179.1, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_in_lo_c vol 179.1 of 179.1, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_out_hi_b vol 2447.3 of 2447.3, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_out_hi_c vol 1212.6 of 2447.3, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_out_lo_b vol 2447.3 of 2447.3, plane x -0.29 rot 0.0
+SECTION te_thrust_washer_out_lo_c vol 1212.6 of 2447.3, plane x -0.29 rot 0.0
+SECTION te_carrier_in_low vol 107151.3 of 215378.7, plane x -0.29 rot 0.0
+SECTION te_ptfe_sun_mid vol 1396.3 of 2827.4, plane x -0.29 rot 0.0
+SECTION te_spider_in vol 165173.4 of 331380.6, plane x -0.29 rot 0.0
+SECTION te_sun_in vol 109140.0 of 219663.1, plane x -0.29 rot 0.0
+SECTION te_sun_out vol 27164.4 of 55892.5, plane x -0.29, tie thread shown as a D6.6 bore
+IMAGE gearbox_R_half_section.png 156259 bytes, 34 solids
+IMAGE input_carrier_exploded.png 267565 bytes, 22 solids
+IMAGES_DONE 144.8 s

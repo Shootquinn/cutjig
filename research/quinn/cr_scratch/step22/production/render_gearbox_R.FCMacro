@@ -1,0 +1,66 @@
+# Step 22.5b Engineer: images from gearbox_R_production.FCStd (GUI saveImage). Half section on the plane x = -0.29 (post at 90 deg on its axis), exploded input carrier.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" render_gearbox_R.FCMacro
+import os, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/'
+LOG = open(HERE + 'render_gearbox_R_log.txt', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+GREY = (0.72, 0.72, 0.74)
+COL = {'te_sun_in': (0.95, 0.55, 0.10), 'te_sun_out': (0.95, 0.85, 0.15), 'te_carrier_in_low': (0.85, 0.20, 0.55),
+       'te_spider_in': (0.55, 0.30, 0.85), 'te_ptfe_sun_mid': (0.45, 0.90, 0.45)}
+t0 = time.time()
+try:
+    src = App.openDocument(HERE + 'gearbox_R_production.FCStd')
+    S = {o.Label: o.Shape.copy() for o in src.Objects if o.TypeId == 'Part::Feature'}
+    App.closeDocument(src.Name)
+    def shot(name, items, view, w, h):
+        d = App.newDocument(name)
+        for k, sh, col, tr in items:
+            o = d.addObject('Part::Feature', 'p'); o.Label = k; o.Shape = sh
+            o.ViewObject.ShapeColor = col; o.ViewObject.Transparency = tr
+        d.recompute()
+        av = Gui.getDocument(d.Name).ActiveView
+        av.setCameraType('Orthographic'); getattr(av, view)()
+        for _ in range(10): Gui.updateGui()
+        av.fitAll()
+        for _ in range(20): Gui.updateGui(); av.redraw()
+        av.saveImage(HERE + name + '.png', w, h, 'White')
+        log('IMAGE %s.png %d bytes, %d solids' % (name, os.path.getsize(HERE + name + '.png'), len(items)))
+        App.closeDocument(d.Name)
+    items = []
+    for k, sh in S.items():
+        c = None; how = ''
+        for off, rot in ((-0.29, 0), (-0.05, 0), (-0.61, 0), (-1.1, 0), (-0.29, 0.4), (-0.29, -0.7), (-0.29, 1.5), (-2.0, 0)):
+            keep = Part.makeBox(400, 600, 300, V(-400 + off, -300, 1600))
+            if rot: keep.rotate(V(0, 0, 0), V(0, 0, 1), rot)
+            try: c = sh.common(keep)
+            except Exception: c = None
+            if c is not None and not c.isNull() and c.Volume > 0.02 * sh.Volume: how = 'x %.2f rot %.1f' % (off, rot); break
+            c = None
+        if c is None:                                   # plane through the axial M6 tie thread fails in OCCT: leave a plain D6.6 half bore there
+            keep = Part.makeBox(400, 600, 300, V(-400 - 0.29, -300, 1600)).cut(Part.makeCylinder(3.3, 60, V(0, 0, 1715)))
+            c = sh.common(keep); how = 'x -0.29, tie thread shown as a D6.6 bore'
+            if c.isNull() or c.Volume < 0.02 * sh.Volume: c = None
+        if c is None:
+            bb = sh.BoundBox
+            if bb.XMin < 0: log('SECTION no half for %s (x %.1f..%.1f)' % (k, bb.XMin, bb.XMax))
+            continue
+        log('SECTION %s vol %.1f of %.1f, plane %s' % (k, c.Volume, sh.Volume, how))
+        items.append((k, c, COL.get(k, GREY), 70 if k in ('te_backcap', 'SOLID010', 'INNER BARREL') else 0))
+    shot('gearbox_R_half_section', items, 'viewRight', 3000, 2000)
+    DZ = {'te_sun_out': -70, 'te_carrier_in_low': 0, 'te_ptfe_sun_mid': 22, 'te_thrust_washer_in_lo': 22, 'te_planet_in_': 62, 'te_sun_in': 62,
+          'te_thrust_washer_in_hi': 100, 'te_ptfe_washer_sun_upper': 104, 'te_spider_in': 135, 'te_sun_bushing_upper': 165}
+    items = []
+    for k, sh in S.items():
+        for p, dz in DZ.items():
+            if k.startswith(p):
+                c = sh.copy(); c.translate(V(0, 0, dz)); items.append((k, c, COL.get(k, GREY), 0)); break
+    shot('input_carrier_exploded', items, 'viewIsometric', 2400, 3000)
+    log('IMAGES_DONE %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)
