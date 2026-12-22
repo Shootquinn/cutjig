@@ -1,0 +1,193 @@
+# Step 22.6c Designer: pride pass on a fresh GUI re-import of the Target. Tree and body survey, pattern numbers, two renders, look images.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" pride_look.FCMacro <scratch dir for look images>
+# Log pride_look_log.txt, sentinel line SENTINEL pride_look.
+import os, sys, json, time, math, traceback, collections
+import FreeCAD as App, FreeCADGui as Gui, Part, ImportGui
+V = App.Vector
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/production/'
+TARGET = HERE + 'CUT JIG - QMOD - gearbox R.step'
+SCR = os.environ.get('PRIDE_SCRATCH', HERE)
+if not SCR.endswith('/'): SCR += '/'
+sys.path.insert(0, HERE); import integrate_lib as L
+LOG = open(HERE + 'pride_look_log.txt', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+NEWN = ['te_sun_in', 'te_sun_out', 'te_carrier_in_low', 'te_spider_in', 'te_ptfe_sun_mid']
+OLD = ['te_sun_shaft', 'te_planet_pin_in', 'te_retainer_in']
+t0 = time.time(); ok = False
+
+def colour(b):
+    vo = b['obj'].ViewObject
+    return tuple(vo.DiffuseColor[0][:3]) if len(vo.DiffuseColor) else tuple(vo.ShapeColor[:3])
+
+def shot(name, items, view, w, h, path, keep=False):
+    d = App.newDocument(name)
+    for k, sh, col, tr in items:
+        o = d.addObject('Part::Feature', 'p'); o.Label = k; o.Shape = sh
+        o.ViewObject.ShapeColor = col; o.ViewObject.Transparency = tr
+    d.recompute()
+    Gui.setActiveDocument(d.Name)
+    av = Gui.getDocument(d.Name).ActiveView
+    av.setCameraType('Orthographic')
+    if isinstance(view, str): getattr(av, view)()
+    else: av.setCameraOrientation(view)
+    for _ in range(10): Gui.updateGui()
+    av.fitAll()
+    for _ in range(20): Gui.updateGui(); av.redraw()
+    av.saveImage(path + name + '.png', w, h, 'White')
+    log('IMAGE %s.png %d bytes, %d bodies' % (name, os.path.getsize(path + name + '.png'), len(items)))
+    if not keep: App.closeDocument(d.Name)
+
+def halfcut(sh, box_fn):
+    for off, rot in ((-0.29, 0), (-0.05, 0), (-0.61, 0), (-1.1, 0), (-0.29, 0.4), (-0.29, -0.7), (-0.29, 1.5), (-2.0, 0)):
+        keep = box_fn(off)
+        if rot: keep.rotate(V(0, 0, 0), V(0, 0, 1), rot)
+        try: c = sh.common(keep)
+        except Exception: c = None
+        if c is not None and not c.isNull() and c.Volume > 1e-6: return c, 'x %.2f rot %.1f' % (off, rot)
+    try:
+        keep = box_fn(-0.29).cut(Part.makeCylinder(3.3, 60, V(0, 0, 1715)))
+        c = sh.common(keep)
+        if not c.isNull() and c.Volume > 1e-6: return c, 'x -0.29, tie thread shown as a D6.6 bore'
+    except Exception: pass
+    return None, ''
+
+try:
+    doc = App.newDocument('t')
+    ImportGui.insert(TARGET, 't')
+    log('IMPORT_DONE %.1f s, %d objects, %d bytes' % (time.time() - t0, len(doc.Objects), os.path.getsize(TARGET)))
+    bodies, nodes = L.walk(doc)
+    log('BODIES %d, NODES %d' % (len(bodies), len(nodes)))
+    for n in nodes: log('NODE %s | %s | %d children' % tuple(n))
+    # ---- task 1: tree, names, strays, duplicates, colours
+    roots = [(o.Label, o.TypeId) for o in doc.RootObjects]
+    log('ROOTS %s' % roots)
+    inside = set(id(b['obj']) for b in bodies)
+    shapes = [o for o in doc.Objects if hasattr(o, 'Shape') and o.TypeId.startswith('Part::') and not o.Shape.isNull()]
+    out = [o.Label for o in shapes if id(o) not in inside]
+    log('STRAY shape objects outside the tree: %d %s' % (len(out), out[:20]))
+    hidden = [b['label'] for b in bodies if not b['obj'].ViewObject.Visibility]
+    log('HIDDEN bodies: %d %s' % (len(hidden), hidden[:20]))
+    for k in OLD:
+        m = [o.Label for o in doc.Objects if k in o.Label]
+        log('OLDNAME %s: %d %s' % (k, len(m), m))
+    for k in NEWN:
+        m = [b['path'] for b in bodies if b['label'] == k]
+        log('NEWNAME %s: %d %s' % (k, len(m), m))
+    keyc = collections.Counter((b['path'], b['label']) for b in bodies)
+    log('REPEATED (path, label): %s' % [k for k, v in keyc.items() if v > 1])
+    rows = []
+    for b in bodies:
+        s = b['shape']; bb = s.BoundBox; c = s.CenterOfMass if s.Solids else bb.Center
+        rows.append({'path': b['path'], 'label': b['label'], 'vol': s.Volume, 'com': [c.x, c.y, c.z],
+                     'bb': [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax], 'col': [round(x, 4) for x in colour(b)], 'valid': bool(s.isValid())})
+    dup = []
+    srt = sorted(range(len(rows)), key=lambda i: rows[i]['vol'])
+    for a in range(len(srt)):
+        i = srt[a]
+        for bq in range(a + 1, len(srt)):
+            j = srt[bq]
+            if rows[j]['vol'] - rows[i]['vol'] > 1e-4 * max(rows[i]['vol'], 1.0): break
+            if max(abs(rows[i]['com'][q] - rows[j]['com'][q]) for q in range(3)) < 0.05: dup.append((rows[i]['path'] + '/' + rows[i]['label'], rows[j]['path'] + '/' + rows[j]['label']))
+    log('COINCIDENT DUPLICATES (same volume, centre of mass within 0.05): %d %s' % (len(dup), dup))
+    log('INVALID bodies: %s' % [r['label'] for r in rows if not r['valid']])
+    xs = [r['bb'] for r in rows]
+    log('MACHINE BOX x %.1f..%.1f y %.1f..%.1f z %.1f..%.1f' % (min(x[0] for x in xs), max(x[3] for x in xs), min(x[1] for x in xs), max(x[4] for x in xs), min(x[2] for x in xs), max(x[5] for x in xs)))
+    cc = collections.Counter(tuple(r['col']) for r in rows)
+    for k, v in sorted(cc.items(), key=lambda kv: -kv[1]): log('COLOUR %s: %d bodies' % (k, v))
+    # every body with material in the gearbox window (r < 112, z 1715 to 1832)
+    for r in sorted(rows, key=lambda r: r['bb'][2]):
+        bb = r['bb']
+        if bb[5] > 1716.5 and bb[2] < 1832 and max(abs(bb[0]), abs(bb[3]), abs(bb[1]), abs(bb[4])) < 125:
+            log('WINDOW %s | %s | z %.2f..%.2f | vol %.1f | col %s' % (r['path'].replace('CUT JIG - QMOD/', ''), r['label'], bb[2], bb[5], r['vol'], tuple(r['col'])))
+    json.dump(rows, open(HERE + 'pride_look_bodies.json', 'w'), indent=0)
+    log('TASK1_DONE %.1f s' % (time.time() - t0))
+    # ---- render 1: the whole machine, as imported
+    Gui.setActiveDocument('t')
+    av = Gui.getDocument('t').ActiveView
+    av.setCameraType('Orthographic'); av.viewIsometric()
+    for _ in range(10): Gui.updateGui()
+    av.fitAll()
+    for _ in range(30): Gui.updateGui(); av.redraw()
+    av.saveImage(HERE + 'qmod_gearbox_R_whole.png', 2400, 3000, 'White')
+    log('IMAGE qmod_gearbox_R_whole.png %d bytes, %d bodies' % (os.path.getsize(HERE + 'qmod_gearbox_R_whole.png'), len(bodies)))
+    for nm, fn in (('look_whole_front', 'viewFront'), ('look_whole_top', 'viewTop')):
+        getattr(av, fn)(); av.fitAll()
+        for _ in range(20): Gui.updateGui(); av.redraw()
+        av.saveImage(SCR + nm + '.png', 2000, 2400, 'White')
+    log('WHOLE_DONE %.1f s' % (time.time() - t0))
+    # ---- task 2: pattern numbers, new plates against Quinn's output carrier
+    B = {}
+    for b in bodies:
+        if 'PSRU UNIT' in b['path']: B.setdefault(b['label'], b)
+    def survey(k):
+        s = B[k]['shape']; cyl = collections.Counter(); cone = collections.Counter(); tor = collections.Counter(); pl = collections.Counter()
+        for f in s.Faces:
+            su = f.Surface; t = su.__class__.__name__; bb = f.BoundBox
+            if t == 'Cylinder':
+                ax = su.Axis; c = su.Center
+                if abs(abs(ax.z) - 1) < 1e-6: cyl[(round(su.Radius, 3), round(math.hypot(c.x, c.y), 2), round(bb.ZMin, 2), round(bb.ZMax, 2))] += 1
+            elif t == 'Cone':
+                c = su.Apex
+                cone[(round(math.degrees(su.SemiAngle), 2), round(math.hypot(c.x, c.y), 2), round(bb.ZMin, 2), round(bb.ZMax, 2), round((bb.XLength + bb.YLength) / 4, 2))] += 1
+            elif t == 'Toroid':
+                c = su.Center
+                tor[(round(su.MinorRadius, 3), round(su.MajorRadius, 3), round(math.hypot(c.x, c.y), 2), round(bb.ZMin, 2), round(bb.ZMax, 2))] += 1
+            elif t == 'Plane':
+                if abs(abs(su.Axis.z) - 1) < 1e-6: pl[round(bb.ZMin, 2)] += 1
+        log('SURVEY %s: %d faces, vol %.1f, z %.2f..%.2f' % (k, len(s.Faces), s.Volume, s.BoundBox.ZMin, s.BoundBox.ZMax))
+        if len(s.Faces) > 500: log('  (helical body; cylinders, cones and planes on the axis only)')
+        for kk, v in sorted(cyl.items()):
+            if len(s.Faces) > 500 and kk[1] > 0.01: continue
+            log('  CYL r %.3f at axis r %.2f, z %.2f..%.2f x%d' % (kk + (v,)))
+        for kk, v in sorted(cone.items()):
+            if len(s.Faces) > 500 and kk[1] > 0.01: continue
+            log('  CONE semi-angle %.2f deg, apex at r %.2f, z %.2f..%.2f, mean face half-width %.2f x%d' % (kk + (v,)))
+        for kk, v in sorted(tor.items()): log('  TORUS minor r %.3f major r %.3f at axis r %.2f, z %.2f..%.2f x%d' % (kk + (v,)))
+        log('  PLANES normal to z at: %s' % sorted(pl.items()))
+    for k in ('te_spider_in', 'te_carrier_in_low', 'te_carrier_out_top', 'te_spider_out'): survey(k)
+    for k in ('te_sun_in', 'te_sun_out'): survey(k)
+    log('TASK2_DONE %.1f s' % (time.time() - t0))
+    # ---- render 2: half section of the top end. DRILL bodies in z 1600 to 1930, plane x = -0.29, view from +x, colours as re-imported, no transparency
+    t2 = time.time(); items = []; whole = []
+    box_fn = lambda off: Part.makeBox(420, 560, 330, V(-420 + off, -180, 1600))
+    for b in bodies:
+        if 'DRILL' not in b['path'].split('/'): continue
+        sh = b['shape']; bb = sh.BoundBox
+        if bb.ZMax < 1600 or bb.ZMin > 1930: continue
+        whole.append(b)
+        if bb.XMin > 0: continue
+        c, how = halfcut(sh, box_fn)
+        if c is None: log('SECTION no half for %s' % b['label']); continue
+        items.append((b['label'], c, colour(b), 0))
+        log('SECTION %s vol %.1f, plane %s, colour %s' % (b['label'], c.Volume, how, tuple(round(x, 3) for x in colour(b))))
+    shot('qmod_gearbox_R_topend_section', items, 'viewRight', 3200, 2200, HERE)
+    # look images (scratch): gearbox close-up of the same section; three-quarter cut; plates family
+    gb = [it for it in items if it[1].BoundBox.ZMax > 1700 and it[1].BoundBox.ZMin < 1850 and max(abs(it[1].BoundBox.YMin), abs(it[1].BoundBox.YMax)) < 175]
+    clip = Part.makeBox(420, 260, 150, V(-420, -130, 1695))
+    gbc = []
+    for k, sh, col, tr in gb:
+        try:
+            c = sh.common(clip)
+            if not c.isNull() and c.Volume > 1e-6: gbc.append((k, c, col, tr))
+        except Exception: gbc.append((k, sh, col, tr))
+    shot('look_gearbox_section', gbc, 'viewRight', 3200, 2000, SCR)
+    shot('look_topend_section_iso', items, App.Rotation(V(0, 0, 1), 60).multiply(App.Rotation(V(1, 0, 0), 60)), 3000, 2400, SCR)
+    fam = []
+    for i, k in enumerate(('te_spider_in', 'te_carrier_in_low', 'te_carrier_out_top', 'te_spider_out')):
+        s = B[k]['shape'].copy(); s.translate(V(230 * i, 0, -s.BoundBox.ZMin)); fam.append((k, s, colour(B[k]), 0))
+    shot('look_family_top', fam, 'viewIsometric', 3600, 1800, SCR)
+    fam2 = []
+    for i, k in enumerate(('te_spider_in', 'te_carrier_in_low', 'te_carrier_out_top', 'te_spider_out')):
+        s = B[k]['shape'].copy(); s.rotate(V(0, 0, s.BoundBox.Center.z), V(1, 0, 0), 180); s.translate(V(230 * i, 0, -s.BoundBox.ZMin)); fam2.append((k, s, colour(B[k]), 0))
+    shot('look_family_underside', fam2, 'viewIsometric', 3600, 1800, SCR)
+    # the cage in place, housing and back cap removed
+    cage = [(b['label'], b['shape'], colour(b), 0) for b in whole if 'PSRU UNIT' in b['path'] and b['label'] != 'SOLID010']
+    shot('look_psru_no_housing', cage, 'viewIsometric', 2600, 2600, SCR)
+    log('IMAGES_DONE %.1f s' % (time.time() - t2))
+    ok = True
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    log('SENTINEL pride_look %s, %.1f s' % ('OK' if ok else 'FAIL', time.time() - t0))
+    LOG.close()
+    os._exit(0)
