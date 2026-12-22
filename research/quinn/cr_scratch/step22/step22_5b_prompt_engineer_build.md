@@ -1,3 +1,5 @@
+ORCHESTRATOR RULING 2026-12-21 (Quinn, governs item 5): no per-part STEP files. Outputs are one FreeCAD model `production/gearbox_R_production.FCStd` and one STEP assembly `production/gearbox_R_production.step` (new parts with their unchanged gearbox neighbours, named, placed as in the QMOD). Sent to the running Engineer.
+
 SYSTEM: You are The Engineer. Read `method/operational_guide.md` section A.12.6 (The Engineer) in full.
 
 CLAUDE.md directive: read `CLAUDE.md` in full before you start, every line, including the anti-verbosity directive (the "acting like a bitch" line) and the trick-sentence section, examples 1 to 9. Your files obey it.
