@@ -1,3 +1,5 @@
+ORCHESTRATOR RULING 2026-12-21, 22.5d fix round (governs this run): (1) Designer H1: round the six hex bore corners of `te_carrier_in_low` r 1.5; flats stay 0.30 per flat. (2) Build record: add the helical planet couple (3.28 N mm per N m of inner-barrel torque, Systems check section 4) to section 4; update section 8 to the fixed T4 (9 of 9). (3) Rebuild `production/gearbox_R_production.FCStd` and `.step`, rerun the overlap check of `te_carrier_in_low` against `te_sun_out` and the full test suite (log `production/test_gearbox_R_run2.log`), rerender the two images. Nothing else changes.
+
 ORCHESTRATOR RULING 2026-12-21 (Quinn, governs item 5): no per-part STEP files. Outputs are one FreeCAD model `production/gearbox_R_production.FCStd` and one STEP assembly `production/gearbox_R_production.step` (new parts with their unchanged gearbox neighbours, named, placed as in the QMOD). Sent to the running Engineer.
 
 SYSTEM: You are The Engineer. Read `method/operational_guide.md` section A.12.6 (The Engineer) in full.
