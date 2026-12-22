@@ -1,0 +1,104 @@
+# Step 22.1 Engineer B: half section of concept B1 (split suns, lower input carrier plate integral with the 20T output sun).
+# Source: concept_b.FCStd written by build_b.py (extract bodies + NEW_ solids). Cut plane y = 0.05, half y < 0.05 removed, front view.
+# Run: freecad.exe section_b.FCMacro ; log section_b_log.txt, sentinel SECTION_OK.
+import os, pathlib, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+HERE = pathlib.Path('C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/concept_B')
+SRC = 'C:/Users/Quinn Morley/AppData/Local/Temp/claude/s/548801345784/scratchpad/concept_b.FCStd'
+OUT = HERE / 'concept_B_section.png'
+LOG = open(HERE / 'section_b_log.txt', 'w')
+V = App.Vector
+def log(s): LOG.write(s + '\n'); LOG.flush()
+COL = {'te_rod': (0.85, 0.20, 0.20), 'NEW_te_sun_in': (0.95, 0.60, 0.10), 'NEW_te_sun_out_carrier': (0.90, 0.25, 0.55),
+       'te_spider_in': (0.20, 0.55, 0.85), 'te_spider_out': (0.15, 0.35, 0.65), 'SOLID010': (0.45, 0.70, 0.40),
+       'te_backcap': (0.80, 0.80, 0.80), 'te_iris_flange': (0.65, 0.45, 0.75), 'SOLID004': (0.65, 0.45, 0.75),
+       'SOLID007': (0.90, 0.85, 0.55), 'INNER BARREL': (0.55, 0.55, 0.60), 'SOLID006': (0.40, 0.40, 0.45),
+       'te_carrier_out_top': (0.15, 0.35, 0.65), 'NEW_w_sun_plate': (1.0, 1.0, 0.3), 'NEW_w_plate_carrier': (1.0, 1.0, 0.3)}
+LAB = [
+    ('te_rod', '16 mm hex rod (no change)', 0.85, -300, 1890),
+    ('SOLID007', 'Drill bevel', 0.5, 300, 1880),
+    ('te_spider_in', 'Input spider top plate (no change)', 0.5, -300, 1850),
+    ('NEW_pin45_e', 'Input pin D16 x 45 (was x 40), behind the cut', 0.6, 300, 1845),
+    ('NEW_te_sun_in', 'NEW te_sun_in: 60T input sun, hex socket', 0.7, -300, 1815),
+    ('te_planet_in_090', 'Input planet 20T', 0.5, 300, 1815),
+    ('NEW_w_sun_plate', 'NEW PTFE D60/20 x 1 (sun_in to carrier plate)', 0.5, -300, 1785),
+    ('NEW_te_sun_out_carrier', 'NEW te_sun_out_carrier: lower input-carrier plate + 20T sun', 0.9, 300, 1785),
+    ('NEW_w_plate_carrier', 'NEW PTFE D100/62 x 1 (plate to output carrier)', 0.5, -300, 1760),
+    ('SOLID010', 'Ring gears 100T + 100T (fixed)', 0.5, 300, 1755),
+    ('te_carrier_out_top', 'Output carrier plate (no change)', 0.5, 300, 1730),
+    ('te_planet_out_030', 'Output planet 40T', 0.5, -300, 1735),
+    ('te_spider_out', 'Output spider to inner barrel (no change)', 0.3, -300, 1712),
+    ('te_backcap', 'Back cap (no change)', 0.2, 300, 1705),
+]
+try:
+    import Draft
+    t0 = time.time()
+    src = App.openDocument(SRC)
+    doc = App.newDocument('secB')
+    keep = Part.makeBox(800, 400, 230, V(-400, 0.05, 1675))
+    made = {}
+    for o in src.Objects:
+        if not hasattr(o, 'Shape') or o.Shape.isNull(): continue
+        bb = o.Shape.BoundBox
+        if bb.ZMax < 1675 or bb.ZMin > 1905 or bb.YMax < 0.05: continue
+        if o.Label == 'NEW_te_sun_out_carrier':  # OCCT returns empty when the plane crosses the M6 thread; sun band from te_sun_shaft (to z 1774.99, inside the plate) plus plate band
+            ext = App.openDocument('C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd')
+            sunsh = [x for x in ext.Objects if x.Label == 'te_sun_shaft'][0].Shape
+            low = sunsh.common(keep).common(Part.makeBox(800, 400, 1774.99 - 1675, V(-400, -1, 1675)))  # top above the M6 thread end z 1774.59; a cut plane through the thread returns empty
+            App.closeDocument(ext.Name); App.setActiveDocument(doc.Name)
+            top = o.Shape.common(Part.makeBox(800, 400, 10, V(-400, 0.05, 1767.29)))
+            cut = Part.makeCompound([low, top]); log('SPLITCUT low %.1f top %.1f' % (low.Volume, top.Volume))
+        else:
+          try: cut = o.Shape.common(keep)
+          except Exception as e: log('CUTERR %s %s' % (o.Label, e)); continue
+        if cut.isNull() or cut.Volume < 1:
+            for yy in (0.3, 0.8):  # OCCT common returns empty on some fused bodies at y 0.05
+                cut = o.Shape.common(Part.makeBox(800, 400, 230, V(-400, yy, 1675)))
+                if not cut.isNull() and cut.Volume > 1: log('RETRY %s y %.1f' % (o.Label, yy)); break
+        if cut.isNull() or cut.Volume < 1: log('EMPTY %s' % o.Label); continue
+        n = doc.addObject('Part::Feature', 'p%d' % len(made)); n.Shape = cut
+        key = o.Label; c = COL.get(key)
+        if c is None:
+            if key.startswith('te_planet_in'): c = (0.30, 0.75, 0.90)
+            elif key.startswith('te_planet_out'): c = (0.20, 0.50, 0.75)
+            elif key.startswith('NEW_pin'): c = (0.95, 0.30, 0.30)
+            elif 'washer' in key: c = (0.95, 0.95, 0.75)
+            elif 'bushing' in key: c = (0.75, 0.55, 0.25)
+            else: c = (0.70, 0.70, 0.72)
+        n.ViewObject.ShapeColor = c; n.ViewObject.LineColor = (0.1, 0.1, 0.12); n.ViewObject.LineWidth = 1.0
+        made[key] = cut
+    App.closeDocument(src.Name)
+    log('BODIES %d %s' % (len(made), sorted(made)))
+    rot = App.Rotation(V(1, 0, 0), 90); yf = -150.0; blk = (0, 0, 0)
+    def line(p, q, w=1.0):
+        l = Draft.make_wire([p, q], closed=False, face=False); l.ViewObject.LineColor = blk; l.ViewObject.LineWidth = w; return l
+    def text(s, p, just='Left'):
+        t = Draft.make_text([s], App.Placement(p, rot)); t.ViewObject.FontSize = 4.5; t.ViewObject.TextColor = blk; t.ViewObject.Justification = just; return t
+    ax = line(V(0, yf, 1680), V(0, yf, 1900)); ax.ViewObject.DrawStyle = 'Dashdot'
+    ANCH = {'te_rod': -4.0, 'NEW_te_sun_in': -40.0, 'NEW_te_sun_out_carrier': 85.0, 'NEW_w_sun_plate': -20.0, 'NEW_w_plate_carrier': -40.0}
+    for body, s, fr, lx, lz in LAB:
+        if body not in made: log('NOLABEL %s' % body); continue
+        bb = made[body].BoundBox; az = bb.ZMin + fr * bb.ZLength
+        axx = ANCH.get(body, bb.XMax - 1 if lx > 0 else bb.XMin + 1)
+        lx2 = 185 if lx > 0 else -185
+        line(V(axx, yf, az), V(lx2, yf, lz))
+        text(s, V(lx2 + (2 if lx > 0 else -2), yf, lz - 1.5), 'Left' if lx > 0 else 'Right')
+    doc.recompute()
+    gd = Gui.getDocument(doc.Name); v = gd.ActiveView
+    Gui.Selection.clearSelection(); v.viewFront(); Gui.SendMsgToActiveView('ViewFit')
+    for _ in range(20): Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    cam = v.getCameraNode()
+    try: cam.height.setValue(420)
+    except Exception: pass
+    cam.position.setValue(0, -800, 1790)
+    for _ in range(20): Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    Gui.Selection.clearSelection(); Gui.updateGui(); v.redraw()
+    v.saveImage(str(OUT), 3000, 1800, 'White')
+    log('PNG %s size %d' % (OUT.name, OUT.stat().st_size))
+    log('SECTION_OK %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)

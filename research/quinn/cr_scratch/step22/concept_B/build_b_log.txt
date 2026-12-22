@@ -1,0 +1,112 @@
+planet_in_018 slice z 1775.30 wires 0
+planet_in_018 slice z 1775.70 wires 0
+planet_in_018 slice z 1776.10 wires 0
+planet_in_018 slice z 1776.30 wires 2
+planet_in_018 slice z 1777.00 wires 2
+planet_in_018 below 1776.3: vol 100.9 bb BoundBox (55.0527, 3.68957, 1775.19, 97.1163, 45.7531, 1777.19)
+carrier cyl r 3.10 at (-0.0,-60.0) z 1763.79..1766.29
+carrier cyl r 3.10 at (52.0,30.0) z 1763.79..1766.29
+carrier cyl r 3.10 at (-52.0,30.0) z 1763.79..1766.29
+carrier cyl r 2.75 at (-69.3,-40.0) z 1761.29..1763.84
+carrier cyl r 10.00 at (-0.0,-60.0) z 1761.29..1763.79
+carrier cyl r 2.75 at (69.3,-40.0) z 1761.29..1763.84
+carrier cyl r 10.00 at (-52.0,30.0) z 1761.29..1763.79
+carrier cyl r 10.00 at (52.0,30.0) z 1761.29..1763.79
+carrier cyl r 2.75 at (0.0,80.0) z 1761.29..1763.84
+spider_out cyl r 3.06 at (-52.0,30.0) z 1763.47..1763.79
+spider_out cyl r 3.06 at (-52.0,30.0) z 1762.47..1763.61
+spider_out cyl r 3.06 at (-52.0,30.0) z 1761.47..1762.61
+spider_out cyl r 3.06 at (-52.0,30.0) z 1760.47..1761.61
+spider_out cyl r 3.06 at (-52.0,30.0) z 1759.47..1760.61
+spider_out cyl r 2.47 at (-52.0,30.0) z 1758.94..1760.14
+spider_out cyl r 2.47 at (-52.0,30.0) z 1759.94..1761.14
+spider_out cyl r 2.47 at (-52.0,30.0) z 1760.94..1762.14
+spider_out cyl r 2.47 at (-52.0,30.0) z 1762.94..1763.79
+spider_out cyl r 3.06 at (-0.0,-60.0) z 1763.47..1763.79
+spider_out cyl r 3.06 at (-0.0,-60.0) z 1762.47..1763.61
+spider_out cyl r 3.06 at (-0.0,-60.0) z 1761.47..1762.61
+spider_out cyl r 3.06 at (-0.0,-60.0) z 1760.47..1761.61
+spider_out cyl r 3.06 at (-0.0,-60.0) z 1759.47..1760.61
+spider_out cyl r 2.47 at (-0.0,-60.0) z 1758.94..1760.14
+spider_out cyl r 2.47 at (-0.0,-60.0) z 1759.94..1761.14
+spider_out cyl r 2.47 at (-0.0,-60.0) z 1760.94..1762.14
+spider_out cyl r 2.47 at (-0.0,-60.0) z 1762.94..1763.79
+spider_out cyl r 3.06 at (52.0,30.0) z 1763.47..1763.79
+spider_out cyl r 3.06 at (52.0,30.0) z 1762.47..1763.61
+spider_out cyl r 3.06 at (52.0,30.0) z 1761.47..1762.61
+spider_out cyl r 3.06 at (52.0,30.0) z 1760.47..1761.61
+spider_out cyl r 3.06 at (52.0,30.0) z 1759.47..1760.61
+spider_out cyl r 2.47 at (52.0,30.0) z 1758.94..1760.14
+spider_out cyl r 2.47 at (52.0,30.0) z 1759.94..1761.14
+spider_out cyl r 2.47 at (52.0,30.0) z 1760.94..1762.14
+spider_out cyl r 2.47 at (52.0,30.0) z 1762.94..1763.79
+spider_out cyl r 3.06 at (0.0,80.0) z 1760.97..1761.29
+spider_out cyl r 3.06 at (0.0,80.0) z 1759.97..1761.11
+spider_out cyl r 3.06 at (0.0,80.0) z 1758.97..1760.11
+spider_out cyl r 2.47 at (0.0,80.0) z 1760.44..1761.29
+spider_out cyl r 3.06 at (-69.3,-40.0) z 1760.97..1761.29
+spider_out cyl r 3.06 at (-69.3,-40.0) z 1759.97..1761.11
+spider_out cyl r 3.06 at (-69.3,-40.0) z 1758.97..1760.11
+spider_out cyl r 2.47 at (-69.3,-40.0) z 1760.44..1761.29
+spider_out cyl r 3.06 at (69.3,-40.0) z 1760.97..1761.29
+spider_out cyl r 3.06 at (69.3,-40.0) z 1759.97..1761.11
+spider_out cyl r 3.06 at (69.3,-40.0) z 1758.97..1760.11
+spider_out cyl r 2.47 at (69.3,-40.0) z 1760.44..1761.29
+spider_out cyl r 2.47 at (69.3,-40.0) z 1759.44..1760.64
+spider_out cyl r 2.47 at (-69.3,-40.0) z 1759.44..1760.64
+spider_out cyl r 2.47 at (0.0,80.0) z 1759.44..1760.64
+spider_out cyl r 2.47 at (52.0,30.0) z 1761.94..1763.14
+spider_out cyl r 2.47 at (-0.0,-60.0) z 1761.94..1763.14
+spider_out cyl r 8.00 at (0.0,80.0) z 1732.59..1760.29
+spider_out cyl r 8.00 at (69.3,-40.0) z 1732.59..1760.29
+spider_out cyl r 8.00 at (-69.3,-40.0) z 1732.59..1760.29
+spider_out cyl r 10.00 at (52.0,30.0) z 1729.59..1763.79
+spider_out cyl r 10.00 at (0.0,-60.0) z 1729.59..1763.79
+spider_out cyl r 10.00 at (-52.0,30.0) z 1729.59..1763.79
+spider_out cyl r 2.47 at (-52.0,30.0) z 1761.94..1763.14
+pin centres [(0.0, 80.0), (-76.08, 24.72), (-47.02, -64.72), (47.02, -64.72), (76.08, 24.72)]
+NEW te_sun_in vol 219663.1 bb z 1775.19..1817.69 r 62.00
+NEW te_sun_out_carrier vol 239792.8 bb z 1731.59..1774.99 r 95.00
+NEW w_sun_plate vol 2513.3 bb z 1774.99..1775.99 r 30.00
+NEW w_plate_carrier vol 4834.9 bb z 1766.29..1767.29 r 50.00
+NEW pin45_a vol 9047.8 bb z 1769.99..1814.99 r 8.00
+NEW pin45_b vol 9047.8 bb z 1769.99..1814.99 r -68.08
+NEW pin45_c vol 9047.8 bb z 1769.99..1814.99 r -39.02
+NEW pin45_d vol 9047.8 bb z 1769.99..1814.99 r 55.02
+NEW pin45_e vol 9047.8 bb z 1769.99..1814.99 r 84.08
+PAIR te_sun_in | te_planet_in_018 overlap 0.0000 dist 0.132
+PAIR te_sun_in | te_planet_in_090 overlap 0.0000 dist 0.132
+PAIR te_sun_in | te_planet_in_162 overlap 0.0000 dist 0.132
+PAIR te_sun_in | te_planet_in_234 overlap 0.0000 dist 0.132
+PAIR te_sun_in | te_planet_in_306 overlap 0.0000 dist 0.132
+PAIR te_sun_in | te_ptfe_washer_sun_upper overlap 0.0000 dist 0.000
+PAIR te_sun_in | te_rod overlap 0.0000 dist 0.000
+PAIR te_sun_in | te_sun_bushing_upper overlap 0.0000 dist 0.100
+PAIR te_sun_out_carrier | te_planet_out_030 overlap 0.0000 dist 0.131
+PAIR te_sun_out_carrier | te_planet_out_150 overlap 0.0000 dist 0.131
+PAIR te_sun_out_carrier | te_planet_out_270 overlap 0.0000 dist 0.131
+PAIR w_plate_carrier | te_carrier_out_top overlap 0.0000 dist 0.000
+PAIR pin45_a | te_planet_in_090 overlap 0.0000 dist 0.150
+PAIR pin45_a | te_thrust_washer_in_hi_a overlap 0.0000 dist 0.000
+PAIR pin45_a | te_thrust_washer_in_lo_a overlap 0.0000 dist 0.000
+PAIR pin45_b | te_planet_in_162 overlap 0.0000 dist 0.150
+PAIR pin45_b | te_thrust_washer_in_hi_b overlap 0.0000 dist 0.000
+PAIR pin45_b | te_thrust_washer_in_lo_b overlap 0.0000 dist 0.000
+PAIR pin45_c | te_planet_in_234 overlap 0.0000 dist 0.150
+PAIR pin45_c | te_thrust_washer_in_hi_c overlap 0.0000 dist 0.000
+PAIR pin45_c | te_thrust_washer_in_lo_c overlap 0.0000 dist 0.000
+PAIR pin45_d | te_planet_in_306 overlap 0.0000 dist 0.150
+PAIR pin45_d | te_thrust_washer_in_hi_d overlap 0.0000 dist 0.000
+PAIR pin45_d | te_thrust_washer_in_lo_d overlap 0.0000 dist 0.000
+PAIR pin45_e | te_planet_in_018 overlap 0.0000 dist 0.150
+PAIR pin45_e | te_thrust_washer_in_hi_e overlap 0.0000 dist 0.000
+PAIR pin45_e | te_thrust_washer_in_lo_e overlap 0.0000 dist 0.000
+plate rim to ring housing dist 2.000
+sun_out waist to carrier_out_top bore dist 4.000
+ERROR
+Traceback (most recent call last):
+  File "C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\cr_scratch\step22\concept_B\build_b.py", line 75, in <module>
+    log('out_carrier to spider_out dist %.3f' % out_carrier.distToShape(NB['te_spider_out'])[0])
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: BRepExtrema_DistShapeShape failed
+

@@ -1,0 +1,4 @@
+SPLITCUT low 30629.6 top 97176.7
+BODIES 39 ['INNER BARREL', 'NEW_pin45_a', 'NEW_pin45_b', 'NEW_pin45_e', 'NEW_te_sun_in', 'NEW_te_sun_out_carrier', 'NEW_w_plate_carrier', 'NEW_w_sun_plate', 'SOLID004', 'SOLID006', 'SOLID007', 'SOLID009', 'SOLID010', 'te_backcap', 'te_carrier_out_top', 'te_iris_flange', 'te_planet_in_018', 'te_planet_in_090', 'te_planet_in_162', 'te_planet_out_030', 'te_planet_out_150', 'te_ptfe_sun_tie', 'te_ptfe_washer_aft', 'te_ptfe_washer_bottom', 'te_ptfe_washer_sun_upper', 'te_race_ball_00', 'te_rod', 'te_spider_in', 'te_spider_out', 'te_sun_bushing_upper', 'te_thrust_washer_in_hi_a', 'te_thrust_washer_in_hi_b', 'te_thrust_washer_in_hi_e', 'te_thrust_washer_in_lo_a', 'te_thrust_washer_in_lo_b', 'te_thrust_washer_in_lo_e', 'te_thrust_washer_out_hi_a', 'te_thrust_washer_out_hi_b', 'te_thrust_washer_out_lo_b']
+PNG concept_B_section.png size 143888
+SECTION_OK 69.1 s

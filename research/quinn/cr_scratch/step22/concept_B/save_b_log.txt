@@ -1,0 +1,5 @@
+te_sun_out_carrier vol 240769.5 z 1727.26..1774.99
+te_sun_out_carrier | te_spider_out overlap 0.0000
+te_sun_out_carrier | te_ptfe_sun_tie overlap 0.0000
+te_sun_out_carrier | te_carrier_out_top overlap 0.0000
+SAVE_B_OK 75.2 s
