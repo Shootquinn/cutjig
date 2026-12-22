@@ -1,0 +1,168 @@
+# Step 22.3 Engineer: one FreeCAD model per concept (A1, B1, C2, R = Systems recommendation).
+# Source: qmod_topend.FCStd (QMOD 2026-12-21 extract, global z). Gearbox and neighbours only; drill, barrels, frame trimmed.
+# New or changed parts: named solids, distinct colours. Unchanged parts: grey (back cap, ring housing, inner barrel 70 % transparent).
+# Neighbour check: overlap volume (boolean common, neighbour clipped to the new part's box) of each new part against every part
+# in the file, the drill bevel SOLID007, ISO 7380 M6 head envelopes at the r 60 output carrier holes (not in the QMOD), and the
+# other new parts. Sentinel per file: reopen, count objects, check named solids valid. Log build_models_log.txt.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" build_models.FCMacro
+import os, math, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+HERE = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/models/'
+SRC = 'C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd'
+LOG = open(HERE + 'build_models_log.txt', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+def cyl(r, z0, z1, x=0.0, y=0.0): return Part.makeCylinder(r, z1 - z0, V(x, y, z0))
+def big(z0, z1): return Part.makeBox(400, 400, z1 - z0, V(-200, -200, z0))
+def hexprism(af, z0, z1, a0=30.0):
+    R = af / math.sqrt(3)
+    pts = [V(R * math.cos(math.radians(a0 + 60 * i)), R * math.sin(math.radians(a0 + 60 * i)), z0) for i in range(7)]
+    return Part.Face(Part.makePolygon(pts)).extrude(V(0, 0, z1 - z0))
+def pol(r, a): return (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+PIN_ANG = [18, 90, 162, 234, 306]; POST_ANG = [54, 126, 198, 270, 342]; ABC = 'abcde'
+GREY = (0.72, 0.72, 0.74)
+COL = {'te_sun_in': (0.95, 0.55, 0.10), 'te_sun_out': (0.95, 0.85, 0.15), 'te_sun_out_carrier': (0.95, 0.85, 0.15),
+       'te_carrier_in_low': (0.85, 0.20, 0.55), 'te_spider_in': (0.55, 0.30, 0.85), 'te_planet_pin_in': (0.10, 0.75, 0.85),
+       'te_ptfe_sun_mid': (0.45, 0.90, 0.45), 'te_ptfe_plate': (0.55, 0.75, 1.00),
+       'te_screw_m4': (0.15, 0.25, 0.75), 'te_screw_m6': (0.65, 0.10, 0.10)}
+def colour(name):
+    for k in sorted(COL, key=len, reverse=True):
+        if name.startswith(k): return COL[k]
+    return (1, 0, 0)
+KEEP_PRE = ('te_backcap', 'SOLID010', 'te_spider_', 'te_carrier_out_top', 'te_planet_', 'te_rod', 'INNER BARREL',
+            'te_thrust_washer', 'te_sun_bushing_upper', 'te_ptfe_washer', 'te_ptfe_sun_tie', 'te_retainer_in', 'te_sun_shaft')
+THREAD = (('te_screw_m6', 'te_carrier_in_low'), ('te_screw_m4', 'te_planet_pin_in'))
+t0 = time.time()
+try:
+    src = App.openDocument(SRC)
+    S = {o.Label: o.Shape.copy() for o in src.Objects if hasattr(o, 'Shape') and not o.Shape.isNull()}
+    App.closeDocument(src.Name)
+    BASE = {k: v for k, v in S.items() if k.startswith(KEEP_PRE)}
+    BASE['INNER BARREL'] = S['INNER BARREL'].common(big(1690, 1720))
+    CHECK_ONLY = {'SOLID007 drill bevel': S['SOLID007']}
+    for i, (x, y) in enumerate([(0.0, -60.0), (51.96, 30.0), (-51.96, 30.0)]):      # ISO 7380 M6: dk 10.5, k 3.3
+        CHECK_ONLY['iso7380_head_r60_%d' % i] = cyl(5.25, 1766.29, 1769.59, x, y)
+    sun = S['te_sun_shaft']
+    sun_in = sun.common(big(1776.19, 1820))
+    sun_lo = sun.common(big(1720, 1767.29))
+    log('sun_in vol %.1f, sun_lo vol %.1f' % (sun_in.Volume, sun_lo.Volume))
+    def pins45():                                   # D16 x 45: exported pin (M4 tapped end kept) moved down 5.00, top extended to z 1814.99
+        d = {}
+        for k in ABC:
+            p = S['te_planet_pin_in_' + k].copy(); p.translate(V(0, 0, -5.0))
+            bb = p.BoundBox; x, y = (bb.XMin + bb.XMax) / 2, (bb.YMin + bb.YMax) / 2
+            d['te_planet_pin_in_%s (D16x45)' % k] = p.fuse(cyl(8.0, 1809.99, 1814.99, x, y)).removeSplitter()
+        return d
+    def spider_reprint():
+        sp = S['te_spider_in']; scr = {}
+        for k, a in zip(ABC, POST_ANG):
+            x, y = pol(80, a)
+            sp = sp.cut(cyl(3.3, 1805.19, 1819.19, x, y)).cut(Part.makeCone(3.3, 6.6, 3.3, V(x, y, 1818.19 - 3.3)))
+            scr['te_screw_m6_csk_%s' % k] = cyl(3.0, 1793.19, 1818.19 - 3.3, x, y).fuse(Part.makeCone(3.0, 6.0, 3.3, V(x, y, 1818.19 - 3.3)))
+        return sp, scr
+    def posts(plate):
+        for a in POST_ANG: plate = plate.fuse(cyl(10.0, 1774.99, 1806.19, *pol(80, a)))
+        plate = plate.removeSplitter()
+        for a in POST_ANG: plate = plate.cut(cyl(2.5, 1790.19, 1806.19, *pol(80, a)))   # M6 tap drill 16 deep
+        return plate
+    def groove(plate, z_roof): return plate.cut(cyl(66.5, 1767.29, z_roof).cut(cyl(53.5, 1767.29, z_roof)))
+
+    C = {}
+    # ---- A1: plate on pins, M4 csk from below, separate output sun with 40 A/F hex into a blind socket
+    n = {'te_sun_in': sun_in, 'te_sun_out': sun_lo.fuse(hexprism(40.0, 1767.29, 1772.29, 0.0)).removeSplitter()}
+    pl = groove(cyl(95.0, 1767.29, 1774.99), 1771.29).cut(hexprism(40.6, 1766.29, 1773.29, 0.0))
+    for k, a in zip(ABC, PIN_ANG):
+        x, y = pol(80, a)
+        pl = pl.cut(cyl(8.0, 1769.99, 1775.99, x, y)).cut(cyl(2.25, 1766.29, 1771.0, x, y)).cut(Part.makeCone(4.48, 2.25, 2.23, V(x, y, 1767.29)))
+        n['te_screw_m4_csk_%s' % k] = Part.makeCone(4.48, 2.0, 2.48, V(x, y, 1767.29)).fuse(cyl(2.0, 1767.29, 1777.29, x, y))
+    n['te_carrier_in_low'] = pl
+    n.update(pins45())
+    n['te_ptfe_sun_mid'] = cyl(30.0, 1774.99, 1775.99).cut(cyl(10.0, 1774.99, 1775.99))
+    C['A'] = (n, ('te_sun_shaft', 'te_retainer_in', 'te_planet_pin_in'))
+    # ---- B1: output sun integral with the plate
+    pl = groove(cyl(95.0, 1767.29, 1774.99), 1770.89)
+    for a in PIN_ANG: pl = pl.cut(cyl(8.10, 1769.99, 1774.99, *pol(80, a)))
+    n = {'te_sun_in': sun_in, 'te_sun_out_carrier': sun_lo.fuse(pl).removeSplitter()}
+    n.update(pins45())
+    n['te_ptfe_sun_mid'] = cyl(30.0, 1774.99, 1775.99).cut(cyl(10.0, 1774.99, 1775.99))
+    n['te_ptfe_plate'] = cyl(50.0, 1766.29, 1767.29).cut(cyl(31.0, 1766.29, 1767.29))
+    C['B'] = (n, ('te_sun_shaft', 'te_retainer_in', 'te_planet_pin_in'))
+    # ---- C2: post cage, D16 x 40 pins butted, M4 SHCS from below, no groove
+    sp, scr = spider_reprint()
+    pl = cyl(94.0, 1767.29, 1774.99).cut(hexprism(40.2, 1766.29, 1775.99))
+    for a in PIN_ANG:
+        x, y = pol(80, a); pl = pl.cut(cyl(4.0, 1767.29, 1771.29, x, y)).cut(cyl(2.25, 1766.29, 1776.29, x, y))
+    n = {'te_sun_in': sun_in, 'te_sun_out': sun_lo.fuse(hexprism(40.0, 1767.29, 1774.99)).removeSplitter(),
+         'te_carrier_in_low': posts(pl), 'te_spider_in (reprint)': sp, 'te_ptfe_sun_mid': cyl(30.0, 1774.99, 1775.99)}
+    n.update(scr)
+    for k, a in zip(ABC, PIN_ANG):
+        x, y = pol(80, a); n['te_screw_m4_shcs_%s' % k] = cyl(3.5, 1767.29, 1771.29, x, y).fuse(cyl(2.0, 1771.29, 1781.29, x, y))
+    C['C'] = (n, ('te_sun_shaft', 'te_retainer_in', 'te_spider_in'))
+    # ---- R: C2 cage, D16 x 45 pins seated 5.0 in plate pockets, no M4, no retainers, underside groove r 53.5 to 66.5 x 3.6
+    sp, scr = spider_reprint()
+    pl = groove(cyl(94.0, 1767.29, 1774.99), 1770.89).cut(hexprism(40.2, 1766.29, 1775.99))
+    for a in PIN_ANG: pl = pl.cut(cyl(8.0, 1769.99, 1775.99, *pol(80, a)))
+    n = {'te_sun_in': sun_in, 'te_sun_out': sun_lo.fuse(hexprism(40.0, 1767.29, 1774.99)).removeSplitter(),
+         'te_carrier_in_low': posts(pl), 'te_spider_in (reprint)': sp, 'te_ptfe_sun_mid': cyl(30.0, 1774.99, 1775.99)}
+    n.update(scr); n.update(pins45())
+    C['R'] = (n, ('te_sun_shaft', 'te_retainer_in', 'te_spider_in', 'te_planet_pin_in'))
+    log('BUILD_DONE %.1f s' % (time.time() - t0))
+
+    def ov(a, b):
+        bb = App.BoundBox(a.BoundBox); bb.enlarge(0.5)
+        if not bb.intersect(b.BoundBox): return 0.0
+        clip = Part.makeBox(bb.XLength, bb.YLength, bb.ZLength, V(bb.XMin, bb.YMin, bb.ZMin))
+        bc = b.common(clip)
+        if bc.isNull() or bc.Volume < 1e-6: return 0.0
+        return a.common(bc).Volume
+
+    for tag, (new, drop) in C.items():
+        t1 = time.time()
+        log('== concept_%s' % tag)
+        old = {k: v for k, v in BASE.items() if not k.startswith(drop)}
+        for k, v in new.items():
+            log('NEW %s vol %.1f z %.2f..%.2f valid %s' % (k, v.Volume, v.BoundBox.ZMin, v.BoundBox.ZMax, v.isValid()))
+        # neighbour check, new parts only
+        nk = list(new); fails = []; threads = []
+        for i, a in enumerate(nk):
+            others = list(old.items()) + list(CHECK_ONLY.items()) + [(b, new[b]) for b in nk[i + 1:]]
+            for b, sb in others:
+                try: v = ov(new[a], sb)
+                except Exception as e: log('CHKERR %s | %s %s' % (a, b, e)); fails.append((a, b, -1)); continue
+                if v > 1e-3:
+                    th = any((a.startswith(p) and b.startswith(q)) or (b.startswith(p) and a.startswith(q)) for p, q in THREAD)
+                    (threads if th else fails).append((a, b, v))
+                    log('%s %s | %s %.4f' % ('THREAD' if th else 'OVERLAP', a, b, v))
+        log('CHECK concept_%s: %d overlaps outside threads, %d thread pairs, %.1f s' % (tag, len(fails), len(threads), time.time() - t1))
+        # model
+        doc = App.newDocument('concept_' + tag)
+        gu = doc.addObject('App::DocumentObjectGroup', 'Unchanged'); gu.Label = 'unchanged (grey)'
+        gn = doc.addObject('App::DocumentObjectGroup', 'New'); gn.Label = 'new or changed'
+        for k in sorted(old):
+            o = doc.addObject('Part::Feature', 'u'); o.Label = k; o.Shape = old[k]; gu.addObject(o)
+            o.ViewObject.ShapeColor = GREY
+            if k in ('te_backcap', 'SOLID010', 'INNER BARREL'): o.ViewObject.Transparency = 70
+        for k in sorted(new):
+            o = doc.addObject('Part::Feature', 'n'); o.Label = k; o.Shape = new[k]; gn.addObject(o)
+            o.ViewObject.ShapeColor = colour(k)
+        doc.recompute()
+        v = Gui.getDocument(doc.Name).ActiveView
+        v.viewIsometric(); v.fitAll()
+        for _ in range(5): Gui.updateGui()
+        fn = HERE + 'concept_%s.FCStd' % tag
+        doc.saveAs(fn); App.closeDocument(doc.Name)
+        d2 = App.openDocument(fn)
+        objs = [o for o in d2.Objects if o.TypeId == 'Part::Feature']
+        bad = [o.Label for o in objs if o.Label in new and (o.Shape.isNull() or not o.Shape.isValid())]
+        miss = [k for k in new if not d2.getObjectsByLabel(k)]
+        App.closeDocument(d2.Name)
+        ok = not bad and not miss
+        log('SENTINEL concept_%s %s: %d solids (%d new, %d grey), %d bytes, bad %s, missing %s, %.1f s' % (
+            tag, 'OK' if ok else 'FAIL', len(objs), len(new), len(old), os.path.getsize(fn), bad, miss, time.time() - t1))
+    log('ALL_DONE %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)

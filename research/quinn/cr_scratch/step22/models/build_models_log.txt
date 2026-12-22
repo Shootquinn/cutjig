@@ -1,0 +1,91 @@
+sun_in vol 219663.1, sun_lo vol 45243.3
+BUILD_DONE 38.7 s
+== concept_A
+NEW te_sun_in vol 219663.1 z 1775.19..1817.69 valid True
+NEW te_sun_out vol 52174.0 z 1727.26..1772.29 valid True
+NEW te_screw_m4_csk_a vol 180.3 z 1767.29..1777.29 valid True
+NEW te_screw_m4_csk_b vol 180.3 z 1767.29..1777.29 valid True
+NEW te_screw_m4_csk_c vol 180.3 z 1767.29..1777.29 valid True
+NEW te_screw_m4_csk_d vol 180.3 z 1767.29..1777.29 valid True
+NEW te_screw_m4_csk_e vol 180.3 z 1767.29..1777.29 valid True
+NEW te_carrier_in_low vol 184673.4 z 1767.29..1774.99 valid True
+NEW te_planet_pin_in_a (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_b (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_c (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_d (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_e (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_ptfe_sun_mid vol 2513.3 z 1774.99..1775.99 valid True
+THREAD te_screw_m4_csk_a | te_planet_pin_in_e (D16x45) 29.2977
+THREAD te_screw_m4_csk_b | te_planet_pin_in_a (D16x45) 29.2977
+THREAD te_screw_m4_csk_c | te_planet_pin_in_b (D16x45) 29.2977
+THREAD te_screw_m4_csk_d | te_planet_pin_in_c (D16x45) 29.2977
+THREAD te_screw_m4_csk_e | te_planet_pin_in_d (D16x45) 29.2977
+CHECK concept_A: 0 overlaps outside threads, 5 thread pairs, 99.4 s
+SENTINEL concept_A OK: 49 solids (14 new, 35 grey), 30784282 bytes, bad [], missing [], 140.2 s
+== concept_B
+NEW te_sun_in vol 219663.1 z 1776.19..1817.69 valid True
+NEW te_sun_out_carrier vol 240769.5 z 1727.26..1774.99 valid True
+NEW te_planet_pin_in_a (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_b (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_c (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_d (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_e (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_ptfe_sun_mid vol 2513.3 z 1774.99..1775.99 valid True
+NEW te_ptfe_plate vol 4834.9 z 1766.29..1767.29 valid True
+CHECK concept_B: 0 overlaps outside threads, 0 thread pairs, 106.1 s
+SENTINEL concept_B OK: 44 solids (9 new, 35 grey), 30774653 bytes, bad [], missing [], 147.1 s
+== concept_C
+NEW te_sun_in vol 219663.1 z 1776.19..1817.69 valid True
+NEW te_sun_out vol 55915.2 z 1727.26..1774.99 valid True
+NEW te_carrier_in_low vol 249107.3 z 1767.29..1806.19 valid True
+NEW te_spider_in (reprint) vol 324464.5 z 1806.19..1818.19 valid True
+NEW te_ptfe_sun_mid vol 2827.4 z 1774.99..1775.99 valid True
+NEW te_screw_m6_csk_a vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_b vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_c vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_d vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_e vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m4_shcs_a vol 279.6 z 1767.29..1781.29 valid True
+NEW te_screw_m4_shcs_b vol 279.6 z 1767.29..1781.29 valid True
+NEW te_screw_m4_shcs_c vol 279.6 z 1767.29..1781.29 valid True
+NEW te_screw_m4_shcs_d vol 279.6 z 1767.29..1781.29 valid True
+NEW te_screw_m4_shcs_e vol 279.6 z 1767.29..1781.29 valid True
+OVERLAP te_carrier_in_low | iso7380_head_r60_0 199.1573
+OVERLAP te_carrier_in_low | iso7380_head_r60_1 199.1573
+OVERLAP te_carrier_in_low | iso7380_head_r60_2 199.1573
+THREAD te_carrier_in_low | te_screw_m6_csk_a 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_b 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_c 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_d 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_e 112.3119
+THREAD te_screw_m4_shcs_a | te_planet_pin_in_e 25.2843
+THREAD te_screw_m4_shcs_b | te_planet_pin_in_a 25.2843
+THREAD te_screw_m4_shcs_c | te_planet_pin_in_b 25.2843
+THREAD te_screw_m4_shcs_d | te_planet_pin_in_c 25.2843
+THREAD te_screw_m4_shcs_e | te_planet_pin_in_d 25.2843
+CHECK concept_C: 3 overlaps outside threads, 10 thread pairs, 122.1 s
+SENTINEL concept_C OK: 54 solids (15 new, 39 grey), 30791615 bytes, bad [], missing [], 159.9 s
+== concept_R
+NEW te_sun_in vol 219663.1 z 1776.19..1817.69 valid True
+NEW te_sun_out vol 55915.2 z 1727.26..1774.99 valid True
+NEW te_carrier_in_low vol 227737.1 z 1767.29..1806.19 valid True
+NEW te_spider_in (reprint) vol 324464.5 z 1806.19..1818.19 valid True
+NEW te_ptfe_sun_mid vol 2827.4 z 1774.99..1775.99 valid True
+NEW te_screw_m6_csk_a vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_b vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_c vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_d vol 831.3 z 1793.19..1818.19 valid True
+NEW te_screw_m6_csk_e vol 831.3 z 1793.19..1818.19 valid True
+NEW te_planet_pin_in_a (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_b (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_c (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_d (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+NEW te_planet_pin_in_e (D16x45) vol 8962.3 z 1769.99..1814.99 valid True
+THREAD te_carrier_in_low | te_screw_m6_csk_a 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_b 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_c 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_d 112.3119
+THREAD te_carrier_in_low | te_screw_m6_csk_e 112.3119
+CHECK concept_R: 0 overlaps outside threads, 5 thread pairs, 111.2 s
+SENTINEL concept_R OK: 49 solids (15 new, 34 grey), 30787190 bytes, bad [], missing [], 149.2 s
+ALL_DONE 635.1 s
