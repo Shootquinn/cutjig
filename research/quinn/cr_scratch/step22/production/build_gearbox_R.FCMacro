@@ -73,10 +73,12 @@ try:
     pl = rev([(0, Z_PB), (g0 - gm, Z_PB), (g0, Z_PB + gm), (g0, Z_PB + gd), (g1, Z_PB + gd), (g1, Z_PB + gm), (g1 + gm, Z_PB),
               (R_PLATE - EDGE, Z_PB), (R_PLATE, Z_PB + EDGE), (R_PLATE, Z_PT - EDGE), (R_PLATE - EDGE, Z_PT),
               (RING_OUT, Z_PT), (RING_OUT - RING_H, Z_PT + RING_H), (RING_IN, Z_PT + RING_H), (RING_IN, Z_PT), (0, Z_PT)])
-    pl = pl.cut(hexprism(HEX_BORE, Z_PB - 1, Z_PT + 1))
+    ht = hexprism(HEX_BORE, Z_PB - 1, Z_PT + 1)                     # 22.5d, Designer H1: bore corners r 1.5, flats unchanged
+    ht = ht.makeFillet(1.5, [e for e in ht.Edges if abs(e.Vertexes[0].Z - e.Vertexes[1].Z) > 1.0])
+    pl = pl.cut(ht)
     he = [e for e in pl.Edges if len(e.Vertexes) == 2 and abs(e.Vertexes[0].Z - e.Vertexes[1].Z) < 1e-6
           and (abs(e.Vertexes[0].Z - Z_PB) < 1e-6 or abs(e.Vertexes[0].Z - Z_PT) < 1e-6)
-          and math.hypot(e.Vertexes[0].X, e.Vertexes[0].Y) < 24 and e.Curve.TypeId == 'Part::GeomLine']
+          and math.hypot(e.Vertexes[0].X, e.Vertexes[0].Y) < 24]
     log('hex bore end edges %d' % len(he))
     pl = pl.makeChamfer(LEAD, he)
     for a in ANG:
@@ -159,6 +161,7 @@ try:
             except Exception as e: log('CHKERR %s | %s %s' % (a, b, e)); fails.append((a, b, -1)); continue
             npairs += 1
             if v > 1e-3: fails.append((a, b, v)); log('OVERLAP %s | %s %.4f' % (a, b, v))
+    log('CHECK te_carrier_in_low | te_sun_out overlap %.6f mm3' % ov(NEW['te_carrier_in_low'], NEW['te_sun_out']))
     log('CHECK gearbox_R_production: %d pairs, %d overlaps, %.1f s' % (npairs, len(fails), time.time() - t1))
 
     # ---- model
