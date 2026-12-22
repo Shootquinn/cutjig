@@ -84,6 +84,24 @@ def coax(s, x, y, tol=0.02):
         kind = 'post' if (p.x - su.Center.x) * n.x + (p.y - su.Center.y) * n.y > 0 else 'hole'
         out.append((su.Radius, fc.BoundBox.ZMin, fc.BoundBox.ZMax, kind))
     return out
+def tapped(s, x, y, z0, z1):
+    """M6 thread on the axis (x, y) over z0..z1, from faces (no boolean: OCCT gives wrong common volumes for a
+    tube against a modelled thread). Tapped = coaxial hole cylinder faces of minor diameter 4.80 to 5.16 cover
+    95 % or more of the window, and no coaxial hole face in the window is wider than D6.2.
+    Returns (ok, minor D, covered fraction, widest hole D)."""
+    hs = [c for c in coax(s, x, y) if c[3] == 'hole' and c[2] > z0 and c[1] < z1 and c[0] < 7.9]
+    mn = sorted((max(c[1], z0), min(c[2], z1)) for c in hs if 2.40 <= c[0] <= 2.58)
+    cov = 0.0; at = z0
+    for a, b in mn:
+        if b > at: cov += b - max(a, at); at = b
+    frac = cov / (z1 - z0)
+    dmin = 2 * min([c[0] for c in hs if 2.40 <= c[0] <= 2.58] or [0.0]); dmax = 2 * max([c[0] for c in hs] or [0.0])
+    return frac >= 0.95 and dmax <= 6.2, dmin, frac, dmax
+def tapped_old(s, x, y, z0, z1):
+    """The first T4 measure (tube boolean), kept for the control line only."""
+    core = cyl(2.45, z0, z1, x, y).common(s).Volume; ring = tube(2.6, 3.0, z0, z1, x, y)
+    frac = ring.common(s).Volume / ring.Volume
+    return core <= OV_TOL and frac >= 0.25, core, frac
 def bore_axis(s):
     """Planet bore: the longest vertical hole cylinder. Returns (x, y, radius)."""
     best = None
@@ -258,19 +276,38 @@ try:
             post = [c for c in coax(car, x, y) if c[3] == 'post' and c[1] < zc < c[2]]
             pd = 2 * post[0][0] if post else 0.0
             p_ok = abs(r - 80.0) <= 0.01 and abs(pd - 16.0) <= 0.02
-            core = cyl(2.45, z0, z1, x, y).common(car).Volume
-            ring = tube(2.6, 3.0, z0, z1, x, y)
-            frac = ring.common(car).Volume / ring.Volume
-            t_ok = p_ok and core <= OV_TOL and frac >= 0.25
+            tk, dmin, frac, dmax = tapped(car, x, y, z0, z1)
+            t_ok = p_ok and tk
             pin = cyl(3.0, sb.ZMin - 1, sb.ZMax + 1, x, y).common(spi).Volume
             holes = sorted(2 * c[0] for c in coax(spi, x, y) if c[3] == 'hole' and 3.0 <= c[0] <= 3.5)
             c_ok = pin <= OV_TOL and bool(holes)
             n_post += p_ok; n_tap += t_ok; n_clr += c_ok
-            rows.append('%.1f deg r %.3f post D %.2f M6 core %.2f mm3 thread band %.2f spider D6 pin %.1f mm3 hole D %s'
-                        % (ang, r, pd, core, frac, pin, ('%.2f' % holes[0]) if holes else 'none'))
+            rows.append('%.1f deg r %.3f post D %.2f thread minor D %.3f over %.2f of window, widest hole D %.2f, spider D6 pin %.1f mm3 hole D %s'
+                        % (ang, r, pd, dmin, frac, dmax, pin, ('%.2f' % holes[0]) if holes else 'none'))
         n = len(PL_IN)
         return n == 5 and n_post == 5 and n_tap == 5 and n_clr == 5, \
             'posts D16 at r 80 on planet axes %d of 5, tapped M6 %d of 5 (window z %.2f to %.2f), spider clearance holes %d of 5; %s' % (n_post, n_tap, z0, z1, n_clr, ' ; '.join(rows))
+    def t4ctl():
+        # controls for the T4 thread measure: Quinn's own tapped D20 posts on te_spider_out in the extract must read
+        # tapped; a plain D16 post must not. The old tube measure is printed on the same posts.
+        so = R['te_spider_out']; out = []; good = 0; n = 0
+        for k in find(R, 'te_planet_out_'):
+            x, y, _ = bore_axis(R[k]); zc = R[k].BoundBox.Center.z
+            top = max(c[2] for c in coax(so, x, y) if c[3] == 'post' and c[1] < zc < c[2])
+            ok, dmin, frac, dmax = tapped(so, x, y, top - 8.0, top - 2.0); o_ok, core, ofr = tapped_old(so, x, y, top - 8.0, top - 2.0)
+            n += 1; good += ok
+            out.append('%s post top z %.2f: new %s (minor D %.3f over %.2f, widest D %.2f), old %s (core %.3f mm3, band %.3f)' % (
+                k, top, 'PASS' if ok else 'FAIL', dmin, frac, dmax, 'PASS' if o_ok else 'FAIL', core, ofr))
+        plain = cyl(8.0, 1775.0, 1808.0, 80.0, 0.0); p_ok = tapped(plain, 80.0, 0.0, 1800.0, 1806.0)
+        drill = plain.cut(cyl(3.1, 1775.0, 1808.0, 80.0, 0.0)); d_ok = tapped(drill, 80.0, 0.0, 1800.0, 1806.0)
+        out.append('plain D16 post: %s; D16 post with a D6.2 clearance hole: %s' % ('PASS' if p_ok[0] else 'FAIL', 'PASS' if d_ok[0] else 'FAIL'))
+        ok = good == n and n == 3 and not p_ok[0] and not d_ok[0]
+        log('T4CTL %s | thread measure controls (QMOD posts must PASS, plain and clearance posts must FAIL) | %s' % ('OK' if ok else 'BROKEN', ' ; '.join(out)))
+        return ok
+    if not ONLY or 'T4' in ONLY:
+        try: CTL_OK = t4ctl()
+        except Exception: CTL_OK = False; log('T4CTL BROKEN | ' + traceback.format_exc().replace('\n', ' / '))
+        if not CTL_OK: RES.append(('T4CTL', False))
     run('T4', 'M6 pattern', t4)
 
     def t5():
@@ -385,6 +422,7 @@ except Exception:
     log('ERROR\n' + traceback.format_exc())
 npass = sum(1 for _, ok in RES if ok); nfail = sum(1 for _, ok in RES if not ok)
 log('SUMMARY pass %s | fail %s' % ([t for t, ok in RES if ok], [t for t, ok in RES if not ok]))
-log('SENTINEL_DONE test_gearbox_R: %d tests run of 9, %d PASS, %d FAIL, %.1f s' % (len(RES), npass, nfail, time.time() - t0))
+nrun = sum(1 for t, _ in RES if t != 'T4CTL')
+log('SENTINEL_DONE test_gearbox_R: %d tests run of 9, %d PASS, %d FAIL, %.1f s' % (nrun, npass, nfail, time.time() - t0))
 LOG.close()
-os._exit(0 if (len(RES) == 9 and nfail == 0) else 1)
+os._exit(0 if (nrun == 9 and nfail == 0) else 1)

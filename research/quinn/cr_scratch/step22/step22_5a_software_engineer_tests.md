@@ -66,3 +66,27 @@ Logs in `production/`: `test_gearbox_R_red_concept_R_log.txt`, `test_gearbox_R_z
 5. Not run against `production/gearbox_R_production.FCStd` (brief: no reading of the build's drafts). First green run belongs to the Engineer or the Orchestrator.
 
 SIGNED, The Software Engineer, 2026-12-21.
+
+## Addendum 1, 2026-12-21: T4 thread measure (test defect)
+
+Defect: T4 measured the M6 thread with the boolean common of a tube (D5.2 to D6.0) and the part. OCCT returns wrong volumes for that tube against a modelled thread. The concept_R red run did not show it: concept_R has plain bores.
+
+Red first, old measure on Quinn's own tapped D20 posts of `te_spider_out` in the extract (window 2 to 8 below the post top, z 1763.79; MEASURED, `T4CTL` line):
+
+| Post | Old measure | New measure |
+|---|---|---|
+| `te_planet_out_030` axis | FAIL, band 0.000 solid | PASS, minor D 4.933 over 1.00 of the window, widest hole D 6.12 |
+| `te_planet_out_150` axis | PASS, band 1.000 solid | PASS, same numbers |
+| `te_planet_out_270` axis | FAIL, band 0.000 solid | PASS, same numbers |
+| Plain D16 post, no bore (synthetic) | | FAIL |
+| D16 post with a D6.2 clearance hole (synthetic) | | FAIL |
+
+New measure (`tapped()` in the script, faces only): hole cylinder faces on the post axis with minor diameter 4.80 to 5.16 cover 95 % or more of the window, and no hole face on the axis in the window is wider than D6.2. A plain tap-drill bore D5.0 also passes. The T4 row in section 2 and open item 2 now read with this measure. The spider D6.0 pin check is unchanged (plain cylinders).
+
+The `T4CTL` line runs before T4 in every run. `T4CTL BROKEN` counts as a FAIL in the sentinel and the exit code.
+
+Full run on `production/gearbox_R_production.FCStd`, log `production/test_gearbox_R_run_fix.log`: `SENTINEL_DONE test_gearbox_R: 9 tests run of 9, 9 PASS, 0 FAIL, 438.5 s`. T4: posts 5 of 5, tapped 5 of 5 (minor D 4.933, window z 1801.02 to 1807.02), clearance holes 5 of 5 (D 6.20). T5 0.600. T6a 0.150 x5, b 0.200, c 1.000, d 1.250. T7: 5 new parts, 70 pairs, 0 overlaps, 0 thread pairs (no screw solids in the model). Open item 1 is closed: the model has the iris flange, iris bevel and drill bevel (T2 17 of 17).
+
+The concept_R and zero-control logs of section 3 predate this change; their T4 results (no posts; MISSING) do not depend on the thread measure.
+
+SIGNED, The Software Engineer, 2026-12-21.
