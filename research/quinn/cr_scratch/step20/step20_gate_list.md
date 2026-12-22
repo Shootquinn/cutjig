@@ -18,6 +18,8 @@ Report: `CoreCutterTestJig_Report.docx` and `.pdf` (11 pages). Items 1 to 3 are 
 
 - **Reopened 2026-12-21 (Quinn: the input path).** Ring and pinion 6 to 1 (16:96 bevels). Release gearbox: the iris rod drives TB-18, both suns on one shaft, input carrier free, so 6 to 1 and the input stage idles. 2021 Subaru PSRU (`316 PSRU Project` report P61, P78 to P80, P153): input shaft is part of the input spider, suns locked shaft to shaft; input stage 2.67 speed increase, output stage 6 reduction, 2.247 to 1 net. 16 to 1 needs the stages in series: rod drives the input sun alone, input spider drives the output sun, output spider drives the inner barrel. Decision (Quinn's design): which input path the gearbox uses; the report's 16 to 1 holds only for the series path.
 
+- **Quinn 2026-12-21: DECIDED, 16 to 1 (series path).** The jig needs maximum iris torque (the PSRU needed a slight net reduction). Quinn re-exports the Fusion model with his newest gearbox changes; then the sun shaft is split into an input sun and an output sun, and the input spider is coupled to the output sun. Report text stands (16 to 1). Work queued as Step 22.
+
 ## 3. Prusa reference title
 
 - References entry (your text): "Prusa Research. (n.d.). *Original Prusa XL+ single-tool* [Product page]." with the prusa3d.com URL.
