@@ -1,0 +1,317 @@
+IMPORT_DONE 44.2
+TOPEND bodies 55: ['INNER BARREL', 'SOLID004', 'SOLID005', 'SOLID006', 'SOLID007', 'SOLID009', 'SOLID010', 'TEFLON BARREL SLEEVE', 'te_backcap', 'te_barrel_collar_b', 'te_carrier_out_top', 'te_iris_flange', 'te_planet_in_018', 'te_planet_in_090', 'te_planet_in_162', 'te_planet_in_234', 'te_planet_in_306', 'te_planet_out_030', 'te_planet_out_150', 'te_planet_out_270', 'te_planet_pin_in_a', 'te_planet_pin_in_b', 'te_planet_pin_in_c', 'te_planet_pin_in_d', 'te_planet_pin_in_e', 'te_ptfe_sun_tie', 'te_ptfe_washer_aft', 'te_ptfe_washer_bottom', 'te_ptfe_washer_sun_upper', 'te_race_ball_00', 'te_retainer_in_a', 'te_retainer_in_b', 'te_retainer_in_c', 'te_retainer_in_d', 'te_retainer_in_e', 'te_rod', 'te_spider_in', 'te_spider_out', 'te_sun_bushing_upper', 'te_sun_shaft', 'te_thrust_washer_in_hi_a', 'te_thrust_washer_in_hi_b', 'te_thrust_washer_in_hi_c', 'te_thrust_washer_in_hi_d', 'te_thrust_washer_in_hi_e', 'te_thrust_washer_in_lo_a', 'te_thrust_washer_in_lo_b', 'te_thrust_washer_in_lo_c', 'te_thrust_washer_in_lo_d', 'te_thrust_washer_in_lo_e', 'te_thrust_washer_out_hi_a', 'te_thrust_washer_out_hi_b', 'te_thrust_washer_out_hi_c', 'te_thrust_washer_out_lo_b', 'te_thrust_washer_out_lo_c']
+SL|te_sun_shaft|z 1729.00|r 11.410..11.410 lobes 0 nedge 1 ; r 2.466..3.060 lobes 1 nedge 4
+SL|te_sun_shaft|z 1746.00|r 17.282..21.996 lobes 20 nedge 161 ; r 2.467..3.060 lobes 1 nedge 4
+SL|te_sun_shaft|z 1758.00|r 17.282..21.996 lobes 20 nedge 161 ; r 2.467..3.060 lobes 1 nedge 4
+SL|te_sun_shaft|z 1768.00|r 2.467..3.062 lobes 1 nedge 4 ; r 26.000..26.000 lobes 1 nedge 1
+SL|te_sun_shaft|z 1785.00|r 57.418..61.997 lobes 60 nedge 361 ; r 8.000..9.238 lobes 6 nedge 6
+SL|te_sun_shaft|z 1790.00|r 57.419..61.998 lobes 60 nedge 361 ; r 8.000..9.238 lobes 6 nedge 6
+SL|te_sun_shaft|z 1798.00|r 32.500..32.500 lobes 0 nedge 1 ; r 8.000..9.238 lobes 6 nedge 6
+SL|te_sun_shaft|z 1802.00|r 32.500..32.500 lobes 0 nedge 1 ; r 8.000..9.238 lobes 6 nedge 6
+SL|te_sun_shaft|z 1810.00|r 12.625..12.625 lobes 0 nedge 1 ; r 9.750..9.750 lobes 0 nedge 1
+SL|te_sun_shaft|z 1816.00|r 12.625..12.625 lobes 0 nedge 1 ; r 9.750..9.750 lobes 0 nedge 1
+T te_sun_shaft 41.2
+SL|SOLID010|z 1717.00|r 103.000..103.000 lobes 5 nedge 1 ; r 108.696..108.696 lobes 4 nedge 1
+SL|SOLID010|z 1730.00|r 103.000..103.000 lobes 6 nedge 1 ; r 110.000..110.000 lobes 9 nedge 1
+SL|SOLID010|z 1746.00|r 110.000..110.000 lobes 10 nedge 1 ; r 97.497..101.996 lobes 100 nedge 601
+SL|SOLID010|z 1765.00|off(-100.0,-0.0) d 3.56 ; off(-101.0,0.0) d 3.56 ; off(-102.0,0.0) d 3.56 ; off(-103.0,0.0) d 3.56 ; off(-104.0,-0.0) d 3.56 ; off(-105.0,0.0) d 3.56 ; off(-106.0,0.0) d 3.56 ; off(-107.0,0.0) d 3.56 ; off(-108.0,0.0) d 3.56 ; off(-109.0,0.0) d 3.56 ; off(-49.0,-84.9) d 3.04 ; off(-49.0,84.9) d 3.24 ; off(-49.5,-85.7) d 3.04 ; off(-49.5,85.7) d 3.24 ; off(-50.0,-86.6) d 3.04 ; off(-50.0,86.6) d 3.24 ; off(-50.5,-87.5) d 3.04 ; off(-50.5,87.5) d 3.24 ; off(-51.0,-88.3) d 3.04 ; off(-51.0,88.3) d 3.24 ; off(-51.5,-89.2) d 3.04 ; off(-51.5,89.2) d 3.24 ; off(-52.0,-90.1) d 3.04 ; off(-52.0,90.1) d 3.24 ; off(-52.5,-90.9) d 3.04 ; off(-52.5,90.9) d 3.24 ; off(-53.0,-91.8) d 3.04 ; off(-53.0,91.8) d 3.24 ; off(-53.5,-92.7) d 3.04 ; off(-53.5,92.7) d 3.24 ; off(-54.0,-93.5) d 3.04 ; off(-54.0,93.5) d 3.24 ; off(-54.5,-94.4) d 3.04 ; off(-54.5,94.4) d 3.24 ; off(-98.0,-0.0) d 3.56 ; off(-99.0,0.0) d 3.56 ; off(100.0,0.0) d 3.56 ; off(101.0,-0.0) d 3.56 ; off(102.0,-0.0) d 3.56 ; off(103.0,-0.0) d 3.56 ; off(104.0,0.0) d 3.56 ; off(105.0,-0.0) d 3.56 ; off(106.0,-0.0) d 3.56 ; off(107.0,-0.0) d 3.56 ; off(108.0,-0.0) d 3.56 ; off(109.0,-0.0) d 3.56 ; off(49.0,-84.9) d 3.24 ; off(49.0,84.9) d 3.04 ; off(49.5,-85.7) d 3.24 ; off(49.5,85.7) d 3.04 ; off(50.0,-86.6) d 3.24 ; off(50.0,86.6) d 3.04 ; off(50.5,-87.5) d 3.24 ; off(50.5,87.5) d 3.04 ; off(51.0,-88.3) d 3.24 ; off(51.0,88.3) d 3.04 ; off(51.5,-89.2) d 3.24 ; off(51.5,89.2) d 3.04 ; off(52.0,-90.1) d 3.24 ; off(52.0,90.1) d 3.04 ; off(52.5,-90.9) d 3.24 ; off(52.5,90.9) d 3.04 ; off(53.0,-91.8) d 3.24 ; off(53.0,91.8) d 3.04 ; off(53.5,-92.7) d 3.24 ; off(53.5,92.7) d 3.04 ; off(54.0,-93.5) d 3.24 ; off(54.0,93.5) d 3.04 ; off(54.5,-94.4) d 3.24 ; off(54.5,94.4) d 3.04 ; off(98.0,0.0) d 3.56 ; off(99.0,-0.0) d 3.56 ; r 109.600..110.000 lobes 6 nedge 24 ; r 97.000..97.401 lobes 6 nedge 24
+SL|SOLID010|z 1790.00|r 110.000..110.000 lobes 23 nedge 1 ; r 97.497..101.997 lobes 100 nedge 601
+SL|SOLID010|z 1792.00|r 109.586..109.586 lobes 19 nedge 1 ; r 97.497..101.997 lobes 100 nedge 601
+T SOLID010 63.7
+SL|te_rod|z 1790.00|r 8.000..9.238 lobes 6 nedge 6
+SL|te_rod|z 1850.00|r 8.000..9.238 lobes 6 nedge 6
+SL|te_rod|z 1870.00|r 8.000..9.238 lobes 6 nedge 6
+T te_rod 0.0
+SL|te_spider_out|z 1702.00|r 56.000..56.000 lobes 2 nedge 1 ; r 66.575..66.575 lobes 0 nedge 1
+SL|te_spider_out|z 1712.00|r 47.991..56.000 lobes 6 nedge 24 ; r 66.575..66.575 lobes 0 nedge 1
+SL|te_spider_out|z 1716.80|r 43.627..54.352 lobes 6 nedge 24 ; r 66.590..66.590 lobes 3 nedge 1
+SL|te_spider_out|z 1720.00|r 102.000..102.000 lobes 8 nedge 1 ; r 6.500..6.500 lobes 0 nedge 1
+SL|te_spider_out|z 1725.00|off(-0.3,80.1) d 5.53 ; off(-69.2,-40.3) d 5.53 ; off(69.5,-39.8) d 5.51 ; r 102.000..102.000 lobes 9 nedge 1 ; r 3.100..3.100 lobes 0 nedge 1
+SL|te_spider_out|z 1728.50|off(-69.4,-39.7) d 5.53 ; off(0.3,79.9) d 5.53 ; off(69.1,-40.2) d 5.51 ; r 10.910..10.910 lobes 0 nedge 1 ; r 102.000..102.000 lobes 9 nedge 1
+SL|te_spider_out|z 1740.00|off(-0.3,80.1) d 5.53 ; off(-52.0,30.0) d 20.00 ; off(-52.3,30.1) d 5.53 ; off(-69.2,-40.3) d 5.53 ; off(-69.3,-40.0) d 16.00 ; off(0.0,-60.0) d 20.00 ; off(0.0,80.0) d 16.00 ; off(0.1,-60.3) d 5.53 ; off(52.0,30.0) d 20.00 ; off(52.2,30.2) d 5.52 ; off(69.3,-40.0) d 16.00 ; off(69.5,-39.8) d 5.51
+SL|te_spider_out|z 1755.00|off(-0.3,80.1) d 5.53 ; off(-52.0,30.0) d 20.00 ; off(-52.3,30.1) d 5.53 ; off(-69.2,-40.3) d 5.53 ; off(-69.3,-40.0) d 16.00 ; off(0.0,-60.0) d 20.00 ; off(0.0,80.0) d 16.00 ; off(0.1,-60.3) d 5.53 ; off(52.0,30.0) d 20.00 ; off(52.2,30.2) d 5.52 ; off(69.3,-40.0) d 16.00 ; off(69.5,-39.8) d 5.52
+SL|te_spider_out|z 1763.00|off(-52.0,30.0) d 20.00 ; off(-52.3,30.1) d 5.53 ; off(0.0,-60.0) d 20.00 ; off(0.1,-60.3) d 5.53 ; off(52.0,30.0) d 20.00 ; off(52.2,30.2) d 5.51
+T te_spider_out 7.4
+SL|te_spider_in|z 1808.00|off(-47.0,-64.7) d 16.00 ; off(-76.1,24.7) d 16.00 ; off(0.0,80.0) d 16.00 ; off(47.0,-64.7) d 16.00 ; off(76.1,24.7) d 16.00 ; r 15.850..15.850 lobes 1 nedge 1 ; r 96.000..96.000 lobes 14 nedge 1
+SL|te_spider_in|z 1812.00|off(-0.0,80.0) d 16.00 ; off(-47.0,-64.7) d 16.00 ; off(-76.1,24.7) d 16.00 ; off(47.0,-64.7) d 16.00 ; off(76.1,24.7) d 16.00 ; r 15.850..15.850 lobes 1 nedge 1 ; r 96.000..96.000 lobes 24 nedge 1
+SL|te_spider_in|z 1816.00|r 20.750..20.750 lobes 0 nedge 1 ; r 96.000..96.000 lobes 25 nedge 1
+T te_spider_in 0.4
+SL|te_backcap|z 1620.00|r 76.300..76.300 lobes 12 nedge 1 ; r 86.000..92.635 lobes 24 nedge 96
+SL|te_backcap|z 1660.00|r 76.300..76.300 lobes 12 nedge 1 ; r 86.000..93.500 lobes 12 nedge 48
+SL|te_backcap|z 1696.00|r 113.610..113.610 lobes 44 nedge 1 ; r 77.707..77.707 lobes 1 nedge 1
+SL|te_backcap|z 1700.00|r 117.352..117.352 lobes 42 nedge 1 ; r 81.000..81.000 lobes 24 nedge 1
+SL|te_backcap|z 1710.00|off(-52.4,-81.4) d 94.20 ; off(-52.4,81.4) d 94.20 ; off(-95.3,-0.0) d 108.77 ; off(52.4,-81.4) d 94.20 ; off(52.4,81.4) d 94.20 ; off(95.3,0.0) d 108.77
+SL|te_backcap|z 1716.00|r 108.654..108.654 lobes 9 nedge 1 ; r 118.000..118.000 lobes 63 nedge 1
+SL|te_backcap|z 1720.00|r 110.000..110.000 lobes 61 nedge 1 ; r 118.000..118.000 lobes 66 nedge 1
+SL|te_backcap|z 1760.00|r 110.000..110.000 lobes 83 nedge 1 ; r 118.000..118.000 lobes 94 nedge 1
+SL|te_backcap|z 1800.00|r 110.000..110.000 lobes 166 nedge 1 ; r 118.000..118.000 lobes 187 nedge 1
+SL|te_backcap|z 1825.00|r 110.000..110.000 lobes 430 nedge 1 ; r 118.000..118.000 lobes 499 nedge 1
+SL|te_backcap|z 1831.90|r 110.140..110.140 lobes 125 nedge 1 ; r 117.860..117.860 lobes 490 nedge 1
+T te_backcap 9.7
+SL|te_iris_flange|z 1850.00|r 15.000..15.000 lobes 1 nedge 1 ; r 8.125..9.382 lobes 6 nedge 6
+SL|te_iris_flange|z 1858.00|off(-0.0,-120.0) d 6.25 ; off(-103.9,-60.0) d 6.25 ; off(-103.9,60.0) d 6.25 ; off(0.0,120.0) d 6.25 ; off(103.9,-60.0) d 6.25 ; off(103.9,60.0) d 6.25 ; r 125.750..125.750 lobes 41 nedge 1 ; r 8.125..9.382 lobes 6 nedge 6
+SL|te_iris_flange|z 1862.00|off(-0.0,-120.0) d 6.25 ; off(-103.9,-60.0) d 6.25 ; off(-103.9,60.0) d 6.25 ; off(0.0,120.0) d 6.25 ; off(103.9,-60.0) d 6.25 ; off(103.9,60.0) d 6.25 ; r 135.000..135.000 lobes 0 nedge 1 ; r 8.125..9.382 lobes 6 nedge 6
+T te_iris_flange 0.3
+SL|SOLID004|z 1852.00|off(-0.2,119.8) d 5.57 ; off(-103.6,-60.1) d 5.58 ; off(-103.9,59.7) d 5.58 ; off(0.2,-119.8) d 5.57 ; off(103.6,60.1) d 5.58 ; off(103.9,-59.7) d 5.58 ; r 114.000..114.000 lobes 216 nedge 1 ; r 148.149..148.149 lobes 295 nedge 1 ; r 153.851..153.851 lobes 354 nedge 1 ; r 165.950..165.950 lobes 433 nedge 1
+SL|SOLID004|z 1865.00|off(-104.0,-111.1) d 25.70 ; off(-104.0,111.1) d 25.70 ; off(-111.1,-104.0) d 25.70 ; off(-111.1,104.0) d 25.70 ; off(-117.7,-96.4) d 26.76 ; off(-117.7,96.4) d 26.76 ; off(-123.9,-88.5) d 27.71 ; off(-123.9,88.5) d 27.71 ; off(-129.5,-80.1) d 28.54 ; off(-129.5,80.1) d 28.54 ; off(-134.5,-71.5) d 29.25 ; off(-134.5,71.5) d 29.25 ; off(-139.0,-62.5) d 29.83 ; off(-139.0,62.5) d 29.83 ; off(-14.3,-152.1) d 30.80 ; off(-14.3,152.1) d 30.80 ; off(-142.8,-53.2) d 30.29 ; off(-142.8,53.2) d 30.29 ; off(-146.1,-43.7) d 30.61 ; off(-146.1,43.7) d 30.61 ; off(-148.7,-34.0) d 30.80 ; off(-148.7,34.0) d 30.80 ; off(-150.7,-24.2) d 30.87 ; off(-150.7,24.2) d 30.87 ; off(-152.1,-14.3) d 30.80 ; off(-152.1,14.3) d 30.80 ; off(-152.8,-4.5) d 30.59 ; off(-152.8,4.5) d 30.59 ; off(-24.2,-150.7) d 30.87 ; off(-24.2,150.7) d 30.87 ; off(-34.0,-148.7) d 30.80 ; off(-34.0,148.7) d 30.80 ; off(-4.5,-152.8) d 30.59 ; off(-4.5,152.8) d 30.59 ; off(-43.7,-146.1) d 30.61 ; off(-43.7,146.1) d 30.61 ; off(-53.2,-142.8) d 30.29 ; off(-53.2,142.8) d 30.29 ; off(-62.5,-139.0) d 29.83 ; off(-62.5,139.0) d 29.83 ; off(-71.5,-134.5) d 29.25 ; off(-71.5,134.5) d 29.25 ; off(-80.1,-129.5) d 28.54 ; off(-80.1,129.5) d 28.54 ; off(-88.5,-123.9) d 27.71 ; off(-88.5,123.9) d 27.71 ; off(-96.4,-117.7) d 26.76 ; off(-96.4,117.7) d 26.76 ; off(104.0,-111.1) d 25.70 ; off(104.0,111.1) d 25.70 ; off(111.1,-104.0) d 25.70 ; off(111.1,104.0) d 25.70 ; off(117.7,-96.4) d 26.76 ; off(117.7,96.4) d 26.76 ; off(123.9,-88.5) d 27.71 ; off(123.9,88.5) d 27.71 ; off(129.5,-80.1) d 28.54 ; off(129.5,80.1) d 28.54 ; off(134.5,-71.5) d 29.25 ; off(134.5,71.5) d 29.25 ; off(139.0,-62.5) d 29.83 ; off(139.0,62.5) d 29.83 ; off(14.3,-152.1) d 30.80 ; off(14.3,152.1) d 30.80 ; off(142.8,-53.2) d 30.29 ; off(142.8,53.2) d 30.29 ; off(146.1,-43.7) d 30.61 ; off(146.1,43.7) d 30.61 ; off(148.7,-34.0) d 30.80 ; off(148.7,34.0) d 30.80 ; off(150.7,-24.2) d 30.87 ; off(150.7,24.2) d 30.87 ; off(152.1,-14.3) d 30.80 ; off(152.1,14.3) d 30.80 ; off(152.8,-4.5) d 30.59 ; off(152.8,4.5) d 30.59 ; off(24.2,-150.7) d 30.87 ; off(24.2,150.7) d 30.87 ; off(34.0,-148.7) d 30.80 ; off(34.0,148.7) d 30.80 ; off(4.5,-152.8) d 30.59 ; off(4.5,152.8) d 30.59 ; off(43.7,-146.1) d 30.61 ; off(43.7,146.1) d 30.61 ; off(53.2,-142.8) d 30.29 ; off(53.2,142.8) d 30.29 ; off(62.5,-139.0) d 29.83 ; off(62.5,139.0) d 29.83 ; off(71.5,-134.5) d 29.25 ; off(71.5,134.5) d 29.25 ; off(80.1,-129.5) d 28.54 ; off(80.1,129.5) d 28.54 ; off(88.5,-123.9) d 27.71 ; off(88.5,123.9) d 27.71 ; off(96.4,-117.7) d 26.76 ; off(96.4,117.7) d 26.76
+T SOLID004 2.9
+SL|te_carrier_out_top|z 1764.00|off(-0.0,-60.0) d 6.20 ; off(-52.0,30.0) d 6.20 ; off(-69.3,-40.0) d 5.82 ; off(0.0,80.0) d 5.82 ; off(52.0,30.0) d 6.20 ; off(69.3,-40.0) d 5.82 ; r 30.000..30.000 lobes 42 nedge 1 ; r 92.000..92.000 lobes 61 nedge 1
+T te_carrier_out_top 0.1
+SL|te_sun_bushing_upper|z 1810.00|r 12.725..12.725 lobes 19 nedge 1 ; r 15.850..15.850 lobes 25 nedge 1
+SL|te_sun_bushing_upper|z 1817.00|r 12.725..12.725 lobes 19 nedge 1 ; r 20.637..20.638 lobes 9 nedge 1
+T te_sun_bushing_upper 0.1
+SL|INNER BARREL|z 1700.00|r 66.675..66.675 lobes 1 nedge 1 ; r 69.850..69.850 lobes 1 nedge 1
+SL|INNER BARREL|z 1716.00|r 66.675..66.675 lobes 1 nedge 1 ; r 69.850..69.850 lobes 1 nedge 1
+T INNER BARREL 0.3
+FLAT|te_sun_shaft|d 8.000|ang 0.0|z 1781.06 1805.19|n 2
+FLAT|te_sun_shaft|d 8.000|ang 60.0|z 1781.06 1805.19|n 2
+FLAT|te_sun_shaft|d 8.000|ang 120.0|z 1781.06 1805.19|n 2
+FLAT|te_iris_flange|d 8.125|ang 0.0|z 1847.95 1863.59|n 1
+FLAT|te_iris_flange|d 8.125|ang 60.0|z 1847.95 1863.59|n 2
+FLAT|te_iris_flange|d 8.125|ang 120.0|z 1847.95 1863.59|n 2
+FLAT|te_iris_flange|d 8.125|ang 180.0|z 1847.95 1863.59|n 1
+FLAT|te_rod|d 8.000|ang 0.0|z 1783.06 1884.30|n 1
+FLAT|te_rod|d 8.000|ang 60.0|z 1783.06 1884.30|n 2
+FLAT|te_rod|d 8.000|ang 120.0|z 1783.06 1884.30|n 2
+FLAT|te_rod|d 8.000|ang 180.0|z 1783.06 1884.30|n 1
+FLAT|te_spider_out|d 2.000|ang 30.0|z 1703.23 1718.09|n 4
+FLAT|te_spider_out|d 2.000|ang 90.0|z 1703.23 1718.09|n 4
+FLAT|te_spider_out|d 2.000|ang 150.0|z 1703.23 1718.09|n 4
+SL|te_planet_in_018|z 1775.69|
+SL|te_planet_in_018|z 1790.19|r 16.763..21.336 lobes 20 nedge 161 ; r 8.150..8.150 lobes 1 nedge 1
+SL|te_planet_in_018|z 1804.69|r 15.520..15.520 lobes 1 nedge 1 ; r 8.150..8.150 lobes 1 nedge 1
+SL|te_planet_out_030|z 1731.59|r 10.150..10.150 lobes 1 nedge 1 ; r 29.400..29.400 lobes 1 nedge 1
+SL|te_planet_out_030|z 1746.09|r 10.150..10.150 lobes 1 nedge 1 ; r 36.637..41.160 lobes 40 nedge 321
+SL|te_planet_out_030|z 1760.59|
+PLANET_OUT_CENTER r 60.000
+PLANET_IN_CENTER r 80.000
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 56.3)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 57.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 58.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 59.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 60.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 61.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 62.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 63.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 64.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 65.1)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1705.92, 1710.86, 66.0)|faces 6
+NCYL|te_spider_out|('H', 2.467, 1710.66, 1710.86, 66.5)|faces 6
+NCYL|te_spider_out|('V', 10.0, 60.0, 1729.59, 1763.79)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1735.29, 1736.14)|faces 2
+NCYL|te_spider_out|('V', 2.467, 60.0, 1735.94, 1737.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1736.94, 1738.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1737.94, 1739.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1738.94, 1740.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1739.94, 1741.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1740.94, 1742.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1741.94, 1743.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1742.94, 1744.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1743.94, 1745.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1744.94, 1746.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1745.94, 1747.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1746.94, 1748.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1747.94, 1749.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1748.94, 1750.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1749.94, 1751.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1750.94, 1752.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1751.94, 1753.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1752.94, 1754.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1753.94, 1755.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1754.94, 1756.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1755.94, 1757.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1756.94, 1758.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1757.94, 1759.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1758.94, 1760.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1759.94, 1761.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1760.94, 1762.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1761.94, 1763.14)|faces 3
+NCYL|te_spider_out|('V', 2.467, 60.0, 1762.94, 1763.79)|faces 2
+NCYL|te_spider_out|('V', 2.467, 60.06, 1735.29, 1736.14)|faces 1
+NCYL|te_spider_out|('V', 2.467, 60.11, 1762.94, 1763.79)|faces 1
+NCYL|te_spider_out|('V', 2.467, 79.94, 1760.44, 1761.29)|faces 1
+NCYL|te_spider_out|('V', 2.467, 80.0, 1720.79, 1721.64)|faces 2
+NCYL|te_spider_out|('V', 2.467, 80.0, 1721.44, 1722.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1722.44, 1723.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1723.44, 1724.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1724.44, 1725.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1725.44, 1726.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1726.44, 1727.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1727.44, 1728.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1728.44, 1729.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1729.44, 1730.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1730.44, 1731.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1731.44, 1732.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1732.44, 1733.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1733.44, 1734.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1734.44, 1735.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1735.44, 1736.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1736.44, 1737.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1737.44, 1738.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1738.44, 1739.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1739.44, 1740.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1740.44, 1741.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1741.44, 1742.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1742.44, 1743.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1743.44, 1744.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1744.44, 1745.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1745.44, 1746.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1746.44, 1747.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1747.44, 1748.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1748.44, 1749.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1749.44, 1750.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1750.44, 1751.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1751.44, 1752.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1752.44, 1753.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1753.44, 1754.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1754.44, 1755.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1755.44, 1756.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1756.44, 1757.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1757.44, 1758.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1758.44, 1759.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1759.44, 1760.64)|faces 3
+NCYL|te_spider_out|('V', 2.467, 80.0, 1760.44, 1761.29)|faces 2
+NCYL|te_spider_out|('V', 2.467, 80.06, 1720.79, 1721.64)|faces 1
+NCYL|te_spider_out|('V', 3.06, 57.99, 1735.29, 1735.61)|faces 1
+NCYL|te_spider_out|('V', 3.06, 58.37, 1735.29, 1735.61)|faces 1
+NCYL|te_spider_out|('V', 3.06, 58.5, 1735.29, 1735.61)|faces 1
+NCYL|te_spider_out|('V', 3.06, 59.87, 1763.47, 1763.79)|faces 1
+NCYL|te_spider_out|('V', 3.06, 59.99, 1763.47, 1763.79)|faces 1
+NCYL|te_spider_out|('V', 3.06, 60.0, 1735.47, 1736.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1736.47, 1737.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1737.47, 1738.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1738.47, 1739.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1739.47, 1740.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1740.47, 1741.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1741.47, 1742.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1742.47, 1743.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1743.47, 1744.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1744.47, 1745.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1745.47, 1746.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1746.47, 1747.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1747.47, 1748.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1748.47, 1749.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1749.47, 1750.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1750.47, 1751.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1751.47, 1752.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1752.47, 1753.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1753.47, 1754.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1754.47, 1755.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1755.47, 1756.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1756.47, 1757.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1757.47, 1758.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1758.47, 1759.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1759.47, 1760.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1760.47, 1761.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1761.47, 1762.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.0, 1762.47, 1763.61)|faces 3
+NCYL|te_spider_out|('V', 3.06, 60.05, 1763.47, 1763.79)|faces 1
+NCYL|te_spider_out|('V', 3.06, 78.05, 1760.97, 1761.29)|faces 1
+NCYL|te_spider_out|('V', 3.06, 78.47, 1760.97, 1761.29)|faces 1
+NCYL|te_spider_out|('V', 3.06, 78.53, 1760.97, 1761.29)|faces 1
+NCYL|te_spider_out|('V', 3.06, 80.0, 1720.97, 1722.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1721.97, 1723.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1722.97, 1724.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1723.97, 1725.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1724.97, 1726.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1725.97, 1727.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1726.97, 1728.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1727.97, 1729.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1728.97, 1730.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1729.97, 1731.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1730.97, 1732.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1731.97, 1733.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1732.97, 1734.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1733.97, 1735.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1734.97, 1736.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1735.97, 1737.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1736.97, 1738.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1737.97, 1739.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1738.97, 1740.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1739.97, 1741.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1740.97, 1742.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1741.97, 1743.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1742.97, 1744.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1743.97, 1745.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1744.97, 1746.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1745.97, 1747.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1746.97, 1748.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1747.97, 1749.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1748.97, 1750.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1749.97, 1751.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1750.97, 1752.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1751.97, 1753.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1752.97, 1754.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1753.97, 1755.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1754.97, 1756.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1755.97, 1757.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1756.97, 1758.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1757.97, 1759.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1758.97, 1760.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 80.0, 1759.97, 1761.11)|faces 3
+NCYL|te_spider_out|('V', 3.06, 81.48, 1720.79, 1721.11)|faces 1
+NCYL|te_spider_out|('V', 3.06, 81.53, 1720.79, 1721.11)|faces 1
+NCYL|te_spider_out|('V', 3.06, 81.97, 1720.79, 1721.11)|faces 1
+NCYL|te_spider_out|('V', 8.0, 80.0, 1732.59, 1760.29)|faces 3
+NCYL|te_spider_in|('V', 8.0, 80.0, 1806.69, 1814.99)|faces 5
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 100.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 101.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 102.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 103.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 104.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 105.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 106.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 107.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 108.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 109.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 97.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 98.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1765.02, 1769.96, 99.5)|faces 6
+NCYL|SOLID010|('H', 2.467, 1769.42, 1769.96, 97.0)|faces 6
+NCYL|SOLID010|('H', 2.467, 1769.59, 1769.96, 110.0)|faces 6
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 76.6)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 77.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 78.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 79.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 80.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 81.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 82.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 83.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 84.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 85.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 86.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 87.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1621.99, 1626.93, 88.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1625.65, 1626.93, 88.8)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 110.3)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 111.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 112.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 113.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 114.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 115.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 116.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 117.0)|faces 12
+NCYL|te_backcap|('H', 2.467, 1815.92, 1820.86, 117.7)|faces 12
+NCYL|te_backcap|('H', 3.3, 1764.19, 1770.79, 112.1)|faces 6
+NCYL|te_backcap|('H', 5.5, 1702.89, 1713.89, 99.4)|faces 6
+NCYL|te_backcap|('H', 5.75, 1618.71, 1630.21, 91.2)|faces 12
+NCYL|te_backcap|('H', 5.75, 1761.74, 1773.24, 116.1)|faces 6
+NCYL|te_backcap|('V', 5.0, 87.21, 1610.89, 1671.21)|faces 8
+NCYL|te_backcap|('V', 5.0, 87.36, 1610.89, 1671.21)|faces 8
+NCYL|te_backcap|('V', 5.0, 87.38, 1610.89, 1671.21)|faces 8
+NCYL|te_backcap|('V', 7.5, 89.34, 1610.89, 1675.89)|faces 8
+NCYL|te_backcap|('V', 7.5, 91.02, 1610.89, 1675.89)|faces 4
+NCYL|te_carrier_out_top|('V', 10.0, 60.0, 1761.29, 1763.79)|faces 3
+NCYL|te_carrier_out_top|('V', 2.75, 80.0, 1761.29, 1763.84)|faces 3
+NCYL|te_carrier_out_top|('V', 3.1, 60.0, 1763.79, 1766.29)|faces 3
+PAIR|INNER BARREL|TEFLON BARREL SLEEVE|dist 0.175|t 0.0
+PAIR|INNER BARREL|te_spider_out|dist 0.068|t 2.3
+PAIR|SOLID004|te_iris_flange|dist 0.000|t 1.8
+PAIR|SOLID004|te_race_ball_00|dist 0.000|t 0.2
+PAIR|SOLID005|SOLID006|dist 0.000|t 0.4
+PAIR|SOLID006|TEFLON BARREL SLEEVE|dist 0.000|t 0.0
+PAIR|SOLID006|te_backcap|dist 0.100|t 3.3
+PAIR|SOLID006|te_barrel_collar_b|dist 0.000|t 0.1
+PAIR|SOLID007|te_backcap|dist 0.000|t 24.3
+PAIR|SOLID007|te_ptfe_washer_aft|dist 0.200|t 0.3
+PAIR|SOLID007|te_race_ball_00|dist 0.000|t 0.2

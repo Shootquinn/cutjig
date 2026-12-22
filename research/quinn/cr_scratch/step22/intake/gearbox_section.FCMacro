@@ -1,0 +1,111 @@
+# Step 22.0: half section of the iris gearbox as exported (QMOD 2026-12-21 17:24).
+# Source: intake/qmod_topend.FCStd (extract of the QMOD top end, global coordinates, drill axis = global Z).
+# Cut on the plane y = 0, half at y < 0 removed, front view (camera on -y). z window 1690 to 1900.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" <this file>
+# Log gearbox_section_log.txt, sentinel SECTION_OK.
+import os, pathlib, time, traceback
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+HERE = pathlib.Path(os.environ.get('QXDIR', 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/intake'))
+SRC = pathlib.Path(os.environ.get('QFCSTD', str(HERE / 'qmod_topend.FCStd')))
+OUT = HERE / 'qmod_gearbox_section.png'
+LOG = open(HERE / 'gearbox_section_log.txt', 'w')
+V = App.Vector
+def log(s):
+    LOG.write(s + '\n'); LOG.flush()
+
+COL = {
+    'te_rod': (0.85, 0.20, 0.20), 'te_sun_shaft': (0.95, 0.60, 0.10), 'te_spider_in': (0.20, 0.55, 0.85),
+    'te_spider_out': (0.15, 0.35, 0.65), 'SOLID010': (0.45, 0.70, 0.40), 'te_backcap': (0.80, 0.80, 0.80),
+    'te_iris_flange': (0.65, 0.45, 0.75), 'SOLID004': (0.65, 0.45, 0.75), 'SOLID007': (0.90, 0.85, 0.55),
+    'INNER BARREL': (0.55, 0.55, 0.60), 'SOLID006': (0.40, 0.40, 0.45), 'te_carrier_out_top': (0.15, 0.35, 0.65),
+}
+LAB = [  # (body, text, anchor fraction of bbox z, label x, label z)
+    ('te_rod', '16 mm hex rod (te_rod)', 0.85, -300, 1890),
+    ('te_iris_flange', 'Iris flange', 0.5, 300, 1900),
+    ('SOLID004', 'Iris bevel', 0.5, 300, 1880),
+    ('SOLID007', 'Drill bevel', 0.5, 300, 1840),
+    ('te_spider_in', 'Input spider (te_spider_in)', 0.5, -300, 1840),
+    ('te_sun_shaft', 'Sun shaft (60T and 20T suns)', 0.75, -300, 1800),
+    ('te_planet_in_090', 'Input planet 20T', 0.5, 300, 1800),
+    ('SOLID010', 'Ring gears 100T + 100T (SOLID010)', 0.5, 300, 1760),
+    ('te_planet_out_030', 'Output planet 40T', 0.5, -300, 1760),
+    ('te_carrier_out_top', 'Output carrier plate', 0.5, 300, 1730),
+    ('te_spider_out', 'Output spider (te_spider_out)', 0.3, -300, 1715),
+    ('te_backcap', 'Back cap', 0.2, 300, 1700),
+    ('INNER BARREL', 'Inner barrel top', 0.9, -300, 1690),
+    ('SOLID006', 'Outer barrel top', 0.9, 300, 1680),
+]
+try:
+    import Draft
+    t0 = time.time()
+    src = App.openDocument(str(SRC))
+    doc = App.newDocument('sec22')
+    keep = Part.makeBox(800, 400, 230, V(-400, 0.05, 1675))  # y 0.05: OCCT common returns empty at y 0 for te_sun_shaft and SOLID010
+    made = {}
+    for o in src.Objects:
+        if not hasattr(o, 'Shape') or o.Shape.isNull(): continue
+        bb = o.Shape.BoundBox
+        if bb.ZMax < 1675 or bb.ZMin > 1905: continue
+        if bb.YMax < 0.05: continue
+        try:
+            cut = o.Shape.common(keep)
+        except Exception as e:
+            log('CUTERR %s %s' % (o.Label, e)); continue
+        if cut.isNull() or cut.Volume < 1: continue
+        n = doc.addObject('Part::Feature', 'p%d' % len(made)); n.Shape = cut
+        key = o.Label
+        c = COL.get(key)
+        if c is None:
+            if key.startswith('te_planet_in'): c = (0.30, 0.75, 0.90)
+            elif key.startswith('te_planet_out'): c = (0.20, 0.50, 0.75)
+            elif 'washer' in key or 'tie' in key: c = (0.95, 0.95, 0.75)
+            elif 'bushing' in key: c = (0.75, 0.55, 0.25)
+            else: c = (0.70, 0.70, 0.72)
+        n.ViewObject.ShapeColor = c
+        n.ViewObject.LineColor = (0.1, 0.1, 0.12); n.ViewObject.LineWidth = 1.0
+        made[key] = cut
+    src_bb = {o.Label: o.Shape.BoundBox for o in src.Objects if hasattr(o, 'Shape') and not o.Shape.isNull()}
+    App.closeDocument(src.Name)
+    log('BODIES %d %s' % (len(made), sorted(made)))
+    rot = App.Rotation(V(1, 0, 0), 90); yf = -150.0
+    blk = (0, 0, 0)
+    def line(p, q, w=1.0):
+        l = Draft.make_wire([p, q], closed=False, face=False)
+        l.ViewObject.LineColor = blk; l.ViewObject.LineWidth = w; return l
+    def text(s, p, just='Left'):
+        t = Draft.make_text([s], App.Placement(p, rot))
+        t.ViewObject.FontSize = 5.0; t.ViewObject.TextColor = blk; t.ViewObject.Justification = just; return t
+    ax = line(V(0, yf, 1680), V(0, yf, 1900)); ax.ViewObject.DrawStyle = 'Dashdot'
+    for body, s, fr, lx, lz in LAB:
+        if body not in made: log('NOLABEL %s' % body); continue
+        bb = made[body].BoundBox
+        az = bb.ZMin + fr * bb.ZLength
+        axx = bb.XMax - 1 if lx > 0 else max(bb.XMin + 1, 1.0) if bb.XMin > 0 else bb.XMin + 1
+        if body == 'te_rod' or body == 'te_sun_shaft': axx = -4.0 if body == 'te_rod' else -30.0
+        lx2 = 185 if lx > 0 else -185
+        line(V(axx, yf, az), V(lx2, yf, lz))
+        text(s, V(lx2 + (2 if lx > 0 else -2), yf, lz - 1.5), 'Left' if lx > 0 else 'Right')
+    doc.recompute()
+    gd = Gui.getDocument(doc.Name); v = gd.ActiveView
+    Gui.Selection.clearSelection(); v.viewFront(); Gui.SendMsgToActiveView('ViewFit')
+    for _ in range(20):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    cam = v.getCameraNode()
+    try: cam.height.setValue(370)
+    except Exception: pass
+    cam.position.setValue(0, -800, 1790)
+    for _ in range(20):
+        Gui.updateGui(); v.redraw(); time.sleep(0.1)
+    Gui.Selection.clearSelection(); Gui.updateGui(); v.redraw()
+    v.saveImage(str(OUT), 3000, 1800, 'White')
+    log('PNG %s size %d' % (OUT.name, OUT.stat().st_size))
+    log('SECTION_OK %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)

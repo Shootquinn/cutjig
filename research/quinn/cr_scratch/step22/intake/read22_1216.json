@@ -1,0 +1,3562 @@
+{
+ "cx": 1.7763568394002505e-15,
+ "cy": 0.0,
+ "bodies": {
+  "CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR/te_iris_flange": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR",
+   "label": "te_iris_flange",
+   "bbox": [
+    -135.0,
+    135.0,
+    -135.00000000000162,
+    134.99999999999838,
+    1847.3000000000002,
+    1864.3000000000002
+   ],
+   "vol": 428595.34575134,
+   "nsol": 1,
+   "nface": 24,
+   "coax": [
+    [
+     15.0,
+     1848.3,
+     1855.3
+    ],
+    [
+     125.75,
+     1856.3,
+     1860.3
+    ],
+    [
+     135.0,
+     1860.3,
+     1864.3
+    ]
+   ],
+   "rmin": 8.124999999999991,
+   "rmax": 135.00000000000162
+  },
+  "CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR/SOLID004": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS BEVEL GEAR",
+   "label": "SOLID004",
+   "bbox": [
+    -179.03824467192453,
+    179.03824467192453,
+    -179.03824467192453,
+    179.03824467192453,
+    1847.9707660089946,
+    1871.129949313615
+   ],
+   "vol": 615197.8753187048,
+   "nsol": 1,
+   "nface": 519,
+   "coax": [
+    [
+     114.0,
+     1848.8,
+     1856.3
+    ],
+    [
+     126.0,
+     1856.3,
+     1860.3
+    ]
+   ],
+   "rmin": 113.99999999999956,
+   "rmax": 168.31806633752078
+  },
+  "CUT JIG - QMOD/DRILL/INNER BARREL": {
+   "chain": "CUT JIG - QMOD/DRILL",
+   "label": "INNER BARREL",
+   "bbox": [
+    -69.85,
+    69.85,
+    -69.8500044754189,
+    69.85000447541937,
+    980.4800000000001,
+    1712.89
+   ],
+   "vol": 996765.628062687,
+   "nsol": 1,
+   "nface": 10,
+   "coax": [
+    [
+     66.675,
+     980.48,
+     1712.89
+    ],
+    [
+     69.85,
+     980.48,
+     1712.89
+    ]
+   ],
+   "rmin": 66.67499996642248,
+   "rmax": 69.8500000357454
+  },
+  "CUT JIG - QMOD/DRILL/TEFLON BARREL SLEEVE": {
+   "chain": "CUT JIG - QMOD/DRILL",
+   "label": "TEFLON BARREL SLEEVE",
+   "bbox": [
+    -73.025,
+    73.025,
+    -73.02500000000038,
+    73.0249999999999,
+    1012.3900000000001,
+    1616.39
+   ],
+   "vol": 814321.5503219897,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [
+    [
+     70.025,
+     1012.39,
+     1616.39
+    ],
+    [
+     73.025,
+     1012.39,
+     1616.39
+    ]
+   ],
+   "rmin": 70.02499999999964,
+   "rmax": 73.02500000000038
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS",
+   "bbox": [
+    -288.1015206078,
+    124.07476536822,
+    -77.269157187798,
+    288.101520608,
+    901.3463276724899,
+    982.687450656734
+   ],
+   "vol": 75828.21686112309,
+   "nsol": 1,
+   "nface": 186,
+   "coax": [
+    [
+     72.95,
+     903.89,
+     932.34
+    ]
+   ],
+   "rmin": 59.12536415024223,
+   "rmax": 72.95000186895602
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS001": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS001",
+   "bbox": [
+    -67.07849999999993,
+    67.07850000000008,
+    -67.07850000000002,
+    67.07849999999999,
+    936.814604286999,
+    1000.152004287
+   ],
+   "vol": 195066.57073667852,
+   "nsol": 1,
+   "nface": 59,
+   "coax": [
+    [
+     57.5,
+     936.81,
+     1000.15
+    ],
+    [
+     57.5,
+     939.96,
+     942.81
+    ],
+    [
+     66.45,
+     980.48,
+     1000.15
+    ]
+   ],
+   "rmin": 51.848314,
+   "rmax": 67.07849999999993
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS002": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS002",
+   "bbox": [
+    49.956630390845675,
+    65.68002016694544,
+    -14.17933782383036,
+    14.17933782383036,
+    907.5075153853604,
+    933.7599067288457
+   ],
+   "vol": 1955.2554994677118,
+   "nsol": 1,
+   "nface": 9,
+   "coax": [],
+   "rmin": 50.08032775187708,
+   "rmax": 65.6800201669443
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS003": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS003",
+   "bbox": [
+    -14.179337823830373,
+    14.179337823830348,
+    -65.68002016694544,
+    -49.956630390845675,
+    907.5075153853604,
+    933.7599067288457
+   ],
+   "vol": 1955.2554994677594,
+   "nsol": 1,
+   "nface": 9,
+   "coax": [],
+   "rmin": 50.08032775187708,
+   "rmax": 65.6800201669443
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS004": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS004",
+   "bbox": [
+    -65.68002016693761,
+    -49.95663039083868,
+    -14.179337823830368,
+    14.179337823830354,
+    907.5075153853604,
+    933.7599067288457
+   ],
+   "vol": 1955.2554994663928,
+   "nsol": 1,
+   "nface": 9,
+   "coax": [],
+   "rmin": 50.08032775187006,
+   "rmax": 65.6800201669363
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS005": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS005",
+   "bbox": [
+    -14.179337823830373,
+    14.179337823830348,
+    49.95663039083868,
+    65.68002016693761,
+    907.5075153853604,
+    933.7599067288457
+   ],
+   "vol": 1955.255499468762,
+   "nsol": 1,
+   "nface": 9,
+   "coax": [],
+   "rmin": 50.08032775187006,
+   "rmax": 65.6800201669363
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS006": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS006",
+   "bbox": [
+    66.9,
+    72.7,
+    -5.0,
+    5.0,
+    940.655326287,
+    950.655326287
+   ],
+   "vol": 146.23636280377244,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 66.9,
+   "rmax": 72.87163001823986
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS007": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS007",
+   "bbox": [
+    -5.000000000000016,
+    4.999999999999985,
+    -72.7,
+    -66.9,
+    940.655326287,
+    950.655326287
+   ],
+   "vol": 146.23636280377238,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 66.9,
+   "rmax": 72.87163001823987
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS008": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS008",
+   "bbox": [
+    -72.7,
+    -66.9,
+    -5.000000000000009,
+    4.999999999999992,
+    940.655326287,
+    950.655326287
+   ],
+   "vol": 146.23636280377244,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 66.9,
+   "rmax": 72.87163001823987
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS009": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS009",
+   "bbox": [
+    -5.000000000000016,
+    4.999999999999985,
+    66.9,
+    72.7,
+    940.655326287,
+    950.655326287
+   ],
+   "vol": 146.23636280377238,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 66.9,
+   "rmax": 72.87163001823987
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS010": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS010",
+   "bbox": [
+    53.848314,
+    72.848314,
+    -4.0,
+    4.0,
+    941.655326287,
+    949.655326287
+   ],
+   "vol": 955.0441666912984,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 53.848314,
+   "rmax": 72.95798042717703
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS011": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS011",
+   "bbox": [
+    -4.000000000000016,
+    3.999999999999988,
+    -72.848314,
+    -53.848314,
+    941.655326287,
+    949.655326287
+   ],
+   "vol": 955.0441666912984,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 53.848314,
+   "rmax": 72.95798042717703
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS012": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS012",
+   "bbox": [
+    -72.848314,
+    -53.848314,
+    -4.000000000000009,
+    3.9999999999999933,
+    941.655326287,
+    949.655326287
+   ],
+   "vol": 955.0441666912984,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 53.848314,
+   "rmax": 72.95798042717703
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS013": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS013",
+   "bbox": [
+    -4.000000000000016,
+    3.999999999999988,
+    53.848314,
+    72.848314,
+    941.655326287,
+    949.655326287
+   ],
+   "vol": 955.0441666912984,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 53.848314,
+   "rmax": 72.95798042717703
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS014": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS014",
+   "bbox": [
+    13.699539565272534,
+    70.7535,
+    -33.30949898074036,
+    68.70392564245861,
+    908.1997937513058,
+    977.8643099364677
+   ],
+   "vol": 21031.876205317218,
+   "nsol": 1,
+   "nface": 23,
+   "coax": [],
+   "rmin": 57.33254741598809,
+   "rmax": 70.75308726853018
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS015": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS015",
+   "bbox": [
+    -33.30949898073311,
+    68.70392564245932,
+    -70.7535,
+    -13.699539565311728,
+    908.1997937513013,
+    977.8643099364529
+   ],
+   "vol": 21031.87620532626,
+   "nsol": 1,
+   "nface": 23,
+   "coax": [],
+   "rmin": 57.33254741599105,
+   "rmax": 70.75308726852018
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS016": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS016",
+   "bbox": [
+    -70.7535,
+    -13.699539565263663,
+    -68.7039256424586,
+    33.30949898074004,
+    908.1997937512947,
+    977.8643099364572
+   ],
+   "vol": 21031.87620535736,
+   "nsol": 1,
+   "nface": 23,
+   "coax": [],
+   "rmin": 57.33254741599191,
+   "rmax": 70.75308726850754
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS017": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS017",
+   "bbox": [
+    -68.70392564245914,
+    33.30949898074302,
+    13.6995395652749,
+    70.7535,
+    908.1997937512988,
+    977.8643099364418
+   ],
+   "vol": 21031.876205334796,
+   "nsol": 1,
+   "nface": 23,
+   "coax": [],
+   "rmin": 57.332547415984465,
+   "rmax": 70.75308726851705
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS018": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS018",
+   "bbox": [
+    56.00507638813038,
+    70.98632415049262,
+    -5.0,
+    5.0,
+    911.2653160960969,
+    925.2033940142691
+   ],
+   "vol": 339.29200658745077,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 56.00507638813038,
+   "rmax": 70.986324150491
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS019": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS019",
+   "bbox": [
+    -5.000000000000015,
+    4.999999999999987,
+    -70.98632415049262,
+    -56.00507638813038,
+    911.2653160960969,
+    925.2033940142691
+   ],
+   "vol": 339.29200658745077,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 56.00507638813038,
+   "rmax": 70.986324150491
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS020": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS020",
+   "bbox": [
+    -70.98632415048462,
+    -56.005076388121175,
+    -5.000000000000009,
+    4.999999999999993,
+    911.265316096098,
+    925.2033940142709
+   ],
+   "vol": 339.29200658740837,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 56.00507638812538,
+   "rmax": 70.98632415048
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS021": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS021",
+   "bbox": [
+    -5.000000000000015,
+    4.999999999999987,
+    56.005076388121175,
+    70.98632415048462,
+    911.265316096098,
+    925.2033940142709
+   ],
+   "vol": 339.2920065874082,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 56.00507638812538,
+   "rmax": 70.98632415048
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS022": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS022",
+   "bbox": [
+    53.692485847,
+    58.454985847,
+    -2.38125,
+    2.38125,
+    909.928915603,
+    914.691415603
+   ],
+   "vol": 56.55924302816746,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 53.69322598236056,
+   "rmax": 58.45353525383922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS023": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS023",
+   "bbox": [
+    54.327097887,
+    59.089597887000004,
+    2.5451251459999997,
+    7.3076251459999995,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.30140350554249
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS024": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS024",
+   "bbox": [
+    55.98853378,
+    60.75103378,
+    5.589792427000001,
+    10.352292427,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.53175636534297,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS025": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS025",
+   "bbox": [
+    58.042181483,
+    62.804681483,
+    5.589792427000001,
+    10.352292427,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS026": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS026",
+   "bbox": [
+    59.703617376,
+    64.466117376,
+    2.5451251459999997,
+    7.3076251459999995,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820308,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS027": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS027",
+   "bbox": [
+    60.338229417,
+    65.100729417,
+    -2.38125,
+    2.38125,
+    925.3177264289999,
+    930.0802264289999
+   ],
+   "vol": 56.559243028167565,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 60.33896955236056,
+   "rmax": 65.09927882383923
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS028": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS028",
+   "bbox": [
+    59.703617376,
+    64.466117376,
+    -7.3076251459999995,
+    -2.5451251459999997,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820309,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS029": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS029",
+   "bbox": [
+    58.042181483,
+    62.804681483,
+    -10.352292427,
+    -5.589792427000001,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS030": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS030",
+   "bbox": [
+    55.98853378,
+    60.75103378,
+    -10.352292427,
+    -5.589792427000001,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.531756365342964,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS031": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS031",
+   "bbox": [
+    54.327097887,
+    59.089597887000004,
+    -7.3076251459999995,
+    -2.5451251459999997,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.301403505542496
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS032": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS032",
+   "bbox": [
+    -2.38125,
+    2.38125,
+    -58.454985847,
+    -53.692485847,
+    909.928915603,
+    914.691415603
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 53.69322598236056,
+   "rmax": 58.45353525383922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS033": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS033",
+   "bbox": [
+    2.5451251459999997,
+    7.3076251459999995,
+    -59.089597887000004,
+    -54.327097887,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.559243028167536,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.30140350554249
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS034": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS034",
+   "bbox": [
+    5.589792427000001,
+    10.352292427,
+    -60.75103378,
+    -55.98853378,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816755,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.53175636534297,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS035": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS035",
+   "bbox": [
+    5.589792427000001,
+    10.352292427,
+    -62.804681483,
+    -58.042181483,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS036": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS036",
+   "bbox": [
+    2.5451251459999997,
+    7.3076251459999995,
+    -64.466117376,
+    -59.703617376,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820308,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS037": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS037",
+   "bbox": [
+    -2.38125,
+    2.38125,
+    -65.100729417,
+    -60.338229417,
+    925.3177264289999,
+    930.0802264289999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 60.33896955236056,
+   "rmax": 65.09927882383923
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS038": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS038",
+   "bbox": [
+    -7.3076251459999995,
+    -2.5451251459999997,
+    -64.466117376,
+    -59.703617376,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820309,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS039": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS039",
+   "bbox": [
+    -10.352292427,
+    -5.589792427000001,
+    -62.804681483,
+    -58.042181483,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS040": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS040",
+   "bbox": [
+    -10.352292427,
+    -5.589792427000001,
+    -60.75103378,
+    -55.98853378,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.531756365342964,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS041": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS041",
+   "bbox": [
+    -7.3076251459999995,
+    -2.5451251459999997,
+    -59.089597887000004,
+    -54.327097887,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.301403505542496
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS042": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS042",
+   "bbox": [
+    -58.454985847,
+    -53.692485847,
+    -2.38125,
+    2.38125,
+    909.928915603,
+    914.691415603
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 53.69322598236056,
+   "rmax": 58.45353525383922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS043": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS043",
+   "bbox": [
+    -59.089597887000004,
+    -54.327097887,
+    -7.3076251459999995,
+    -2.5451251459999997,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.30140350554249
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS044": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS044",
+   "bbox": [
+    -60.75103378,
+    -55.98853378,
+    -10.352292427,
+    -5.589792427000001,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.53175636534297,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS045": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS045",
+   "bbox": [
+    -62.804681483,
+    -58.042181483,
+    -10.352292427,
+    -5.589792427000001,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS046": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS046",
+   "bbox": [
+    -64.466117376,
+    -59.703617376,
+    -7.3076251459999995,
+    -2.5451251459999997,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820308,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS047": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS047",
+   "bbox": [
+    -65.100729417,
+    -60.338229417,
+    -2.38125,
+    2.38125,
+    925.3177264289999,
+    930.0802264289999
+   ],
+   "vol": 56.559243028167565,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 60.33896955236056,
+   "rmax": 65.09927882383923
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS048": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS048",
+   "bbox": [
+    -64.466117376,
+    -59.703617376,
+    2.5451251459999997,
+    7.3076251459999995,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820309,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS049": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS049",
+   "bbox": [
+    -62.804681483,
+    -58.042181483,
+    5.589792427000001,
+    10.352292427,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS050": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS050",
+   "bbox": [
+    -60.75103378,
+    -55.98853378,
+    5.589792427000001,
+    10.352292427,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.531756365342964,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS051": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS051",
+   "bbox": [
+    -59.089597887000004,
+    -54.327097887,
+    2.5451251459999997,
+    7.3076251459999995,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.301403505542496
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS052": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS052",
+   "bbox": [
+    -2.38125,
+    2.38125,
+    53.692485847,
+    58.454985847,
+    909.928915603,
+    914.691415603
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 53.69322598236056,
+   "rmax": 58.45353525383922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS053": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS053",
+   "bbox": [
+    -7.3076251459999995,
+    -2.5451251459999997,
+    54.327097887,
+    59.089597887000004,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.30140350554249
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS054": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS054",
+   "bbox": [
+    -10.352292427,
+    -5.589792427000001,
+    55.98853378,
+    60.75103378,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.531756365342964,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS055": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS055",
+   "bbox": [
+    -10.352292427,
+    -5.589792427000001,
+    58.042181483,
+    62.804681483,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816745,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS056": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS056",
+   "bbox": [
+    -7.3076251459999995,
+    -2.5451251459999997,
+    59.703617376,
+    64.466117376,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820308,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS057": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS057",
+   "bbox": [
+    -2.38125,
+    2.38125,
+    60.338229417,
+    65.100729417,
+    925.3177264289999,
+    930.0802264289999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 60.33896955236056,
+   "rmax": 65.09927882383923
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS058": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS058",
+   "bbox": [
+    2.5451251459999997,
+    7.3076251459999995,
+    59.703617376,
+    64.466117376,
+    923.8482257569999,
+    928.610725757
+   ],
+   "vol": 56.559243028167565,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 59.90032148820309,
+   "rmax": 64.65971106023264
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS059": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS059",
+   "bbox": [
+    5.589792427000001,
+    10.352292427,
+    58.042181483,
+    62.804681483,
+    920.0010230499998,
+    924.7635230499999
+   ],
+   "vol": 56.55924302816745,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 58.56722186837721,
+   "rmax": 63.32664993635399
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS060": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS060",
+   "bbox": [
+    5.589792427000001,
+    10.352292427,
+    55.98853378,
+    60.75103378,
+    915.2456189809999,
+    920.0081189809999
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 56.531756365342964,
+   "rmax": 61.29131883453855
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS061": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS061",
+   "bbox": [
+    2.5451251459999997,
+    7.3076251459999995,
+    54.327097887,
+    59.089597887000004,
+    911.3984162749999,
+    916.160916275
+   ],
+   "vol": 56.55924302816754,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 54.542480847599016,
+   "rmax": 59.301403505542496
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS062": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS062",
+   "bbox": [
+    61.490857252,
+    66.253357252,
+    -2.38125,
+    2.38125,
+    907.650410979,
+    912.412910979
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 61.49159738736056,
+   "rmax": 66.25190665883922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS063": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS063",
+   "bbox": [
+    62.17550639499999,
+    66.93800639499999,
+    2.3633260440000003,
+    7.125826044,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS064": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS064",
+   "bbox": [
+    63.909098879999995,
+    68.67159887999999,
+    4.887862226999999,
+    9.650362227,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS065": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS065",
+   "bbox": [
+    65.880467518,
+    70.64296751799999,
+    4.011100012,
+    8.773600012,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.55924302816741,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS066": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS066",
+   "bbox": [
+    67.167187013,
+    71.92968701299999,
+    0.14328618299999984,
+    4.905786183,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS067": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS067",
+   "bbox": [
+    67.167187013,
+    71.92968701299999,
+    -4.905786183,
+    -0.14328618299999984,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS068": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS068",
+   "bbox": [
+    65.880467518,
+    70.64296751799999,
+    -8.773600012,
+    -4.011100012,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.5592430281674,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS069": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS069",
+   "bbox": [
+    63.909098879999995,
+    68.67159887999999,
+    -9.650362227,
+    -4.887862226999999,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS070": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS070",
+   "bbox": [
+    62.17550639499999,
+    66.93800639499999,
+    -7.125826044,
+    -2.3633260440000003,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS071": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS071",
+   "bbox": [
+    -2.38125,
+    2.38125,
+    -66.253357252,
+    -61.490857252,
+    907.650410979,
+    912.412910979
+   ],
+   "vol": 56.55924302816746,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 61.49159738736056,
+   "rmax": 66.25190665883922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS072": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS072",
+   "bbox": [
+    2.3633260440000003,
+    7.125826044,
+    -66.93800639499999,
+    -62.17550639499999,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS073": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS073",
+   "bbox": [
+    4.887862226999999,
+    9.650362227,
+    -68.67159887999999,
+    -63.909098879999995,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS074": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS074",
+   "bbox": [
+    4.011100012,
+    8.773600012,
+    -70.64296751799999,
+    -65.880467518,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.559243028167394,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS075": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS075",
+   "bbox": [
+    0.14328618299999984,
+    4.905786183,
+    -71.92968701299999,
+    -67.167187013,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS076": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS076",
+   "bbox": [
+    -4.905786183,
+    -0.14328618299999984,
+    -71.92968701299999,
+    -67.167187013,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS077": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS077",
+   "bbox": [
+    -8.773600012,
+    -4.011100012,
+    -70.64296751799999,
+    -65.880467518,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.559243028167394,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS078": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS078",
+   "bbox": [
+    -9.650362227,
+    -4.887862226999999,
+    -68.67159887999999,
+    -63.909098879999995,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS079": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS079",
+   "bbox": [
+    -7.125826044,
+    -2.3633260440000003,
+    -66.93800639499999,
+    -62.17550639499999,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS080": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS080",
+   "bbox": [
+    -66.253357252,
+    -61.490857252,
+    -2.38125,
+    2.38125,
+    907.650410979,
+    912.412910979
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 61.49159738736056,
+   "rmax": 66.25190665883922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS081": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS081",
+   "bbox": [
+    -66.93800639499999,
+    -62.17550639499999,
+    -7.125826044,
+    -2.3633260440000003,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS082": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS082",
+   "bbox": [
+    -68.67159887999999,
+    -63.909098879999995,
+    -9.650362227,
+    -4.887862226999999,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS083": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS083",
+   "bbox": [
+    -70.64296751799999,
+    -65.880467518,
+    -8.773600012,
+    -4.011100012,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.55924302816741,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS084": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS084",
+   "bbox": [
+    -71.92968701299999,
+    -67.167187013,
+    -4.905786183,
+    -0.14328618299999984,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS085": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS085",
+   "bbox": [
+    -71.92968701299999,
+    -67.167187013,
+    0.14328618299999984,
+    4.905786183,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS086": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS086",
+   "bbox": [
+    -70.64296751799999,
+    -65.880467518,
+    4.011100012,
+    8.773600012,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.5592430281674,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS087": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS087",
+   "bbox": [
+    -68.67159887999999,
+    -63.909098879999995,
+    4.887862226999999,
+    9.650362227,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS088": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS088",
+   "bbox": [
+    -66.93800639499999,
+    -62.17550639499999,
+    2.3633260440000003,
+    7.125826044,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.55924302816743,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS089": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS089",
+   "bbox": [
+    -2.38125,
+    2.38125,
+    61.490857252,
+    66.253357252,
+    907.650410979,
+    912.412910979
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 61.49159738736056,
+   "rmax": 66.25190665883922
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS090": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS090",
+   "bbox": [
+    -7.125826044,
+    -2.3633260440000003,
+    62.17550639499999,
+    66.93800639499999,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS091": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS091",
+   "bbox": [
+    -9.650362227,
+    -4.887862226999999,
+    63.909098879999995,
+    68.67159887999999,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS092": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS092",
+   "bbox": [
+    -8.773600012,
+    -4.011100012,
+    65.880467518,
+    70.64296751799999,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.5592430281674,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS093": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS093",
+   "bbox": [
+    -4.905786183,
+    -0.14328618299999984,
+    67.167187013,
+    71.92968701299999,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS094": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS094",
+   "bbox": [
+    0.14328618299999984,
+    4.905786183,
+    67.167187013,
+    71.92968701299999,
+    920.7944578359999,
+    925.5569578359999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 67.2144438808522,
+   "rmax": 71.97403818046035
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS095": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS095",
+   "bbox": [
+    4.011100012,
+    8.773600012,
+    65.880467518,
+    70.64296751799999,
+    917.8149443039999,
+    922.577444304
+   ],
+   "vol": 56.5592430281674,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 66.180728458588,
+   "rmax": 70.94002047850361
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS096": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS096",
+   "bbox": [
+    4.887862226999999,
+    9.650362227,
+    63.909098879999995,
+    68.67159887999999,
+    913.2500647369999,
+    918.0125647369999
+   ],
+   "vol": 56.55924302816756,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 64.30793319208308,
+   "rmax": 69.06748376332989
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS097": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS097",
+   "bbox": [
+    2.3633260440000003,
+    7.125826044,
+    62.17550639499999,
+    66.93800639499999,
+    909.2357770149999,
+    913.998277015
+   ],
+   "vol": 56.559243028167444,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 62.35108822084838,
+   "rmax": 67.11065700967998
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS098": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS098",
+   "bbox": [
+    55.744430591762736,
+    64.1742093326726,
+    -6.0,
+    6.0,
+    913.460331506343,
+    926.0627896240172
+   ],
+   "vol": 138.23007675802796,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 55.74443059176346,
+   "rmax": 64.174209332673
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS099": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS099",
+   "bbox": [
+    -6.000000000000013,
+    5.999999999999987,
+    -64.1742093326726,
+    -55.744430591762736,
+    913.460331506343,
+    926.0627896240172
+   ],
+   "vol": 138.2300767580279,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 55.74443059176346,
+   "rmax": 64.174209332673
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS100": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS100",
+   "bbox": [
+    -64.17420933267076,
+    -55.744430591755,
+    -6.000000000000008,
+    5.999999999999993,
+    913.460331506343,
+    926.0627896240201
+   ],
+   "vol": 138.23007675862522,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 55.74443059176246,
+   "rmax": 64.17420933267
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS101": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS101",
+   "bbox": [
+    -6.000000000000013,
+    5.999999999999987,
+    55.744430591755,
+    64.17420933267076,
+    913.460331506343,
+    926.0627896240201
+   ],
+   "vol": 138.23007675862522,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 55.74443059176246,
+   "rmax": 64.17420933267
+  },
+  "CUT JIG - QMOD/DRILL/IRIS WORKINGS103/IRIS WORKINGS102": {
+   "chain": "CUT JIG - QMOD/DRILL/IRIS WORKINGS103",
+   "label": "IRIS WORKINGS102",
+   "bbox": [
+    -79.04169042635208,
+    79.04169042635208,
+    -79.04169042635208,
+    79.04169042635208,
+    962.6733638369959,
+    991.073363836996
+   ],
+   "vol": 36512.74277233999,
+   "nsol": 1,
+   "nface": 11,
+   "coax": [
+    [
+     66.675,
+     976.87,
+     979.65
+    ],
+    [
+     73.025,
+     964.15,
+     977.21
+    ]
+   ],
+   "rmin": 66.67499999999998,
+   "rmax": 73.02500000000002
+  },
+  "CUT JIG - QMOD/DRILL/OUTER BARREL/te_backcap": {
+   "chain": "CUT JIG - QMOD/DRILL/OUTER BARREL",
+   "label": "te_backcap",
+   "bbox": [
+    -126.62959782657764,
+    126.62959782657764,
+    -126.6295978265777,
+    126.62959782657764,
+    1610.39,
+    1832.39
+   ],
+   "vol": 1807797.9903661122,
+   "nsol": 1,
+   "nface": 520,
+   "coax": [
+    [
+     73.2,
+     1694.39,
+     1696.09
+    ],
+    [
+     76.3,
+     1611.39,
+     1694.39
+    ],
+    [
+     81.0,
+     1696.09,
+     1714.89
+    ],
+    [
+     86.0,
+     1611.39,
+     1666.32
+    ],
+    [
+     110.0,
+     1715.89,
+     1831.39
+    ],
+    [
+     118.0,
+     1702.46,
+     1831.39
+    ]
+   ],
+   "rmin": 73.19999999999995,
+   "rmax": 118.00000006354195
+  },
+  "CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a/te_barrel_collar_b": {
+   "chain": "CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a",
+   "label": "te_barrel_collar_b",
+   "bbox": [
+    -106.01893470259678,
+    106.01893470259678,
+    -106.02031601864036,
+    -0.47853386801381675,
+    1003.3899999999442,
+    1046.3900000000556
+   ],
+   "vol": 215041.7313203521,
+   "nsol": 1,
+   "nface": 52,
+   "coax": [
+    [
+     76.2,
+     1004.39,
+     1045.39
+    ],
+    [
+     92.0,
+     1034.41,
+     1045.39
+    ],
+    [
+     95.95,
+     1013.21,
+     1013.81
+    ],
+    [
+     97.95,
+     1004.39,
+     1011.21
+    ],
+    [
+     97.95,
+     1015.81,
+     1025.98
+    ]
+   ],
+   "rmin": 76.19999999999521,
+   "rmax": 97.95000000000037
+  },
+  "CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a/SOLID005": {
+   "chain": "CUT JIG - QMOD/DRILL/OUTER BARREL/te_barrel_collar_a",
+   "label": "SOLID005",
+   "bbox": [
+    -106.01893470259677,
+    106.01893470259677,
+    0.4785338680137279,
+    106.02031601863963,
+    1003.3899999999442,
+    1046.3900000000558
+   ],
+   "vol": 213084.9708282853,
+   "nsol": 1,
+   "nface": 32,
+   "coax": [
+    [
+     76.2,
+     1004.39,
+     1045.39
+    ],
+    [
+     92.0,
+     1034.41,
+     1045.39
+    ],
+    [
+     95.95,
+     1013.21,
+     1013.81
+    ],
+    [
+     97.95,
+     1004.39,
+     1011.21
+    ],
+    [
+     97.95,
+     1015.81,
+     1025.98
+    ]
+   ],
+   "rmin": 76.19999999999521,
+   "rmax": 97.95000005198142
+  },
+  "CUT JIG - QMOD/DRILL/OUTER BARREL/SOLID006": {
+   "chain": "CUT JIG - QMOD/DRILL/OUTER BARREL",
+   "label": "SOLID006",
+   "bbox": [
+    -76.20000410192893,
+    76.20000410193141,
+    -76.20000410192912,
+    76.20000410193165,
+    903.8900000000001,
+    1694.39
+   ],
+   "vol": 1175396.356140144,
+   "nsol": 1,
+   "nface": 16,
+   "coax": [
+    [
+     73.025,
+     903.89,
+     1694.39
+    ],
+    [
+     76.2,
+     903.89,
+     1694.39
+    ]
+   ],
+   "rmin": 73.02499996925958,
+   "rmax": 76.20000003253656
+  },
+  "CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR/te_race_ball_00": {
+   "chain": "CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR",
+   "label": "te_race_ball_00",
+   "bbox": [
+    144.65,
+    157.35,
+    -6.35,
+    6.35,
+    1839.5202559999998,
+    1852.2202559999996
+   ],
+   "vol": 1072.530830756361,
+   "nsol": 1,
+   "nface": 1,
+   "coax": [],
+   "rmin": 144.6519736942948,
+   "rmax": 157.34613175157125
+  },
+  "CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR/SOLID007": {
+   "chain": "CUT JIG - QMOD/DRILL/DRILL BEVEL GEAR",
+   "label": "SOLID007",
+   "bbox": [
+    -169.3416888104,
+    169.34168881043,
+    -169.3416888104,
+    169.34168881043,
+    1808.379591551301,
+    1844.3900000000035
+   ],
+   "vol": 1521643.7287637522,
+   "nsol": 1,
+   "nface": 733,
+   "coax": [
+    [
+     10.0,
+     1820.89,
+     1843.89
+    ],
+    [
+     32.0,
+     1821.39,
+     1823.39
+    ],
+    [
+     109.5,
+     1825.39,
+     1831.89
+    ],
+    [
+     118.125,
+     1809.39,
+     1831.89
+    ],
+    [
+     126.5,
+     1809.39,
+     1830.39
+    ]
+   ],
+   "rmin": 9.999999999999991,
+   "rmax": 168.3180663375178
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_stub_shaft_iris_90": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_stub_shaft_iris_90",
+   "bbox": [
+    -3.9999999999999694,
+    4.000000000000082,
+    137.72,
+    230.83,
+    1888.3000000000002,
+    1896.3000000000002
+   ],
+   "vol": 4617.977516816068,
+   "nsol": 1,
+   "nface": 5,
+   "coax": [],
+   "rmin": 137.72002375055084,
+   "rmax": 230.86465493877577
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_stub_shaft_drill_90": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_stub_shaft_drill_90",
+   "bbox": [
+    -5.99999999999997,
+    6.0000083166185805,
+    137.72,
+    230.83,
+    1794.39,
+    1806.39
+   ],
+   "vol": 10306.298965941498,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 137.72005343904078,
+   "rmax": 230.90796629826352
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_motor_envelope_n23_90": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_motor_envelope_n23_90",
+   "bbox": [
+    -28.599999999999945,
+    28.60000000000008,
+    236.83,
+    347.83,
+    1771.7900000000002,
+    1863.99
+   ],
+   "vol": 333510.0385118751,
+   "nsol": 1,
+   "nface": 34,
+   "coax": [],
+   "rmin": 236.83,
+   "rmax": 349.0038236180228
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_motor_envelope_n17_90": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_motor_envelope_n17_90",
+   "bbox": [
+    -21.14999999999994,
+    21.150000000000073,
+    233.83,
+    340.83,
+    1871.15,
+    1913.45
+   ],
+   "vol": 149576.06990956693,
+   "nsol": 1,
+   "nface": 18,
+   "coax": [],
+   "rmin": 233.83,
+   "rmax": 341.4855947181374
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_bushing_drill_90_in": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_bushing_drill_90_in",
+   "bbox": [
+    -10.999999999999961,
+    11.00000000000008,
+    177.33,
+    193.83,
+    1789.39,
+    1811.39
+   ],
+   "vol": 1720.0219778404246,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 177.33006308975945,
+   "rmax": 193.99502287429956
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_bushing_drill_90_out": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_bushing_drill_90_out",
+   "bbox": [
+    -10.999999999999952,
+    11.000000000000098,
+    203.83,
+    220.33,
+    1789.39,
+    1811.39
+   ],
+   "vol": 1720.0219778404248,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 203.83005488744308,
+   "rmax": 220.60441722685428
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_bushing_iris_90_in": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_bushing_iris_90_in",
+   "bbox": [
+    -6.999999999999961,
+    7.000000000000079,
+    177.33,
+    190.83,
+    1885.3000000000002,
+    1899.3000000000002
+   ],
+   "vol": 494.8008429403911,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 177.33002803989586,
+   "rmax": 190.8954920892581
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_bushing_iris_90_out": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_bushing_iris_90_out",
+   "bbox": [
+    -6.999999999999951,
+    7.000000000000098,
+    206.83,
+    220.33,
+    1885.3000000000002,
+    1899.3000000000002
+   ],
+   "vol": 494.8008429403913,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 206.8300240405881,
+   "rmax": 220.44116879566758
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_jaw_coupling_drill_90": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_jaw_coupling_drill_90",
+   "bbox": [
+    -12.49999999999995,
+    12.500000000000105,
+    220.83,
+    250.83,
+    1787.89,
+    1812.89
+   ],
+   "vol": 12605.640522529047,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 220.8300506620828,
+   "rmax": 251.14127279282474
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_jaw_coupling_iris_90": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_jaw_coupling_iris_90",
+   "bbox": [
+    -9.49999999999995,
+    9.500000000000103,
+    220.83,
+    245.83,
+    1882.8000000000002,
+    1901.8000000000002
+   ],
+   "vol": 6214.462967882305,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [],
+   "rmin": 220.8300225164827,
+   "rmax": 246.01349332912616
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_pinion_iris_090": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_pinion_iris_090",
+   "bbox": [
+    -33.460072174024965,
+    33.460072174020034,
+    136.77827849408,
+    177.33,
+    1858.8399278259749,
+    1925.76007217402
+   ],
+   "vol": 72466.41733036654,
+   "nsol": 1,
+   "nface": 145,
+   "coax": [],
+   "rmin": 137.72216940701884,
+   "rmax": 177.962886731018
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/te_pinion_drill_090": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "te_pinion_drill_090",
+   "bbox": [
+    -33.46007217401996,
+    33.460072174025036,
+    136.77827849408,
+    177.33,
+    1766.9299278259798,
+    1833.850072174025
+   ],
+   "vol": 74498.15427918936,
+   "nsol": 1,
+   "nface": 154,
+   "coax": [],
+   "rmin": 137.72221410857634,
+   "rmax": 178.45358019452507
+  },
+  "CUT JIG - QMOD/DRILL/MOTOR BOX/SOLID008": {
+   "chain": "CUT JIG - QMOD/DRILL/MOTOR BOX",
+   "label": "SOLID008",
+   "bbox": [
+    -36.65913760233911,
+    36.65913760233921,
+    178.17086239766087,
+    258.48913760233916,
+    1756.39,
+    1916.45
+   ],
+   "vol": 544908.651092806,
+   "nsol": 1,
+   "nface": 183,
+   "coax": [],
+   "rmin": 178.83,
+   "rmax": 259.3934705868671
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_spider_out": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_spider_out",
+   "bbox": [
+    -99.58008242690025,
+    99.58008242690025,
+    -99.58008242690028,
+    99.58008242690022,
+    1699.39,
+    1761.2900000000002
+   ],
+   "vol": 401580.76017701445,
+   "nsol": 1,
+   "nface": 180,
+   "coax": [
+    [
+     3.0,
+     1725.09,
+     1727.09
+    ],
+    [
+     6.5,
+     1718.09,
+     1725.09
+    ],
+    [
+     56.0,
+     1699.39,
+     1713.09
+    ],
+    [
+     66.575,
+     1699.89,
+     1718.09
+    ],
+    [
+     92.0,
+     1719.09,
+     1729.09
+    ]
+   ],
+   "rmin": 2.9999999999999525,
+   "rmax": 92.00000000000004
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_spider_in": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_spider_in",
+   "bbox": [
+    -96.0,
+    96.0,
+    -96.00000000000001,
+    96.0,
+    1806.1899999999998,
+    1818.19
+   ],
+   "vol": 327269.8524979232,
+   "nsol": 1,
+   "nface": 22,
+   "coax": [
+    [
+     15.85,
+     1806.19,
+     1814.49
+    ],
+    [
+     20.75,
+     1814.99,
+     1818.19
+    ],
+    [
+     96.0,
+     1806.19,
+     1818.19
+    ]
+   ],
+   "rmin": 15.849999999999985,
+   "rmax": 96.00000000000003
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_shaft": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_sun_shaft",
+   "bbox": [
+    -61.9999540055,
+    61.999954005507,
+    -61.9999540055,
+    61.999954005507,
+    1727.5900000000001,
+    1817.6900000000003
+   ],
+   "vol": 282457.43408905045,
+   "nsol": 1,
+   "nface": 3451,
+   "coax": [
+    [
+     2.75,
+     1727.59,
+     1765.94
+    ],
+    [
+     2.75,
+     1771.14,
+     1774.59
+    ],
+    [
+     9.75,
+     1805.19,
+     1817.69
+    ],
+    [
+     12.625,
+     1805.19,
+     1817.19
+    ],
+    [
+     16.0,
+     1731.59,
+     1743.09
+    ],
+    [
+     16.0,
+     1760.09,
+     1760.39
+    ],
+    [
+     26.0,
+     1760.39,
+     1776.19
+    ],
+    [
+     32.5,
+     1793.69,
+     1804.19
+    ]
+   ],
+   "rmin": 2.749999999999988,
+   "rmax": 62.00000000000061
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_out_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_out_c",
+   "bbox": [
+    -10.0,
+    10.0,
+    -70.0,
+    -50.0,
+    1721.2900000000002,
+    1766.2900000000002
+   ],
+   "vol": 14137.166941154072,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 50.00372967688531,
+   "rmax": 69.99733579502136
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_in_162": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_in_162",
+   "bbox": [
+    -97.42959973313,
+    -54.739442874863,
+    3.376281120869997,
+    46.066437979137,
+    1775.19,
+    1805.1900000000003
+   ],
+   "vol": 22390.97247089221,
+   "nsol": 1,
+   "nface": 1496,
+   "coax": [],
+   "rmin": 58.66031077530195,
+   "rmax": 101.3398201096855
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_in_306": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_in_306",
+   "bbox": [
+    25.67774175387,
+    68.367898612137,
+    -86.06643797913,
+    -43.376281120863,
+    1775.19,
+    1805.1900000000003
+   ],
+   "vol": 22390.97247089226,
+   "nsol": 1,
+   "nface": 1496,
+   "coax": [],
+   "rmin": 58.660310774701045,
+   "rmax": 101.33982010908494
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_out_150": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_out_150",
+   "bbox": [
+    -93.1246330062,
+    -10.798415447794,
+    -11.163108779200002,
+    71.163108779206,
+    1731.0900000000001,
+    1761.0900000000101
+   ],
+   "vol": 103450.97979468723,
+   "nsol": 1,
+   "nface": 2013,
+   "coax": [],
+   "rmin": 18.840081906411918,
+   "rmax": 101.15998474567532
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_in_090": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_in_090",
+   "bbox": [
+    -21.34507842913,
+    21.345078429137,
+    58.65492157087,
+    101.345078429137,
+    1775.19,
+    1805.1900000000003
+   ],
+   "vol": 22390.972470892193,
+   "nsol": 1,
+   "nface": 1496,
+   "coax": [],
+   "rmin": 58.660310774931446,
+   "rmax": 101.33982010931565
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_in_018": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_in_018",
+   "bbox": [
+    54.73944287487001,
+    97.42959973313701,
+    3.376281120869997,
+    46.066437979137,
+    1775.19,
+    1805.1900000000003
+   ],
+   "vol": 22390.972470892215,
+   "nsol": 1,
+   "nface": 1496,
+   "coax": [],
+   "rmin": 58.66031077530179,
+   "rmax": 101.33982010968532
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_in_234": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_in_234",
+   "bbox": [
+    -68.36789861213,
+    -25.677741753863,
+    -86.06643797913,
+    -43.376281120863,
+    1775.19,
+    1805.1900000000003
+   ],
+   "vol": 22390.972470892255,
+   "nsol": 1,
+   "nface": 1496,
+   "coax": [],
+   "rmin": 58.660310774701195,
+   "rmax": 101.33982010908544
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_out_030": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_out_030",
+   "bbox": [
+    10.798415447799997,
+    93.124633006206,
+    -11.163108779200002,
+    71.163108779206,
+    1731.0900000000001,
+    1761.0900000000101
+   ],
+   "vol": 103450.97979468733,
+   "nsol": 1,
+   "nface": 2013,
+   "coax": [],
+   "rmin": 18.840081906415385,
+   "rmax": 101.15998474567878
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_a": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_in_a",
+   "bbox": [
+    -8.0,
+    8.0,
+    72.0,
+    88.0,
+    1774.99,
+    1814.99
+   ],
+   "vol": 7956.947333195889,
+   "nsol": 1,
+   "nface": 5,
+   "coax": [],
+   "rmin": 72.00276277365303,
+   "rmax": 87.99773947642657
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_out_270": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_out_270",
+   "bbox": [
+    -41.1631087792,
+    41.163108779206,
+    -101.1631087792,
+    -18.836891220794,
+    1731.0900000000001,
+    1761.0900000000101
+   ],
+   "vol": 103450.97979468727,
+   "nsol": 1,
+   "nface": 2013,
+   "coax": [],
+   "rmin": 18.842061722705452,
+   "rmax": 101.15961600379939
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_in_c",
+   "bbox": [
+    -55.022820183,
+    -39.022820183,
+    -72.72135955,
+    -56.72135955,
+    1774.99,
+    1814.99
+   ],
+   "vol": 7956.94733319589,
+   "nsol": 1,
+   "nface": 5,
+   "coax": [],
+   "rmin": 72.0001105182473,
+   "rmax": 87.99990957544465
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_out_a": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_out_a",
+   "bbox": [
+    41.961524227,
+    61.961524227,
+    20.0,
+    40.0,
+    1721.2900000000002,
+    1766.2900000000002
+   ],
+   "vol": 14137.166941154072,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 50.00372967682771,
+   "rmax": 69.99733579496404
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_out_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_out_b",
+   "bbox": [
+    -61.961524227,
+    -41.961524227,
+    20.0,
+    40.0,
+    1721.2900000000002,
+    1766.2900000000002
+   ],
+   "vol": 14137.166941154072,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [],
+   "rmin": 50.0037296768277,
+   "rmax": 69.99733579496406
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_e": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_in_e",
+   "bbox": [
+    68.084521304,
+    84.084521304,
+    16.72135955,
+    32.72135955,
+    1774.99,
+    1814.99
+   ],
+   "vol": 7956.947333195886,
+   "nsol": 1,
+   "nface": 5,
+   "coax": [],
+   "rmin": 72.00099464407495,
+   "rmax": 87.99918619159102
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_d": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_in_d",
+   "bbox": [
+    39.022820183,
+    55.022820183,
+    -72.72135955,
+    -56.72135955,
+    1774.99,
+    1814.99
+   ],
+   "vol": 7956.94733319589,
+   "nsol": 1,
+   "nface": 5,
+   "coax": [],
+   "rmin": 72.0001105182473,
+   "rmax": 87.99990957544465
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_planet_pin_in_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_planet_pin_in_b",
+   "bbox": [
+    -84.084521304,
+    -68.084521304,
+    16.72135955,
+    32.72135955,
+    1774.99,
+    1814.99
+   ],
+   "vol": 7956.947333195886,
+   "nsol": 1,
+   "nface": 5,
+   "coax": [],
+   "rmin": 72.00099464407495,
+   "rmax": 87.99918619159102
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_carrier_out_top": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_carrier_out_top",
+   "bbox": [
+    -92.0,
+    92.0,
+    -92.0,
+    92.0,
+    1761.2900000000002,
+    1766.2900000000002
+   ],
+   "vol": 113544.49647577551,
+   "nsol": 1,
+   "nface": 13,
+   "coax": [
+    [
+     30.0,
+     1761.29,
+     1766.29
+    ],
+    [
+     92.0,
+     1761.29,
+     1766.29
+    ]
+   ],
+   "rmin": 29.999999999999996,
+   "rmax": 92.00000000000001
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_a": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_retainer_in_a",
+   "bbox": [
+    -11.0,
+    11.0,
+    69.0,
+    91.0,
+    1772.99,
+    1774.99
+   ],
+   "vol": 728.4567965511332,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00396394178064,
+   "rmax": 90.99699423783973
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_retainer_in_b",
+   "bbox": [
+    -87.084521304,
+    -65.084521304,
+    13.721359549999999,
+    35.72135955,
+    1772.99,
+    1774.99
+   ],
+   "vol": 728.4567965511332,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00142709295909,
+   "rmax": 90.99891790155235
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_retainer_in_c",
+   "bbox": [
+    -58.022820183,
+    -36.022820183,
+    -75.72135955,
+    -53.72135955,
+    1772.99,
+    1774.99
+   ],
+   "vol": 728.4567965511334,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00015856969884,
+   "rmax": 90.99987976520997
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_e": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_retainer_in_e",
+   "bbox": [
+    65.084521304,
+    87.084521304,
+    13.721359549999999,
+    35.72135955,
+    1772.99,
+    1774.99
+   ],
+   "vol": 728.4567965511333,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00142709295908,
+   "rmax": 90.99891790155236
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_retainer_in_d": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_retainer_in_d",
+   "bbox": [
+    36.022820183,
+    58.022820183,
+    -75.72135955,
+    -53.72135955,
+    1772.99,
+    1774.99
+   ],
+   "vol": 728.4567965511334,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00015856969884,
+   "rmax": 90.99987976520998
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_ptfe_sun_tie": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_ptfe_sun_tie",
+   "bbox": [
+    -6.0,
+    6.0,
+    -6.0,
+    6.0,
+    1724.0900000000001,
+    1725.0900000000001
+   ],
+   "vol": 89.33904108645974,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [
+    [
+     2.75,
+     1724.09,
+     1725.09
+    ],
+    [
+     6.0,
+     1724.09,
+     1725.09
+    ]
+   ],
+   "rmin": 2.7499999999999982,
+   "rmax": 6.000000000000003
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_nut_sun_tie": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_nut_sun_tie",
+   "bbox": [
+    -4.618802153518255,
+    4.618802153518255,
+    -4.000000000000001,
+    4.000000000000001,
+    1765.94,
+    1770.94
+   ],
+   "vol": 277.12812921102324,
+   "nsol": 1,
+   "nface": 8,
+   "coax": [],
+   "rmin": 4.618802153516998,
+   "rmax": 4.618802153517255
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_head_sun_tie": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_head_sun_tie",
+   "bbox": [
+    -4.25,
+    4.25,
+    -4.25,
+    4.25,
+    1719.0900000000001,
+    1724.0900000000001
+   ],
+   "vol": 283.7250865273282,
+   "nsol": 1,
+   "nface": 3,
+   "coax": [
+    [
+     4.25,
+     1719.09,
+     1724.09
+    ]
+   ],
+   "rmin": 4.249999999999998,
+   "rmax": 4.250000000000003
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_ptfe_washer_aft": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_ptfe_washer_aft",
+   "bbox": [
+    -30.0,
+    30.0,
+    -30.0,
+    30.0,
+    1818.19,
+    1820.19
+   ],
+   "vol": 4994.739620126073,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [
+    [
+     10.25,
+     1818.19,
+     1820.19
+    ],
+    [
+     30.0,
+     1818.19,
+     1820.19
+    ]
+   ],
+   "rmin": 10.249999999999998,
+   "rmax": 30.000000000000007
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_ptfe_washer_sun_upper": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_ptfe_washer_sun_upper",
+   "bbox": [
+    -20.0,
+    20.0,
+    -20.0,
+    20.0,
+    1805.19,
+    1806.19
+   ],
+   "vol": 745.9319056867264,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [
+    [
+     12.75,
+     1805.19,
+     1806.19
+    ],
+    [
+     20.0,
+     1805.19,
+     1806.19
+    ]
+   ],
+   "rmin": 12.749999999999996,
+   "rmax": 20.000000000000007
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_sun_bushing_upper": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_sun_bushing_upper",
+   "bbox": [
+    -20.6375,
+    20.6375,
+    -20.6375,
+    20.6375,
+    1806.365,
+    1818.1650000000002
+   ],
+   "vol": 5052.700519691449,
+   "nsol": 1,
+   "nface": 6,
+   "coax": [
+    [
+     12.725,
+     1806.37,
+     1818.16
+    ],
+    [
+     15.85,
+     1806.37,
+     1814.99
+    ],
+    [
+     20.637,
+     1814.99,
+     1818.16
+    ]
+   ],
+   "rmin": 12.724999999999998,
+   "rmax": 20.637500000000003
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_rod": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_rod",
+   "bbox": [
+    -8.0,
+    8.000000000000004,
+    -9.23760430703576,
+    9.23760430703576,
+    1783.0600000000002,
+    1884.3000000000002
+   ],
+   "vol": 22332.064105530648,
+   "nsol": 1,
+   "nface": 9,
+   "coax": [],
+   "rmin": 8.000087403499332,
+   "rmax": 9.23760430703401
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_out_lo_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_out_lo_b",
+   "bbox": [
+    -71.961524227,
+    -31.961524226999998,
+    10.0,
+    50.0,
+    1730.0900000000001,
+    1731.0900000000001
+   ],
+   "vol": 942.4777960769379,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 40.00932345333287,
+   "rmax": 79.99533759409235
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_lo_a": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_lo_a",
+   "bbox": [
+    -11.0,
+    11.0,
+    69.0,
+    91.0,
+    1775.19,
+    1776.19
+   ],
+   "vol": 179.07078125461817,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00396394178064,
+   "rmax": 90.99699423783973
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_hi_d": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_hi_d",
+   "bbox": [
+    32.022820183,
+    62.022820183,
+    -79.72135955,
+    -49.72135955,
+    1805.19,
+    1806.19
+   ],
+   "vol": 505.7964172279567,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 65.00022953791728,
+   "rmax": 94.99984294694558
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_out_hi_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_out_hi_b",
+   "bbox": [
+    -65.961524227,
+    -37.961524227,
+    16.0,
+    44.0,
+    1760.0900000000001,
+    1761.0900000000001
+   ],
+   "vol": 301.5928947446201,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 46.00567545676642,
+   "rmax": 73.99647171151402
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_hi_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_hi_b",
+   "bbox": [
+    -91.084521304,
+    -61.084521304000006,
+    9.721359549999999,
+    39.72135955,
+    1805.19,
+    1806.19
+   ],
+   "vol": 505.7964172279567,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 65.00206578027655,
+   "rmax": 94.99858653903759
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_hi_a": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_hi_a",
+   "bbox": [
+    -15.0,
+    15.0,
+    65.0,
+    95.0,
+    1805.19,
+    1806.19
+   ],
+   "vol": 505.7964172279566,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 65.00573792518657,
+   "rmax": 94.9960737967731
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_lo_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_lo_c",
+   "bbox": [
+    -58.02282018300001,
+    -36.02282018300001,
+    -75.72135955,
+    -53.72135955,
+    1775.19,
+    1776.19
+   ],
+   "vol": 179.07078125461814,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00015856969885,
+   "rmax": 90.99987976520998
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_out_hi_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_out_hi_c",
+   "bbox": [
+    -14.0,
+    14.0,
+    -74.0,
+    -46.0,
+    1760.0900000000001,
+    1761.0900000000001
+   ],
+   "vol": 301.5928947446201,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 46.00567545682411,
+   "rmax": 73.9964717115713
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_hi_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_hi_c",
+   "bbox": [
+    -62.02282018300001,
+    -32.02282018300001,
+    -79.72135955,
+    -49.72135955,
+    1805.19,
+    1806.19
+   ],
+   "vol": 505.7964172279567,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 65.00022953791728,
+   "rmax": 94.99984294694558
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_lo_b": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_lo_b",
+   "bbox": [
+    -87.084521304,
+    -65.084521304,
+    13.721359549999999,
+    35.72135955,
+    1775.19,
+    1776.19
+   ],
+   "vol": 179.07078125461817,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00142709295909,
+   "rmax": 90.99891790155235
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_hi_e": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_hi_e",
+   "bbox": [
+    61.08452130399999,
+    91.08452130399999,
+    9.721359549999999,
+    39.72135955,
+    1805.19,
+    1806.19
+   ],
+   "vol": 505.79641722795674,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 65.00206578027652,
+   "rmax": 94.99858653903759
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_lo_d": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_lo_d",
+   "bbox": [
+    36.022820183,
+    58.022820183,
+    -75.72135955,
+    -53.72135955,
+    1775.19,
+    1776.19
+   ],
+   "vol": 179.0707812546181,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00015856969884,
+   "rmax": 90.99987976520998
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_in_lo_e": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_in_lo_e",
+   "bbox": [
+    65.08452130399999,
+    87.08452130399999,
+    13.721359549999999,
+    35.72135955,
+    1775.19,
+    1776.19
+   ],
+   "vol": 179.07078125461817,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 69.00142709295906,
+   "rmax": 90.99891790155235
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_out_lo_c": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_out_lo_c",
+   "bbox": [
+    -20.0,
+    20.0,
+    -80.0,
+    -40.0,
+    1730.0900000000001,
+    1731.0900000000001
+   ],
+   "vol": 942.4777960769378,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 40.009323453390714,
+   "rmax": 79.99533759414958
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/te_thrust_washer_out_hi_a": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "te_thrust_washer_out_hi_a",
+   "bbox": [
+    37.961524227,
+    65.961524227,
+    16.0,
+    44.0,
+    1760.0900000000001,
+    1761.0900000000001
+   ],
+   "vol": 301.59289474462025,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 46.00567545676643,
+   "rmax": 73.99647171151402
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a/SOLID009": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT/te_thrust_washer_out_lo_a",
+   "label": "SOLID009",
+   "bbox": [
+    31.961524226999998,
+    71.961524227,
+    10.0,
+    50.0,
+    1730.0900000000001,
+    1731.0900000000001
+   ],
+   "vol": 942.4777960769378,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [],
+   "rmin": 40.00932345333288,
+   "rmax": 79.99533759409233
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/te_ptfe_washer_bottom": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "te_ptfe_washer_bottom",
+   "bbox": [
+    -92.0,
+    92.0,
+    -92.0,
+    92.0,
+    1715.89,
+    1717.89
+   ],
+   "vol": 11956.901639562737,
+   "nsol": 1,
+   "nface": 4,
+   "coax": [
+    [
+     81.0,
+     1715.89,
+     1717.89
+    ],
+    [
+     92.0,
+     1715.89,
+     1717.89
+    ]
+   ],
+   "rmin": 80.99999999999999,
+   "rmax": 92.00000000000001
+  },
+  "CUT JIG - QMOD/DRILL/PSRU UNIT/SOLID010": {
+   "chain": "CUT JIG - QMOD/DRILL/PSRU UNIT",
+   "label": "SOLID010",
+   "bbox": [
+    -119.06314203216334,
+    119.06314203216334,
+    -119.06314203216336,
+    119.06314203216333,
+    1715.8899999999999,
+    1793.19000000001
+   ],
+   "vol": 464997.8927503721,
+   "nsol": 1,
+   "nface": 4931,
+   "coax": [
+    [
+     97.0,
+     1761.39,
+     1774.19
+    ],
+    [
+     103.0,
+     1716.39,
+     1744.09
+    ],
+    [
+     103.0,
+     1760.09,
+     1761.39
+    ],
+    [
+     103.0,
+     1774.19,
+     1776.19
+    ],
+    [
+     110.0,
+     1716.89,
+     1791.19
+    ]
+   ],
+   "rmin": 96.99997171108103,
+   "rmax": 110.00000162292211
+  }
+ }
+}
