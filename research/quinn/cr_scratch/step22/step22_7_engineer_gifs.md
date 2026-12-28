@@ -96,3 +96,51 @@ Mark angles come from the mark body placements in FreeCAD, written for each fram
 | `*_test/`, `*_look_f*.png` | Test frames; frames extracted from the GIFs |
 
 SIGNED, The Engineer, 2026-12-28.
+
+## 7. Fix round 22.7b: smooth MP4 and smooth GIF
+
+The step is 1.5 deg of the input sun for each frame. No tooth set moves more than 0.25 pitch a frame. All four files pass the done test.
+
+| File (project root) | Frames | Pixels | Bytes | Shown |
+|---|---|---|---|---|
+| `gearbox_input_stage_2.667to1.mp4` | 641 + 1.5 s hold (686 in the file), 30 a second, 22.9 s | 900 x 732 | 9,770,487 | input sun 2.667 turns, input cage 1.000 turn |
+| `gearbox_series_16to1.mp4` | 961 + 1.5 s hold (1006 in the file), 30 a second, 33.5 s | 900 x 988 | 16,307,199 | rod and input sun 4.00 turns, output spider 0.250 turn |
+| `gearbox_input_stage_2.667to1_smooth.gif` | 129, 40 ms a frame, last frame 1.5 s | 900 x 732 | 10,930,926 | input sun 192 deg, input cage 72 deg |
+| `gearbox_series_16to1_smooth.gif` | 113, 40 ms a frame, last frame 1.5 s | 900 x 988 | 12,104,732 | input sun 168 deg, output spider 10.5 deg |
+
+- MP4: H.264 (libx264, crf 18, yuv420p), ffmpeg 9.0.2. Frames from FreeCAD with the same macro, camera, cut, marks and caption as section 1.
+- Both marks are in view in every frame of `gearbox_series_16to1.mp4`: the red arm is above the spider, the blue block moves from 225 deg to 315 deg across the open front.
+- The smooth GIFs are the first frames of the MP4 frame sets. In the input-stage GIF the gears are at a symmetric position at the last frame (cage 72 deg = one planet spacing); the marks step back at the restart.
+
+Tooth pitch for each frame (angle step / angular pitch):
+
+| Tooth set | Step, deg | Angular pitch, deg | Pitch a frame |
+|---|---|---|---|
+| Input sun 60T, fixed frame | 1.5 | 6.0 | 0.2500 |
+| Input planet 20T about its own axis, fixed frame | 2.25 | 18.0 | 0.1250 |
+| Input meshes, sun-planet and planet-ring, in the cage frame (cage 0.5625 deg against the 100T ring) | 0.5625 | 3.6 | 0.15625 |
+| Output sun 20T, fixed frame | 0.5625 | 18.0 | 0.03125 |
+| Output planet 40T about its own axis, fixed frame | 0.140625 | 9.0 | 0.015625 |
+| Output meshes, in the spider frame (spider 0.09375 deg against the 100T ring) | 0.09375 | 3.6 | 0.02604 |
+
+The output-stage rows apply to the series files only. `make_smooth_log.txt` gives the same numbers from the frames log, rounded to its 3 decimals of angle.
+
+Done test (`gifs/make_smooth_log.txt`):
+
+| File set | Input mark turned | Output mark turned | Input / ratio | Worst error, all frames | Result |
+|---|---|---|---|---|---|
+| Input stage, 641 frames | 960.000 deg (2.6667 turns) | 360.000 deg (1.0000 turn) | 360.000 | 0.000000 deg | PASS |
+| Series, 961 frames | 1440.000 deg (4.0000 turns) | 90.000 deg (0.2500 turn) | 90.000 | 0.000050 deg | PASS |
+
+- ffprobe reads both MP4 files: h264, 30 frames a second, 686 and 1006 frames. Frames were extracted from the MP4 files at 10.5 s, 16 s and 33.4 s and examined (`gifs/mp4_*.png`), with frame 0, the middle frame and the last frame of each smooth GIF (`gifs/*_gif_look_f*.png`). Captions, marks, mesh and cut are correct. I did not play the files.
+
+Problems:
+
+1. `gearbox_series_16to1.mp4` is 16.3 MB. The brief gives no size limit for MP4.
+2. In `gearbox_series_16to1_smooth.gif` the output spider turns 10.5 deg in 4.5 s. The blue block moves little. That is the 16 to 1 ratio at this step.
+3. The first GIFs of the input stage and the series (section 1, strobing teeth) are still in the project root with the same base names.
+4. The 1,602 FreeCAD frames of this round (309 MB) are in the session scratchpad `C:\Users\Quinn Morley\AppData\Local\Temp\claude\s\548801345784\scratchpad\gif227b`, outside OneDrive. A cleanup of that folder removes them; the macro makes them again in 6 minutes.
+
+Files added in `gifs/`: `make_smooth.py`, `make_smooth_log.txt` (`SENTINEL_SMOOTH OK`), `gif_frames_smooth1_log.txt` (`ALL_DONE smooth1 178.0 s`), `gif_frames_smooth2_log.txt` (`ALL_DONE smooth2 359.8 s`). `gif_frames.FCMacro` has two new sets (11, 12) and the `GIF_OUT`, `GIF_TAG` variables.
+
+SIGNED, The Engineer, 2026-12-28 (22.7b).

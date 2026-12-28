@@ -1,0 +1,16 @@
+MP4 gearbox_input_stage_2.667to1.mp4 | 9770487 bytes (9.77 MB) | 641 model frames + 1.5 s hold | codec_name=h264 width=900 height=732 r_frame_rate=30/1 duration=22.866667 nb_read_frames=686
+GIF gearbox_input_stage_2.667to1_smooth.gif | 129 frames | 900 x 732 | 10930926 bytes (10.93 MB) | 40 ms a frame, last frame 1500 ms | input 192.00 deg, output 72.000 deg | PASS
+PITCH g1s_input_stage | input sun teeth, fixed frame | 0.25000 tooth pitch a frame | OK
+PITCH g1s_input_stage | input planet teeth about own axis, fixed frame | 0.12500 tooth pitch a frame | OK
+PITCH g1s_input_stage | input sun-planet mesh and planet-ring mesh (cage frame) | 0.15611 tooth pitch a frame | OK
+DONE_TEST gearbox_input_stage_2.667to1 | input mark turned 960.0000 deg (2.6667 turns) | output mark turned 360.0000 deg (1.0000 turns) | input / ratio = 360.0000 deg | worst error over 641 frames 0.000000 deg | PASS
+MP4 gearbox_series_16to1.mp4 | 16307199 bytes (16.31 MB) | 961 model frames + 1.5 s hold | codec_name=h264 width=900 height=988 r_frame_rate=30/1 duration=33.533333 nb_read_frames=1006
+GIF gearbox_series_16to1_smooth.gif | 113 frames | 900 x 988 | 12104732 bytes (12.10 MB) | 40 ms a frame, last frame 1500 ms | input 168.00 deg, output 10.500 deg | PASS
+PITCH g2s_series | input sun teeth, fixed frame | 0.25000 tooth pitch a frame | OK
+PITCH g2s_series | input planet teeth about own axis, fixed frame | 0.12500 tooth pitch a frame | OK
+PITCH g2s_series | input sun-planet mesh and planet-ring mesh (cage frame) | 0.15611 tooth pitch a frame | OK
+PITCH g2s_series | output sun teeth, fixed frame | 0.03122 tooth pitch a frame | OK
+PITCH g2s_series | output planet teeth about own axis, fixed frame | 0.01567 tooth pitch a frame | OK
+PITCH g2s_series | output sun-planet mesh and planet-ring mesh (spider frame) | 0.02611 tooth pitch a frame | OK
+DONE_TEST gearbox_series_16to1 | input mark turned 1440.0000 deg (4.0000 turns) | output mark turned 90.0000 deg (0.2500 turns) | input / ratio = 90.0000 deg | worst error over 961 frames 0.000050 deg | PASS
+SENTINEL_SMOOTH OK
