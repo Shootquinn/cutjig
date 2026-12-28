@@ -1,0 +1,10 @@
+LOAD 42 solids, 16.3 s
+CUT SOLID010 keep y > 0.31 vol 231277.5 of 463343.0
+CUT te_backcap keep y > 0.31 vol 556962.7 of 1808973.6
+ABSENT te_thrust_washer_out_lo_a
+MODE 2 g2_series N 112 input total 1440.0000 deg; speeds per input turn: c1 0.375000, c2 0.062500, fix 0.000000, p1 -1.500000, p2 -0.093750, s1 1.000000, s2 0.375000
+FRAME g2_series 000 in 0.0000 out 0.0000 | mark_in 270.0000 mark_out 225.0000 | c1 0.000 c2 0.000 fix 0.000 p1 -0.000 p2 -0.000 s1 0.000 s2 0.000 | 220848 bytes
+FRAME g2_series 038 in 488.5714 out 30.5357 | mark_in 38.5714 mark_out 255.5357 | c1 183.214 c2 30.536 fix 0.000 p1 -732.857 p2 -45.804 s1 488.571 s2 183.214 | 227784 bytes
+FRAME g2_series 112 in 1440.0000 out 90.0000 | mark_in 270.0000 mark_out 315.0000 | c1 540.000 c2 90.000 fix 0.000 p1 -2160.000 p2 -135.000 s1 1440.000 s2 540.000 | 226036 bytes
+SENTINEL_FRAMES g2_series OK 3 frames, 41.7 s
+ALL_DONE test 41.7 s

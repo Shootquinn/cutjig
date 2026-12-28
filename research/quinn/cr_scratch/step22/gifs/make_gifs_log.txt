@@ -1,0 +1,7 @@
+GIF gearbox_input_stage_2.667to1.gif | 76 frames | 900 x 731 | 6375286 bytes (6.38 MB) | 70 ms a frame, last frame 1800 ms | crop (273, 296, 1127, 899)
+DONE_TEST gearbox_input_stage_2.667to1.gif | input mark turned 960.0000 deg (2.6667 turns) | output mark turned 360.0000 deg (1.0000 turns) | input / ratio = 360.0000 deg | worst error over 76 frames 0.000000 deg | PASS
+GIF gearbox_series_16to1.gif | 113 frames | 900 x 988 | 12500616 bytes (12.50 MB) | 70 ms a frame, last frame 1800 ms | crop (275, 238, 1125, 1080)
+DONE_TEST gearbox_series_16to1.gif | input mark turned 1440.0000 deg (4.0000 turns) | output mark turned 90.0000 deg (0.2500 turns) | input / ratio = 90.0000 deg | worst error over 113 frames 0.000044 deg | PASS
+GIF gearbox_psru_mode_2.25to1.gif | 109 frames | 900 x 987 | 12272295 bytes (12.27 MB) | 70 ms a frame, last frame 1800 ms | crop (283, 102, 1117, 928)
+DONE_TEST gearbox_psru_mode_2.25to1.gif | input mark turned 810.0000 deg (2.2500 turns) | output mark turned 360.0000 deg (1.0000 turns) | input / ratio = 360.0000 deg | worst error over 109 frames 0.000033 deg | PASS
+SENTINEL_GIFS OK

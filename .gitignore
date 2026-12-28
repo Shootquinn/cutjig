@@ -40,3 +40,7 @@ supplements/ste/ste_dictionary*.json
 /research/quinn/cr_scratch/step22/production/*.step
 /CUT JIG - QMOD with new gearbox.step
 /nasa_sbir_phase2_hohn_foreign_vendor_handoff.md
+/gearbox_*.gif
+/gearbox_*.mp4
+/research/quinn/cr_scratch/step22/gifs/g*/
+/research/quinn/cr_scratch/step22/gifs/*.png

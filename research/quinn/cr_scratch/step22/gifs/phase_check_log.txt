@@ -1,0 +1,15 @@
+STAGE 1 carrier 0.0 sun 0.000 planet -0.000 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 1 carrier 1.3 sun 3.467 planet -5.200 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 1 carrier 4.8 sun 12.800 planet -19.200 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 1 carrier 37.7 sun 100.533 planet -150.800 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 1 carrier 123.4 sun 329.067 planet -493.600 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 1 carrier 360.0 sun 960.000 planet -1440.000 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+CONTROL stage 1 wrong planet sign: sun-planet overlap 93.523 mm3
+STAGE 2 carrier 0.0 sun 0.000 planet -0.000 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 2 carrier 1.3 sun 7.800 planet -1.950 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 2 carrier 4.8 sun 28.800 planet -7.200 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 2 carrier 37.7 sun 226.200 planet -56.550 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 2 carrier 123.4 sun 740.400 planet -185.100 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+STAGE 2 carrier 360.0 sun 2160.000 planet -540.000 | sun-planet overlap 0.000000 mm3 | planet-ring overlap 0.000000 mm3
+CONTROL stage 2 wrong planet sign: sun-planet overlap 73.955 mm3
+SENTINEL_PHASE worst overlap 0.000000 mm3, 261.5 s

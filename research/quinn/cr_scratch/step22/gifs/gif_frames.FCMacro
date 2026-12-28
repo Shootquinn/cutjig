@@ -1,0 +1,132 @@
+# Step 22.7 Engineer: animation frames from gearbox_R_production.FCStd (in-memory copy, GUI saveImage).
+# Run: set GIF_SET=1,2,3 and GIF_TEST=0 or 1, then "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" gif_frames.FCMacro
+import os, time, math, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/research/quinn/cr_scratch/step22/'
+HERE = ROOT + 'gifs/'
+TEST = os.environ.get('GIF_TEST', '0') == '1'
+SETS = [int(s) for s in os.environ.get('GIF_SET', '1,2,3').split(',')]
+TAG = 'test' if TEST else 'run'
+LOG = open(HERE + 'gif_frames_%s_log.txt' % TAG, 'a')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+Z = V(0, 0, 1); O = V(0, 0, 0)
+# tooth counts
+S1, P1, R1 = 60, 20, 100
+S2, P2, R2 = 20, 40, 100
+def stage(ws, wc, S, P, R):                      # planet absolute speed, ring fixed
+    wp = wc * (1.0 - float(R) / P)
+    assert abs((wp - wc) + (float(S) / P) * (ws - wc)) < 1e-12
+    return wp
+k1 = float(S1) / (S1 + R1); k2 = float(S2) / (S2 + R2)      # carrier speed / sun speed
+# speeds in turns per turn of the input member; N = steps; TOT = input degrees over the GIF
+MODES = {
+ 1: dict(name='g1_input_stage', N=75, s1=1.0, c1=k1, s2=None, c2=None, inp='s1', out='c1', TOT=360.0 / k1),
+ 2: dict(name='g2_series', N=112, s1=1.0, c1=k1, s2=k1, c2=k1 * k2, inp='s1', out='c2', TOT=90.0 / (k1 * k2)),
+ 3: dict(name='g3_psru', N=108, s1=1.0 / k1, c1=1.0, s2=1.0 / k1, c2=k2 / k1, inp='c1', out='c2', TOT=360.0 / (k2 / k1)),
+}
+GREY = (0.62, 0.62, 0.65); PLAN = (0.55, 0.68, 0.82); HOUS = (0.82, 0.82, 0.84)
+COL = {'te_sun_in': (0.95, 0.55, 0.10), 'te_sun_out': (0.95, 0.85, 0.15), 'te_carrier_in_low': (0.85, 0.20, 0.55),
+       'te_spider_in': (0.55, 0.30, 0.85), 'te_ptfe_sun_mid': (0.45, 0.90, 0.45)}
+RED = (0.90, 0.0, 0.0); BLUE = (0.0, 0.35, 1.0)
+G_S1 = ['te_rod', 'te_sun_in', 'te_ptfe_washer_sun_upper']
+G_C1 = ['te_carrier_in_low', 'te_spider_in', 'te_ptfe_sun_mid', 'te_sun_bushing_upper'] + ['te_thrust_washer_in_%s_%s' % (a, b) for a in ('hi', 'lo') for b in 'abcde']
+G_P1 = ['te_planet_in_018', 'te_planet_in_090', 'te_planet_in_162', 'te_planet_in_234', 'te_planet_in_306']
+G_S2 = ['te_sun_out', 'te_ptfe_sun_tie']
+G_C2 = ['te_spider_out', 'te_carrier_out_top'] + ['te_thrust_washer_out_%s_%s' % (a, b) for a in ('hi', 'lo') for b in 'abc']
+G_P2 = ['te_planet_out_030', 'te_planet_out_150', 'te_planet_out_270']
+AZ, EL = -90.0, float(os.environ.get('GIF_EL', '30'))
+W, H = 1400, 1300
+SHADED = os.environ.get('GIF_SHADED', '1') == '1'
+def bar(r0, r1, wid, z0, z1, ang):
+    b = Part.makeBox(r1 - r0, wid, z1 - z0, V(r0, -wid / 2.0, z0)); b.rotate(O, Z, ang); return b
+t0 = time.time()
+try:
+    src = App.openDocument(HERE + '../production/gearbox_R_production.FCStd')
+    S = {o.Label: o.Shape.copy() for o in src.Objects if o.TypeId == 'Part::Feature'}
+    App.closeDocument(src.Name)
+    log('LOAD %d solids, %.1f s' % (len(S), time.time() - t0))
+    def half(k, zmin=None):
+        for off in (0.31, 0.05, 0.61, 1.1, 2.0):
+            keep = Part.makeBox(800, 400, 400 if zmin is None else 1900 - zmin, V(-400, off, 1600 if zmin is None else zmin))
+            try: c = S[k].common(keep)
+            except Exception: c = None
+            if c is not None and not c.isNull() and c.Volume > 0.02 * S[k].Volume:
+                log('CUT %s keep y > %.2f vol %.1f of %.1f' % (k, off, c.Volume, S[k].Volume)); return c
+        raise RuntimeError('no cut for ' + k)
+    HOUSING = half('SOLID010'); CAP = half('te_backcap', 1695.0)
+    for mode in SETS:
+        M = MODES[mode]; name = M['name']; N = M['N']
+        d = App.newDocument(name); objs = {}; grp = {}; cen = {}
+        def add(k, sh, col, tr, g):
+            o = d.addObject('Part::Feature', 'p'); o.Label = k; o.Shape = sh
+            o.ViewObject.ShapeColor = col; o.ViewObject.Transparency = tr
+            o.ViewObject.LineColor = (0.15, 0.15, 0.15); o.ViewObject.LineWidth = 1.0
+            if SHADED and (g in ('p1', 'p2') or k in ('te_sun_in', 'te_sun_out', 'SOLID010')): o.ViewObject.DisplayMode = 'Shaded'
+            objs[k] = (o, App.Placement(o.Placement)); grp[k] = g
+        add('SOLID010', HOUSING, HOUS, 0, 'fix')
+        two = M['s2'] is not None
+        if two: add('te_backcap', CAP, GREY, 82, 'fix')
+        TR = {'te_spider_in': 72, 'te_carrier_in_low': 45 if two else 0, 'te_carrier_out_top': 45}
+        for g, names in (('s1', G_S1), ('c1', G_C1), ('p1', G_P1)) + ((('s2', G_S2), ('c2', G_C2), ('p2', G_P2)) if two else ()):
+            for k in names:
+                if k not in S: log('ABSENT ' + k); continue
+                add(k, S[k], COL.get(k, PLAN if g in ('p1', 'p2') else GREY), TR.get(k, 0), g)
+                if g in ('p1', 'p2'): c = S[k].BoundBox.Center; cen[k] = V(c.x, c.y, 0)
+        # marks (bodies in memory only). Input red, output blue.
+        a_in0 = -90.0; a_out0 = -135.0 if mode == 2 else -90.0
+        ARM = bar(0, 58, 9, 1842, 1850, a_in0).fuse(Part.makeCylinder(13, 8, V(0, 0, 1842)))
+        TOPBAR = lambda a: bar(38, 97.5, 9, 1818.19, 1821.2, a).fuse(bar(96, 98.5, 9, 1806.3, 1821.2, a))
+        LOWBAR = lambda a: bar(107, 115, 14, 1699.4, 1715.6, a).fuse(bar(60, 115, 14, 1696.4, 1699.4, a))
+        if M['inp'] == 's1': add('mark_in', ARM, RED, 0, 's1')
+        else: add('mark_in', TOPBAR(a_in0), RED, 0, 'c1')
+        if M['out'] == 'c1': add('mark_out', TOPBAR(a_out0), BLUE, 0, 'c1')
+        else: add('mark_out', LOWBAR(a_out0), BLUE, 0, 'c2')
+        mc = {k: objs[k][0].Shape.BoundBox.Center for k in ('mark_in', 'mark_out')}
+        mc['mark_in'] = V(40 * math.cos(math.radians(a_in0)), 40 * math.sin(math.radians(a_in0)), 0) if M['inp'] == 's1' else mc['mark_in']
+        d.recompute()
+        w = dict(s1=M['s1'], c1=M['c1'], fix=0.0)
+        w['p1'] = stage(M['s1'], M['c1'], S1, P1, R1)
+        if two:
+            w.update(s2=M['s2'], c2=M['c2']); w['p2'] = stage(M['s2'], M['c2'], S2, P2, R2)
+        log('MODE %d %s N %d input total %.4f deg; speeds per input turn: %s' % (mode, name, N, M['TOT'], ', '.join('%s %.6f' % (g, w[g] / w[M['inp']]) for g in sorted(w))))
+        av = Gui.getDocument(d.Name).ActiveView
+        av.setCameraType('Orthographic')
+        az, el = math.radians(AZ), math.radians(EL)
+        dv = V(-math.cos(el) * math.cos(az), -math.cos(el) * math.sin(az), -math.sin(el))
+        right = dv.cross(Z); right.normalize(); up = right.cross(dv); up.normalize()
+        m = App.Matrix(right.x, up.x, -dv.x, 0, right.y, up.y, -dv.y, 0, right.z, up.z, -dv.z, 0, 0, 0, 0, 1)
+        av.setCameraOrientation(App.Rotation(m))
+        for _ in range(10): Gui.updateGui()
+        av.fitAll()
+        for _ in range(20): Gui.updateGui()
+        os.makedirs(HERE + name + ('_test' if TEST else ''), exist_ok=True)
+        frames = [0, N // 3 + 1, N] if TEST else list(range(N + 1))
+        for i in frames:
+            th_in = M['TOT'] * i / float(N)                      # input member angle, deg
+            th = {g: th_in * w[g] / w[M['inp']] for g in w}
+            for k, (o, P0) in objs.items():
+                g = grp[k]
+                if g in ('p1', 'p2'):
+                    car = 'c1' if g == 'p1' else 'c2'
+                    P = App.Placement(O, App.Rotation(Z, th[car])).multiply(App.Placement(O, App.Rotation(Z, th[g] - th[car]), cen[k]))
+                else:
+                    P = App.Placement(O, App.Rotation(Z, th[g]))
+                o.Placement = P.multiply(P0)
+            for _ in range(4): Gui.updateGui()
+            fn = HERE + name + ('_test' if TEST else '') + '/f%03d.png' % i
+            av.saveImage(fn, W, H, 'White')
+            ma = {}
+            for k in ('mark_in', 'mark_out'):
+                p = objs[k][0].Placement.multVec(mc[k]); ma[k] = math.degrees(math.atan2(p.y, p.x)) % 360.0
+            log('FRAME %s %03d in %.4f out %.4f | mark_in %.4f mark_out %.4f | %s | %d bytes' % (name, i, th[M['inp']], th[M['out']], ma['mark_in'], ma['mark_out'],
+                ' '.join('%s %.3f' % (g, th[g]) for g in sorted(th)), os.path.getsize(fn)))
+        App.closeDocument(d.Name)
+        log('SENTINEL_FRAMES %s OK %d frames, %.1f s' % (name, len(frames), time.time() - t0))
+    log('ALL_DONE %s %.1f s' % (TAG, time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for dd in list(App.listDocuments()): App.closeDocument(dd)
+    os._exit(0)
