@@ -1,0 +1,52 @@
+== Controls ==
+PASS  Control 1: sun 60, planet 20, ring 100 fixed = 2.6667  got 2.6667
+PASS  Control 2: sun 20, planet 40, ring 100 fixed = 6  got 6.0000
+PASS  Control 3: series = 16  got 16.0000
+PASS  Wrong-input control: ring 90 must differ from 2.6667 (control FAILS as intended)  got 2.5000
+PASS  Wrong-input control: planet 25 with sun 60 ring 100 fails Zr = Zs + 2Zp
+PASS  Good-input geometry: 60/20/100 and 20/40/100 pass Zr = Zs + 2Zp
+PASS  Zero control: ring = 0 teeth equivalent, sun speed 0 gives ratio undefined; sun only: ratio of ring teeth 0 is 1
+== Worked sets in the note ==
+PASS  Wolfrom one-rim 18/22/60/63 = 91.000  got 91.0000
+PASS  Printed 90.933 (SRC-4) differs from exact 91.000 by 0.067  diff 0.067
+PASS  Wolfrom 20/29/76/80 = 96.000  got 96.0000
+PASS  Simple stage 9/27/63 = 8.000  got 8.0000
+PASS  Current box 2.6667 x 6 = 16.0000
+== Closed forms in the note, compared after superposition ==
+PASS  Stepped single-ring formula 1 + (Zr*Zpa)/(Zs*Zpb) equals superposition, 500 random sets  0 mismatches
+PASS  Wolfrom two-rim formula equals superposition (value and sign), 500 random sets  0 mismatches
+PASS  Wolfrom one-rim formula equals superposition, 300 random sets  0 mismatches
+PASS  Stepped formula reduces to 1 + Zr/Zs when Zpa = Zpb
+PASS  Stepped stage needs (Zr*Zpa)/(Zs*Zpb) = 15 for 16:1  example Zs20 Zpa30 Zpb20 Zr200 -> 16.0000
+PASS  Direction: stepped single-ring ratio positive (carrier turns with sun) for all sets
+PASS  Direction: Wolfrom 91 and 96 sets positive (output ring turns with sun)
+PASS  Direction: Wolfrom 20/29/80/76 (rings swapped) gives negative ratio  got -95.000
+== Assembly and planet-count claims ==
+PASS  (60+100)/5 = 32 integer
+PASS  (20+100)/3 = 40 integer
+PASS  60/20/100 with 7 planets fails (known-bad)
+PASS  Stage 1 phase: 60, 20, 100 all multiples of 5
+PASS  Stage 2 phase: 20, 40, 100 not all multiples of 3
+PASS  60/63 admits N = 1, 3
+PASS  76/80 admits N = 1, 2, 4
+PASS  Neighbour clearance, stage 1 (aw 40, 5 planets, tip 22 in module units)  47.02 > 22
+PASS  Neighbour clearance, stage 2 (aw 30, 3 planets, tip 42)  51.96 > 42
+PASS  Parts count current 2 + 8 + 1 + 2 = 13
+== Efficiency arithmetic from summary intermediates ==
+PASS  SRC-4 eta0I = 0.9749, eta*0II = 0.9848  0.9749 0.9848
+PASS  Source chain (0.97, 0.98 -> 0.7143 -> 0.71) gives 0.707  0.7071
+PASS  Unrounded chain gives 0.763  0.7632, eta0II 0.7672
+PASS  Rounding eta*0II alone (eta0I = 0.97) gives 0.760  0.7603
+PASS  Source chain with 0.7143 unrounded (0.97, 0.7143) gives 0.711  0.7111
+PASS  Source chain with eta0I = 0.9749, eta*0II rounded (0.9749, 0.7143) gives 0.714  0.7138
+PASS  SRC-3 Eq. 4 with Fig. 10 and Fig. 12 values = 0.974  0.9744
+PASS  SRC-3 Fig. 14 standard 0.916, low-loss 0.979
+PASS  Eq. 5 with Fig. 12 ratios gives 95.4, tooth-count ratio gives 96 (note uses 96)  95.37
+PASS  0.97 x 0.97 = 0.9409
+PASS  Stage 1 eta0 0.9766 to 0.9793  0.9766 0.9793
+PASS  Stage 2 eta0 0.9815 to 0.9836  0.9815 0.9836
+INFO  series product unrounded 0.95851 to 0.96325; rounded-factor product 0.95853 to 0.96324
+PASS  Series product 0.9585 to 0.9633 as printed in the note  0.9585 0.9633
+INFO  output torque factor 16 x 0.9409 = 15.05; 16 x 0.9585..0.9633 = 15.34..15.41
+== Summary ==
+43 PASS, 0 FAIL of 43

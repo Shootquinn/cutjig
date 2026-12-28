@@ -21,5 +21,4 @@ Primary text not read. None is summarized or cited as fact until a PDF is suppli
 | Matsuki et al. bilateral drive gear (3K reduction, measured 89.0% forward / 85.3% backward as quoted by an index page) | not located | Author attribution unconfirmed; no open PDF found |
 | Mulzer, Wolfrom efficiency | not located | No work by this author found in TUM mediatum search |
 | Arnaudov, K., & Karaivanov, D. (2013). The torque method used for studying coupled two-carrier planetary gear trains. | https://hrcak.srce.hr/file/146836 | Downloaded and opens, but not selected inside the 12-source cap; two-carrier example, not 3K |
-| Garcia, P. L., Crispel, S., Saerens, E., Verstraten, T., & Lefeber, D. (2020). Compact gearboxes for modern robotics: a review. *Front. Robot. AI* 7:103. | https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00103/pdf | Downloaded (20 pp), not selected inside the 12-source cap |
 | Hoehn, Michaelis, Hinterstoisser, influence factors on gearbox power loss (2011), TUM mediatum | https://mediatum.ub.tum.de/download/1323611/1323611.pdf | Server returned HTML, no PDF |
