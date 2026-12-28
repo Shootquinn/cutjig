@@ -144,7 +144,7 @@ READ FIRST:
 
 **Lifecycle:** `cr_scratch/` accumulates across the session. The accumulator captures key decisions and outcomes across sessions; `cr_scratch/` provides the detailed reasoning behind those decisions. Do not delete `cr_scratch/` at session end.
 
-**Measurement files.** A file that reports measurements opens with a "Corrections to the brief" section listing every value in the brief that the measurement contradicts. Every number in it carries one tag: MEASURED (read from the model or a run), DERIVED (computed from measured values), or DECLARED (stated by the human or the brief).
+**Measurement files.** A file that reports measurements can open with a "Corrections to the brief" section listing every value in the brief that the measurement contradicts.
 
 ---
 
