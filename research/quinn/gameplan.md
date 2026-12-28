@@ -1125,6 +1125,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 24 plan r2 | 2026-12-28 | Quinn: no Fable for the lit review; the normal strategy, Sonnet agents, Opus for figure analysis. Steps row 24 updated: all sub-steps Sonnet, 24.3a Opus figure reads added. Still PLANNED, waits on his go. |
 | 22 close | 2026-12-28 | Quinn: "the new gearbox design has been approved and implemented"; he expects to redesign it again after the lit review. Step 22 Complete. No release or report edit asked. |
 | 24.1, 24.2 spawn | 2026-12-28 12:50 | Quinn: "proceed with step 24 of the gameplan file." Briefs saved: `step24/step24_1_prompt_software_engineer_test_plan.md`, `step24/step24_2_prompt_engineer_source_search.md`. Two Sonnet agents in background: Software Engineer test plan (output `step24/step24_1_software_engineer_test_plan.md`); Engineer source search (output `step24/step24_2_engineer_source_list.md`, PDFs to `context/literature/pdfs/`, gitignored: public repo). |
+| 24.1 return | 2026-12-28 12:55 | Test plan `step24/step24_1_software_engineer_test_plan.md`: 50 tests (A to H). Orchestrator rulings: 50 stands (no merge round); vendor statements marked UNCLEAR in the meeting summary get NOT FOUND IN SOURCES; E5 (a 16 to 1 single-stage tooth set) is answered from sources or stated as not given, no tooth-set design before 24.7; `[SRC-n]` slots are filled from the 24.2 list before 24.5. 24.2 still running. |
 ---
 
 ## Design Notes
