@@ -1,6 +1,6 @@
 # Prose Style Reference — Mechanics
 
-Companion lookup file to `style.md`. Source: John R. Trimble, *Writing with Style: Conversations on the Art of Writing*, 3rd ed. (Pearson, 2011), Part 2. American conventions throughout; where British practice differs, it is flagged.
+Lookup file. Source: John R. Trimble, *Writing with Style: Conversations on the Art of Writing*, 3rd ed. (Pearson, 2011), Part 2. American conventions throughout; where British practice differs, it is flagged.
 
 ---
 

@@ -78,7 +78,7 @@ Each project squawks the names of its parts and its other technical nouns 1 time
 
 ## STE and the other guides
 
-STE controls the words, the sentence length, the verb forms and the punctuation. The register and the rhythm of the text are in `style.md`. `structure.md` controls the arc and the sequence of the information. Usually these guides agree. Use STE where they do not agree. Thus, do not use a contraction, a semicolon or a figurative word picture, but use sentences of different lengths, with a maximum of 25 words.
+STE controls the words, the sentence length, the verb forms and the punctuation. `structure.md` controls the arc and the sequence of the information. Usually these guides agree. Use STE where they do not agree. Thus, do not use a contraction, a semicolon or a figurative word picture. The maximum length of a sentence is 25 words.
 
 ## Examples
 
