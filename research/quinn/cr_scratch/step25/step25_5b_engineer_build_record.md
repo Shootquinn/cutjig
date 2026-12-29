@@ -1,50 +1,50 @@
-# Step 25.5b / 25.5c build record: 16 to 1 Wolfrom gearbox, herringbone, wide teeth
-Files. Root: `wolfrom_gearbox_16to1.FCStd` (16 bodies, QMOD coordinates, colours), `wolfrom_gearbox_16to1.step` (25.1 MB, no threads modelled), `wolfrom_gearbox_16to1_section.png`, `wolfrom_gearbox_16to1_iso.png`. Step folder: `build_wolfrom_16.FCMacro` (46 s, `build_wolfrom_16.log`), `render_wolfrom_16.FCMacro` (25 s, `render_wolfrom_16.log`), `check_wolfrom_16.py` (402 s, `check_wolfrom_16.log`). FreeCAD 1.1 `freecadcmd.exe`; images from `freecad.exe`, `saveImage`.
-Teeth (25.5c): width 32.0 per band (two halves of 16.0), helix 15.0 deg, transverse module 2.0, normal module 1.9319, pressure angle 20 deg. `FACE_W` and `BETA` are the first two parameters of the macro. Overlap ratio per half 0.68.
+# Step 25.5e build record: 16 to 1 Wolfrom gearbox, herringbone, Quinn's fabrication method
+Files. Root: `wolfrom_gearbox_16to1.FCStd` (22 bodies, QMOD coordinates, colours), `wolfrom_gearbox_16to1.step` (25.4 MB, no threads modelled), `wolfrom_gearbox_16to1_section.png`, `wolfrom_gearbox_16to1_iso.png`, `wolfrom_gearbox_16to1_planet_fork.png`. In `research/quinn/cr_scratch/step25/`: `build_wolfrom_16.FCMacro` and `.log`, `check_wolfrom_16.py` and `.log`, `render_wolfrom_16.FCMacro` and `.log`. The cutaway mp4 and gif in the root show the 25.5c model.
+Teeth: 20 / 40 / 20 / 100 / 80, three planets, width 32.0 per band (two halves of 16.0), helix 15.0 deg, transverse module 2.0, normal module 1.9319, pressure angle 20 deg, backlash 0.30 circular per mesh. `FACE_W` and `BETA` are the first two parameters of the macro.
 
-## Parts (9 printed, 1 washer, 6 screws)
+## Parts (11 printed, 1 washer, 9 screws)
 | Body | Count | Description |
 |---|---|---|
-| `wg_sun_upper`, `wg_sun_lower` | 1 + 1 | 20 teeth z 1770.69 to 1802.69, split at the vee z 1786.69; 16.000 A/F socket through both, z 1760.69 to 1810.99; hubs D34 |
-| `wg_planet_000/120/240` | 3 | one piece: rim A 40 teeth z 1770.69 to 1802.69, neck D34, rim B 20 teeth z 1737.19 to 1769.19 (vee z 1753.19); bore D16.3 |
-| `wg_ring_housing` | 1 | OD 220.00, z 1715.89 to 1803.19; 100 teeth z 1770.19 to 1803.19 (the top face); land below the teeth, bore D189, z 1762.00 to 1770.19, with 6 blind radial M6 at z 1767.49 |
-| `wg_output_ring` | 1 | one piece, no split: 80 teeth z 1730.09 to 1769.69, wall OD 186, floor plate D204 z 1718.09 to 1730.09 (12.0), spigot OD 133.15, bore 112.0, 6 radial M6 at z 1708.39 |
-| `wg_carrier_upper` | 1 | plate D160 z 1802.99 to 1808.99 with three integral D16 pins down through the planets to z 1730.89 |
-| `wg_carrier_lower` | 1 | plate D152 z 1730.89 to 1736.89 with three integral D22 posts at r 65, 60/180/300 deg, to z 1804.99, M6 tapped; three D16 bores for the pin ends |
-| `wg_ptfe_washer_bottom` | 1 | D204/162 x 2.0, z 1715.89 to 1717.89, the present part |
-| `wg_screw_m6_carrier_a/b/c` | 3 | M6 x 30 countersunk, upper plate into the posts |
-| `wg_screw_m3_sun_a/b/c` | 3 | M3 x 35 cap screw, sun upper half into the lower half |
+| `wg_ring_housing` | 1 | OD 220.00, z 1715.89 to 1802.69; 100 teeth z 1770.19 to 1802.69 (the top face); plain bore D206 below the teeth, wall 7.00; 6 radial M6 tapped through the wall at z 1767.49 |
+| `wg_sun` | 1 | one piece: 20 teeth z 1770.69 to 1802.69, hub D34 on the output side down to z 1731.09; 16.000 A/F socket through, 71.60 long |
+| `wg_planet_a_000/120/240` | 3 | rim A, 40 teeth z 1770.69 to 1802.69, two prongs centred 180 deg apart down to z 1737.19 |
+| `wg_planet_b_000/120/240` | 3 | rim B, 20 teeth z 1737.19 to 1769.19, two prongs up to z 1802.69 |
+| `wg_output_ring` | 1 | plain ring: 80 teeth over the full height z 1730.09 to 1769.69, OD 200.0 (wall 17.59 at the tooth root), 6 M6 tapped 22 deep from the underside at r 91.5 |
+| `wg_output_flange` | 1 | plate D204 z 1718.09 to 1730.09, register lip 2.0 high around the ring OD, spigot OD 133.15, bore 112.0, 6 radial M6 at z 1708.39, 6 countersunk D6.2 holes at r 91.5 |
+| `wg_cage_output_plate` | 1 | plate D152 z 1730.89 to 1736.89, centre hole D36, three integral D18 posts at r 60.0 up to z 1804.99, M6 tapped 35 deep in each post end |
+| `wg_cage_top_plate` | 1 | plate D160 z 1802.99 to 1808.99, centre hole D24, three D18 recesses 2.0 deep over the post ends, three countersunk D6.2 holes |
+| `wg_screw_m6_cage_a/b/c` | 3 | M6 x 30 countersunk, top plate to post ends |
+| `wg_screw_m6_flange_a..f` | 6 | M6 x 30 countersunk, flange to ring, heads 0.30 below the thrust face |
+| `wg_ptfe_washer_bottom` | 1 | D204 / 162 x 2.0, z 1715.89 to 1717.89, existing part |
 
-Carrier: located by the three planets on the pins; centre bores D46 pass the sun tips (D43.86). Each pin is integral with the upper plate and its end sits line to line in a D16 bore of the lower plate; the three post screws clamp the plates. Herringbone teeth set the axial position of the planets, the sun and the output ring; no planet thrust washers.
+## Planet fork
+- Bore D18.3 on the D18 post (0.15 radial); the post is the journal for both halves over the full 65.50 planet length.
+- Four prongs, two per half, fill the tube between r 9.15 and r 13.90. Pocket radius in the other half 14.00 (0.10 radial). Rim B wall under the tooth root (r 17.585): 3.585.
+- Flanks: V section, faces 30 deg from the radial plane, 1.371 deep at mid wall. The rim A prong flank is the groove, the rim B prong flank is the ridge; a prong cannot move inward or outward past its neighbours.
+- Taper 2.0 deg along the axis. Rim A prong half width 50.69 deg at its root (the flush face), 39.31 deg at its tip; rim B prongs are the complement. Flanks meet line to line when the halves are closed.
+- Lash between the halves at the seated position: 0. Flank gap opens 0.024 per 1.0 of axial separation (about 0.24 deg of lash per 1.0). Axial float between the cage plates: 0.30 each side.
+- Clocking: rim B tooth on a rim A tooth (the 25.5c offset, 0 deg), fixed by the prong positions; the halves close in one position per half turn.
+## Sun and rod
+- Socket z 1731.09 to 1802.69. Present rod (101.24 long, bottom z 1783.06): 19.63 engagement. 46.00 engagement puts the rod bottom at z 1756.69: rod length 127.61.
 
-## Checks
-- C1 PASS. Teeth counted on sections: sun 20, rim A 40, rim B 20, fixed ring 100, output ring 80. Ratio 16.000000. Planet axes 60.0000 from the sun, fixed ring and output ring axes, at 0, 120, 240 deg.
-- C2 PASS. 9 meshes: common volume 0.000000 mm3; flank gap 0.136 each side (backlash 0.30 circular per mesh).
-- C3 PASS. 45 neighbour pairs, common volume 0 except the declared thread fits (M6 in the posts 238.0 mm3, M3 in the sun lower half 30.0 mm3). Gaps: planet to planet 20.08; pin in planet bore 0.150 radial; post to rim A 9.80; planet to carrier plates 0.30 each side; lower plate to floor plate 0.80; lower plate rim to output ring tips 2.07 radial; output ring wall to housing land 1.50 radial; output ring top to rim A 1.00; rim A to land top 0.50; plate to housing bore 1.00 radial; plate to washer 0.20; spigot in barrel 0.100 radial; housing line to line in the D220 bore.
-- C4 PASS. Housing OD 220.000. Axial stack, bore floor z 1717.89 to sun hub top z 1810.99: 93.10 against 102.50. Margin to the drill bevel underside (z 1820.39): 9.40. Housing top to the bevel underside at r 33 to 108.5 (z 1824.39): 21.20.
-- C5 PASS. Sun turned 137 deg, carrier 22.8333, planet spin -34.25, output ring 8.5625 (sun / 16.0000): 9 meshes, common volume 0, flank gap 0.136.
-- C6 PASS. 8 steps, largest common volume on any path 0.000000 mm3.
+## Checks (`check_wolfrom_16.log`, 95 s)
+- C1 PASS: counts 20 / 40 / 20 / 100 / 80 on sections, ratio 16.000000, centre distances 60.0000, rim A and rim B on one axis.
+- C2 PASS: 9 meshes at the start pose, common volume 0, flank gap 0.136.
+- C3 PASS: 70 neighbour pairs, 0 fail. Declared fits: fork flanks, post ends in the recesses, ring on the flange seat and lip (line to line); M6 threads in the posts and the ring. Smallest running gap 0.100 (prong to pocket, spigot to barrel bore).
+- C4 PASS: OD 220.000; stack 91.10 from the bore floor datum z 1717.89 to z 1808.99 (present gearbox 102.50); 11.40 to the drill bevel underside; housing, sun and rim A tops on z 1802.690.
+- C5 PASS: sun turned 137 deg, output ring 8.5625 deg, 9 meshes clear, planet halves clear of the posts and plates.
+- C6 PASS: 7 steps, common volume 0 on every path.
+- C7 PASS: smallest gap between bodies printed together 0.136 (tooth flanks); tip to root 0.483. Faces under 45 deg: the roofs of the six radial M6 tap holes (D4.93 bridge), none over another printed body. No housing feature lies between the rim A teeth and the bed.
 
-## Assembly order (on the bench, then into the cap)
-1. Output ring on a stand ring, spigot down.
-2. Housing down over the output ring (land r 94.5 over the wall r 93.0).
-3. Carrier lower plate with posts down into the output ring (r 76.0 inside the tips r 78.068).
-4. Planets one at a time: down at centre radius 55.5, then 4.5 outward into both rings at once. Rim A and rim B clear their ring tips at the same radius, 56.136, so the output ring is one piece.
-5. Carrier upper plate down: pins through the planets into the lower plate, posts into the recesses, three M6.
-6. Sun lower half up from below through the spigot bore, turning on its helix.
-7. Sun upper half down from above, turning on its helix; three M3.
-8. Washer on the cap floor; gearbox into the D220 bore; radial M6 in the housing and the spigot.
-
-## Dimensions chosen here
-- Teeth: addendum 1.0 and dedendum 1.25 on the normal module, profile shift 0, backlash 0.30. Tip/root radii: 20 teeth 21.932/17.585; 40 teeth 41.932/37.585; 100 teeth 98.068/102.415; 80 teeth 78.068/82.415.
-- Rim B tooth centre on a rim A tooth centre (offset 0 deg), all planets. Gap between the rims 1.50.
-- Carrier plates 6.00 thick. Pins D16 (0.15 radial in the bore); posts D22, recess 2.0 deep; M6 minor bore D4.934, 35 deep; D6.2 holes, 90 deg countersink D12.6; M3 at r 13 on the hex flats, D3.4 holes, D6.0 x 3.2 counterbores, D2.5 x 16 pilots.
-- Housing bore D206 below the land, 45 deg chamfer under the land; M6 holes blind to r 97.0. Spigot OD runs to z 1717.09, then a 1.0 chamfer.
-
+## Assembly order (C6)
+1. Input stage off the printer, flush face down: housing, sun, three rim A halves.
+2. Three rim B halves into the 80-tooth ring, each in at centre radius 55.5 then 4.5 outward into mesh.
+3. Ring with its rim B halves onto the input stage along the axis; rim B prongs enter the rim A halves; ring OD 200 in the D206 bore.
+4. Cage output plate in from the output side; three posts through rim B and rim A.
+5. Flip. Top plate onto the post ends, three M6 x 30.
+6. Flange onto the ring, six M6 x 30 from the underside.
+7. Washer on the cap floor; gearbox into the D220 bore, spigot into the inner barrel; six radial M6 in the housing, six in the spigot.
 ## Did not fit the brief
-- Housing M6 at z 1767.49: the hole tops (z 1769.96) are 0.23 below the fixed ring teeth (z 1770.19). The 25.5b lip above the teeth is removed.
-- Radial M6: 6 at each interface, on the 6 holes measured in the cap wall and in the inner barrel. The 25.5b brief says 3.
-- Rod: the present 101.24 rod (bottom z 1783.06) engages 27.93, 3.63 of it in the sun lower half. A 119.61 rod (bottom z 1764.69) engages 46.30, 22.00 of it in the lower half.
-- Sun lower half goes in from below, so the gearbox is built on the bench and lowered into the cap as one unit.
-- The present spider chamfer overlaps the inner barrel top corner (chamfer r 66.875 at z 1716.89, barrel bore r 66.675). The new spigot clears it by 0.20.
-- Iso image: output ring near quarter removed and carrier upper plate transparent, to show rim B and the sun.
+- Housing M6 holes at z 1767.49 top out 0.233 below the fixed-ring teeth; thread length in the wall 7.00.
+- The 100-tooth ring root (r 102.415) is inside the D206 bore, so the tooth band ends in a 0.585 step at z 1770.19. In the print orientation the step faces up.
+- Each planet half is located along the axis by its own herringbone mesh; no screw or clip closes the fork.

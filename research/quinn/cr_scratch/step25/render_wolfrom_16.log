@@ -1,24 +1,31 @@
-removed wolfrom_gearbox_16to1.20261228-221949.FCBak
-COLOURS saved, 16 bodies, 5341243 bytes
-SECTION wg_carrier_lower vol 85397.4 of 170794.8, plane y 0.00
-SECTION wg_carrier_upper vol 75483.2 of 150966.4, plane y 0.00
-SECTION wg_output_ring vol 312075.6 of 624149.7, plane y 0.00
-SECTION wg_planet_000 vol 92672.7 of 185342.0, plane y 0.00
-SECTION wg_planet_120 vol 185342.0 of 185342.0, plane y 0.00
-SECTION no half for wg_planet_240
+removed wolfrom_gearbox_16to1.20261229-040735.FCBak
+COLOURS saved, 22 bodies, 4963301 bytes
+SECTION wg_cage_output_plate vol 76304.1 of 152608.3, plane y 0.00
+SECTION wg_cage_top_plate vol 57753.1 of 115506.2, plane y 0.00
+SECTION wg_output_flange vol 174035.7 of 348070.1, plane y 0.00
+SECTION wg_output_ring vol 220621.6 of 441243.1, plane y 0.00
+SECTION wg_planet_a_000 vol 74801.7 of 149601.4, plane y 0.00
+SECTION wg_planet_a_120 vol 149601.4 of 149601.4, plane y 0.00
+SECTION no half for wg_planet_a_240
+SECTION wg_planet_b_000 vol 15734.0 of 31467.0, plane y 0.00
+SECTION wg_planet_b_120 vol 31467.0 of 31467.0, plane y 0.00
+SECTION no half for wg_planet_b_240
 SECTION wg_ptfe_washer_bottom vol 12073.1 of 24146.3, plane y 0.00
-SECTION wg_ring_housing vol 264909.8 of 529810.8, plane y 0.00
-SECTION wg_screw_m3_sun_a vol 159.3 of 318.7, plane y 0.00
-SECTION wg_screw_m3_sun_b vol 318.7 of 318.7, plane y 0.00
-SECTION no half for wg_screw_m3_sun_c
-SECTION wg_screw_m6_carrier_a vol 961.3 of 961.3, plane y 0.00
-SECTION wg_screw_m6_carrier_b vol 480.7 of 961.3, plane y 0.00
-SECTION no half for wg_screw_m6_carrier_c
-SECTION wg_sun_lower vol 11267.4 of 22534.4, plane y 0.00
-SECTION wg_sun_upper vol 10378.9 of 20757.3, plane y 0.00
+SECTION wg_ring_housing vol 230672.7 of 461344.4, plane y 0.00
+SECTION wg_screw_m6_cage_a vol 480.7 of 961.3, plane y 0.00
+SECTION wg_screw_m6_cage_b vol 961.3 of 961.3, plane y 0.00
+SECTION no half for wg_screw_m6_cage_c
+SECTION wg_screw_m6_flange_a vol 480.7 of 961.3, plane y 0.00
+SECTION wg_screw_m6_flange_b vol 961.3 of 961.3, plane y 0.00
+SECTION wg_screw_m6_flange_c vol 961.3 of 961.3, plane y 0.00
+SECTION wg_screw_m6_flange_d vol 480.7 of 961.3, plane y 0.00
+SECTION no half for wg_screw_m6_flange_e
+SECTION no half for wg_screw_m6_flange_f
+SECTION wg_sun vol 29495.5 of 58990.0, plane y 0.00
 SECTION INNER BARREL vol 18002.6 of 36005.2, plane y 0.00
 SECTION SOLID007 vol 760821.7 of 1521643.7, plane y 0.00
 SECTION te_backcap vol 607469.2 of 1214931.6, plane y 0.00
-IMAGE wolfrom_gearbox_16to1_section.png 128546 bytes, 16 solids
-IMAGE wolfrom_gearbox_16to1_iso.png 394011 bytes, 16 solids
-IMAGES_DONE 24.9 s
+IMAGE wolfrom_gearbox_16to1_section.png 135909 bytes, 20 solids
+IMAGE wolfrom_gearbox_16to1_iso.png 386801 bytes, 20 solids
+IMAGE wolfrom_gearbox_16to1_planet_fork.png 345001 bytes, 4 solids
+IMAGES_DONE 24.1 s

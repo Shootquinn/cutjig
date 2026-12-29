@@ -1,6 +1,6 @@
-# Step 25.5b / 25.5c Engineer: colours into wolfrom_gearbox_16to1.FCStd and the two images (GUI saveImage). Log: render_wolfrom_16.log.
+# Step 25.5e Engineer: colours into wolfrom_gearbox_16to1.FCStd and three images (GUI saveImage). Log: render_wolfrom_16.log.
 # Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" render_wolfrom_16.FCMacro
-import os, glob, time, traceback
+import os, glob, math, time, traceback
 import FreeCAD as App, FreeCADGui as Gui, Part
 V = App.Vector
 ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
@@ -10,13 +10,14 @@ LOG = open(HERE + 'render_wolfrom_16.log', 'w')
 def log(s): LOG.write(s + '\n'); LOG.flush()
 GREY = (0.78, 0.78, 0.80)
 def colour(k):
-    if k.startswith('wg_sun_lower'): return (0.95, 0.80, 0.15)
-    if k.startswith('wg_sun_upper'): return (0.95, 0.55, 0.10)
-    if k.startswith('wg_planet'): return (0.20, 0.50, 0.90)
+    if k == 'wg_sun': return (0.95, 0.60, 0.10)
+    if k.startswith('wg_planet_a'): return (0.20, 0.50, 0.90)
+    if k.startswith('wg_planet_b'): return (0.25, 0.80, 0.85)
     if k == 'wg_ring_housing': return (0.55, 0.58, 0.62)
     if k == 'wg_output_ring': return (0.25, 0.70, 0.35)
-    if k == 'wg_carrier_upper': return (0.60, 0.35, 0.85)
-    if k == 'wg_carrier_lower': return (0.85, 0.25, 0.55)
+    if k == 'wg_output_flange': return (0.60, 0.80, 0.30)
+    if k == 'wg_cage_top_plate': return (0.60, 0.35, 0.85)
+    if k == 'wg_cage_output_plate': return (0.85, 0.25, 0.55)
     if k.startswith('wg_ptfe'): return (0.95, 0.95, 0.90)
     if k.startswith('wg_screw'): return (0.15, 0.15, 0.17)
     return GREY
@@ -34,15 +35,21 @@ try:
     for f in glob.glob(ROOT + 'wolfrom_gearbox_16to1*.FCBak'): os.remove(f); log('removed ' + os.path.basename(f))
     log('COLOURS saved, %d bodies, %d bytes' % (len(S), os.path.getsize(fn)))
 
-    def shot(name, items, view, w, h):
+    def shot(name, items, view, w, h, direction=None):
         d = App.newDocument(name)
         for k, sh, col, tr in items:
             o = d.addObject('Part::Feature', 'p'); o.Label = k; o.Shape = sh
             o.ViewObject.ShapeColor = col; o.ViewObject.Transparency = tr
         d.recompute()
         v = Gui.getDocument(d.Name).ActiveView
-        v.setCameraType('Orthographic'); getattr(v, view)()
-        for _ in range(10): Gui.updateGui()
+        v.setCameraType('Orthographic')
+        if direction is None: getattr(v, view)()
+        else:
+            dd = V(*direction); dd.normalize(); right = dd.cross(V(0, 0, 1)); right.normalize(); up = right.cross(dd)
+            v.setCameraOrientation(App.Rotation(App.Matrix(right.x, up.x, -dd.x, 0, right.y, up.y, -dd.y, 0, right.z, up.z, -dd.z, 0, 0, 0, 0, 1)))
+        for _ in range(40): Gui.updateGui(); time.sleep(0.03)
+        v.fitAll()
+        for _ in range(40): Gui.updateGui(); time.sleep(0.03)
         v.fitAll()
         for _ in range(20): Gui.updateGui(); v.redraw()
         v.saveImage(ROOT + name + '.png', w, h, 'White')
@@ -68,15 +75,23 @@ try:
         items.append((k, c, colour(k), 0))
     shot('wolfrom_gearbox_16to1_section', items, 'viewFront', 3200, 2200)
 
-    # gear train: housing with the near half removed, output ring with the near quarter removed, carrier upper plate transparent
-    near = Part.makeBox(400, 400, 200, V(0, -400, 1680)); near.rotate(V(0, 0, 0), V(0, 0, 1), -45)        # half space x - y > 0, rotated about the axis
+    # gear train: housing with three quarters removed, output ring and flange with the near quarter removed, cage top plate transparent
     quarter = Part.makeBox(200, 200, 200, V(0, -200, 1680))
     items = []
     for k, sh in S.items():
         if k == 'wg_ring_housing': sh = sh.cut(Part.makeBox(400, 200, 200, V(-200, -200, 1680)).fuse(Part.makeBox(200, 400, 200, V(0, -200, 1680))))
-        if k == 'wg_output_ring': sh = sh.cut(quarter)
-        items.append((k, sh, colour(k), 65 if k == 'wg_carrier_upper' else 0))
+        if k in ('wg_output_ring', 'wg_output_flange', 'wg_ptfe_washer_bottom'): sh = sh.cut(quarter)
+        if k.startswith('wg_screw_m6_flange') and sh.BoundBox.Center.x > 0 and sh.BoundBox.Center.y < 1: continue
+        items.append((k, sh, colour(k), 65 if k == 'wg_cage_top_plate' else 0))
     shot('wolfrom_gearbox_16to1_iso', items, 'viewIsometric', 3000, 2600)
+
+    # planet pair at 0 deg: apart (rim A lifted 75 off rim B) and together, moved side by side
+    a, b = S['wg_planet_a_000'], S['wg_planet_b_000']
+    def moved(s, dx, dz):
+        c = s.copy(); c.translate(V(dx - 60.0, 0, dz)); return c
+    items = [('rim A apart', moved(a, -60, 75), colour('wg_planet_a'), 0), ('rim B apart', moved(b, -60, 0), colour('wg_planet_b'), 0),
+             ('rim A together', moved(a, 60, 0), colour('wg_planet_a'), 0), ('rim B together', moved(b, 60, 0), colour('wg_planet_b'), 0)]
+    shot('wolfrom_gearbox_16to1_planet_fork', items, None, 3000, 2400, direction=(0.35, 1.0, 0.42))
     log('IMAGES_DONE %.1f s' % (time.time() - t0))
 except Exception:
     log('ERROR\n' + traceback.format_exc())

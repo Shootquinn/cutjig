@@ -1,149 +1,164 @@
-MODEL 16 bodies: wg_carrier_lower, wg_carrier_upper, wg_output_ring, wg_planet_000, wg_planet_120, wg_planet_240, wg_ptfe_washer_bottom, wg_ring_housing, wg_screw_m3_sun_a, wg_screw_m3_sun_b, wg_screw_m3_sun_c, wg_screw_m6_carrier_a, wg_screw_m6_carrier_b, wg_screw_m6_carrier_c, wg_sun_lower, wg_sun_upper
-C1 PASS teeth counted on sections: sun 20 and 20 (halves), rim A [40.0, 40.0, 40.0], rim B [20.0, 20.0, 20.0], fixed ring 100, output ring 80
+MODEL 22 bodies: wg_cage_output_plate, wg_cage_top_plate, wg_output_flange, wg_output_ring, wg_planet_a_000, wg_planet_a_120, wg_planet_a_240, wg_planet_b_000, wg_planet_b_120, wg_planet_b_240, wg_ptfe_washer_bottom, wg_ring_housing, wg_screw_m6_cage_a, wg_screw_m6_cage_b, wg_screw_m6_cage_c, wg_screw_m6_flange_a, wg_screw_m6_flange_b, wg_screw_m6_flange_c, wg_screw_m6_flange_d, wg_screw_m6_flange_e, wg_screw_m6_flange_f, wg_sun
+C1 PASS teeth counted on sections: sun 20 (both halves of the vee), rim A [40.0, 40.0, 40.0], rim B [20.0, 20.0, 20.0], fixed ring 100, output ring 80
 C1 PASS ratio from the counts 16.000000
-C1 PASS planet axis to sun axis, fixed ring axis, output ring axis: ['60.0000 / 60.0000 / 60.0000', '60.0000 / 60.0000 / 60.0000', '60.0000 / 60.0000 / 60.0000']; planet angles ['0.000', '120.000', '240.000']
-C1 PASS pitch centre distance from the counts at module 2.0: 60.000 / 60.000 / 60.000
-C1 time 18.4 s
-  start pose mesh planet 000 / sun: common 0.000000 mm3, flank gap 0.1360 mm
-  start pose mesh planet 000 / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
-  start pose mesh planet 000 / output ring: common 0.000000 mm3, flank gap 0.1360 mm
-  start pose mesh planet 120 / sun: common 0.000000 mm3, flank gap 0.1360 mm
-  start pose mesh planet 120 / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
-  start pose mesh planet 120 / output ring: common 0.000000 mm3, flank gap 0.1360 mm
-  start pose mesh planet 240 / sun: common 0.000000 mm3, flank gap 0.1360 mm
-  start pose mesh planet 240 / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
-  start pose mesh planet 240 / output ring: common 0.000000 mm3, flank gap 0.1360 mm
+C1 PASS rim A axis to sun axis and to fixed ring axis, rim B axis to output ring axis: ['60.0000 / 60.0000 / 60.0000', '60.0000 / 60.0000 / 60.0000', '60.0000 / 60.0000 / 60.0000']; planet angles ['0.000', '120.000', '240.000']; rim A to rim B axis offset 0.000000
+C1 time 7.7 s
+  start pose mesh planet 000 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
+  start pose mesh planet 000 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
+  start pose mesh planet 000 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
+  start pose mesh planet 120 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
+  start pose mesh planet 120 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
+  start pose mesh planet 120 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
+  start pose mesh planet 240 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
+  start pose mesh planet 240 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
+  start pose mesh planet 240 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
 C2 PASS start pose: 9 meshes, largest common volume 0.000000 mm3, smallest flank gap 0.1360 mm
-C2 time 38.3 s
-  washer: model volume 24146.28, QMOD te_ptfe_washer_bottom 24146.28, common 24146.28
-  wg_planet_000 | wg_planet_120: common 0.0000 mm3 (clear)
-  wg_planet_120 | wg_planet_240: common 0.0000 mm3 (clear)
-  wg_planet_240 | wg_planet_000: common 0.0000 mm3 (clear)
-  wg_planet_000 | wg_carrier_upper: common 0.0000 mm3 (clear)
-  wg_planet_000 | wg_carrier_lower: common 0.0000 mm3 (clear)
-  wg_planet_120 | wg_carrier_upper: common 0.0000 mm3 (clear)
-  wg_planet_120 | wg_carrier_lower: common 0.0000 mm3 (clear)
-  wg_planet_240 | wg_carrier_upper: common 0.0000 mm3 (clear)
-  wg_planet_240 | wg_carrier_lower: common 0.0000 mm3 (clear)
-  wg_carrier_upper | wg_carrier_lower: common 0.0000 mm3 (line to line: D16 pin ends in the D16 bores, D22 post tops in the recesses)
-  wg_carrier_upper | wg_sun_lower: common 0.0000 mm3 (clear)
-  wg_carrier_upper | wg_sun_upper: common 0.0000 mm3 (clear)
-  wg_carrier_upper | wg_ring_housing: common 0.0000 mm3 (clear)
-  wg_carrier_upper | wg_output_ring: common 0.0000 mm3 (clear)
-  wg_carrier_lower | wg_sun_lower: common 0.0000 mm3 (clear)
-  wg_carrier_lower | wg_sun_upper: common 0.0000 mm3 (clear)
-  wg_carrier_lower | wg_ring_housing: common 0.0000 mm3 (clear)
-  wg_carrier_lower | wg_output_ring: common 0.0000 mm3 (clear)
-  wg_sun_lower | wg_sun_upper: common 0.0000 mm3 (face contact at the vee)
-  wg_sun_lower | wg_output_ring: common 0.0000 mm3 (clear)
+C2 time 14.8 s
+  wg_planet_a_000 | wg_planet_b_000: common 0.0000 mm3 (line to line: fork flanks)
+  wg_planet_a_000 | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_planet_b_000 | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_planet_a_000 | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_planet_b_000 | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_planet_a_000 | wg_output_ring: common 0.0000 mm3 (clear)
+  wg_planet_b_000 | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_planet_b_000 | wg_sun: common 0.0000 mm3 (clear)
+  wg_planet_b_000 | wg_ring_housing: common 0.0000 mm3 (clear)
+  wg_planet_a_120 | wg_planet_b_120: common 0.0000 mm3 (line to line: fork flanks)
+  wg_planet_a_120 | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_planet_b_120 | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_planet_a_120 | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_planet_b_120 | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_planet_a_120 | wg_output_ring: common 0.0000 mm3 (clear)
+  wg_planet_b_120 | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_planet_b_120 | wg_sun: common 0.0000 mm3 (clear)
+  wg_planet_b_120 | wg_ring_housing: common 0.0000 mm3 (clear)
+  wg_planet_a_240 | wg_planet_b_240: common 0.0000 mm3 (line to line: fork flanks)
+  wg_planet_a_240 | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_planet_b_240 | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_planet_a_240 | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_planet_b_240 | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_planet_a_240 | wg_output_ring: common 0.0000 mm3 (clear)
+  wg_planet_b_240 | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_planet_b_240 | wg_sun: common 0.0000 mm3 (clear)
+  wg_planet_b_240 | wg_ring_housing: common 0.0000 mm3 (clear)
+  wg_planet_a_000 | wg_planet_a_120: common 0.0000 mm3 (clear)
+  wg_planet_b_000 | wg_planet_b_120: common 0.0000 mm3 (clear)
+  wg_sun | wg_cage_output_plate: common 0.0000 mm3 (clear)
+  wg_sun | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_sun | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_cage_output_plate | wg_cage_top_plate: common 0.0000 mm3 (line to line: D18 post ends in the recesses)
+  wg_cage_output_plate | wg_output_ring: common 0.0000 mm3 (clear)
+  wg_cage_output_plate | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_cage_top_plate | wg_ring_housing: common 0.0000 mm3 (clear)
+  wg_output_ring | wg_output_flange: common 0.0000 mm3 (line to line: seat and register lip)
   wg_output_ring | wg_ring_housing: common 0.0000 mm3 (clear)
-  wg_output_ring | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_output_flange | wg_ring_housing: common 0.0000 mm3 (clear)
+  wg_output_flange | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
   wg_ring_housing | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
-  wg_screw_m6_carrier_a | wg_carrier_upper: common 0.0000 mm3 (clear)
-  wg_screw_m6_carrier_a | wg_carrier_lower: common 238.0124 mm3 (screw fit: M6 thread in the post)
-  wg_screw_m3_sun_a | wg_sun_upper: common 0.0000 mm3 (clear)
-  wg_screw_m3_sun_a | wg_sun_lower: common 30.0218 mm3 (screw fit: M3 thread in the lower half)
-  wg_screw_m6_carrier_b | wg_carrier_upper: common 0.0000 mm3 (clear)
-  wg_screw_m6_carrier_b | wg_carrier_lower: common 238.0124 mm3 (screw fit: M6 thread in the post)
-  wg_screw_m3_sun_b | wg_sun_upper: common 0.0000 mm3 (clear)
-  wg_screw_m3_sun_b | wg_sun_lower: common 30.0218 mm3 (screw fit: M3 thread in the lower half)
-  wg_screw_m6_carrier_c | wg_carrier_upper: common 0.0000 mm3 (clear)
-  wg_screw_m6_carrier_c | wg_carrier_lower: common 238.0124 mm3 (screw fit: M6 thread in the post)
-  wg_screw_m3_sun_c | wg_sun_upper: common 0.0000 mm3 (clear)
-  wg_screw_m3_sun_c | wg_sun_lower: common 30.0218 mm3 (screw fit: M3 thread in the lower half)
-  wg_screw_m6_carrier_a | wg_planet_000: common 0.0000 mm3 (clear)
-  wg_screw_m6_carrier_a | wg_planet_120: common 0.0000 mm3 (clear)
-  wg_screw_m6_carrier_a | wg_planet_240: common 0.0000 mm3 (clear)
-  wg_output_ring | te_backcap: common 0.0000 mm3 (clear)
-  wg_ptfe_washer_bottom | te_backcap: common 0.0000 mm3 (face contact on the cap floor)
+  wg_screw_m6_cage_a | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_screw_m6_cage_a | wg_cage_output_plate: common 238.0124 mm3 (screw fit: M6 thread in the post)
+  wg_screw_m6_cage_b | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_screw_m6_cage_b | wg_cage_output_plate: common 238.0124 mm3 (screw fit: M6 thread in the post)
+  wg_screw_m6_cage_c | wg_cage_top_plate: common 0.0000 mm3 (clear)
+  wg_screw_m6_cage_c | wg_cage_output_plate: common 238.0124 mm3 (screw fit: M6 thread in the post)
+  wg_screw_m6_flange_a | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_a | wg_output_ring: common 167.5241 mm3 (screw fit: M6 thread in the ring)
+  wg_screw_m6_flange_a | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_b | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_b | wg_output_ring: common 167.5241 mm3 (screw fit: M6 thread in the ring)
+  wg_screw_m6_flange_b | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_c | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_c | wg_output_ring: common 167.5241 mm3 (screw fit: M6 thread in the ring)
+  wg_screw_m6_flange_c | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_d | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_d | wg_output_ring: common 167.5241 mm3 (screw fit: M6 thread in the ring)
+  wg_screw_m6_flange_d | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_e | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_e | wg_output_ring: common 167.5241 mm3 (screw fit: M6 thread in the ring)
+  wg_screw_m6_flange_e | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_f | wg_output_flange: common 0.0000 mm3 (clear)
+  wg_screw_m6_flange_f | wg_output_ring: common 167.5241 mm3 (screw fit: M6 thread in the ring)
+  wg_screw_m6_flange_f | wg_ptfe_washer_bottom: common 0.0000 mm3 (clear)
+  wg_output_flange | te_backcap: common 0.0000 mm3 (clear)
   wg_ring_housing | te_backcap: common 0.0000 mm3 (line to line in the D220 bore, seat on the cap floor)
-  wg_output_ring | INNER BARREL: common 0.0000 mm3 (clear)
+  wg_output_flange | INNER BARREL: common 0.0000 mm3 (clear)
   wg_ring_housing | SOLID007 drill bevel: common 0.0000 mm3 (clear)
-  wg_carrier_upper | SOLID007 drill bevel: common 0.0000 mm3 (clear)
-  wg_sun_upper | SOLID007 drill bevel: common 0.0000 mm3 (clear)
+  wg_cage_top_plate | SOLID007 drill bevel: common 0.0000 mm3 (clear)
+  gap post in rim A prong bore (radial): 0.150
+  gap post in rim B prong bore (radial): 0.150
+  gap prong outer face to slot wall (radial): 0.100
   gap planet to planet (rim A tips): 20.080
-  gap planet bore to pin (radial): 0.150
-  gap carrier post to planet rim A: 9.796
-  gap planet underside to carrier lower plate: 0.300
-  gap planet rim A underside to housing land top: 0.500
-  gap carrier upper plate to planet top: 0.300
-  gap carrier lower plate to output ring floor plate: 0.800
-  gap carrier lower plate rim to output ring tooth tips (radial): 2.068
-  gap output ring wall to housing land (radial): 1.500
-  gap output ring plate rim to housing bore (radial): 1.000
+  gap planet underside to cage output plate: 0.300
+  gap cage top plate to the flush face: 0.300
+  gap cage output plate to flange plate: 0.800
+  gap cage output plate rim to output ring tooth tips (radial): 2.068
+  gap sun hub in cage output plate hole (radial): 1.000
+  gap sun hub underside to flange plate top: 1.000
+  gap output ring wall to housing bore (radial): 3.000
+  gap flange rim to housing bore (radial): 1.000
   gap output ring top to rim A underside: 1.000
-  gap output ring plate to washer: 0.200
+  gap flange plate to washer: 0.200
+  gap flange screw head below the thrust face: 0.300
   gap spigot to inner barrel bore (radial): 0.100
-  gap output ring to back cap: 2.200
-  gap housing top to drill bevel underside (axial, r 33 to 108.5): 21.200
-  gap sun upper hub top to drill bevel underside (axial at the axis): 9.400
-  gap top of stack to drill bevel (distToShape, housing): 10.623
-C3 PASS 45 neighbour pairs, 0 fail; smallest running gap 0.100 mm
-C3 time 49.8 s
+  gap housing M6 hole top to the fixed ring teeth: 0.233
+  gap cage top plate to drill bevel underside (axial at the axis, z 1820.39): 11.400
+  fork: rim B turned -0.2 / +0.2 deg on its axis against rim A: common 25.033 / 25.033 mm3 (0 lash at the seated position when both are over 0)
+  fork: flank gap with rim B 1.0 short of its seat: 0.0241 mm; rim A prong pocket radius in rim B 14.000, wall under the tooth root 3.585
+C3 PASS 70 neighbour pairs, 0 fail; smallest running gap 0.100 mm; fork lash 0 at the seat
+C3 time 17.5 s
 C4 PASS housing OD 220.000, largest body radius 110.000
-C4 PASS axial stack, bore floor datum z 1717.89 to the sun hub top z 1810.99: 93.10; present gearbox 102.50; margin to the drill bevel underside z 1820.39: 9.40; spigot underside z 1699.39
-  sun 137.000 deg, carrier 22.8333 deg, planet spin -34.2500 deg, output ring 8.56250 deg (sun / 16.0000)
-  sun turned 137 deg mesh planet 000 / sun: common 0.000000 mm3, flank gap 0.1360 mm
-  sun turned 137 deg mesh planet 000 / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
-  sun turned 137 deg mesh planet 000 / output ring: common 0.000000 mm3, flank gap 0.1360 mm
-  sun turned 137 deg mesh planet 120 / sun: common 0.000000 mm3, flank gap 0.1360 mm
-  sun turned 137 deg mesh planet 120 / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
-  sun turned 137 deg mesh planet 120 / output ring: common 0.000000 mm3, flank gap 0.1360 mm
-  sun turned 137 deg mesh planet 240 / sun: common 0.000000 mm3, flank gap 0.1360 mm
-  sun turned 137 deg mesh planet 240 / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
-  sun turned 137 deg mesh planet 240 / output ring: common 0.000000 mm3, flank gap 0.1360 mm
+C4 PASS axial stack, bore floor datum z 1717.89 to the cage top plate z 1808.99: 91.10; present gearbox 102.50; margin to the drill bevel underside z 1820.39: 11.40; spigot underside z 1699.39
+C4 PASS flush plane: housing, sun and three rim A tops at z 1802.690 (spread 0.000000)
+  sun 137.000 deg, cage 22.8333 deg, planet spin -34.2500 deg, output ring 8.56250 deg (sun / 16.0000)
+  sun turned 137 deg mesh planet 000 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
+  sun turned 137 deg mesh planet 000 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
+  sun turned 137 deg mesh planet 000 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
+  sun turned 137 deg mesh planet 120 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
+  sun turned 137 deg mesh planet 120 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
+  sun turned 137 deg mesh planet 120 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
+  sun turned 137 deg mesh planet 240 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
+  sun turned 137 deg mesh planet 240 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
+  sun turned 137 deg mesh planet 240 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
 C5 PASS sun turned 137 deg: 9 meshes, largest common volume 0.000000 mm3, smallest flank gap 0.1360 mm
-C5 PASS output ring angle = sun angle / 16.0000; planets on the carrier pins at the pose, common 0.000000 mm3
-C5 time 50.7 s
-  planet 000 centre radius 55.5, 80 above its place: common 0.000000 mm3
-  planet 000 centre radius 55.5, 60 above its place: common 0.000000 mm3
-  planet 000 centre radius 55.5, 40 above its place: common 0.000000 mm3
-  planet 000 centre radius 55.5, 20 above its place: common 0.000000 mm3
-  planet 000 centre radius 55.5, 5 above its place: common 0.000000 mm3
-  planet 000 centre radius 55.5, 0 above its place: common 0.000000 mm3
-  planet 000 centre radius 57.0, 0 above its place: common 0.000000 mm3
-  planet 000 centre radius 58.5, 0 above its place: common 0.000000 mm3
-  planet 120 centre radius 55.5, 80 above its place: common 0.000000 mm3
-  planet 120 centre radius 55.5, 60 above its place: common 0.000000 mm3
-  planet 120 centre radius 55.5, 40 above its place: common 0.000000 mm3
-  planet 120 centre radius 55.5, 20 above its place: common 0.000000 mm3
-  planet 120 centre radius 55.5, 5 above its place: common 0.000000 mm3
-  planet 120 centre radius 55.5, 0 above its place: common 0.000000 mm3
-  planet 120 centre radius 57.0, 0 above its place: common 0.000000 mm3
-  planet 120 centre radius 58.5, 0 above its place: common 0.000000 mm3
-  planet 240 centre radius 55.5, 80 above its place: common 0.000000 mm3
-  planet 240 centre radius 55.5, 60 above its place: common 0.000000 mm3
-  planet 240 centre radius 55.5, 40 above its place: common 0.000000 mm3
-  planet 240 centre radius 55.5, 20 above its place: common 0.000000 mm3
-  planet 240 centre radius 55.5, 5 above its place: common 0.000000 mm3
-  planet 240 centre radius 55.5, 0 above its place: common 0.000000 mm3
-  planet 240 centre radius 57.0, 0 above its place: common 0.000000 mm3
-  planet 240 centre radius 58.5, 0 above its place: common 0.000000 mm3
-  sun lower half 45 below its place: common 0.000000 mm3
-  sun lower half 30 below its place: common 0.000000 mm3
-  sun lower half 20 below its place: common 0.000000 mm3
-  sun lower half 16 below its place: common 0.000000 mm3
-  sun lower half 12 below its place: common 0.000000 mm3
-  sun lower half 8 below its place: common 0.000000 mm3
-  sun lower half 4 below its place: common 0.000000 mm3
-  sun lower half 2 below its place: common 0.000000 mm3
-  sun upper half 45 above its place: common 0.000000 mm3
-  sun upper half 30 above its place: common 0.000000 mm3
-  sun upper half 20 above its place: common 0.000000 mm3
-  sun upper half 16 above its place: common 0.000000 mm3
-  sun upper half 12 above its place: common 0.000000 mm3
-  sun upper half 8 above its place: common 0.000000 mm3
-  sun upper half 4 above its place: common 0.000000 mm3
-  sun upper half 2 above its place: common 0.000000 mm3
-  step 1 output ring on a stand ring, spigot down, floor plate 2.20 above the bench plane (washer and gap): largest common volume on the path 0.000000 mm3
-  step 2 fixed ring housing down over the output ring (housing land r 94.5 over the output ring wall r 93.0; bore r 103.0 over the plate r 102.0): largest common volume on the path 0.000000 mm3
-  step 3 carrier lower plate with its three posts down into the output ring (plate r 76.0 inside the tooth tips r 78.068): largest common volume on the path 0.000000 mm3
-  step 4 three planets, one at a time: down at centre radius 55.5 (rim A tips at r 97.432 inside the fixed ring tips r 98.068; rim B tips at r 77.432 inside the output ring tips r 78.068), then 4.5 outward into both rings at once: largest common volume on the path 0.000000 mm3
-  step 5 carrier upper plate down: three pins through the planet bores into the lower plate, posts into the recesses; three M6 x 30: largest common volume on the path 0.000000 mm3
-  step 6 sun lower half up from below through the spigot bore and the carrier bore r 23.0, turning on its helix: largest common volume on the path 0.000000 mm3
-  step 7 sun upper half down from above through the carrier bore, turning on its helix; three M3 x 35 join the halves: largest common volume on the path 0.000000 mm3
-  step 8 PTFE washer on the cap floor; gearbox down into the D220 bore with the drill bevel off, spigot into the inner barrel; six radial M6 in the housing, six in the spigot: largest common volume on the path 0.000000 mm3
-C6 PASS 8 steps, largest common volume on any path 0.000000 mm3
-C6 time 244.3 s
-SUMMARY C1 PASS, C2 PASS, C3 PASS, C4 PASS, C5 PASS, C6 PASS
-SENTINEL_DONE 401.8 s
+C5 PASS output ring angle = sun angle / 16.0000; planet halves on the cage posts at the pose, common 0.000000 mm3; rim A against rim B 0.000000 mm3
+C5 time 17.8 s
+  rim B 000 at centre radius 55.5 in the output ring: common 0.000000 mm3
+  rim B 000 at centre radius 57.0 in the output ring: common 0.000000 mm3
+  rim B 000 at centre radius 58.5 in the output ring: common 0.000000 mm3
+  rim B 120 at centre radius 55.5 in the output ring: common 0.000000 mm3
+  rim B 120 at centre radius 57.0 in the output ring: common 0.000000 mm3
+  rim B 120 at centre radius 58.5 in the output ring: common 0.000000 mm3
+  rim B 240 at centre radius 55.5 in the output ring: common 0.000000 mm3
+  rim B 240 at centre radius 57.0 in the output ring: common 0.000000 mm3
+  rim B 240 at centre radius 58.5 in the output ring: common 0.000000 mm3
+  ring and rim B halves 70 short of their seat: common 0.000000 mm3
+  ring and rim B halves 50 short of their seat: common 0.000000 mm3
+  ring and rim B halves 30 short of their seat: common 0.000000 mm3
+  ring and rim B halves 15 short of their seat: common 0.000000 mm3
+  ring and rim B halves 5 short of their seat: common 0.000000 mm3
+  ring and rim B halves 1 short of their seat: common 0.000000 mm3
+  step 1 input stage off the printer, flush face down: housing, sun, three rim A halves, meshed as printed (C7): largest common volume on the path 0.000000 mm3
+  step 2 three rim B halves into the 80-tooth ring, one at a time: in at centre radius 55.5 (tips r 77.432 inside the ring tips r 78.068), then 4.5 outward into mesh: largest common volume on the path 0.000000 mm3
+  step 3 ring with the three rim B halves onto the input stage along the axis: rim B prongs into the rim A halves, ring inside the housing bore (r 100.0 in r 103.0): largest common volume on the path 0.000000 mm3
+  step 4 cage output plate in from the output side: three D18 posts through rim B and rim A, plate r 76.0 inside the ring tips r 78.068, hole over the sun hub: largest common volume on the path 0.000000 mm3
+  step 5 flip; cage top plate onto the three post ends, three countersunk M6 x 30: largest common volume on the path 0.000000 mm3
+  step 6 output flange onto the ring (register lip r 100.0), six countersunk M6 x 30 from the underside: largest common volume on the path 0.000000 mm3
+  step 7 washer on the cap floor; gearbox into the D220 bore, spigot into the inner barrel; six radial M6 in the housing, six in the spigot: largest common volume on the path 0.000000 mm3
+C6 PASS 7 steps, largest common volume on any path 0.000000 mm3
+C6 time 33.6 s
+  printed-together gap sun to rim A (flank): 0.1360
+  printed-together gap rim A tooth tip to fixed ring tooth root (radial): 0.4830
+  printed-together gap sun tooth tip to rim A tooth root (radial): 0.4830
+  printed-together gap rim A to rim A: 20.0797
+  printed-together gap sun hub to rim A prong tube: 29.1000
+  printed-together gap rim A prong tube to housing bore: 29.1000
+  face under 45 deg: wg_ring_housing face 6 z 1765.02..1769.96 area 108.5, roof of a radial D4.93 hole, from r 102.97 outward, printed bodies between it and the bed []
+  face under 45 deg: wg_ring_housing face 7 z 1765.02..1769.96 area 108.5, roof of a radial D4.93 hole, from r 102.97 outward, printed bodies between it and the bed []
+  face under 45 deg: wg_ring_housing face 8 z 1765.02..1769.96 area 108.5, roof of a radial D4.93 hole, from r 102.97 outward, printed bodies between it and the bed []
+  face under 45 deg: wg_ring_housing face 9 z 1765.02..1769.96 area 108.5, roof of a radial D4.93 hole, from r 102.97 outward, printed bodies between it and the bed []
+  face under 45 deg: wg_ring_housing face 10 z 1765.02..1769.96 area 108.5, roof of a radial D4.93 hole, from r 102.97 outward, printed bodies between it and the bed []
+  face under 45 deg: wg_ring_housing face 11 z 1765.02..1769.96 area 108.5, roof of a radial D4.93 hole, from r 102.97 outward, printed bodies between it and the bed []
+C7 PASS smallest gap between bodies printed together 0.136 mm (tooth flanks); faces under 45 deg off the bed face: 6 (roofs of the six radial M6 tap holes, D4.93 bridge); of these over another printed body: 0; tooth flanks stand 75 deg from the bed plane
+C7 time 3.3 s
+SUMMARY C1 PASS, C2 PASS, C3 PASS, C4 PASS, C5 PASS, C6 PASS, C7 PASS
+SENTINEL_DONE 94.8 s
