@@ -310,3 +310,169 @@ FRAME 141 sun 705.00 deg 1.5 s 235086 bytes
 FRAME 142 sun 710.00 deg 1.4 s 235874 bytes
 FRAME 143 sun 715.00 deg 1.3 s 235870 bytes
 SENTINEL_DONE full 144 frames 200.2 s
+== 25.9 update for the 25.5e model
+== run mode check
+RATES carrier 0.166667, planet spin -0.250000, output ring 0.062500 of the sun angle (1/16.0000)
+BODIES 22: wg_cage_output_plate, wg_cage_top_plate, wg_output_flange, wg_output_ring, wg_planet_a_000, wg_planet_a_120, wg_planet_a_240, wg_planet_b_000, wg_planet_b_120, wg_planet_b_240, wg_ptfe_washer_bottom, wg_ring_housing, wg_screw_m6_cage_a, wg_screw_m6_cage_b, wg_screw_m6_cage_c, wg_screw_m6_flange_a, wg_screw_m6_flange_b, wg_screw_m6_flange_c, wg_screw_m6_flange_d, wg_screw_m6_flange_e, wg_screw_m6_flange_f, wg_sun
+SPLIT posts vol 49959.6, plate vol 102648.7, sum - whole 0.0000 mm3
+POSE frame 0 sun 0.00 deg: rimA/sun common 0.000000 mm3 gap 0.1360; rimA/ring100 common 0.000000 mm3 gap 0.1361; rimB/ring80 common 0.000000 mm3 gap 0.1360; planet/cage common 0.000000 mm3 gap 0.0000 PASS
+POSE frame 73 sun 365.00 deg: rimA/sun common 0.000000 mm3 gap 0.1360; rimA/ring100 common 0.000000 mm3 gap 0.1361; rimB/ring80 common 0.000000 mm3 gap 0.1360; planet/cage common 0.000000 mm3 gap 0.0000 PASS
+POSE frame 143 sun 715.00 deg: rimA/sun common 0.000000 mm3 gap 0.1360; rimA/ring100 common 0.000000 mm3 gap 0.1361; rimB/ring80 common 0.000000 mm3 gap 0.1360; planet/cage common 0.000000 mm3 gap 0.0000 PASS
+SENTINEL_DONE check 117.2 s
+== run mode test
+RATES carrier 0.166667, planet spin -0.250000, output ring 0.062500 of the sun angle (1/16.0000)
+BODIES 22: wg_cage_output_plate, wg_cage_top_plate, wg_output_flange, wg_output_ring, wg_planet_a_000, wg_planet_a_120, wg_planet_a_240, wg_planet_b_000, wg_planet_b_120, wg_planet_b_240, wg_ptfe_washer_bottom, wg_ring_housing, wg_screw_m6_cage_a, wg_screw_m6_cage_b, wg_screw_m6_cage_c, wg_screw_m6_flange_a, wg_screw_m6_flange_b, wg_screw_m6_flange_c, wg_screw_m6_flange_d, wg_screw_m6_flange_e, wg_screw_m6_flange_f, wg_sun
+SPLIT posts vol 49959.6, plate vol 102648.7, sum - whole 0.0000 mm3
+FRAME 0 sun 0.00 deg 2.0 s 237904 bytes
+FRAME 73 sun 365.00 deg 1.9 s 238249 bytes
+FRAME 143 sun 715.00 deg 1.4 s 236615 bytes
+SENTINEL_DONE test 3 frames 12.1 s
+== run mode full
+RATES carrier 0.166667, planet spin -0.250000, output ring 0.062500 of the sun angle (1/16.0000)
+BODIES 22: wg_cage_output_plate, wg_cage_top_plate, wg_output_flange, wg_output_ring, wg_planet_a_000, wg_planet_a_120, wg_planet_a_240, wg_planet_b_000, wg_planet_b_120, wg_planet_b_240, wg_ptfe_washer_bottom, wg_ring_housing, wg_screw_m6_cage_a, wg_screw_m6_cage_b, wg_screw_m6_cage_c, wg_screw_m6_flange_a, wg_screw_m6_flange_b, wg_screw_m6_flange_c, wg_screw_m6_flange_d, wg_screw_m6_flange_e, wg_screw_m6_flange_f, wg_sun
+SPLIT posts vol 49959.6, plate vol 102648.7, sum - whole 0.0000 mm3
+FRAME 0 sun 0.00 deg 1.9 s 237902 bytes
+FRAME 1 sun 5.00 deg 1.4 s 237355 bytes
+FRAME 2 sun 10.00 deg 1.3 s 239147 bytes
+FRAME 3 sun 15.00 deg 1.3 s 238592 bytes
+FRAME 4 sun 20.00 deg 1.3 s 237208 bytes
+FRAME 5 sun 25.00 deg 1.4 s 235907 bytes
+FRAME 6 sun 30.00 deg 1.4 s 237070 bytes
+FRAME 7 sun 35.00 deg 1.3 s 234198 bytes
+FRAME 8 sun 40.00 deg 1.4 s 234666 bytes
+FRAME 9 sun 45.00 deg 1.4 s 235270 bytes
+FRAME 10 sun 50.00 deg 1.4 s 234328 bytes
+FRAME 11 sun 55.00 deg 1.4 s 233697 bytes
+FRAME 12 sun 60.00 deg 1.4 s 234276 bytes
+FRAME 13 sun 65.00 deg 1.5 s 234166 bytes
+FRAME 14 sun 70.00 deg 1.4 s 233849 bytes
+FRAME 15 sun 75.00 deg 1.4 s 232834 bytes
+FRAME 16 sun 80.00 deg 1.4 s 233268 bytes
+FRAME 17 sun 85.00 deg 1.4 s 233381 bytes
+FRAME 18 sun 90.00 deg 1.5 s 233288 bytes
+FRAME 19 sun 95.00 deg 1.4 s 233597 bytes
+FRAME 20 sun 100.00 deg 1.3 s 235089 bytes
+FRAME 21 sun 105.00 deg 1.3 s 235676 bytes
+FRAME 22 sun 110.00 deg 1.4 s 234914 bytes
+FRAME 23 sun 115.00 deg 1.3 s 235987 bytes
+FRAME 24 sun 120.00 deg 1.4 s 237020 bytes
+FRAME 25 sun 125.00 deg 1.4 s 237277 bytes
+FRAME 26 sun 130.00 deg 1.4 s 237577 bytes
+FRAME 27 sun 135.00 deg 1.4 s 238930 bytes
+FRAME 28 sun 140.00 deg 1.9 s 238537 bytes
+FRAME 29 sun 145.00 deg 1.5 s 238863 bytes
+FRAME 30 sun 150.00 deg 1.4 s 239744 bytes
+FRAME 31 sun 155.00 deg 1.3 s 240027 bytes
+FRAME 32 sun 160.00 deg 1.4 s 239123 bytes
+FRAME 33 sun 165.00 deg 1.4 s 238385 bytes
+FRAME 34 sun 170.00 deg 1.4 s 239513 bytes
+FRAME 35 sun 175.00 deg 1.4 s 240432 bytes
+FRAME 36 sun 180.00 deg 1.4 s 241167 bytes
+FRAME 37 sun 185.00 deg 1.4 s 241079 bytes
+FRAME 38 sun 190.00 deg 1.4 s 242234 bytes
+FRAME 39 sun 195.00 deg 1.4 s 242998 bytes
+FRAME 40 sun 200.00 deg 1.4 s 243692 bytes
+FRAME 41 sun 205.00 deg 1.4 s 244969 bytes
+FRAME 42 sun 210.00 deg 1.4 s 246852 bytes
+FRAME 43 sun 215.00 deg 1.4 s 247462 bytes
+FRAME 44 sun 220.00 deg 1.4 s 246536 bytes
+FRAME 45 sun 225.00 deg 1.4 s 246468 bytes
+FRAME 46 sun 230.00 deg 1.4 s 246953 bytes
+FRAME 47 sun 235.00 deg 1.4 s 244538 bytes
+FRAME 48 sun 240.00 deg 1.4 s 245603 bytes
+FRAME 49 sun 245.00 deg 1.4 s 245760 bytes
+FRAME 50 sun 250.00 deg 1.4 s 246198 bytes
+FRAME 51 sun 255.00 deg 1.5 s 244927 bytes
+FRAME 52 sun 260.00 deg 1.3 s 244121 bytes
+FRAME 53 sun 265.00 deg 1.4 s 244093 bytes
+FRAME 54 sun 270.00 deg 1.4 s 242935 bytes
+FRAME 55 sun 275.00 deg 1.4 s 241084 bytes
+FRAME 56 sun 280.00 deg 1.4 s 237466 bytes
+FRAME 57 sun 285.00 deg 1.4 s 239361 bytes
+FRAME 58 sun 290.00 deg 1.4 s 240977 bytes
+FRAME 59 sun 295.00 deg 1.4 s 241946 bytes
+FRAME 60 sun 300.00 deg 1.4 s 241359 bytes
+FRAME 61 sun 305.00 deg 1.3 s 239755 bytes
+FRAME 62 sun 310.00 deg 1.3 s 238186 bytes
+FRAME 63 sun 315.00 deg 1.3 s 238655 bytes
+FRAME 64 sun 320.00 deg 1.4 s 239105 bytes
+FRAME 65 sun 325.00 deg 1.5 s 238853 bytes
+FRAME 66 sun 330.00 deg 1.4 s 242124 bytes
+FRAME 67 sun 335.00 deg 1.4 s 241699 bytes
+FRAME 68 sun 340.00 deg 1.4 s 241028 bytes
+FRAME 69 sun 345.00 deg 1.3 s 240494 bytes
+FRAME 70 sun 350.00 deg 1.4 s 240995 bytes
+FRAME 71 sun 355.00 deg 1.5 s 240069 bytes
+FRAME 72 sun 360.00 deg 1.5 s 239789 bytes
+FRAME 73 sun 365.00 deg 1.3 s 238245 bytes
+FRAME 74 sun 370.00 deg 1.3 s 237432 bytes
+FRAME 75 sun 375.00 deg 1.3 s 235109 bytes
+FRAME 76 sun 380.00 deg 1.2 s 233683 bytes
+FRAME 77 sun 385.00 deg 1.3 s 231647 bytes
+FRAME 78 sun 390.00 deg 1.3 s 232024 bytes
+FRAME 79 sun 395.00 deg 1.4 s 231147 bytes
+FRAME 80 sun 400.00 deg 1.4 s 231812 bytes
+FRAME 81 sun 405.00 deg 1.4 s 231331 bytes
+FRAME 82 sun 410.00 deg 1.4 s 230240 bytes
+FRAME 83 sun 415.00 deg 1.4 s 230116 bytes
+FRAME 84 sun 420.00 deg 1.4 s 231309 bytes
+FRAME 85 sun 425.00 deg 1.4 s 231291 bytes
+FRAME 86 sun 430.00 deg 1.4 s 231560 bytes
+FRAME 87 sun 435.00 deg 1.4 s 230748 bytes
+FRAME 88 sun 440.00 deg 1.4 s 231778 bytes
+FRAME 89 sun 445.00 deg 1.5 s 230852 bytes
+FRAME 90 sun 450.00 deg 1.5 s 231411 bytes
+FRAME 91 sun 455.00 deg 1.3 s 231164 bytes
+FRAME 92 sun 460.00 deg 1.4 s 231549 bytes
+FRAME 93 sun 465.00 deg 1.4 s 232158 bytes
+FRAME 94 sun 470.00 deg 1.5 s 231325 bytes
+FRAME 95 sun 475.00 deg 1.4 s 232043 bytes
+FRAME 96 sun 480.00 deg 1.4 s 231061 bytes
+FRAME 97 sun 485.00 deg 1.4 s 230235 bytes
+FRAME 98 sun 490.00 deg 1.4 s 228999 bytes
+FRAME 99 sun 495.00 deg 1.4 s 229108 bytes
+FRAME 100 sun 500.00 deg 1.4 s 229177 bytes
+FRAME 101 sun 505.00 deg 1.4 s 227857 bytes
+FRAME 102 sun 510.00 deg 1.4 s 228023 bytes
+FRAME 103 sun 515.00 deg 1.4 s 227273 bytes
+FRAME 104 sun 520.00 deg 1.4 s 226699 bytes
+FRAME 105 sun 525.00 deg 1.4 s 226279 bytes
+FRAME 106 sun 530.00 deg 1.4 s 225016 bytes
+FRAME 107 sun 535.00 deg 1.3 s 226290 bytes
+FRAME 108 sun 540.00 deg 1.2 s 225992 bytes
+FRAME 109 sun 545.00 deg 1.3 s 225499 bytes
+FRAME 110 sun 550.00 deg 1.4 s 226658 bytes
+FRAME 111 sun 555.00 deg 1.3 s 226444 bytes
+FRAME 112 sun 560.00 deg 1.3 s 225927 bytes
+FRAME 113 sun 565.00 deg 1.4 s 226029 bytes
+FRAME 114 sun 570.00 deg 1.3 s 226593 bytes
+FRAME 115 sun 575.00 deg 1.4 s 227785 bytes
+FRAME 116 sun 580.00 deg 1.4 s 226745 bytes
+FRAME 117 sun 585.00 deg 1.3 s 226267 bytes
+FRAME 118 sun 590.00 deg 1.3 s 226914 bytes
+FRAME 119 sun 595.00 deg 1.4 s 227343 bytes
+FRAME 120 sun 600.00 deg 1.3 s 227235 bytes
+FRAME 121 sun 605.00 deg 1.4 s 226970 bytes
+FRAME 122 sun 610.00 deg 1.3 s 228040 bytes
+FRAME 123 sun 615.00 deg 1.4 s 227828 bytes
+FRAME 124 sun 620.00 deg 1.4 s 228308 bytes
+FRAME 125 sun 625.00 deg 1.4 s 228336 bytes
+FRAME 126 sun 630.00 deg 1.3 s 227513 bytes
+FRAME 127 sun 635.00 deg 1.4 s 224757 bytes
+FRAME 128 sun 640.00 deg 1.3 s 217682 bytes
+FRAME 129 sun 645.00 deg 1.4 s 224530 bytes
+FRAME 130 sun 650.00 deg 1.3 s 227737 bytes
+FRAME 131 sun 655.00 deg 1.4 s 229407 bytes
+FRAME 132 sun 660.00 deg 1.4 s 230080 bytes
+FRAME 133 sun 665.00 deg 1.3 s 230262 bytes
+FRAME 134 sun 670.00 deg 1.3 s 229963 bytes
+FRAME 135 sun 675.00 deg 1.4 s 231025 bytes
+FRAME 136 sun 680.00 deg 1.4 s 230611 bytes
+FRAME 137 sun 685.00 deg 1.4 s 230622 bytes
+FRAME 138 sun 690.00 deg 1.3 s 231711 bytes
+FRAME 139 sun 695.00 deg 1.3 s 232154 bytes
+FRAME 140 sun 700.00 deg 1.4 s 233495 bytes
+FRAME 141 sun 705.00 deg 1.4 s 233836 bytes
+FRAME 142 sun 710.00 deg 1.4 s 235446 bytes
+FRAME 143 sun 715.00 deg 1.4 s 236613 bytes
+SENTINEL_DONE full 144 frames 206.4 s

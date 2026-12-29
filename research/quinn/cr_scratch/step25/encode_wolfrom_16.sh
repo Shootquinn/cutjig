@@ -1,5 +1,5 @@
 #!/bin/sh
-# Step 25.5d Engineer: frames_25_5d/f%04d.png (2560 x 2080) to the project-root mp4 and gif. Run from this folder with Git Bash.
+# Step 25.5d / 25.9 Engineer: frames_25_5d/f%04d.png (2560 x 2080) to the project-root mp4 and gif. Run from this folder with Git Bash.
 # Crop 1480 x 1120 at (540, 360), then scale. 24 fps mp4; the gif runs at 25 fps (4 cs per frame, the GIF time step).
 set -e
 ROOT="../../../.."
