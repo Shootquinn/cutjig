@@ -13,10 +13,14 @@ def result(c, ok, txt):
     RES[c] = RES.get(c, True) and bool(ok); log('%s %s %s' % (c, 'PASS' if ok else 'FAIL', txt))
 
 # values of build_wolfrom_16.FCMacro used to place and move the bodies
-M_T, BETA = 2.0, 21.5
+M_T, BETA, FACE_W = 2.0, 15.0, 32.0
+QUICK = os.environ.get('WG_QUICK') == '1'            # C1 and C2 only
 TANB = math.tan(math.radians(BETA))
 A_C, THETA = 60.0, [0.0, 120.0, 240.0]
-Z_A = (1748.19, 1764.19); Z_B = (1730.69, 1746.69); ZV_A = 1756.19
+Z_PLATE1 = 1730.09; Z_CL1 = Z_PLATE1 + 0.80 + 6.00
+Z_B = (Z_CL1 + 0.30, Z_CL1 + 0.30 + FACE_W); Z_OUT_TOP = Z_B[1] + 0.50
+Z_A = (Z_OUT_TOP + 1.00, Z_OUT_TOP + 1.00 + FACE_W); ZV_A = (Z_A[0] + Z_A[1]) / 2; Z_CU0 = Z_A[1] + 0.30
+ZQ_A, ZQ_AU, ZQ_B = Z_A[0] + FACE_W / 4, Z_A[1] - FACE_W / 4, Z_B[0] + FACE_W / 4   # section heights inside the lower and upper halves
 SUN_SENSE = 1
 TOL = 1e-3                                       # mm3
 O, ZAX = V(0, 0, 0), V(0, 0, 1)
@@ -81,12 +85,12 @@ try:
 
     # ---- C1 tooth counts, ratio, centre distances
     ax_sun = axis_of(S['wg_sun_lower'], 17.0); ax_fix = axis_of(S['wg_ring_housing'], 110.0); ax_out = axis_of(S['wg_output_ring'], 66.575)
-    n_sun = teeth(S['wg_sun_lower'], ax_sun, 20.0, 1752.0); n_sun_u = teeth(S['wg_sun_upper'], ax_sun, 20.0, 1760.0)
-    n_fix = teeth(S['wg_ring_housing'], ax_fix, 100.0, 1752.0); n_out = teeth(S['wg_output_ring'], ax_out, 80.0, 1735.0)
+    n_sun = teeth(S['wg_sun_lower'], ax_sun, 20.0, ZQ_A); n_sun_u = teeth(S['wg_sun_upper'], ax_sun, 20.0, ZQ_AU)
+    n_fix = teeth(S['wg_ring_housing'], ax_fix, 100.0, ZQ_A); n_out = teeth(S['wg_output_ring'], ax_out, 80.0, ZQ_B)
     nA, nB, cd = [], [], []
     for a in THETA:
         p = S['wg_planet_%03d' % a]; ax = axis_of(p, 8.15)
-        nA.append(teeth(p, ax, 40.0, 1752.0)); nB.append(teeth(p, ax, 20.0, 1735.0))
+        nA.append(teeth(p, ax, 40.0, ZQ_A)); nB.append(teeth(p, ax, 20.0, ZQ_B))
         cd.append((math.hypot(ax.x - ax_sun.x, ax.y - ax_sun.y), math.hypot(ax.x - ax_fix.x, ax.y - ax_fix.y), math.hypot(ax.x - ax_out.x, ax.y - ax_out.y),
                    math.degrees(math.atan2(ax.y, ax.x)) % 360))
     result('C1', (n_sun, n_sun_u, n_fix, n_out) == (20, 20, 100, 80) and nA == [40] * 3 and nB == [20] * 3,
@@ -102,6 +106,9 @@ try:
     # ---- C2 the 9 meshes at the start pose
     t1 = time.time(); meshes(S, 0.0, 'start pose', 'C2'); log('C2 time %.1f s' % (time.time() - t1))
 
+    if QUICK:
+        log('SUMMARY ' + ', '.join('%s %s' % (c, 'PASS' if RES[c] else 'FAIL') for c in sorted(RES)) + ' (C3 to C6 not run)')
+        log('SENTINEL_DONE %.1f s' % (time.time() - t0)); raise SystemExit
     # ---- C3 neighbours
     t1 = time.time()
     q = App.openDocument(QMOD)
@@ -228,6 +235,8 @@ try:
 
     log('SUMMARY ' + ', '.join('%s %s' % (c, 'PASS' if RES[c] else 'FAIL') for c in sorted(RES)))
     log('SENTINEL_DONE %.1f s' % (time.time() - t0))
+except SystemExit:
+    pass
 except Exception:
     log('ERROR\n' + traceback.format_exc())
 finally:
