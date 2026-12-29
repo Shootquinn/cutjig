@@ -49,3 +49,10 @@ supplements/ste/ste_dictionary*.json
 /context/literature/pdfs/
 /gearbox_stepped_planet_wolfrom_note.md
 /research/quinn/cr_scratch/step24/note_r*_superseded.md
+/research/quinn/cr_scratch/step23/
+/research/quinn/cr_scratch/step24/*prompt*.md
+/research/quinn/cr_scratch/step24/*review*.md
+/research/quinn/cr_scratch/step24/*test_plan*.md
+/research/quinn/cr_scratch/step24/*cold_read*.md
+/research/quinn/cr_scratch/step24/*fix_record*.md
+/research/quinn/cr_scratch/step24/*manager_close*.md
