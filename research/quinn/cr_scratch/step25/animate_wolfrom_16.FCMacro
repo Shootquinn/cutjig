@@ -1,0 +1,119 @@
+# Step 25.5d Engineer: cutaway animation frames of wolfrom_gearbox_16to1.FCStd (model file is read only here). Log: animate_wolfrom_16.log.
+# Mode from the environment variable WG_ANIM:
+#   check  freecadcmd.exe  mesh overlap at 3 frames, bodies placed by the same function as the frames
+#   test   freecad.exe     frames 0, middle, last only (timing and look)
+#   full   freecad.exe     all frames into frames_25_5d/f0000.png ...
+import os, math, time, traceback
+import FreeCAD as App, Part
+V = App.Vector
+MODE = os.environ.get('WG_ANIM', 'full')
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+FRAMES = HERE + 'frames_25_5d/'
+LOG = open(HERE + 'animate_wolfrom_16.log', 'a')                # one log, a section per run
+def log(s): LOG.write(s + '\n'); LOG.flush()
+log('== run mode %s' % MODE)
+
+N_FRAMES, SUN_TOTAL = 144, 720.0                 # frame i at sun angle 720 i / 144; frame 144 = frame 0
+W, H = 2560, 2080                               # rendered at 2x; the encode crops and scales
+Z_SUN, Z_PA, Z_PB, Z_FIX, Z_OUT = 20, 40, 20, 100, 80
+A_C, THETA = 60.0, [0.0, 120.0, 240.0]
+K_CARRIER = Z_SUN / float(Z_SUN + Z_FIX)         # 1/6
+K_PLANET = K_CARRIER * (1.0 - Z_FIX / float(Z_PA))                       # planet spin, absolute: -1/4
+K_OUT = K_CARRIER + (K_PLANET - K_CARRIER) * Z_PB / float(Z_OUT)        # 1/16
+CUT = ('wg_ring_housing', 'wg_output_ring', 'wg_carrier_upper', 'wg_carrier_lower', 'wg_ptfe_washer_bottom')
+O, ZAX = V(0, 0, 0), V(0, 0, 1)
+def pol(r, a): return V(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), 0)
+def rotz(deg, centre=O): return App.Placement(V(0, 0, 0), App.Rotation(ZAX, deg), centre)
+def placement(k, s):
+    """Placement of body k with the sun turned s deg from the start pose."""
+    dc = s * K_CARRIER
+    if k.startswith('wg_sun') or k.startswith('wg_screw_m3'): return rotz(s)
+    if k.startswith('wg_carrier') or k.startswith('wg_screw_m6'): return rotz(dc)
+    if k == 'wg_output_ring': return rotz(s * K_OUT)
+    if k.startswith('wg_planet'): return rotz(dc).multiply(rotz(s * K_PLANET - dc, pol(A_C, float(k[-3:]))))
+    return App.Placement()
+def colour(k):
+    if k.startswith('wg_sun_lower'): return (0.95, 0.80, 0.15)
+    if k.startswith('wg_sun_upper'): return (0.95, 0.55, 0.10)
+    if k.startswith('wg_planet'): return (0.20, 0.50, 0.90)
+    if k == 'wg_ring_housing': return (0.55, 0.58, 0.62)
+    if k == 'wg_output_ring': return (0.25, 0.70, 0.35)
+    if k == 'wg_carrier_upper': return (0.60, 0.35, 0.85)
+    if k == 'wg_carrier_lower': return (0.85, 0.25, 0.55)
+    if k.startswith('wg_ptfe'): return (0.95, 0.95, 0.90)
+    return (0.15, 0.15, 0.17)
+
+t0 = time.time()
+try:
+    log('RATES carrier %.6f, planet spin %.6f, output ring %.6f of the sun angle (1/%.4f)' % (K_CARRIER, K_PLANET, K_OUT, 1 / K_OUT))
+    src = App.openDocument(ROOT + 'wolfrom_gearbox_16to1.FCStd')
+    S = {o.Label: o.Shape.copy() for o in src.Objects if o.TypeId == 'Part::Feature'}
+    App.closeDocument(src.Name)
+    front = Part.makeBox(400, 200, 300, V(-200, -200, 1650))          # the half y < 0, toward the camera
+    idx = [0, N_FRAMES // 2 + 1, N_FRAMES - 1]
+
+    if MODE == 'check':
+        def moved(k, s):
+            c = S[k].copy(); c.Placement = placement(k, s).multiply(c.Placement); return c
+        def clip(c, half, z0, z1): return Part.makeBox(2 * half, 2 * half, z1 - z0, V(c.x - half, c.y - half, z0))
+        zA = (S['wg_sun_lower'].BoundBox.ZMax - 16.0, S['wg_sun_upper'].BoundBox.ZMin + 16.0)
+        zB = (S['wg_planet_000'].BoundBox.ZMin, S['wg_planet_000'].BoundBox.ZMin + 32.0)
+        for i in idx:
+            s = SUN_TOTAL * i / N_FRAMES; dc = s * K_CARRIER; worst = 0.0; gap = 1e9
+            sun = moved('wg_sun_lower', s).fuse(moved('wg_sun_upper', s)); outr = moved('wg_output_ring', s); hous = S['wg_ring_housing']
+            for a in THETA:
+                p = moved('wg_planet_%03d' % a, s)
+                for other, rp, (z0, z1) in ((sun, 20.0, zA), (hous, 100.0, zA), (outr, 80.0, zB)):
+                    bx = clip(pol(rp, a + dc), 12.0, z0 - 1.5, z1 + 1.5); pc, oc = p.common(bx), other.common(bx)
+                    worst = max(worst, pc.common(oc).Volume); gap = min(gap, pc.distToShape(oc)[0])
+                worst = max(worst, p.common(moved('wg_carrier_upper', s)).Volume, p.common(moved('wg_carrier_lower', s)).Volume)
+            log('POSE frame %d sun %.2f deg: 9 meshes and planets on pins, largest common volume %.6f mm3, smallest flank gap %.4f mm %s' % (
+                i, s, worst, gap, 'PASS' if worst < 1e-3 and gap > 0.01 else 'FAIL'))
+        log('SENTINEL_DONE check %.1f s' % (time.time() - t0))
+    else:
+        import FreeCADGui as Gui
+        os.makedirs(FRAMES, exist_ok=True)
+        doc = App.newDocument('wolfrom_cutaway')
+        OBJ = {}
+        for k in sorted(S):
+            o = doc.addObject('Part::Feature', k); o.Label = k
+            o.Shape = S[k].cut(front) if k in ('wg_ring_housing', 'wg_ptfe_washer_bottom') else S[k]
+            o.ViewObject.ShapeColor = colour(k)
+            try: o.ViewObject.Deviation = 0.2
+            except Exception: pass
+            OBJ[k] = o
+        doc.recompute()
+        v = Gui.getDocument(doc.Name).ActiveView
+        v.setCameraType('Orthographic')
+        d = V(-0.30, 1.0, -0.72); d.normalize()                        # camera looks along d: from the front, above; fixed for every frame
+        right = d.cross(ZAX); right.normalize(); up = right.cross(d)
+        m = App.Matrix(right.x, up.x, -d.x, 0, right.y, up.y, -d.y, 0, right.z, up.z, -d.z, 0, 0, 0, 0, 1)
+        v.setCameraOrientation(App.Rotation(m))
+        for _ in range(10): Gui.updateGui()
+        v.fitAll()
+        for _ in range(10): Gui.updateGui()
+        frames = idx if MODE == 'test' else range(N_FRAMES)
+        for i in frames:
+            t1 = time.time(); s = SUN_TOTAL * i / N_FRAMES
+            for k, o in OBJ.items():
+                if k in ('wg_ring_housing', 'wg_ptfe_washer_bottom'): continue
+                P = placement(k, s)
+                if k in CUT:                                            # turn, then cut at the view plane
+                    c = S[k].copy(); c.Placement = P.multiply(c.Placement); o.Shape = c.cut(front)
+                else:
+                    o.Placement = P.multiply(S[k].Placement)
+                    if k.startswith('wg_screw_m6'):                     # carrier screws: shown only when wholly behind the plane
+                        o.ViewObject.Visibility = P.multVec(S[k].BoundBox.Center).y > 6.5
+            for _ in range(6): Gui.updateGui()
+            v.redraw()
+            fn = FRAMES + ('test_f%04d.png' if MODE == 'test' else 'f%04d.png') % i
+            v.saveImage(fn, W, H, 'White')
+            log('FRAME %d sun %.2f deg %.1f s %d bytes' % (i, s, time.time() - t1, os.path.getsize(fn)))
+        log('SENTINEL_DONE %s %d frames %.1f s' % (MODE, len(list(frames)), time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)
