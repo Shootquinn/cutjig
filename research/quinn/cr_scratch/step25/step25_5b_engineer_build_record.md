@@ -2,7 +2,7 @@
 Files. Root: `wolfrom_gearbox_16to1.FCStd` (22 bodies, QMOD coordinates, colours), `wolfrom_gearbox_16to1.step` (25.4 MB, no threads modelled), `wolfrom_gearbox_16to1_section.png`, `wolfrom_gearbox_16to1_iso.png`, `wolfrom_gearbox_16to1_planet_fork.png`. In `research/quinn/cr_scratch/step25/`: `build_wolfrom_16.FCMacro` and `.log`, `check_wolfrom_16.py` and `.log`, `render_wolfrom_16.FCMacro` and `.log`. The cutaway mp4 and gif in the root show the 25.5c model.
 Teeth: 20 / 40 / 20 / 100 / 80, three planets, width 32.0 per band (two halves of 16.0), helix 15.0 deg, transverse module 2.0, normal module 1.9319, pressure angle 20 deg, backlash 0.30 circular per mesh. `FACE_W` and `BETA` are the first two parameters of the macro.
 
-## Parts (11 printed, 1 washer, 9 screws)
+## Parts (12 printed, 1 washer, 9 screws)
 | Body | Count | Description |
 |---|---|---|
 | `wg_ring_housing` | 1 | OD 220.00, z 1715.89 to 1802.69; 100 teeth z 1770.19 to 1802.69 (the top face); plain bore D206 below the teeth, wall 7.00; 6 radial M6 tapped through the wall at z 1767.49 |
