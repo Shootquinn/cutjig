@@ -1460,6 +1460,7 @@ Process findings (system or one-off):
 - Current gearbox, approved and implemented by Quinn in the QMOD: two planetary stages in one fixed 100-tooth ring. Input stage sun 60, five planets 20, 2.667 to 1. Output stage sun 20, three planets 40, 6 to 1. Series 16 to 1, two carriers, 13 parts, helical, printed. Ring and pinion ahead of it 16:96.
 - Redesign window: ratio 15 to 1 floor, 100 to 1 ceiling, no more than 2 stages. Both the stepped-planet single stage and the Wolfrom set are explored (Step 25).
 - Quinn holds design authority in Fusion. Step 25 produces requirements, candidate tooth sets and checks of his export. No QMOD, release, params, BOM or report change unless he asks.
+- Quinn 2026-12-28 (after 25.4): tooth size is not reduced; the prototype stays at 20 teeth and module 2.0 in the full-size back cap. A later steel, machined version is the same tooth set scaled down to a back cap that fits a 6 inch tube i.d. Scale factor by back cap OD: 152.4/236.0 = 0.646 (module 1.29, ring pitch diameter 129.2, bore 142.1), before any clearance to the tube. This rules out the stepped-planet single stage (0 rows at 20 teeth, ring fixed or freed); the Wolfrom rows remain.
 - Reference: root `gearbox_stepped_planet_wolfrom_note.md` and the 13 summaries in `context/literature/`.
 
 ## Open Questions
