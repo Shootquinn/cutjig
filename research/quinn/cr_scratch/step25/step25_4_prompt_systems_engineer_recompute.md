@@ -64,3 +64,7 @@ RULES
 Reply with 8 lines or fewer: rows checked, rows that differ, group B fails.
 Respond in character, but be direct. The Joe Friday approach, "just the facts, ma'am." If you see a problem, say so.
 CRITICAL FILE RULE: Begin writing immediately to the target file paths. Start directly with the first functional heading.
+
+ADDED 2026-12-28 AFTER 25.3
+- Disputed check. Test-plan A5 for Layout B is (Z3 − Z4)/N integer. The 25.3 Engineer states it is valid for one-rim planets only, and his script uses (Z2a × Z4 − Z2b × Z3)/(N × gcd(Z2a, Z2b)) integer for two-rim planets. The two forms disagree on 1614 rows, the 16 to 1 row 20/40/20/100/80 with N 3 among them. Settle it by direct placement: put N identical two-rim planets (both rims cut at one fixed angular relation) at equal spacing, both rings and the sun in mesh, and test whether every planet meshes with all three. Also test the sun condition. State which form is right, with the placement result for 20/40/20/100/80 at N 3 and N 4 and for one row each form rejects alone.
+- Planet count: the brief said 3 or 4; the table has one row with 5. Check it like the others.

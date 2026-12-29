@@ -1,0 +1,157 @@
+Step 25.3 candidate tooth sets
+Thresholds: print floors as-printed Zmin 20 m_min 2.0, literature Zmin 9 m_min 1.5; E 0 to 2; D 1 to 4; rows per band 3; sun root diameter at least 24.5
+Generator bounds: Zs or Z1 from Zmin to 80; planet rims from Zmin to 120 (layout A rim b below Zr); Z4 from 60 to 130; N [3, 4] in layout A, [3, 4, 5] in layout B
+Tip diameter m(Z + 2); root diameter m(Z - 2.5) external, m(Z + 2.5) ring; zero profile shift.
+
+== Controls ==
+PASS  C1  ratios 2.6667 6.0000; A1 fails both; A5 passes both
+PASS  C2  94.05 against tip 44.0; 103.92 against tip 84.0
+PASS  C3  60/20/100 N 7 fails A5; 20/40/100 N 5 fails A6: 70.53 against tip 84.0
+PASS  C4  ratios 91.000 96.000; A5 passes both; A12 fails both
+PASS  C5  9/27/63 module 1.5: ratio 8.000; fails A7 and A8 at Zmin 20, m_min 2.0
+PASS  C6  current gearbox: fails A2 (layout) and A11 (13 parts)
+
+== Layout A, fixed 100-tooth ring, module 2.0. Print floor as-printed: Zmin 20, m_min 2.0 ==
+  rows generated 985760, rows passing 0
+  rejected, first failing check in the order A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 S1:
+  A1 975080  A2 0  A3 0  A4 0  A5 6763  A6 2584  A7 0  A8 1331  A9 2  A10 0  A11 0  A12 0  S1 0
+  rows inside the ratio window (pass A1): 10680. Of these, failing each other check (a row can fail several):
+  A2 0  A3 0  A4 0  A5 6763  A6 5475  A7 0  A8 10666  A9 10674  A10 0  A11 0  A12 0  S1 4144
+  rows inside the ratio window failing A6 or A9: 10680 of 10680
+  highest ratio passing A2 to A12, S1 not applied: 6.8108  20/43/37/100 N 3, sun-mesh module 2.000, reach 108.0, sun root 35.00
+  highest-ratio rows passing A2 to A12 and S1 (all fail A1):
+| row ID | layout and planet type | N | tooth counts | ratio | module of each mesh | aw | smallest tooth count | planet gap | radial margin | part count | in-phase | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A20-1 | A stepped | 3 | 20/43/37/100 | +6.8108 | 2.000 / 2.000 | 63.000 | 20 | 19.119 | 2.000 | 6 | no | rim a above the ring housing (z above 1793.19) |
+| A20-2 | A stepped | 4 | 20/41/36/100 | +6.6944 | 2.098 / 2.000 | 64.000 | 20 | 0.280 | 0.885 | 7 | no | sun-mesh module 2.098; rim a above the ring housing (z above 1793.19) |
+| A20-3 | A stepped | 4 | 21/43/36/100 | +6.6878 | 2.000 / 2.000 | 64.000 | 21 | 0.510 | 1.000 | 7 | no | rim a above the ring housing (z above 1793.19) |
+| A20-4 | A stepped | 3 | 22/43/35/100 | +6.5844 | 2.000 / 2.000 | 65.000 | 22 | 22.583 | 0.000 | 6 | no | rim a above the ring housing (z above 1793.19) |
+
+== Layout A, fixed 100-tooth ring, module 2.0. Print floor literature: Zmin 9, m_min 1.5 ==
+  rows generated 1467648, rows passing 0
+  rejected, first failing check in the order A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 S1:
+  A1 1350042  A2 0  A3 0  A4 0  A5 81372  A6 24991  A7 0  A8 6568  A9 4675  A10 0  A11 0  A12 0  S1 0
+  rows inside the ratio window (pass A1): 117606. Of these, failing each other check (a row can fail several):
+  A2 0  A3 0  A4 0  A5 81372  A6 73794  A7 0  A8 73802  A9 104998  A10 0  A11 0  A12 0  S1 57994
+  rows inside the ratio window failing A6 or A9: 117606 of 117606
+  highest ratio passing A2 to A12, S1 not applied: 13.1951  12/60/41/100 N 3, sun-mesh module 1.639, reach 109.8, sun root 15.57
+  highest-ratio rows passing A2 to A12 and S1 (all fail A1):
+| row ID | layout and planet type | N | tooth counts | ratio | module of each mesh | aw | smallest tooth count | planet gap | radial margin | part count | in-phase | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A9-1 | A stepped | 3 | 16/51/39/100 | +9.1731 | 1.821 / 2.000 | 61.000 | 16 | 9.148 | 0.746 | 6 | no | sun-mesh module 1.821; rim a above the ring housing (z above 1793.19) |
+| A9-2 | A stepped | 3 | 19/60/39/100 | +9.0972 | 1.544 / 2.000 | 61.000 | 19 | 9.908 | 1.127 | 6 | no | sun-mesh module 1.544; rim a above the ring housing (z above 1793.19) |
+| A9-3 | A stepped | 3 | 18/57/40/100 | +8.9167 | 1.600 / 2.000 | 60.000 | 18 | 9.523 | 2.800 | 6 | no | sun-mesh module 1.600; rim a above the ring housing (z above 1793.19) |
+| A9-4 | A stepped | 3 | 16/50/40/100 | +8.8125 | 1.818 / 2.000 | 60.000 | 16 | 9.378 | 2.727 | 6 | no | sun-mesh module 1.818; rim a above the ring housing (z above 1793.19) |
+
+== Layout A2, ring tooth count freed: ring 60 to 100 teeth at module 2.0, sun-mesh module 2.0 to 2.0. Print floor as-printed: Zmin 20, m_min 2.0 ==
+  rows generated 30312120, rows passing 0
+  MA = sun-mesh module outside 2.0 to 2.0
+  rejected, first failing check in the order MA A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 S1:
+  MA 30287438  A1 24672  A2 0  A3 0  A4 0  A5 6  A6 3  A7 0  A8 0  A9 1  A10 0  A11 0  S1 0
+  no row passes. Highest-ratio rows passing every check except A1:
+| row ID | layout and planet type | N | tooth counts | ratio | module of each mesh | aw | smallest tooth count | planet gap | radial margin | part count | in-phase | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A2-20-1 | A stepped | 3 | 20/43/20/83 | +9.9225 | 2.000 / 2.000 | 63.000 | 20 | 19.119 | 2.000 | 6 | no | rim a above the ring housing (z above 1793.19) |
+| A2-20-2 | A stepped | 3 | 21/43/20/84 | +9.6000 | 2.000 / 2.000 | 64.000 | 20 | 20.851 | 1.000 | 6 | no | rim a above the ring housing (z above 1793.19) |
+| A2-20-3 | A stepped | 3 | 22/43/20/85 | +9.3068 | 2.000 / 2.000 | 65.000 | 20 | 22.583 | 0.000 | 6 | no | rim a above the ring housing (z above 1793.19) |
+| A2-20-4 | A stepped | 3 | 21/42/20/83 | +9.3000 | 2.000 / 2.000 | 63.000 | 20 | 21.119 | 3.000 | 6 | no | rim a above the ring housing (z above 1793.19) |
+
+== Layout A2, ring tooth count freed: ring 60 to 100 teeth at module 2.0, sun-mesh module 1.5 to 2.0. Print floor literature: Zmin 9, m_min 1.5 ==
+  rows generated 46948608, rows passing 1999
+  MA = sun-mesh module outside 1.5 to 2.0
+  rejected, first failing check in the order MA A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 S1:
+  MA 43912776  A1 2602032  A2 0  A3 0  A4 0  A5 304449  A6 75124  A7 0  A8 0  A9 46455  A10 0  A11 0  S1 5773
+  ratio range of passing rows: 15.0000 to 25.6140
+  rows at 16 to 1 exactly: 23
+  largest smallest-tooth count: 17 over all passing rows, 15 over the 16 to 1 rows
+  ring tooth counts in the passing set: 60 to 78; rows with sun-mesh module 2.000: 119; by N: N 3: 1798  N 4: 201
+  largest swept diameter in the passing set: 220.000 (18/45/9/72 N 3); axial stack 32.0 of 102.50, rim a 16.0 inside 27.20
+| row ID | layout and planet type | N | tooth counts | ratio | module of each mesh | aw | smallest tooth count | planet gap | radial margin | part count | in-phase | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A2-9-1 | A stepped | 3 | 15/45/15/75 | +16.0000 | 2.000 / 2.000 | 60.000 | 15 | 9.923 | 3.000 | 6 | yes | rim a above the ring housing (z above 1793.19) |
+| A2-9-2 | A stepped | 3 | 18/54/15/75 | +16.0000 | 1.667 / 2.000 | 60.000 | 15 | 10.590 | 3.333 | 6 | yes | sun-mesh module 1.667; rim a above the ring housing (z above 1793.19) |
+| A2-9-3 | A stepped | 3 | 18/45/12/72 | +16.0000 | 1.905 / 2.000 | 60.000 | 12 | 14.399 | 5.238 | 6 | yes | sun-mesh module 1.905; rim a above the ring housing (z above 1793.19) |
+| A2-9-4 | A stepped | 3 | 20/50/12/72 | +16.0000 | 1.714 / 2.000 | 60.000 | 12 | 14.780 | 5.429 | 6 | no | sun-mesh module 1.714; rim a above the ring housing (z above 1793.19) |
+| A2-9-5 | A stepped | 3 | 18/55/17/78 | +15.0196 | 1.671 / 2.000 | 61.000 | 17 | 10.395 | 1.370 | 6 | no | sun-mesh module 1.671; rim a above the ring housing (z above 1793.19) |
+| A2-9-6 | A stepped | 3 | 18/56/17/78 | +15.2745 | 1.649 / 2.000 | 61.000 | 17 | 10.033 | 1.189 | 6 | no | sun-mesh module 1.649; rim a above the ring housing (z above 1793.19) |
+| A2-9-7 | A stepped | 3 | 18/57/17/78 | +15.5294 | 1.627 / 2.000 | 61.000 | 17 | 9.682 | 1.013 | 6 | no | sun-mesh module 1.627; rim a above the ring housing (z above 1793.19) |
+| A2-9-8 | A stepped | 3 | 16/51/12/73 | +20.3906 | 1.821 / 2.000 | 61.000 | 12 | 9.148 | 0.746 | 6 | no | sun-mesh module 1.821; rim a above the ring housing (z above 1793.19) |
+| A2-9-9 | A stepped | 3 | 18/57/12/72 | +20.0000 | 1.600 / 2.000 | 60.000 | 12 | 9.523 | 2.800 | 6 | yes | sun-mesh module 1.600; rim a above the ring housing (z above 1793.19) |
+| A2-9-10 | A stepped | 3 | 19/60/12/73 | +20.2105 | 1.544 / 2.000 | 61.000 | 12 | 9.908 | 1.127 | 6 | no | sun-mesh module 1.544; rim a above the ring housing (z above 1793.19) |
+
+== Layout B, Wolfrom, fixed ring Z3 100 at module 2.0. Print floor as-printed: Zmin 20, m_min 2.0 ==
+  rows generated 132541593, rows passing 1989
+  A4E = A4, E outside 0 to 2 (counted by block before the other checks)
+  rejected, first failing check in the order A4E A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 S1:
+  A4E 131164761  A1 1219653  A2 0  A3 0  A4 7302  A5 132324  A6 6021  A7 0  A8 6978  A9 2565  A10 0  A11 0  A12 0  S1 0
+  one-rim rows 23, two-rim rows 1966
+  one-rim abs(ratio) 64.0000 to 99.0000; output reversed 23, same direction 0; Z4 values [96, 97]
+  two-rim abs(ratio) 15.0894 to 99.9669; output reversed 0, same direction 1966; Z4 values 60 to 99
+  by N: N 3: 655  N 4: 968  N 5: 366
+  A5, two-rim rows: passing rows that the test-plan form (Z3 - Z4)/N rejects: 1032; rows failing A5 alone that the test-plan form passes: 582
+  rows at 16 to 1 exactly: 4 (same direction 4, reversed 0)
+
+== Layout B, Wolfrom, fixed ring Z3 100 at module 2.0. Print floor literature: Zmin 9, m_min 1.5 ==
+  rows generated 192374784, rows passing 7945
+  A4E = A4, E outside 0 to 2 (counted by block before the other checks)
+  rejected, first failing check in the order A4E A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 S1:
+  A4E 189798336  A1 2244165  A2 0  A3 0  A4 11661  A5 288058  A6 16070  A7 0  A8 1318  A9 6632  A10 0  A11 0  A12 0  S1 599
+  one-rim rows 43, two-rim rows 7902
+  one-rim abs(ratio) 54.0000 to 99.0000; output reversed 43, same direction 0; Z4 values [96, 97]
+  two-rim abs(ratio) 15.0000 to 100.0000; output reversed 0, same direction 7902; Z4 values 60 to 130
+  by N: N 3: 2372  N 4: 3813  N 5: 1760
+  A5, two-rim rows: passing rows that the test-plan form (Z3 - Z4)/N rejects: 4357; rows failing A5 alone that the test-plan form passes: 2619
+  rows at 16 to 1 exactly: 58 (same direction 58, reversed 0)
+
+CSV: step25_3_candidates_layout_b.csv, 7945 rows (1989 pass the as-printed floor)
+
+== Layout B short list (T6), print floor as-printed: Zmin 20, m_min 2.0 ==
+| row ID | layout and planet type | N | tooth counts | ratio | module of each mesh | aw | smallest tooth count | planet gap | radial margin | part count | in-phase | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B01311 | B two-rim | 3 | 20/40/20/100/80 | +16.0000 | 2.000 / 2.000 | 60.000 | 20 | 19.923 | 38.992 | 7 | no | E 0; output-ring module 2.000; output same direction |
+| B04283 | B two-rim | 4 | 36/32/22/100/90 | +16.0000 | 2.000 / 2.000 | 68.000 | 22 | 28.167 | 18.992 | 8 | no | E 0; output-ring module 2.000; output same direction |
+| B04562 | B two-rim | 4 | 20/40/20/100/80 | +16.0000 | 2.000 / 2.000 | 60.000 | 20 | 0.853 | 38.992 | 8 | yes | E 0; output-ring module 2.000; output same direction |
+| B07201 | B two-rim | 5 | 30/36/21/100/80 | +16.0000 | 2.000 / 2.203 | 65.000 | 21 | 0.412 | 22.212 | 9 | no | E 2; output-ring module 2.203; output same direction |
+| B00883 | B two-rim | 3 | 26/37/24/100/87 | +19.0473 | 2.000 / 2.000 | 63.000 | 24 | 31.119 | 24.992 | 7 | no | E 0; output-ring module 2.000; output same direction |
+| B00889 | B two-rim | 3 | 26/38/24/100/84 | +19.5315 | 2.000 / 2.100 | 63.000 | 24 | 29.119 | 22.342 | 7 | no | E 2; output-ring module 2.100; output same direction |
+| B00890 | B two-rim | 3 | 26/38/24/100/87 | +17.6836 | 2.000 / 2.000 | 63.000 | 24 | 29.119 | 24.992 | 7 | no | E 2; output-ring module 2.000; output same direction |
+| B00392 | B two-rim | 3 | 29/36/27/100/90 | +26.6897 | 2.000 / 2.048 | 64.500 | 27 | 35.717 | 14.587 | 7 | no | E 1; output-ring module 2.048; output same direction |
+| B00396 | B two-rim | 3 | 32/34/27/100/93 | +28.2321 | 2.000 / 2.000 | 66.000 | 27 | 42.315 | 12.992 | 7 | no | E 0; output-ring module 2.000; output same direction |
+| B00399 | B two-rim | 3 | 32/35/27/100/90 | +28.8750 | 2.000 / 2.095 | 66.000 | 27 | 40.315 | 10.182 | 7 | no | E 2; output-ring module 2.095; output same direction |
+| B00215 | B two-rim | 3 | 32/35/30/100/96 | +38.5000 | 2.000 / 2.000 | 66.000 | 30 | 40.315 | 6.992 | 7 | no | E 2; output-ring module 2.000; output same direction |
+| B00262 | B two-rim | 3 | 32/34/29/100/95 | +40.3750 | 2.000 / 2.000 | 66.000 | 29 | 42.315 | 8.992 | 7 | no | E 0; output-ring module 2.000; output same direction |
+| B00264 | B two-rim | 3 | 32/35/29/100/91 | +46.0987 | 2.000 / 2.129 | 66.000 | 29 | 40.315 | 4.927 | 7 | no | E 2; output-ring module 2.129; output same direction |
+| B00026 | B one-rim | 4 | 48/27/27/100/96 | -74.0000 | 2.000 / 2.000 | 74.000 | 27 | 46.652 | 6.992 | 8 | no | E 2; D 4; output reversed |
+| B00028 | B one-rim | 4 | 52/25/25/100/96 | -70.1538 | 2.000 / 2.000 | 76.000 | 25 | 53.480 | 6.992 | 8 | no | E 2; D 4; output reversed |
+| B00030 | B one-rim | 4 | 56/23/23/100/96 | -66.8571 | 2.000 / 2.000 | 78.000 | 23 | 60.309 | 6.992 | 8 | no | E 2; D 4; output reversed |
+| B00001 | B one-rim | 3 | 50/26/26/100/97 | -97.0000 | 2.000 / 2.000 | 75.000 | 26 | 73.904 | 4.992 | 7 | no | E 2; D 3; output reversed |
+| B00003 | B one-rim | 3 | 53/24/24/100/97 | -93.3396 | 2.000 / 2.000 | 76.500 | 24 | 80.502 | 4.992 | 7 | no | E 1; D 3; output reversed |
+| B00004 | B one-rim | 3 | 56/23/23/100/97 | -90.0714 | 2.000 / 2.000 | 78.000 | 23 | 85.100 | 4.992 | 7 | no | E 2; D 3; output reversed |
+  largest output-ring root diameter in the passing set: 203.947 (24/39/22/100/60 N 4); axial stack 32.0 of 102.50
+  largest output-ring root diameter in the short list: 199.065 (B00264)
+
+== Layout B short list (T6), print floor literature: Zmin 9, m_min 1.5 ==
+| row ID | layout and planet type | N | tooth counts | ratio | module of each mesh | aw | smallest tooth count | planet gap | radial margin | part count | in-phase | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B01311 | B two-rim | 3 | 20/40/20/100/80 | +16.0000 | 2.000 / 2.000 | 60.000 | 20 | 19.923 | 38.992 | 7 | no | E 0; output-ring module 2.000; output same direction |
+| B01547 | B two-rim | 3 | 20/40/21/100/84 | +16.0000 | 2.000 / 1.905 | 60.000 | 20 | 19.923 | 39.230 | 7 | no | E 0; output-ring module 1.905; output same direction |
+| B01587 | B two-rim | 3 | 20/40/22/100/88 | +16.0000 | 2.000 / 1.818 | 60.000 | 20 | 19.923 | 39.447 | 7 | no | E 0; output-ring module 1.818; output same direction |
+| B01628 | B two-rim | 3 | 20/40/23/100/92 | +16.0000 | 2.000 / 1.739 | 60.000 | 20 | 19.923 | 39.644 | 7 | no | E 0; output-ring module 1.739; output same direction |
+| B00138 | B two-rim | 3 | 32/35/32/100/118 | +18.3185 | 2.000 / 1.535 | 66.000 | 32 | 40.315 | 19.039 | 7 | no | E 2; output-ring module 1.535; output same direction |
+| B00144 | B two-rim | 3 | 32/34/32/100/119 | +19.7278 | 2.000 / 1.517 | 66.000 | 32 | 42.315 | 19.647 | 7 | no | E 0; output-ring module 1.517; output same direction |
+| B00154 | B two-rim | 3 | 32/35/33/100/120 | +19.2500 | 2.000 / 1.517 | 66.000 | 32 | 40.315 | 18.130 | 7 | no | E 2; output-ring module 1.517; output same direction |
+| B00050 | B two-rim | 3 | 35/33/36/100/126 | +28.7419 | 2.000 / 1.500 | 67.500 | 33 | 46.913 | 11.242 | 7 | no | E 1; output-ring module 1.500; output same direction |
+| B00077 | B two-rim | 3 | 32/35/32/100/109 | +25.5884 | 2.000 / 1.714 | 66.000 | 32 | 40.315 | 12.849 | 7 | no | E 2; output-ring module 1.714; output same direction |
+| B00081 | B two-rim | 3 | 32/34/32/100/110 | +28.5694 | 2.000 / 1.692 | 66.000 | 32 | 42.315 | 13.607 | 7 | no | E 0; output-ring module 1.692; output same direction |
+| B00046 | B two-rim | 3 | 35/33/36/100/120 | +42.4286 | 2.000 / 1.607 | 67.500 | 33 | 46.913 | 7.117 | 7 | no | E 1; output-ring module 1.607; output same direction |
+| B00048 | B two-rim | 3 | 35/33/36/100/123 | +34.1092 | 2.000 / 1.552 | 67.500 | 33 | 46.913 | 9.251 | 7 | no | E 1; output-ring module 1.552; output same direction |
+| B00053 | B two-rim | 3 | 32/35/32/100/100 | +48.1250 | 2.000 / 1.941 | 66.000 | 32 | 40.315 | 5.021 | 7 | no | E 2; output-ring module 1.941; output same direction |
+| B00015 | B one-rim | 3 | 77/12/12/100/97 | -74.3247 | 2.000 / 2.000 | 88.500 | 12 | 125.286 | 4.992 | 7 | no | E 1; D 3; output reversed |
+| B00016 | B one-rim | 3 | 80/11/11/100/97 | -72.7500 | 2.000 / 2.000 | 90.000 | 11 | 129.885 | 4.992 | 7 | no | E 2; D 3; output reversed |
+| B00026 | B one-rim | 4 | 48/27/27/100/96 | -74.0000 | 2.000 / 2.000 | 74.000 | 27 | 46.652 | 6.992 | 8 | no | E 2; D 4; output reversed |
+| B00001 | B one-rim | 3 | 50/26/26/100/97 | -97.0000 | 2.000 / 2.000 | 75.000 | 26 | 73.904 | 4.992 | 7 | no | E 2; D 3; output reversed |
+| B00003 | B one-rim | 3 | 53/24/24/100/97 | -93.3396 | 2.000 / 2.000 | 76.500 | 24 | 80.502 | 4.992 | 7 | no | E 1; D 3; output reversed |
+| B00004 | B one-rim | 3 | 56/23/23/100/97 | -90.0714 | 2.000 / 2.000 | 78.000 | 23 | 85.100 | 4.992 | 7 | no | E 2; D 3; output reversed |
+  largest output-ring root diameter in the passing set: 203.984 (65/18/19/100/110 N 5); axial stack 32.0 of 102.50
+  largest output-ring root diameter in the short list: 199.000 (B00015)
+

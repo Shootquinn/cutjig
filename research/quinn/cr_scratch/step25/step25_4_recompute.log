@@ -1,0 +1,143 @@
+Step 25.4 recompute
+
+== Controls (test plan C1 to C5) ==
+OK    C1 ratio 60/20/100: recompute 8/3; deliverable/log 8/3
+OK    C1 ratio 20/40/100: recompute 6; deliverable/log 6
+OK    C1 placement 60/20/100 N 5, 20/40/100 N 3: recompute (True, True); deliverable/log (True, True)
+OK    C2 gaps: recompute (50.05, 19.92); deliverable/log (50.05, 19.92)
+OK    C3 placement 60/20/100 N 7: recompute False; deliverable/log False
+OK    C3 gap 20/40/100 N 5 negative: recompute True; deliverable/log True
+OK    C4 ratios: recompute (Fraction(91, 1), Fraction(96, 1)); deliverable/log (Fraction(91, 1), Fraction(96, 1))
+OK    C4 placement 18/22/60/63 N 3, 20/29/76/80 N 4: recompute (True, True); deliverable/log (True, True)
+OK    C4 placement known-bad 18/22/60/63 N 4, 20/29/76/80 N 3: recompute (False, False); deliverable/log (False, False)
+OK    C5 ratio 9/27/63: recompute 8; deliverable/log 8
+
+== Layout A, fixed 100-tooth ring, floor as-printed ==
+  generated 985760, passing 0
+  first failing check: A1 975080  A5 6763  A6 2584  A8 1331  A9 2  S1 0
+  inside the ratio window 10680; failing each: A5 6763  A6 5475  A8 10666  A9 10674  S1 4144
+  inside the ratio window failing A6 or A9: 10680
+  A5 formula against placement, rows that disagree: 0
+  passes A2 to A12 and S1: 20/43/37/100 N 3 ratio +6.8108 m_a 2.000 gap 19.119 margin 2.000
+  passes A2 to A12 and S1: 20/41/36/100 N 4 ratio +6.6944 m_a 2.098 gap 0.280 margin 0.885
+  passes A2 to A12 and S1: 21/43/36/100 N 4 ratio +6.6878 m_a 2.000 gap 0.510 margin 1.000
+  passes A2 to A12 and S1: 22/43/35/100 N 3 ratio +6.5844 m_a 2.000 gap 22.583 margin 0.000
+  highest, S1 not applied: 20/43/37/100 N 3 ratio +6.8108 m_a 2.000 reach 108.0 sun root 35.00
+
+== Layout A, fixed 100-tooth ring, floor literature ==
+  generated 1467648, passing 0
+  first failing check: A1 1350042  A5 81372  A6 24991  A8 6568  A9 4675  S1 0
+  inside the ratio window 117606; failing each: A5 81372  A6 73794  A8 73802  A9 104998  S1 57994
+  inside the ratio window failing A6 or A9: 117606
+  A5 formula against placement, rows that disagree: 0
+  passes A2 to A12 and S1: 16/51/39/100 N 3 ratio +9.1731 m_a 1.821 gap 9.148 margin 0.746
+  passes A2 to A12 and S1: 19/60/39/100 N 3 ratio +9.0972 m_a 1.544 gap 9.908 margin 1.127
+  passes A2 to A12 and S1: 18/57/40/100 N 3 ratio +8.9167 m_a 1.600 gap 9.523 margin 2.800
+  passes A2 to A12 and S1: 16/50/40/100 N 3 ratio +8.8125 m_a 1.818 gap 9.378 margin 2.727
+  highest, S1 not applied: 12/60/41/100 N 3 ratio +13.1951 m_a 1.639 reach 109.8 sun root 15.57
+
+OK    A as-printed generated: recompute 985760; deliverable/log 985760
+OK    A as-printed passing: recompute 0; deliverable/log 0
+OK    A as-printed first-fail counts: recompute {'A1': 975080, 'A5': 6763, 'A6': 2584, 'A8': 1331, 'A9': 2, 'S1': 0}; deliverable/log {'A1': 975080, 'A5': 6763, 'A6': 2584, 'A8': 1331, 'A9': 2, 'S1': 0}
+OK    A as-printed in-window rows, and of these failing A6 or A9: recompute (10680, 10680); deliverable/log (10680, 10680)
+OK    A as-printed highest ratio with S1: recompute ('20/43/37/100', '6.8108'); deliverable/log ('20/43/37/100', '6.8108')
+OK    A as-printed highest ratio without S1: recompute ('20/43/37/100', '6.8108'); deliverable/log ('20/43/37/100', '6.8108')
+OK    A literature generated: recompute 1467648; deliverable/log 1467648
+OK    A literature passing: recompute 0; deliverable/log 0
+OK    A literature first-fail counts: recompute {'A1': 1350042, 'A5': 81372, 'A6': 24991, 'A8': 6568, 'A9': 4675, 'S1': 0}; deliverable/log {'A1': 1350042, 'A5': 81372, 'A6': 24991, 'A8': 6568, 'A9': 4675, 'S1': 0}
+OK    A literature in-window rows, and of these failing A6 or A9: recompute (117606, 117606); deliverable/log (117606, 117606)
+OK    A literature highest ratio with S1: recompute ('16/51/39/100', '9.1731'); deliverable/log ('16/51/39/100', '9.1731')
+OK    A literature highest ratio without S1: recompute ('12/60/41/100', '13.1951'); deliverable/log ('12/60/41/100', '13.1951')
+
+== Table A2, ring 60 to 100, sun-mesh module window, floor as-printed ==
+  generated 30312120, passing 0
+  first failing check: MA 30287438  A1 24672  A5 6  A6 3  A8 0  A9 1  S1 0
+  A5 formula against placement, rows that disagree: 0
+  passes all but A1: 20/43/20/83 N 3 ratio +9.9225
+  passes all but A1: 20/43/21/84 N 3 ratio +9.6000
+  passes all but A1: 21/43/20/84 N 3 ratio +9.6000
+  passes all but A1: 21/43/20/84 N 4 ratio +9.6000
+
+== Table A2, ring 60 to 100, sun-mesh module window, floor literature ==
+  generated 46948608, passing 1999
+  first failing check: MA 43912776  A1 2602032  A5 304449  A6 75124  A8 0  A9 46455  S1 5773
+  A5 formula against placement, rows that disagree: 0
+  {'rmin': '15.00', 'rmax': '25.61', 'n16': 23, 'rings': (60, 78), 'small': 17, 'small16': 15, 'n3': 1798, 'n4': 201, 'm2': 119, 'swept': '220.000'}  largest swept: 18/45/9/72 N 3 ratio +21.0000
+
+OK    A2 as-printed generated, passing: recompute (30312120, 0); deliverable/log (30312120, 0)
+OK    A2 as-printed first-fail counts: recompute {'MA': 30287438, 'A1': 24672, 'A5': 6, 'A6': 3, 'A8': 0, 'A9': 1, 'S1': 0}; deliverable/log {'MA': 30287438, 'A1': 24672, 'A5': 6, 'A6': 3, 'A8': 0, 'A9': 1, 'S1': 0}
+OK    A2 as-printed highest ratio: recompute ('20/43/20/83', 3, '9.92'); deliverable/log ('20/43/20/83', 3, '9.92')
+OK    A2 literature generated, passing: recompute (46948608, 1999); deliverable/log (46948608, 1999)
+OK    A2 literature first-fail counts: recompute {'MA': 43912776, 'A1': 2602032, 'A5': 304449, 'A6': 75124, 'A8': 0, 'A9': 46455, 'S1': 5773}; deliverable/log {'MA': 43912776, 'A1': 2602032, 'A5': 304449, 'A6': 75124, 'A8': 0, 'A9': 46455, 'S1': 5773}
+OK    A2 literature lead and common-line values: recompute {'rmin': '15.00', 'rmax': '25.61', 'n16': 23, 'rings': (60, 78), 'small': 17, 'small16': 15, 'n3': 1798, 'n4': 201, 'm2': 119, 'swept': '220.000'}; deliverable/log {'rmin': '15.00', 'rmax': '25.61', 'n16': 23, 'rings': (60, 78), 'small': 17, 'small16': 15, 'n3': 1798, 'n4': 201, 'm2': 119, 'swept': '220.000'}
+
+== Layout B, Wolfrom, fixed ring 100, floor as-printed ==
+  generated 132541593, passing 1989
+  first failing check: A4E 131164761  A1 1219653  A4 7302  A5 132324  A6 6021  A8 6978  A9 2565  S1 0
+  {'one': 23, 'two': 1966, 'one_r': ('-64.00', '-99.00'), 'two_r': ('+15.09', '+99.97'), 'byN': (655, 968, 366), 'n16': 4, 'root': '203.947', 'root_tc': ('24/39/22/100/60', 4)}
+  one-rim Z4 [96, 97]; two-rim Z4 60 to 99; two-rim ratio signs [True]
+  A5, 25.3 form (Z2a*Z4 - Z2b*Z3)/(N*gcd) against placement, rows that disagree: 0
+  A5, test-plan form (Z3 - Z4)/N: passing rows it rejects 1032; rows failing A5 alone that it passes 582
+
+== Layout B, Wolfrom, fixed ring 100, floor literature ==
+  generated 192374784, passing 7945
+  first failing check: A4E 189798336  A1 2244165  A4 11661  A5 288058  A6 16070  A8 1318  A9 6632  S1 599
+  {'one': 43, 'two': 7902, 'one_r': ('-54.00', '-99.00'), 'two_r': ('+15.00', '+100.00'), 'byN': (2372, 3813, 1760), 'n16': 58, 'root': '203.984', 'root_tc': ('65/18/19/100/110', 5)}
+  one-rim Z4 [96, 97]; two-rim Z4 60 to 130; two-rim ratio signs [True]
+  A5, 25.3 form (Z2a*Z4 - Z2b*Z3)/(N*gcd) against placement, rows that disagree: 0
+  A5, test-plan form (Z3 - Z4)/N: passing rows it rejects 4357; rows failing A5 alone that it passes 2619
+
+OK    B as-printed generated, passing: recompute (132541593, 1989); deliverable/log (132541593, 1989)
+OK    B as-printed first-fail counts: recompute {'A4E': 131164761, 'A1': 1219653, 'A4': 7302, 'A5': 132324, 'A6': 6021, 'A8': 6978, 'A9': 2565, 'S1': 0}; deliverable/log {'A4E': 131164761, 'A1': 1219653, 'A4': 7302, 'A5': 132324, 'A6': 6021, 'A8': 6978, 'A9': 2565, 'S1': 0}
+OK    B as-printed lead and common-line values: recompute {'one': 23, 'two': 1966, 'one_r': ('-64.00', '-99.00'), 'two_r': ('+15.09', '+99.97'), 'byN': (655, 968, 366), 'n16': 4, 'root': '203.947', 'root_tc': ('24/39/22/100/60', 4)}; deliverable/log {'one': 23, 'two': 1966, 'one_r': ('-64.00', '-99.00'), 'two_r': ('+15.09', '+99.97'), 'byN': (655, 968, 366), 'n16': 4, 'root': '203.947', 'root_tc': ('24/39/22/100/60', 4)}
+OK    B as-printed test-plan A5 form disagreements: recompute (1032, 582); deliverable/log (1032, 582)
+OK    B literature generated, passing: recompute (192374784, 7945); deliverable/log (192374784, 7945)
+OK    B literature first-fail counts: recompute {'A4E': 189798336, 'A1': 2244165, 'A4': 11661, 'A5': 288058, 'A6': 16070, 'A8': 1318, 'A9': 6632, 'S1': 599}; deliverable/log {'A4E': 189798336, 'A1': 2244165, 'A4': 11661, 'A5': 288058, 'A6': 16070, 'A8': 1318, 'A9': 6632, 'S1': 599}
+OK    B literature one-rim, two-rim, 16 to 1: recompute (43, 7902, 58); deliverable/log (43, 7902, 58)
+OK    B literature test-plan A5 form disagreements: recompute (4357, 2619); deliverable/log (4357, 2619)
+
+== Disputed A5, Layout B two-rim: direct placement ==
+  residuals in tooth pitches per planet: [sun on rim a, output ring on rim b]; 0 = in mesh
+  20/40/20/100/80 N 3: placement MESHES; sun (Z1+Z3)/N integer; 25.3 form pass; test-plan form fail
+      k0 j0 [0, 0]  k1 j0 [0, 0]  k2 j0 [0, 0]
+  20/40/20/100/80 N 4: placement MESHES; sun (Z1+Z3)/N integer; 25.3 form pass; test-plan form pass
+      k0 j0 [0, 0]  k1 j1 [0, 0]  k2 j0 [0, 0]  k3 j1 [0, 0]
+  30/36/21/100/80 N 5: placement MESHES; sun (Z1+Z3)/N integer; 25.3 form pass; test-plan form pass
+      k0 j0 [0, 0]  k1 j8 [0, 0]  k2 j4 [0, 0]  k3 j0 [0, 0]  k4 j8 [0, 0]
+  row the test-plan form rejects alone:
+  20/40/20/100/62 N 3: placement MESHES; sun (Z1+Z3)/N integer; 25.3 form pass; test-plan form fail
+      k0 j0 [0, 0]  k1 j0 [0, 0]  k2 j0 [0, 0]
+  row the 25.3 form rejects alone:
+  20/40/20/100/61 N 3: placement DOES NOT MESH; sun (Z1+Z3)/N integer; 25.3 form fail; test-plan form pass
+      k0 j0 [0, 0]  k1 j1 [0, 1/6]  k2 j1 [0, 1/6]
+OK    placement 20/40/20/100/80 N 3, N 4; 30/36/21/100/80 N 5: recompute (True, True, True); deliverable/log (True, True, True)
+OK    placement agrees with 25.3 form on all five; with test-plan form on (of five): recompute (True, 2); deliverable/log (True, 2)
+OK    25.3 form against placement over both floors, rows that disagree: recompute 0; deliverable/log 0
+OK    integer placement against exact-angle placement, 6000 random sets, mismatches: recompute 0; deliverable/log 0
+
+== Deliverable rows, every column recomputed ==
+  A2 short list recomputed: 15/45/15/75 16.0000; 18/54/15/75 16.0000; 18/45/12/72 16.0000; 20/50/12/72 16.0000; 18/55/17/78 15.0196; 18/56/17/78 15.2745; 18/57/17/78 15.5294; 16/51/12/73 20.3906; 18/57/12/72 20.0000; 19/60/12/73 20.2105
+  B literature short list recomputed: B01311 B01547 B01587 B01628 B00138 B00144 B00154 B00050 B00077 B00081 B00046 B00048 B00053 B00015 B00016 B00026 B00001 B00003 B00004
+  Table A: rows checked 4, rows that differ 0
+  Table A2: rows checked 10, rows that differ 0
+  CSV (Layout B full set): rows checked 7945, rows that differ 0
+  Table B: rows checked 19, rows that differ 0
+
+== Envelope and lead arithmetic ==
+OK    A2-9-8 swept diameter: recompute 218.51; deliverable/log 218.51
+OK    B00264 output ring root diameter: recompute 199.065; deliverable/log 199.065
+OK    sun root and wall, 20 teeth: recompute (35.0, 8.26); deliverable/log (35.0, 8.26)
+OK    sun root and wall, 15 teeth: recompute (25.0, 3.26); deliverable/log (25.0, 3.26)
+OK    axial stack: recompute (32.0, 70.5, 27.2); deliverable/log (32.0, 70.5, 27.2)
+OK    B01311 parts, planets: recompute (7, 3); deliverable/log (7, 3)
+
+== Group B, machine-checkable parts ==
+  T1 Table A: header matches; separator row present
+  T1 Table A2: header matches; separator row present
+  T1 Table B: header matches; separator row present
+  T3 provenance tags found: []
+  T3 capitalised name followed by a year: ['Passing 1999', 'Passing 1989', 'Kapelevich 2014', 'Brassitos and Mavroidis 2013', 'Karaivanov 2023', 'Höhn 2020', 'Sugiyama 2018', 'Crispel 2021']
+  T4 columns named efficiency/stress/torque/life: []
+  T5 CSV files beside the script: ['step25_3_candidates_layout_b.csv']
+
+== Summary: 0 differences ==
