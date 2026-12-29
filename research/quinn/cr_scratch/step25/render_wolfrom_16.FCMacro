@@ -1,4 +1,4 @@
-# Step 25.5b Engineer: colours into wolfrom_gearbox_16to1.FCStd and the two images (GUI saveImage). Log: render_wolfrom_16.log.
+# Step 25.5b / 25.5c Engineer: colours into wolfrom_gearbox_16to1.FCStd and the two images (GUI saveImage). Log: render_wolfrom_16.log.
 # Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" render_wolfrom_16.FCMacro
 import os, glob, time, traceback
 import FreeCAD as App, FreeCADGui as Gui, Part

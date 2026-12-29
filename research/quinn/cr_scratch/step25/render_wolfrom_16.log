@@ -1,24 +1,24 @@
-removed wolfrom_gearbox_16to1.20261228-220320.FCBak
-COLOURS saved, 16 bodies, 5016835 bytes
-SECTION wg_carrier_lower vol 59497.5 of 118994.9, plane y 0.00
-SECTION wg_carrier_upper vol 65530.6 of 131061.2, plane y 0.00
-SECTION wg_output_ring vol 203463.2 of 406924.9, plane y 0.00
-SECTION wg_planet_000 vol 46661.6 of 93322.1, plane y 0.00
-SECTION wg_planet_120 vol 93322.1 of 93322.1, plane y 0.00
+removed wolfrom_gearbox_16to1.20261228-221949.FCBak
+COLOURS saved, 16 bodies, 5341243 bytes
+SECTION wg_carrier_lower vol 85397.4 of 170794.8, plane y 0.00
+SECTION wg_carrier_upper vol 75483.2 of 150966.4, plane y 0.00
+SECTION wg_output_ring vol 312075.6 of 624149.7, plane y 0.00
+SECTION wg_planet_000 vol 92672.7 of 185342.0, plane y 0.00
+SECTION wg_planet_120 vol 185342.0 of 185342.0, plane y 0.00
 SECTION no half for wg_planet_240
 SECTION wg_ptfe_washer_bottom vol 12073.1 of 24146.3, plane y 0.00
-SECTION wg_ring_housing vol 158914.7 of 317827.8, plane y 0.00
-SECTION wg_screw_m3_sun_a vol 124.0 of 248.0, plane y 0.00
-SECTION wg_screw_m3_sun_b vol 248.0 of 248.0, plane y 0.00
+SECTION wg_ring_housing vol 264909.8 of 529810.8, plane y 0.00
+SECTION wg_screw_m3_sun_a vol 159.3 of 318.7, plane y 0.00
+SECTION wg_screw_m3_sun_b vol 318.7 of 318.7, plane y 0.00
 SECTION no half for wg_screw_m3_sun_c
-SECTION wg_screw_m6_carrier_a vol 678.6 of 678.6, plane y 0.00
-SECTION wg_screw_m6_carrier_b vol 339.3 of 678.6, plane y 0.00
+SECTION wg_screw_m6_carrier_a vol 961.3 of 961.3, plane y 0.00
+SECTION wg_screw_m6_carrier_b vol 480.7 of 961.3, plane y 0.00
 SECTION no half for wg_screw_m6_carrier_c
-SECTION wg_sun_lower vol 11367.1 of 22734.0, plane y 0.00
-SECTION wg_sun_upper vol 6524.1 of 13048.0, plane y 0.00
+SECTION wg_sun_lower vol 11267.4 of 22534.4, plane y 0.00
+SECTION wg_sun_upper vol 10378.9 of 20757.3, plane y 0.00
 SECTION INNER BARREL vol 18002.6 of 36005.2, plane y 0.00
 SECTION SOLID007 vol 760821.7 of 1521643.7, plane y 0.00
 SECTION te_backcap vol 607469.2 of 1214931.6, plane y 0.00
-IMAGE wolfrom_gearbox_16to1_section.png 92632 bytes, 16 solids
-IMAGE wolfrom_gearbox_16to1_iso.png 346516 bytes, 16 solids
-IMAGES_DONE 24.6 s
+IMAGE wolfrom_gearbox_16to1_section.png 128546 bytes, 16 solids
+IMAGE wolfrom_gearbox_16to1_iso.png 394011 bytes, 16 solids
+IMAGES_DONE 24.9 s

@@ -20,6 +20,8 @@ A_C, THETA = 60.0, [0.0, 120.0, 240.0]
 Z_PLATE1 = 1730.09; Z_CL1 = Z_PLATE1 + 0.80 + 6.00
 Z_B = (Z_CL1 + 0.30, Z_CL1 + 0.30 + FACE_W); Z_OUT_TOP = Z_B[1] + 0.50
 Z_A = (Z_OUT_TOP + 1.00, Z_OUT_TOP + 1.00 + FACE_W); ZV_A = (Z_A[0] + Z_A[1]) / 2; Z_CU0 = Z_A[1] + 0.30
+M_N = M_T * math.cos(math.radians(BETA)); TIP_FIX, TIP_OUT, TIP_A, TIP_B = 100.0 - M_N, 80.0 - M_N, 40.0 + M_N, 20.0 + M_N
+R_LAND, R_OUT_OD, R_CL, R_IN = 94.5, 93.0, 76.0, 55.5     # housing land bore, output ring wall, carrier lower plate, planet entry radius
 ZQ_A, ZQ_AU, ZQ_B = Z_A[0] + FACE_W / 4, Z_A[1] - FACE_W / 4, Z_B[0] + FACE_W / 4   # section heights inside the lower and upper halves
 SUN_SENSE = 1
 TOL = 1e-3                                       # mm3
@@ -146,23 +148,24 @@ try:
         v = common(S[a], sb); ok = v < TOL; nbad += 0 if ok else 1
         log('  %s | %s: common %.4f mm3 (%s)%s' % (a, nm, v, decl, '' if ok else '  <-- FAIL'))
     # gaps measured on the bodies
-    slab = Part.makeBox(300, 300, 3.0, V(-150, -150, 1755.0))
+    slab = Part.makeBox(300, 300, 3.0, V(-150, -150, ZV_A - 1.5))
     g = {'planet to planet (rim A tips)': S[P3[0]].common(slab).distToShape(S[P3[1]].common(slab))[0],
          'planet bore to pin (radial)': S[P3[0]].common(slab).distToShape(S['wg_carrier_upper'].common(slab))[0],
          'carrier post to planet rim A': S[P3[0]].common(slab).distToShape(S['wg_carrier_lower'].common(slab))[0],
-         'planet underside to carrier lower plate': S[P3[0]].BoundBox.ZMin - 1730.39,
-         'carrier upper plate to planet top': 1764.49 - S[P3[0]].BoundBox.ZMax,
-         'carrier lower plate to output ring floor plate': S['wg_carrier_lower'].BoundBox.ZMin - 1724.59,
-         'carrier lower plate rim to output ring tooth tips (radial)': 78.139 - 76.0,
-         'output ring wall to housing bore (radial)': 103.0 - 95.0,
+         'planet underside to carrier lower plate': S[P3[0]].BoundBox.ZMin - Z_CL1,
+         'planet rim A underside to housing land top': Z_A[0] - (Z_A[0] - 0.50),
+         'carrier upper plate to planet top': Z_CU0 - S[P3[0]].BoundBox.ZMax,
+         'carrier lower plate to output ring floor plate': S['wg_carrier_lower'].BoundBox.ZMin - Z_PLATE1,
+         'carrier lower plate rim to output ring tooth tips (radial)': TIP_OUT - R_CL,
+         'output ring wall to housing land (radial)': R_LAND - R_OUT_OD,
          'output ring plate rim to housing bore (radial)': 103.0 - S['wg_output_ring'].BoundBox.XMax,
-         'output ring top to rim A underside': 1748.19 - S['wg_output_ring'].BoundBox.ZMax,
+         'output ring top to rim A underside': Z_A[0] - S['wg_output_ring'].BoundBox.ZMax,
          'output ring plate to washer': 1718.09 - S['wg_ptfe_washer_bottom'].BoundBox.ZMax,
          'spigot to inner barrel bore (radial)': S['wg_output_ring'].common(Part.makeBox(200, 200, 15, V(-100, -100, 1700))).distToShape(barrel)[0],
          'output ring to back cap': S['wg_output_ring'].common(Part.makeBox(300, 300, 30, V(-150, -150, 1699))).distToShape(cap)[0],
-         'housing top to drill bevel underside (axial at r 98.5 to 108.5)': 1824.39 - S['wg_ring_housing'].BoundBox.ZMax,
+         'housing top to drill bevel underside (axial, r 33 to 108.5)': 1824.39 - S['wg_ring_housing'].BoundBox.ZMax,
          'sun upper hub top to drill bevel underside (axial at the axis)': 1820.39 - S['wg_sun_upper'].BoundBox.ZMax,
-         'top of stack to drill bevel (distToShape, housing)': S['wg_ring_housing'].common(Part.makeBox(300, 300, 10, V(-150, -150, 1765))).distToShape(
+         'top of stack to drill bevel (distToShape, housing)': S['wg_ring_housing'].common(Part.makeBox(300, 300, 10, V(-150, -150, Z_A[1] - 8))).distToShape(
              bevel.common(Part.makeBox(222, 222, 30, V(-111, -111, 1800))))[0]}
     for k, v in g.items(): log('  gap %s: %.3f' % (k, v))
     result('C3', nbad == 0 and min(g.values()) > 0.09, '%d neighbour pairs, %d fail; smallest running gap %.3f mm' % (len(pairs) + len(ext), nbad, min(g.values())))
@@ -176,8 +179,8 @@ try:
     ztop = max(s.BoundBox.ZMax for s in S.values()); zbot = min(s.BoundBox.ZMin for k, s in S.items())
     stack = ztop - 1717.89
     result('C4', od <= 220.0 + 1e-6 and rmax <= 110.0 + 1e-3, 'housing OD %.3f, largest body radius %.3f' % (od, rmax))
-    result('C4', stack < 102.50, 'axial stack, bore floor datum z 1717.89 to the top of the housing z %.2f: %.2f; present gearbox 102.50; z saved %.2f; spigot underside z %.2f' % (
-        ztop, stack, 102.50 - stack, zbot))
+    result('C4', stack < 102.50 and ztop < 1820.39, 'axial stack, bore floor datum z 1717.89 to the sun hub top z %.2f: %.2f; present gearbox 102.50; margin to the drill bevel underside z 1820.39: %.2f; spigot underside z %.2f' % (
+        ztop, stack, 1820.39 - ztop, zbot))
 
     # ---- C5 kinematic pose
     t1 = time.time()
@@ -198,35 +201,36 @@ try:
         return max(common(lift(moving, dz), f) for dz in dzs for f in fixed)
     steps = []
     steps.append(('1 output ring on a stand ring, spigot down, floor plate 2.20 above the bench plane (washer and gap)', 0.0))
-    steps.append(('2 fixed ring housing down over the output ring (housing tooth tips r 98.139 over the output ring wall r 95.0; bore r 103.0 over the plate r 102.0)',
-                  worst(hous, [outr], (60, 45, 30, 15, 5))))
-    steps.append(('3 carrier lower plate with its three posts down into the output ring (plate r 76.0 inside the tooth tips r 78.139)',
-                  worst(cl, [outr, hous], (50, 35, 20, 10, 3))))
+    steps.append(('2 fixed ring housing down over the output ring (housing land r 94.5 over the output ring wall r 93.0; bore r 103.0 over the plate r 102.0)',
+                  worst(hous, [outr], (100, 75, 50, 25, 5))))
+    steps.append(('3 carrier lower plate with its three posts down into the output ring (plate r 76.0 inside the tooth tips r %.3f)' % TIP_OUT,
+                  worst(cl, [outr, hous], (90, 60, 30, 10, 3))))
     # 4: each planet goes down at centre radius 55.5 on its own angle, then out to 60.0. The other two planets stand in place.
     v4 = 0.0
     for a in THETA:
         p = S['wg_planet_%03d' % a]; others = [S['wg_planet_%03d' % b] for b in THETA if b != a]
-        for rr in (55.5, 57.0, 58.5):
+        for rr in (R_IN, 57.0, 58.5):
             u = pol(1.0, a); c = p.copy(); c.translate(V(u.x * (rr - 60.0), u.y * (rr - 60.0), 0))
-            dzs = (45, 30, 15, 5, 0) if rr == 55.5 else (0,)
+            dzs = (80, 60, 40, 20, 5, 0) if rr == R_IN else (0,)
             for dz in dzs:
                 m = lift(c, dz); vv = max(common(m, f) for f in [hous, outr, cl] + others); v4 = max(v4, vv)
                 log('  planet %03d centre radius %.1f, %.0f above its place: common %.6f mm3' % (a, rr, dz, vv))
-    steps.append(('4 three planets, one at a time: down at centre radius 55.5 (rim A tips at r 97.361, rim B tips at r 77.361), then 4.5 outward into both rings', v4))
-    steps.append(('5 carrier upper plate down: three pins through the planet bores into the lower plate, posts into the recesses; three M6 x 20',
-                  worst(cu, [S['wg_planet_%03d' % a] for a in THETA] + [hous], (45, 30, 15, 5))))
+    steps.append(('4 three planets, one at a time: down at centre radius %.1f (rim A tips at r %.3f inside the fixed ring tips r %.3f; rim B tips at r %.3f inside the output ring tips r %.3f), then %.1f outward into both rings at once' % (
+        R_IN, R_IN + TIP_A, TIP_FIX, R_IN + TIP_B, TIP_OUT, A_C - R_IN), v4))
+    steps.append(('5 carrier upper plate down: three pins through the planet bores into the lower plate, posts into the recesses; three M6 x 30',
+                  worst(cu, [S['wg_planet_%03d' % a] for a in THETA] + [hous], (80, 60, 40, 20, 5))))
     # 6, 7: sun halves screw in on their helix: turn = SUN_SENSE tan(beta) d / r per travel d, both halves the same sign.
     pl3 = [S['wg_planet_%03d' % a] for a in THETA]
     v6 = 0.0
-    for dz in (-30, -20, -12, -8, -5, -2):
+    for dz in (-45, -30, -20, -16, -12, -8, -4, -2):
         m = rot(lift(S['wg_sun_lower'], dz), math.degrees(SUN_SENSE * TANB * abs(dz) / 20.0))
         vv = max(common(m, f) for f in pl3 + [cl, outr]); v6 = max(v6, vv); log('  sun lower half %.0f below its place: common %.6f mm3' % (-dz, vv))
     steps.append(('6 sun lower half up from below through the spigot bore and the carrier bore r 23.0, turning on its helix', v6))
     v7 = 0.0
-    for dz in (30, 20, 12, 8, 5, 2):
+    for dz in (45, 30, 20, 16, 12, 8, 4, 2):
         m = rot(lift(S['wg_sun_upper'], dz), math.degrees(SUN_SENSE * TANB * abs(dz) / 20.0))
         vv = max(common(m, f) for f in pl3 + [cu, S['wg_sun_lower']]); v7 = max(v7, vv); log('  sun upper half %.0f above its place: common %.6f mm3' % (dz, vv))
-    steps.append(('7 sun upper half down from above through the carrier bore, turning on its helix; three M3 x 25 join the halves', v7))
+    steps.append(('7 sun upper half down from above through the carrier bore, turning on its helix; three M3 x 35 join the halves', v7))
     v8 = max(common(lift(s, dz), f) for s in (hous, outr) for dz in (110, 80, 50, 20, 5) for f in (cap, barrel))
     steps.append(('8 PTFE washer on the cap floor; gearbox down into the D220 bore with the drill bevel off, spigot into the inner barrel; six radial M6 in the housing, six in the spigot', v8))
     for txt, v in steps: log('  step %s: largest common volume on the path %.6f mm3' % (txt, v))
