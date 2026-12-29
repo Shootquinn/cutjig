@@ -1,0 +1,86 @@
+# Step 25.5b Engineer: colours into wolfrom_gearbox_16to1.FCStd and the two images (GUI saveImage). Log: render_wolfrom_16.log.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" render_wolfrom_16.FCMacro
+import os, glob, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+QMOD = 'C:/Users/Quinn Morley/AppData/Local/Temp/qmod22/qmod_topend.FCStd'
+LOG = open(HERE + 'render_wolfrom_16.log', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+GREY = (0.78, 0.78, 0.80)
+def colour(k):
+    if k.startswith('wg_sun_lower'): return (0.95, 0.80, 0.15)
+    if k.startswith('wg_sun_upper'): return (0.95, 0.55, 0.10)
+    if k.startswith('wg_planet'): return (0.20, 0.50, 0.90)
+    if k == 'wg_ring_housing': return (0.55, 0.58, 0.62)
+    if k == 'wg_output_ring': return (0.25, 0.70, 0.35)
+    if k == 'wg_carrier_upper': return (0.60, 0.35, 0.85)
+    if k == 'wg_carrier_lower': return (0.85, 0.25, 0.55)
+    if k.startswith('wg_ptfe'): return (0.95, 0.95, 0.90)
+    if k.startswith('wg_screw'): return (0.15, 0.15, 0.17)
+    return GREY
+t0 = time.time()
+try:
+    fn = ROOT + 'wolfrom_gearbox_16to1.FCStd'
+    doc = App.openDocument(fn)
+    S = {}
+    for o in doc.Objects:
+        if o.TypeId == 'Part::Feature':
+            S[o.Label] = o.Shape.copy(); o.ViewObject.ShapeColor = colour(o.Label)
+    av = Gui.getDocument(doc.Name).ActiveView; av.viewIsometric(); av.fitAll()
+    for _ in range(5): Gui.updateGui()
+    doc.save(); App.closeDocument(doc.Name)
+    for f in glob.glob(ROOT + 'wolfrom_gearbox_16to1*.FCBak'): os.remove(f); log('removed ' + os.path.basename(f))
+    log('COLOURS saved, %d bodies, %d bytes' % (len(S), os.path.getsize(fn)))
+
+    def shot(name, items, view, w, h):
+        d = App.newDocument(name)
+        for k, sh, col, tr in items:
+            o = d.addObject('Part::Feature', 'p'); o.Label = k; o.Shape = sh
+            o.ViewObject.ShapeColor = col; o.ViewObject.Transparency = tr
+        d.recompute()
+        v = Gui.getDocument(d.Name).ActiveView
+        v.setCameraType('Orthographic'); getattr(v, view)()
+        for _ in range(10): Gui.updateGui()
+        v.fitAll()
+        for _ in range(20): Gui.updateGui(); v.redraw()
+        v.saveImage(ROOT + name + '.png', w, h, 'White')
+        log('IMAGE %s.png %d bytes, %d solids' % (name, os.path.getsize(ROOT + name + '.png'), len(items)))
+        App.closeDocument(d.Name)
+
+    # half section on the plane y = 0 (axis and the planet at 0 deg); the half at y < 0 removed; QMOD neighbours in grey
+    q = App.openDocument(QMOD)
+    N = {o.Label: o.Shape.copy() for o in q.Objects if o.Label in ('te_backcap', 'SOLID007', 'INNER BARREL')}
+    App.closeDocument(q.Name)
+    N['te_backcap'] = N['te_backcap'].common(Part.makeBox(300, 300, 150, V(-150, -150, 1690)))
+    N['INNER BARREL'] = N['INNER BARREL'].common(Part.makeBox(300, 300, 40, V(-150, -150, 1690)))
+    items = []
+    for k, sh in list(S.items()) + list(N.items()):
+        c = None
+        for off in (0.0, 0.05, 0.11):
+            try: c = sh.common(Part.makeBox(400, 200, 300, V(-200, off, 1650)))
+            except Exception: c = None
+            if c is not None and not c.isNull() and c.Volume > 0.02 * sh.Volume: break
+            c = None
+        if c is None: log('SECTION no half for %s' % k); continue
+        log('SECTION %s vol %.1f of %.1f, plane y %.2f' % (k, c.Volume, sh.Volume, off))
+        items.append((k, c, colour(k), 0))
+    shot('wolfrom_gearbox_16to1_section', items, 'viewFront', 3200, 2200)
+
+    # gear train: housing with the near half removed, output ring with the near quarter removed, carrier upper plate transparent
+    near = Part.makeBox(400, 400, 200, V(0, -400, 1680)); near.rotate(V(0, 0, 0), V(0, 0, 1), -45)        # half space x - y > 0, rotated about the axis
+    quarter = Part.makeBox(200, 200, 200, V(0, -200, 1680))
+    items = []
+    for k, sh in S.items():
+        if k == 'wg_ring_housing': sh = sh.cut(Part.makeBox(400, 200, 200, V(-200, -200, 1680)).fuse(Part.makeBox(200, 400, 200, V(0, -200, 1680))))
+        if k == 'wg_output_ring': sh = sh.cut(quarter)
+        items.append((k, sh, colour(k), 65 if k == 'wg_carrier_upper' else 0))
+    shot('wolfrom_gearbox_16to1_iso', items, 'viewIsometric', 3000, 2600)
+    log('IMAGES_DONE %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)

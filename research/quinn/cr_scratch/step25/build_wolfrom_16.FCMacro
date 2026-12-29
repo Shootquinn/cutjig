@@ -1,0 +1,257 @@
+# Step 25.5b Engineer: 16 to 1 Wolfrom gearbox, herringbone, row B01311 (20/40/20/100/80, three planets).
+# Global QMOD coordinates, mm: drill axis = Z through x 0, y 0. Outputs in the project root: wolfrom_gearbox_16to1.FCStd and .step.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecadcmd.exe" build_wolfrom_16.FCMacro   (log: build_wolfrom_16.log)
+import os, math, time, traceback
+import FreeCAD as App, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+LOG = open(HERE + 'build_wolfrom_16.log', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+
+# ---- helpers (from step22/production/build_gearbox_R.FCMacro)
+def cyl(r, z0, z1, x=0.0, y=0.0): return Part.makeCylinder(r, z1 - z0, V(x, y, z0))
+def pol(r, a): return (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+def hexprism(af, z0, z1, a0=30.0):
+    R = af / math.sqrt(3)
+    pts = [V(R * math.cos(math.radians(a0 + 60 * i)), R * math.sin(math.radians(a0 + 60 * i)), z0) for i in range(7)]
+    return Part.Face(Part.makePolygon(pts)).extrude(V(0, 0, z1 - z0))
+def rev(pts, x=0.0, y=0.0):                      # closed (r, z) polygon revolved about the vertical axis through (x, y)
+    w = Part.makePolygon([V(x + r, y, z) for r, z in pts] + [V(x + pts[0][0], y, pts[0][1])])
+    return Part.Face(w).revolve(V(x, y, 0), V(0, 0, 1), 360)
+def radial(r, r0, r1, z, a):                      # cylinder on a radial axis at angle a, from radius r0 to r1
+    c = Part.makeCylinder(r, r1 - r0, V(r0, 0, z), V(1, 0, 0)); c.rotate(V(0, 0, 0), V(0, 0, 1), a); return c
+
+# ---- teeth (params.yaml te_psru m_t, beta, alpha_n; backlash as build_parts/te_geo_psru.py)
+M_T, BETA, ALPHA_N, BACKLASH = 2.0, 21.5, 20.0, 0.30
+Z_SUN, Z_PA, Z_PB, Z_FIX, Z_OUT, N_PL = 20, 40, 20, 100, 80, 3
+M_N = M_T * math.cos(math.radians(BETA))
+ALPHA_T = math.atan(math.tan(math.radians(ALPHA_N)) / math.cos(math.radians(BETA)))
+TANB = math.tan(math.radians(BETA))
+HA, HF = 1.0 * M_N, 1.25 * M_N                   # addendum, dedendum on the normal module
+A_C = M_T * (Z_SUN + Z_PA) / 2.0                 # centre distance 60.0
+THETA = [0.0, 120.0, 240.0]                      # planet angles
+SUN_SENSE = 1                                    # sun twist sign above and below the vee; planets and rings -1
+PHI_SUN = 0.0                                    # sun tooth centre at the vee plane, deg
+RIM_B_OFFSET = 0.0                               # rim B tooth centre relative to a rim A tooth centre, deg, every planet
+def inv(a): return math.tan(a) - a
+def pitch_r(z): return z * M_T / 2.0
+
+def ext_wire(z, rot, zpos):
+    """Transverse outline of an external gear, tooth 0 centred at rot (rad)."""
+    r = pitch_r(z); rb = r * math.cos(ALPHA_T); ra = r + HA; rf = r - HF
+    s2 = (math.pi * M_T / 2 - BACKLASH / 2) / (2 * r)
+    def half(rho): return s2 + inv(ALPHA_T) - inv(math.acos(min(1.0, rb / rho)))
+    r0 = max(rb, rf); n = 9
+    rad = [r0 + (ra - r0) * (j / (n - 1.0)) ** 2 for j in range(n)]
+    P = lambda rho, a: V(rho * math.cos(a), rho * math.sin(a), zpos)
+    edges = []
+    for i in range(z):
+        c = rot + 2 * math.pi * i / z; cn = c + 2 * math.pi / z
+        if rb > rf: edges.append(Part.LineSegment(P(rf, c - half(rb)), P(rb, c - half(rb))).toShape())
+        b = Part.BSplineCurve(); b.interpolate([P(q, c - half(q)) for q in rad]); edges.append(b.toShape())
+        edges.append(Part.Arc(P(ra, c - half(ra)), P(ra, c), P(ra, c + half(ra))).toShape())
+        b = Part.BSplineCurve(); b.interpolate([P(q, c + half(q)) for q in reversed(rad)]); edges.append(b.toShape())
+        if rb > rf: edges.append(Part.LineSegment(P(rb, c + half(rb)), P(rf, c + half(rb))).toShape())
+        a0, a1 = c + half(r0), cn - half(r0)
+        edges.append(Part.Arc(P(rf, a0), P(rf, (a0 + a1) / 2), P(rf, a1)).toShape())
+    return Part.Wire(edges)
+
+def ring_wire(z, rot, zpos):
+    """Transverse outline of the tooth spaces of an internal gear (the cutter), space 0 centred at rot (rad)."""
+    r = pitch_r(z); rb = r * math.cos(ALPHA_T); ra = r - HA; rf = r + HF
+    s2 = (math.pi * M_T / 2 + BACKLASH / 2) / (2 * r)
+    def half(rho): return s2 + inv(ALPHA_T) - inv(math.acos(rb / rho))
+    n = 9
+    rad = [ra + (rf - ra) * j / (n - 1.0) for j in range(n)]
+    P = lambda rho, a: V(rho * math.cos(a), rho * math.sin(a), zpos)
+    edges = []
+    for i in range(z):
+        c = rot + 2 * math.pi * i / z; cn = c + 2 * math.pi / z
+        b = Part.BSplineCurve(); b.interpolate([P(q, c - half(q)) for q in rad]); edges.append(b.toShape())
+        edges.append(Part.Arc(P(rf, c - half(rf)), P(rf, c), P(rf, c + half(rf))).toShape())
+        b = Part.BSplineCurve(); b.interpolate([P(q, c + half(q)) for q in reversed(rad)]); edges.append(b.toShape())
+        a0, a1 = c + half(ra), cn - half(ra)
+        edges.append(Part.Arc(P(ra, a0), P(ra, (a0 + a1) / 2), P(ra, a1)).toShape())
+    return Part.Wire(edges)
+
+def helix_half(wire_fn, z, rot_vee, z_a, z_b, z_vee, sense):
+    """Loft of the outline from z_a to z_b; tooth angle = rot_vee + sense tan(beta) |z - z_vee| / r."""
+    nseg = max(3, int(math.ceil(abs(z_b - z_a) / 2.0)))
+    ws = []
+    for j in range(nseg + 1):
+        zz = z_a + (z_b - z_a) * j / nseg
+        ws.append(wire_fn(z, rot_vee + sense * TANB * abs(zz - z_vee) / pitch_r(z), zz))
+    s = Part.makeLoft(ws, True, False)
+    if not s.isValid() or s.Volume < 0: raise RuntimeError('loft invalid z %d %.2f..%.2f' % (z, z_a, z_b))
+    return s
+
+def wrap(a, period): return a - period * math.floor(a / period + 0.5)
+
+# ---- axial stack, global z (intake values marked I; the rest chosen here)
+Z_FLOOR = 1715.89                                # I: cap floor, housing seat, washer underside
+Z_BORE0 = 1717.89                                # I: D220 bore start, washer top; datum of the 102.50 stack
+Z_PLATE0, Z_PLATE1 = 1718.09, 1724.59            # output ring floor plate (I: underside 0.20 over the washer); 6.50 thick
+Z_CL0, Z_CL1 = 1725.39, 1730.39                  # carrier lower plate, 0.80 over the floor plate, 5.00 thick
+Z_B0, Z_B1 = 1730.69, 1746.69                    # rim B band, 0.30 over the carrier lower plate
+Z_OUT_TOP = 1747.19                              # output ring top
+Z_A0, Z_A1 = 1748.19, 1764.19                    # rim A band, sun band; 1.00 over the output ring top
+Z_FIX0, Z_FIX1 = 1747.69, 1764.69                # fixed ring teeth
+Z_CU0, Z_CU1 = 1764.49, 1770.49                  # carrier upper plate, 0.30 over rim A
+Z_HOUS_TOP = 1773.00
+Z_M6_HOUS = 1767.49                              # I: radial M6 in the cap wall
+Z_M6_SPIG = 1708.39                              # I: radial M6 in the inner barrel
+Z_SPIG0, Z_SPIG1 = 1699.39, 1717.09              # I: spigot underside; spigot OD runs 0.20 past the barrel top 1716.89
+Z_SUN_BOT, Z_SUN_TOP = 1726.39, 1772.49          # sun lower hub underside, sun upper hub top
+ZV_A, ZV_B = (Z_A0 + Z_A1) / 2, (Z_B0 + Z_B1) / 2    # vee planes
+R_HOUS, R_HOUS_BORE, R_LIP = 110.0, 103.0, 98.5
+R_PLATE, R_OUT_OD, R_SPIG, R_SPIG_BORE = 102.0, 95.0, 66.575, 56.0
+R_PIN, R_PL_BORE = 8.0, 8.15                     # D16 pin, D16.3 planet bore (0.15 radial, as the present planets)
+R_NECK = 17.0                                    # planet neck between the rims
+R_CU, R_CL, R_C_BORE = 80.0, 76.0, 23.0          # carrier plates, centre bore (sun tip r 21.861 passes)
+POST_R, POST_ORB, POST_ANG = 11.0, 65.0, [60.0, 180.0, 300.0]
+RECESS = 2.0                                     # post recess in the carrier upper plate, line to line on D22
+R_TAP6, R_CLR6, CSK6 = 2.467, 3.1, 6.3           # M6 minor radius (as the QMOD threads), D6.2 clearance, 90 deg countersink D12.6
+TAP6_DEPTH, M6_LEN = 25.0, 20.0
+R_HUB = 17.0                                     # sun hubs
+AF = 16.0                                        # I: hex socket
+M3_ORB, M3_ANG, R_CLR3, R_PILOT3, R_CB3, CB3_DEPTH, M3_LEN = 13.0, [0.0, 120.0, 240.0], 1.7, 1.25, 3.0, 3.2, 25.0
+M6_HOUS_ANG = [0, 60, 120, 180, 240, 300]        # I: six D6.6 holes in the cap wall
+M6_SPIG_ANG = [30, 90, 150, 210, 270, 330]       # I: six D6.4 holes in the inner barrel
+R_IN_WASH, R_OUT_WASH = 81.0, 102.0              # I: PTFE washer D204/162 x 2.0
+
+t0 = time.time()
+try:
+    # ---- phases at the vee planes
+    th = [math.radians(a) for a in THETA]
+    phi_s = math.radians(PHI_SUN)
+    psiA = [t + math.pi + math.pi / Z_PA + (t - phi_s) * Z_SUN / Z_PA for t in th]             # rim A tooth centre, absolute
+    psiB = [p + math.radians(RIM_B_OFFSET) for p in psiA]
+    fix = [(t + wrap(p - t, 2 * math.pi / Z_PA) * Z_PA / Z_FIX) % (2 * math.pi / Z_FIX) for t, p in zip(th, psiA)]
+    out = [(t + wrap(p - t, 2 * math.pi / Z_PB) * Z_PB / Z_OUT) % (2 * math.pi / Z_OUT) for t, p in zip(th, psiB)]
+    sp_fix = max(abs(wrap(a - fix[0], 2 * math.pi / Z_FIX)) for a in fix)
+    sp_out = max(abs(wrap(a - out[0], 2 * math.pi / Z_OUT)) for a in out)
+    log('PHASE fixed ring space centre %.6f deg, spread over the planets %.2e deg' % (math.degrees(fix[0]), math.degrees(sp_fix)))
+    log('PHASE output ring space centre %.6f deg, spread over the planets %.2e deg' % (math.degrees(out[0]), math.degrees(sp_out)))
+    log('PHASE planet rim A tooth centres deg %s; rim B offset %.3f deg' % (['%.4f' % (math.degrees(p) % 360) for p in psiA], RIM_B_OFFSET))
+    if sp_fix > 1e-9 or sp_out > 1e-9: raise RuntimeError('planets do not mesh at equal spacing')
+    ratio = (1 + Z_FIX / Z_SUN) / (1 - (Z_PB * Z_FIX) / (Z_PA * Z_OUT))
+    log('RATIO %.6f; centre distance sun/rim A %.3f, rim A/fixed ring %.3f, rim B/output ring %.3f' % (
+        ratio, M_T * (Z_SUN + Z_PA) / 2, M_T * (Z_FIX - Z_PA) / 2, M_T * (Z_OUT - Z_PB) / 2))
+    for nm, z, ext in (('sun', Z_SUN, 1), ('rim A', Z_PA, 1), ('rim B', Z_PB, 1), ('fixed ring', Z_FIX, 0), ('output ring', Z_OUT, 0)):
+        r = pitch_r(z); log('TEETH %s z %d pitch r %.3f base r %.3f tip r %.3f root r %.3f' % (
+            nm, z, r, r * math.cos(ALPHA_T), r + HA if ext else r - HA, r - HF if ext else r + HF))
+    P = {}
+
+    # ---- sun, two halves split at the vee, stacked on the hex rod, 3 x M3 x 25 from the top
+    t1 = time.time()
+    hexcut = hexprism(AF, Z_SUN_BOT - 1, Z_SUN_TOP + 1)
+    lo = helix_half(ext_wire, Z_SUN, phi_s, Z_A0, ZV_A, ZV_A, SUN_SENSE).fuse(cyl(R_HUB, Z_SUN_BOT, Z_A0)).cut(hexcut)
+    up = helix_half(ext_wire, Z_SUN, phi_s, ZV_A, Z_A1, ZV_A, SUN_SENSE).fuse(cyl(R_HUB, Z_A1, Z_SUN_TOP)).cut(hexcut)
+    for a in M3_ANG:
+        x, y = pol(M3_ORB, a)
+        lo = lo.cut(cyl(R_PILOT3, ZV_A - 14.0, ZV_A + 1, x, y))
+        up = up.cut(cyl(R_CLR3, ZV_A - 1, Z_SUN_TOP + 1, x, y)).cut(cyl(R_CB3, Z_SUN_TOP - CB3_DEPTH, Z_SUN_TOP + 1, x, y))
+    P['wg_sun_lower'], P['wg_sun_upper'] = lo, up
+    for i, a in enumerate(M3_ANG):
+        x, y = pol(M3_ORB, a); zh = Z_SUN_TOP - CB3_DEPTH
+        P['wg_screw_m3_sun_%s' % 'abc'[i]] = cyl(2.75, zh, zh + 3.0, x, y).fuse(cyl(1.5, zh - M3_LEN, zh, x, y))
+    log('BUILT sun halves %.1f s' % (time.time() - t1))
+
+    # ---- planet: rim A 40 teeth, neck, rim B 20 teeth (low z), one piece, D16.3 bore; built on its own axis with a rim A tooth at 0
+    t1 = time.time()
+    gB = math.radians(RIM_B_OFFSET)
+    pl = helix_half(ext_wire, Z_PA, 0.0, Z_A0, ZV_A, ZV_A, -SUN_SENSE)
+    pl = pl.fuse(helix_half(ext_wire, Z_PA, 0.0, ZV_A, Z_A1, ZV_A, -SUN_SENSE))
+    pl = pl.fuse(cyl(R_NECK, Z_B1, Z_A0))
+    pl = pl.fuse(helix_half(ext_wire, Z_PB, gB, ZV_B, Z_B1, ZV_B, -SUN_SENSE))
+    pl = pl.fuse(helix_half(ext_wire, Z_PB, gB, Z_B0, ZV_B, ZV_B, -SUN_SENSE))
+    pl = pl.cut(cyl(R_PL_BORE, Z_B0 - 1, Z_A1 + 1))
+    log('BUILT planet %.1f s valid %s solids %d' % (time.time() - t1, pl.isValid(), len(pl.Solids)))
+    for t, p, a in zip(th, psiA, THETA):
+        s = pl.copy(); s.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(p)); s.translate(V(A_C * math.cos(t), A_C * math.sin(t), 0))
+        P['wg_planet_%03d' % a] = s
+
+    # ---- fixed ring housing: OD 220.00, 100 teeth, lip above the teeth with six radial M6 at z 1767.49
+    t1 = time.time()
+    hb = rev([(R_HOUS_BORE + 0.5, Z_FLOOR), (107.59, Z_FLOOR), (R_HOUS, 1718.30), (R_HOUS, Z_HOUS_TOP - 1.0), (R_HOUS - 1.0, Z_HOUS_TOP),
+              (R_LIP, Z_HOUS_TOP), (R_LIP, Z_FIX1), (97.5, Z_FIX1), (97.5, Z_FIX0), (R_HOUS_BORE, Z_FIX0), (R_HOUS_BORE, Z_FLOOR + 0.5)])
+    hb = hb.cut(helix_half(ring_wire, Z_FIX, fix[0], Z_FIX0, ZV_A, ZV_A, -SUN_SENSE))
+    hb = hb.cut(helix_half(ring_wire, Z_FIX, fix[0], ZV_A, Z_FIX1, ZV_A, -SUN_SENSE))
+    for a in M6_HOUS_ANG: hb = hb.cut(radial(R_TAP6, R_LIP - 1, R_HOUS + 1, Z_M6_HOUS, a))
+    P['wg_ring_housing'] = hb
+    log('BUILT fixed ring housing %.1f s' % (time.time() - t1))
+
+    # ---- output ring: 80 teeth, floor plate, spigot OD 133.15, bore 112.0, six radial M6 at z 1708.39
+    t1 = time.time()
+    ob = rev([(R_SPIG_BORE, Z_SPIG0), (R_SPIG - 0.5, Z_SPIG0), (R_SPIG, Z_SPIG0 + 0.5), (R_SPIG, Z_SPIG1), (R_SPIG + 1.0, Z_PLATE0),
+              (R_PLATE - 1.0, Z_PLATE0), (R_PLATE, Z_PLATE0 + 1.0), (R_PLATE, Z_PLATE1 - 1.0), (R_PLATE - 1.0, Z_PLATE1),
+              (R_OUT_OD, Z_PLATE1), (R_OUT_OD, Z_OUT_TOP - 0.5), (R_OUT_OD - 0.5, Z_OUT_TOP), (77.0, Z_OUT_TOP), (77.0, Z_PLATE1), (R_SPIG_BORE, Z_PLATE1)])
+    ob = ob.cut(helix_half(ring_wire, Z_OUT, out[0], Z_PLATE1, ZV_B, ZV_B, -SUN_SENSE))
+    ob = ob.cut(helix_half(ring_wire, Z_OUT, out[0], ZV_B, Z_OUT_TOP, ZV_B, -SUN_SENSE))
+    for a in M6_SPIG_ANG: ob = ob.cut(radial(R_TAP6, R_SPIG_BORE - 1, R_SPIG + 1, Z_M6_SPIG, a))
+    P['wg_output_ring'] = ob
+    log('BUILT output ring %.1f s' % (time.time() - t1))
+
+    # ---- carrier upper plate: three D16 pins down through the planets, post recesses, D6.2 holes, countersinks
+    cu = rev([(R_C_BORE, Z_CU0), (R_CU - 0.5, Z_CU0), (R_CU, Z_CU0 + 0.5), (R_CU, Z_CU1 - 0.5), (R_CU - 0.5, Z_CU1), (R_C_BORE, Z_CU1)])
+    for a in THETA:
+        x, y = pol(A_C, a)
+        cu = cu.fuse(rev([(0, Z_CU0 + 1.0), (R_PIN, Z_CU0 + 1.0), (R_PIN, Z_CL0 + 0.5), (R_PIN - 0.5, Z_CL0), (0, Z_CL0)], x, y))
+    for a in POST_ANG:
+        x, y = pol(POST_ORB, a)
+        cu = cu.cut(cyl(POST_R, Z_CU0 - 1, Z_CU0 + RECESS, x, y)).cut(cyl(R_CLR6, Z_CU0, Z_CU1 + 1, x, y))
+        cu = cu.cut(Part.makeCone(R_CLR6, CSK6 + 1.0, CSK6 - R_CLR6 + 1.0, V(x, y, Z_CU1 - (CSK6 - R_CLR6))))
+    P['wg_carrier_upper'] = cu.removeSplitter()
+
+    # ---- carrier lower plate: three D22 posts up between the planets (M6 tapped), three D16 bores for the pin ends
+    cl = rev([(R_C_BORE, Z_CL0), (R_CL - 0.5, Z_CL0), (R_CL, Z_CL0 + 0.5), (R_CL, Z_CL1 - 0.5), (R_CL - 0.5, Z_CL1), (R_C_BORE, Z_CL1)])
+    zpt = Z_CU0 + RECESS
+    for a in POST_ANG:
+        x, y = pol(POST_ORB, a)
+        cl = cl.fuse(rev([(0, Z_CL1 - 1.0), (POST_R, Z_CL1 - 1.0), (POST_R, zpt - 0.5), (POST_R - 0.5, zpt), (0, zpt)], x, y))
+    cl = cl.removeSplitter()
+    for a in POST_ANG: cl = cl.cut(cyl(R_TAP6, zpt - TAP6_DEPTH, zpt + 1, *pol(POST_ORB, a)))
+    for a in THETA: cl = cl.cut(cyl(R_PIN, Z_CL0 - 1, Z_CL1 + 1, *pol(A_C, a)))
+    P['wg_carrier_lower'] = cl
+    for i, a in enumerate(POST_ANG):                 # ISO 10642 M6 x 20 envelope, head flush with the plate top
+        x, y = pol(POST_ORB, a)
+        P['wg_screw_m6_carrier_%s' % 'abc'[i]] = Part.makeCone(3.0, 6.0, 3.0, V(x, y, Z_CU1 - 3.0)).fuse(cyl(3.0, Z_CU1 - M6_LEN, Z_CU1 - 3.0, x, y))
+
+    # ---- PTFE thrust washer D204/162 x 2.0 (existing part, same place)
+    P['wg_ptfe_washer_bottom'] = cyl(R_OUT_WASH, Z_FLOOR, Z_BORE0).cut(cyl(R_IN_WASH, Z_FLOOR - 1, Z_BORE0 + 1))
+    log('BUILD_DONE %.1f s' % (time.time() - t0))
+
+    bad = []
+    for k in sorted(P):
+        v = P[k]; bb = v.BoundBox
+        ok = v.isValid() and len(v.Solids) == 1 and all(s.isClosed() for s in v.Shells)
+        if not ok: bad.append(k)
+        log('PART %s vol %.1f z %.3f..%.3f r_max %.3f valid %s solids %d faces %d' % (
+            k, v.Volume, bb.ZMin, bb.ZMax, max(abs(bb.XMin), abs(bb.XMax), abs(bb.YMin), abs(bb.YMax)), v.isValid(), len(v.Solids), len(v.Faces)))
+    top = max(P[k].BoundBox.ZMax for k in P)
+    log('STACK bore floor datum %.2f to top %.2f = %.2f; present gearbox 102.50; z saved %.2f' % (Z_BORE0, top, top - Z_BORE0, 102.50 - (top - Z_BORE0)))
+
+    # ---- model and STEP
+    doc = App.newDocument('wolfrom_gearbox_16to1')
+    for k in sorted(P):
+        o = doc.addObject('Part::Feature', k); o.Label = k; o.Shape = P[k]
+    doc.recompute()
+    fn = ROOT + 'wolfrom_gearbox_16to1.FCStd'
+    doc.saveAs(fn)
+    import Import
+    sfn = ROOT + 'wolfrom_gearbox_16to1.step'
+    Import.export([o for o in doc.Objects if o.TypeId == 'Part::Feature'], sfn)
+    App.closeDocument(doc.Name)
+    d2 = App.openDocument(fn)
+    n = len([o for o in d2.Objects if o.TypeId == 'Part::Feature' and not o.Shape.isNull()])
+    App.closeDocument(d2.Name)
+    log('SENTINEL wolfrom_gearbox_16to1 %s: %d bodies, FCStd %d bytes, STEP %d bytes, bad %s' % (
+        'OK' if n == len(P) and not bad else 'FAIL', n, os.path.getsize(fn), os.path.getsize(sfn), bad))
+    log('ALL_DONE %.1f s' % (time.time() - t0))
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for d in list(App.listDocuments()): App.closeDocument(d)
+    os._exit(0)

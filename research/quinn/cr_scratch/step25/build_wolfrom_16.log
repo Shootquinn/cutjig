@@ -1,0 +1,33 @@
+PHASE fixed ring space centre 1.800000 deg, spread over the planets 5.17e-14 deg
+PHASE output ring space centre 1.125000 deg, spread over the planets 1.91e-14 deg
+PHASE planet rim A tooth centres deg ['184.5000', '4.5000', '184.5000']; rim B offset 0.000 deg
+RATIO 16.000000; centre distance sun/rim A 60.000, rim A/fixed ring 60.000, rim B/output ring 60.000
+TEETH sun z 20 pitch r 20.000 base r 18.626 tip r 21.861 root r 17.674
+TEETH rim A z 40 pitch r 40.000 base r 37.251 tip r 41.861 root r 37.674
+TEETH rim B z 20 pitch r 20.000 base r 18.626 tip r 21.861 root r 17.674
+TEETH fixed ring z 100 pitch r 100.000 base r 93.128 tip r 98.139 root r 102.326
+TEETH output ring z 80 pitch r 80.000 base r 74.502 tip r 78.139 root r 82.326
+BUILT sun halves 1.6 s
+BUILT planet 6.0 s valid True solids 1
+BUILT fixed ring housing 16.8 s
+BUILT output ring 15.0 s
+BUILD_DONE 39.7 s
+PART wg_carrier_lower vol 118994.9 z 1725.390..1766.490 r_max 76.000 valid True solids 1 faces 27
+PART wg_carrier_upper vol 131061.2 z 1725.390..1770.490 r_max 80.000 valid True solids 1 faces 27
+PART wg_output_ring vol 406924.9 z 1699.390..1747.190 r_max 102.000 valid True solids 1 faces 661
+PART wg_planet_000 vol 93322.1 z 1730.690..1764.190 r_max 101.873 valid True solids 1 faces 566
+PART wg_planet_120 vol 93322.1 z 1730.690..1764.190 r_max 93.835 valid True solids 1 faces 566
+PART wg_planet_240 vol 93322.1 z 1730.690..1764.190 r_max 93.835 valid True solids 1 faces 566
+PART wg_ptfe_washer_bottom vol 24146.3 z 1715.890..1717.890 r_max 102.000 valid True solids 1 faces 4
+PART wg_ring_housing vol 317827.8 z 1715.890..1773.000 r_max 110.000 valid True solids 1 faces 1015
+PART wg_screw_m3_sun_a vol 248.0 z 1744.290..1772.290 r_max 15.750 valid True solids 1 faces 5
+PART wg_screw_m3_sun_b vol 248.0 z 1744.290..1772.290 r_max 14.008 valid True solids 1 faces 5
+PART wg_screw_m3_sun_c vol 248.0 z 1744.290..1772.290 r_max 14.008 valid True solids 1 faces 5
+PART wg_screw_m6_carrier_a vol 678.6 z 1750.490..1770.490 r_max 62.292 valid True solids 1 faces 4
+PART wg_screw_m6_carrier_b vol 678.6 z 1750.490..1770.490 r_max 71.000 valid True solids 1 faces 4
+PART wg_screw_m6_carrier_c vol 678.6 z 1750.490..1770.490 r_max 62.292 valid True solids 1 faces 4
+PART wg_sun_lower vol 22734.0 z 1726.390..1756.190 r_max 21.877 valid True solids 1 faces 136
+PART wg_sun_upper vol 13048.0 z 1756.190..1772.490 r_max 21.877 valid True solids 1 faces 139
+STACK bore floor datum 1717.89 to top 1773.00 = 55.11; present gearbox 102.50; z saved 47.39
+SENTINEL wolfrom_gearbox_16to1 OK: 16 bodies, FCStd 5007252 bytes, STEP 24678366 bytes, bad []
+ALL_DONE 46.2 s
