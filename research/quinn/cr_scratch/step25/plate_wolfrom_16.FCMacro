@@ -1,0 +1,207 @@
+# Step 25.8 Engineer: print plates for the printed bodies of wolfrom_gearbox_16to1.FCStd (Prusa XL bed 360 x 360 x 360).
+# Run 1 (plates, STL, STEP, checks):  "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecadcmd.exe" plate_wolfrom_16.FCMacro
+# Run 2 (top-view PNG per plate):     "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" plate_wolfrom_16.FCMacro
+# Log: plate_wolfrom_16.log (run 1), plate_wolfrom_16_img.log (run 2). The model is opened read-only and closed without a save.
+import os, math, time, traceback
+import FreeCAD as App, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+OUT = ROOT + 'wolfrom_prints/'
+BED, ZMAX, GAP = 360.0, 360.0, 5.0
+LIN, ANG = 0.01, 0.1
+GUI = App.GuiUp
+LOG = open(HERE + ('plate_wolfrom_16_img.log' if GUI else 'plate_wolfrom_16.log'), 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+FLIP = App.Rotation(V(1, 0, 0), 180)            # model +z to print -z
+KEEP = App.Rotation()
+PA = ['wg_planet_a_%03d' % a for a in (0, 120, 240)]
+PB = ['wg_planet_b_%03d' % a for a in (0, 120, 240)]
+# plate name, bodies, rotation per body, face on the bed
+PLATES = [
+    ('plate1_input_stage', ['wg_ring_housing', 'wg_sun'] + PA, FLIP, 'flush face z 1802.690 (100 teeth, sun and rim A tops); sun hub and rim A prongs up'),
+    ('plate2_ring_flange', ['wg_output_flange', 'wg_output_ring'], FLIP, 'flange: register lip face; ring: seat face (z 1730.09)'),
+    ('plate3_cage_rim_b', ['wg_cage_top_plate', 'wg_cage_output_plate'] + PB, None, 'top plate: countersink face; output plate: plate face, posts up; rim B: tooth end, prongs up'),
+]
+def colour(k):
+    if k == 'wg_sun': return (0.95, 0.60, 0.10)
+    if k.startswith('wg_planet_a'): return (0.20, 0.50, 0.90)
+    if k.startswith('wg_planet_b'): return (0.25, 0.80, 0.85)
+    if k == 'wg_ring_housing': return (0.55, 0.58, 0.62)
+    if k == 'wg_output_ring': return (0.25, 0.70, 0.35)
+    if k == 'wg_output_flange': return (0.60, 0.80, 0.30)
+    if k == 'wg_cage_top_plate': return (0.60, 0.35, 0.85)
+    if k == 'wg_cage_output_plate': return (0.85, 0.25, 0.55)
+    return (0.78, 0.78, 0.80)
+
+def oriented(s, rot):
+    c = s.copy(); c.Placement = App.Placement(V(0, 0, 0), rot).multiply(c.Placement); return c
+def move(s, dx, dy, dz):
+    c = s.copy(); c.translate(V(dx, dy, dz)); return c
+def to_xy(s, cx, cy):                                   # bounding-box centre to (cx, cy), lowest face to z 0
+    b = s.BoundBox; return move(s, cx - b.Center.x, cy - b.Center.y, -b.ZMin)
+
+def layout(name, S):
+    P = {}
+    if name == 'plate1_input_stage':                    # assembled positions, one flip for the group
+        for k in S: P[k] = oriented(S[k], FLIP)
+    elif name == 'plate2_ring_flange':                  # the two discs on the bed diagonal
+        F, R = oriented(S['wg_output_flange'], FLIP), oriented(S['wg_output_ring'], FLIP)
+        rf, rr = F.BoundBox.XLength / 2, R.BoundBox.XLength / 2
+        d = (rf + rr + GAP + 4.0) / math.sqrt(2)        # centre offset along x and y: 4.0 over the 5.0 gap
+        P['wg_output_flange'] = to_xy(F, 0, 0); P['wg_output_ring'] = to_xy(R, d, d)
+    else:                                               # top plate and output plate side by side, rim B row in front
+        T, C = oriented(S['wg_cage_top_plate'], FLIP), oriented(S['wg_cage_output_plate'], KEEP)
+        rt, rc = T.BoundBox.XLength / 2, C.BoundBox.XLength / 2
+        P['wg_cage_top_plate'] = to_xy(T, rt, 0); P['wg_cage_output_plate'] = to_xy(C, 2 * rt + GAP + rc, 0)
+        B = [oriented(S[k], KEEP) for k in PB]; wb = B[0].BoundBox.XLength
+        yb = -rt - GAP - 2.0 - wb / 2
+        for i, k in enumerate(PB): P[k] = to_xy(B[i], rt + (i - 1) * (wb + GAP + 2.0), yb)
+    bb = None
+    for k in P: bb = P[k].BoundBox if bb is None else bb.united(P[k].BoundBox)
+    for k in P: P[k] = move(P[k], BED / 2 - bb.Center.x, BED / 2 - bb.Center.y, -bb.ZMin)
+    return P
+
+def common(a, b):
+    if not a.BoundBox.intersect(b.BoundBox): return 0.0
+    c = a.common(b); return 0.0 if c.isNull() else c.Volume
+
+def downward(k, s):                                     # faces whose outward normal points down at under 45 deg from the bed plane
+    rows = []
+    for i, f in enumerate(s.Faces):
+        fb = f.BoundBox
+        if fb.ZMax < 1e-6: continue                     # bed face
+        try: pts, tris = f.tessellate(0.05)
+        except Exception: continue
+        if not tris: continue
+        def tn(t):
+            a, b, c = pts[t[0]], pts[t[1]], pts[t[2]]; return (b - a).cross(c - a), (a + b + c) / 3
+        big = max(tris, key=lambda t: tn(t)[0].Length)
+        n0, c0 = tn(big)
+        if n0.Length < 1e-12: continue
+        try:
+            u, v = f.Surface.parameter(c0); nf = f.normalAt(u, v)
+        except Exception: continue
+        sg = 1.0 if n0.dot(nf) >= 0 else -1.0
+        area, nzmin = 0.0, 1.0
+        for t in tris:
+            n, c = tn(t); L = n.Length
+            if L < 1e-12: continue
+            nz = sg * n.z / L
+            if nz < -0.7072: area += L / 2; nzmin = min(nzmin, nz)
+        if area > 0.01:
+            st = f.Surface.__class__.__name__
+            size = ('D%.2f' % (2 * f.Surface.Radius)) if st == 'Cylinder' else ('%.2f x %.2f' % (fb.XLength, fb.YLength))
+            rows.append((k, i, st, size, area, fb.ZMin, fb.ZMax, math.degrees(math.acos(min(1.0, -nzmin)))))
+    return rows
+
+def build():
+    import Mesh, MeshPart, Import
+    t0 = time.time()
+    os.makedirs(OUT, exist_ok=True)
+    doc = App.openDocument(ROOT + 'wolfrom_gearbox_16to1.FCStd')
+    S = {o.Label: o.Shape.copy() for o in doc.Objects if o.TypeId == 'Part::Feature'}
+    App.closeDocument(doc.Name)
+    vol0 = {k: S[k].Volume for k in S}
+    allok = True
+    for name, keys, _, face in PLATES:
+        t1 = time.time()
+        P = layout(name, {k: S[k] for k in keys})
+        log('== %s: %d bodies; bed face: %s' % (name, len(keys), face))
+        bb = None
+        for k in keys: bb = P[k].BoundBox if bb is None else bb.united(P[k].BoundBox)
+        okbed = bb.XMin >= -1e-6 and bb.YMin >= -1e-6 and bb.XMax <= BED + 1e-6 and bb.YMax <= BED + 1e-6 and bb.ZMax < ZMAX
+        log('  footprint x %.3f..%.3f y %.3f..%.3f (%.1f x %.1f), z %.3f..%.3f: inside the bed %s, height under %.0f %s' % (
+            bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.XLength, bb.YLength, bb.ZMin, bb.ZMax, okbed, ZMAX, bb.ZMax < ZMAX))
+        allok &= okbed
+        for k in keys:
+            s, b = P[k], P[k].BoundBox
+            dv = abs(s.Volume - vol0[k])
+            ok = s.isValid() and len(s.Solids) == 1 and dv < 1e-3
+            log('  %s valid %s solids %d vol %.1f (model %.1f) lowest z %.3f top z %.3f footprint %.2f x %.2f centre %.2f, %.2f' % (
+                k, s.isValid(), len(s.Solids), s.Volume, vol0[k], b.ZMin, b.ZMax, b.XLength, b.YLength, b.Center.x, b.Center.y))
+            allok &= ok
+        zl = min(P[k].BoundBox.ZMin for k in keys); log('  plate lowest z %.3f' % zl); allok &= abs(zl) < 1e-6
+        # gaps and common volume between bodies on the plate
+        gmin, vmax = 1e9, 0.0
+        for i in range(len(keys)):
+            for j in range(i + 1, len(keys)):
+                a, b = P[keys[i]], P[keys[j]]
+                ea, eb = a.BoundBox, b.BoundBox
+                ea.enlarge(GAP); boxgap = not ea.intersect(eb)
+                if boxgap and name != 'plate1_input_stage':
+                    d = None
+                else:
+                    d = a.distToShape(b)[0]; gmin = min(gmin, d)
+                v = common(a, b) if name == 'plate1_input_stage' else 0.0; vmax = max(vmax, v)
+                log('    %s | %s: gap %s%s' % (keys[i], keys[j], 'over 5.0 (boxes apart)' if d is None else '%.4f' % d,
+                                               ', common %.6f mm3' % v if name == 'plate1_input_stage' else ''))
+        if name == 'plate1_input_stage':
+            log('  print-in-place: smallest gap %.4f mm, largest common volume %.6f mm3' % (gmin, vmax)); allok &= gmin > 0.1 and vmax < 1e-3
+        else:
+            log('  separate parts: smallest gap %s mm (5.0 required)' % ('over 5.0' if gmin > 1e8 else '%.4f' % gmin)); allok &= gmin > GAP - 1e-6
+        # faces facing down at under 45 deg
+        rows = []
+        for k in keys: rows += downward(k, P[k])
+        log('  faces down at under 45 deg from the bed plane: %d' % len(rows))
+        for r in rows: log('    %s face %d %s %s area %.1f mm2 z %.2f..%.2f, flattest part %.1f deg from the bed plane' % r)
+        # STEP
+        d = App.newDocument('p')
+        for k in keys:
+            o = d.addObject('Part::Feature', k); o.Label = k; o.Shape = P[k]
+        d.recompute()
+        Import.export(d.Objects, OUT + name + '.step')
+        App.closeDocument(d.Name)
+        rb = Part.read(OUT + name + '.step')
+        log('  STEP %s.step %d bytes: %d solids read back, vol %.1f (solids %.1f)' % (name, os.path.getsize(OUT + name + '.step'),
+            len(rb.Solids), rb.Volume, sum(P[k].Volume for k in keys)))
+        allok &= len(rb.Solids) == len(keys)
+        # STL: one mesh per body, joined into one file
+        m = Mesh.Mesh(); vs = 0.0
+        for k in keys:
+            mk = MeshPart.meshFromShape(Shape=P[k], LinearDeflection=LIN, AngularDeflection=ANG, Relative=False)
+            log('    mesh %s: %d facets, shells %d, vol %.1f (solid %.1f, %.4f %%)' % (k, mk.CountFacets, mk.countComponents(), mk.Volume,
+                P[k].Volume, 100 * (mk.Volume - P[k].Volume) / P[k].Volume))
+            m.addMesh(mk); vs += P[k].Volume
+        m.write(OUT + name + '.stl')
+        r = Mesh.Mesh(OUT + name + '.stl')
+        okm = r.countComponents() == len(keys) and abs(r.Volume - vs) / vs < 1e-3
+        log('  STL %s.stl %d bytes: read back %d facets, %d shells (bodies %d), vol %.1f (solids %.1f, %.4f %%) %s' % (name,
+            os.path.getsize(OUT + name + '.stl'), r.CountFacets, r.countComponents(), len(keys), r.Volume, vs, 100 * (r.Volume - vs) / vs,
+            'OK' if okm else 'CHECK'))
+        allok &= okm
+        log('  %s time %.1f s' % (name, time.time() - t1))
+    log('ALL %s' % ('PASS' if allok else 'FAIL'))
+    log('SENTINEL_DONE %.1f s' % (time.time() - t0))
+
+def images():
+    import FreeCADGui as Gui
+    t0 = time.time()
+    for name, keys, _, _ in PLATES:
+        sh = Part.read(OUT + name + '.step')
+        d = App.newDocument('img')
+        for i, s in enumerate(sh.Solids):
+            o = d.addObject('Part::Feature', 'b%d' % i); o.Shape = s
+            o.ViewObject.ShapeColor = colour(keys[i]) if i < len(keys) else (0.7, 0.7, 0.7)
+        bed = d.addObject('Part::Feature', 'bed')
+        bed.Shape = Part.makePolygon([V(0, 0, 0), V(BED, 0, 0), V(BED, BED, 0), V(0, BED, 0), V(0, 0, 0)])
+        bed.ViewObject.LineColor = (0.0, 0.0, 0.0); bed.ViewObject.LineWidth = 4
+        d.recompute()
+        v = Gui.getDocument(d.Name).ActiveView
+        v.setCameraType('Orthographic'); v.viewTop()
+        for _ in range(30): Gui.updateGui(); time.sleep(0.03)
+        v.fitAll()
+        for _ in range(30): Gui.updateGui(); time.sleep(0.03)
+        v.saveImage(OUT + name + '.png', 2000, 2000, 'White')
+        log('IMAGE %s.png %d bytes, %d solids' % (name, os.path.getsize(OUT + name + '.png'), len(sh.Solids)))
+        App.closeDocument(d.Name)
+    log('SENTINEL_DONE images %.1f s' % (time.time() - t0))
+
+try:
+    images() if GUI else build()
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for dd in list(App.listDocuments()): App.closeDocument(dd)
+    os._exit(0)

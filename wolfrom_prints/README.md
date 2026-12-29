@@ -1,0 +1,28 @@
+# Wolfrom gearbox 16 to 1: print plates (Prusa XL, bed 360 x 360)
+
+Each plate has one STL (linear deflection 0.01, angular 0.1 rad), one STEP and one top-view PNG with the bed outline. Plates are centred on the bed, origin at the bed corner.
+
+| File | Bodies | Count | Footprint | Height | Face on the bed |
+|---|---|---|---|---|---|
+| plate1_input_stage | housing with 100 teeth, sun, rim A planet halves (print in place) | 5 | 220.0 x 220.0 | 86.8 | flush face of housing, sun and rim A; sun hub and rim A prongs up |
+| plate2_ring_flange | output flange, 80-tooth ring | 2 | 351.2 x 351.2 | 39.6 | flange: register lip face; ring: seat face (tapped holes open up) |
+| plate3_cage_rim_b | cage top plate, cage output plate, rim B planet halves | 5 | 317.0 x 210.9 | 74.1 | top plate: countersink face; output plate: plate face, posts up; rim B: tooth end, prongs up |
+
+Output flange: the lip face is on the bed so that the thrust face on the PTFE washer prints as a top surface; support under the ring seat is 2.0 high, compared with 18.7 under the thrust face with the spigot down.
+Cage top plate: the countersink face is on the bed so that the planet thrust face prints as a top surface and the D18 post recesses open up.
+
+## Checks (log: research/quinn/cr_scratch/step25/plate_wolfrom_16.log, all pass)
+- 12 bodies valid, 1 solid each, volume equal to the model. Lowest z 0.000 on each plate. Each plate is inside the bed. Highest part 86.8.
+- Plate 1: smallest gap between bodies 0.136 (tooth flanks). Common volume 0.000000 mm3 on all 10 pairs.
+- Plates 2 and 3: smallest gap between parts 9.0 and 5.0.
+- STL read back: 5 / 2 / 5 shells, one per body. Volume -0.011 / +0.0004 / -0.022 % against the solids.
+- STEP read back: 5 / 2 / 5 solids.
+
+## Faces down at under 45 deg from the bed plane
+| Plate | Body | Face | Size | Height above bed |
+|---|---|---|---|---|
+| 1 | housing | roofs of the 6 radial M6 tap holes | D4.93, 27 mm2 each | 32.7 to 37.7 |
+| 1 | housing | outer edge chamfer on the bed (45 deg, tessellation reads 44.3) | D220 x 1.0, 488 mm2 | 0 to 1.0 |
+| 2 | flange | ring seat face inside the register lip | D200, 21377 mm2 | 2.0 (needs support) |
+| 2 | flange | roofs of the 6 radial M6 tap holes in the spigot | D4.93, 41 mm2 each | 21.2 to 26.2 |
+| 3 | top plate | 3 countersinks, 90 deg (tessellation reads 44.8) | D12.6, 20 mm2 each | 0 to 3.2 |

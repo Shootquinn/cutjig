@@ -1,0 +1,88 @@
+== plate1_input_stage: 5 bodies; bed face: flush face z 1802.690 (100 teeth, sun and rim A tops); sun hub and rim A prongs up
+  footprint x 70.000..290.000 y 70.000..290.000 (220.0 x 220.0), z 0.000..86.800: inside the bed True, height under 360 True
+  wg_ring_housing valid True solids 1 vol 461344.4 (model 461344.4) lowest z 0.000 top z 86.800 footprint 220.00 x 220.00 centre 180.00, 180.00
+  wg_sun valid True solids 1 vol 58990.0 (model 58990.0) lowest z 0.000 top z 71.600 footprint 43.91 x 43.91 centre 180.00, 180.00
+  wg_planet_a_000 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.90 x 83.90 centre 240.00, 180.00
+  wg_planet_a_120 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.90 x 83.90 centre 150.00, 128.04
+  wg_planet_a_240 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.90 x 83.90 centre 150.00, 231.96
+  plate lowest z 0.000
+    wg_ring_housing | wg_sun: gap 76.1363, common 0.000000 mm3
+    wg_ring_housing | wg_planet_a_000: gap 0.1361, common 0.000000 mm3
+    wg_ring_housing | wg_planet_a_120: gap 0.1361, common 0.000000 mm3
+    wg_ring_housing | wg_planet_a_240: gap 0.1361, common 0.000000 mm3
+    wg_sun | wg_planet_a_000: gap 0.1360, common 0.000000 mm3
+    wg_sun | wg_planet_a_120: gap 0.1360, common 0.000000 mm3
+    wg_sun | wg_planet_a_240: gap 0.1360, common 0.000000 mm3
+    wg_planet_a_000 | wg_planet_a_120: gap 20.0707, common 0.000000 mm3
+    wg_planet_a_000 | wg_planet_a_240: gap 20.0593, common 0.000000 mm3
+    wg_planet_a_120 | wg_planet_a_240: gap 20.0593, common 0.000000 mm3
+  print-in-place: smallest gap 0.1360 mm, largest common volume 0.000000 mm3
+  faces down at under 45 deg from the bed plane: 7
+    wg_ring_housing face 6 Cylinder D4.93 area 27.2 mm2 z 32.73..37.67, flattest part 1.2 deg from the bed plane
+    wg_ring_housing face 7 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
+    wg_ring_housing face 8 Cylinder D4.93 area 27.4 mm2 z 32.73..37.67, flattest part 0.8 deg from the bed plane
+    wg_ring_housing face 9 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
+    wg_ring_housing face 10 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
+    wg_ring_housing face 11 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
+    wg_ring_housing face 12 Cone 220.00 x 220.00 area 488.3 mm2 z 0.00..1.00, flattest part 44.3 deg from the bed plane
+  STEP plate1_input_stage.step 15333899 bytes: 5 solids read back, vol 969101.7 (solids 969138.6)
+    mesh wg_ring_housing: 63314 facets, shells 1, vol 461363.2 (solid 461344.4, 0.0041 %)
+    mesh wg_sun: 62516 facets, shells 1, vol 58960.5 (solid 58990.0, -0.0500 %)
+    mesh wg_planet_a_000: 70526 facets, shells 1, vol 149565.1 (solid 149601.4, -0.0243 %)
+    mesh wg_planet_a_120: 70760 facets, shells 1, vol 149566.6 (solid 149601.4, -0.0233 %)
+    mesh wg_planet_a_240: 70554 facets, shells 1, vol 149565.9 (solid 149601.4, -0.0237 %)
+  STL plate1_input_stage.stl 16883584 bytes: read back 337670 facets, 5 shells (bodies 5), vol 969037.1 (solids 969138.6, -0.0105 %) OK
+  plate1_input_stage time 164.9 s
+== plate2_ring_flange: 2 bodies; bed face: flange: register lip face; ring: seat face (z 1730.09)
+  footprint x 4.400..355.600 y 4.400..355.600 (351.2 x 351.2), z -0.000..39.600: inside the bed True, height under 360 True
+  wg_output_flange valid True solids 1 vol 348070.1 (model 348070.1) lowest z -0.000 top z 32.700 footprint 204.00 x 204.00 centre 106.40, 106.40
+  wg_output_ring valid True solids 1 vol 441243.1 (model 441243.1) lowest z 0.000 top z 39.600 footprint 200.00 x 200.00 centre 255.60, 255.60
+  plate lowest z -0.000
+    wg_output_flange | wg_output_ring: gap 9.0000
+  separate parts: smallest gap 9.0000 mm (5.0 required)
+  faces down at under 45 deg from the bed plane: 7
+    wg_output_flange face 3 Plane 200.00 x 200.00 area 21376.5 mm2 z 2.00..2.00, flattest part 0.0 deg from the bed plane
+    wg_output_flange face 4 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
+    wg_output_flange face 5 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
+    wg_output_flange face 6 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
+    wg_output_flange face 7 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
+    wg_output_flange face 8 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
+    wg_output_flange face 9 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
+  STEP plate2_ring_flange.step 3955698 bytes: 2 solids read back, vol 789295.4 (solids 789313.2)
+    mesh wg_output_flange: 18032 facets, shells 1, vol 348060.5 (solid 348070.1, -0.0027 %)
+    mesh wg_output_ring: 52612 facets, shells 1, vol 441260.9 (solid 441243.1, 0.0040 %)
+  STL plate2_ring_flange.stl 3532284 bytes: read back 70644 facets, 2 shells (bodies 2), vol 789316.7 (solids 789313.2, 0.0004 %) OK
+  plate2_ring_flange time 15.1 s
+== plate3_cage_rim_b: 5 bodies; bed face: top plate: countersink face; output plate: plate face, posts up; rim B: tooth end, prongs up
+  footprint x 21.500..338.500 y 74.526..285.474 (317.0 x 210.9), z -0.000..74.100: inside the bed True, height under 360 True
+  wg_cage_top_plate valid True solids 1 vol 115506.2 (model 115506.2) lowest z -0.000 top z 6.000 footprint 160.00 x 160.00 centre 101.50, 205.47
+  wg_cage_output_plate valid True solids 1 vol 152608.3 (model 152608.3) lowest z 0.000 top z 74.100 footprint 152.00 x 152.00 centre 262.50, 205.47
+  wg_planet_b_000 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.95 x 43.95 centre 50.55, 96.50
+  wg_planet_b_120 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.95 x 43.95 centre 101.50, 96.50
+  wg_planet_b_240 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.95 x 43.95 centre 152.45, 96.50
+  plate lowest z -0.000
+    wg_cage_top_plate | wg_cage_output_plate: gap 5.0000
+    wg_cage_top_plate | wg_planet_b_000: gap over 5.0 (boxes apart)
+    wg_cage_top_plate | wg_planet_b_120: gap over 5.0 (boxes apart)
+    wg_cage_top_plate | wg_planet_b_240: gap over 5.0 (boxes apart)
+    wg_cage_output_plate | wg_planet_b_000: gap over 5.0 (boxes apart)
+    wg_cage_output_plate | wg_planet_b_120: gap over 5.0 (boxes apart)
+    wg_cage_output_plate | wg_planet_b_240: gap over 5.0 (boxes apart)
+    wg_planet_b_000 | wg_planet_b_120: gap over 5.0 (boxes apart)
+    wg_planet_b_000 | wg_planet_b_240: gap over 5.0 (boxes apart)
+    wg_planet_b_120 | wg_planet_b_240: gap over 5.0 (boxes apart)
+  separate parts: smallest gap 5.0000 mm (5.0 required)
+  faces down at under 45 deg from the bed plane: 3
+    wg_cage_top_plate face 14 Cone 12.60 x 12.60 area 19.6 mm2 z -0.00..3.20, flattest part 44.8 deg from the bed plane
+    wg_cage_top_plate face 15 Cone 12.60 x 12.60 area 19.6 mm2 z -0.00..3.20, flattest part 44.8 deg from the bed plane
+    wg_cage_top_plate face 16 Cone 12.60 x 12.60 area 19.6 mm2 z -0.00..3.20, flattest part 44.8 deg from the bed plane
+  STEP plate3_cage_rim_b.step 5667217 bytes: 5 solids read back, vol 362515.5 (solids 362515.5)
+    mesh wg_cage_top_plate: 7678 facets, shells 1, vol 115496.6 (solid 115506.2, -0.0083 %)
+    mesh wg_cage_output_plate: 6504 facets, shells 1, vol 152575.4 (solid 152608.3, -0.0215 %)
+    mesh wg_planet_b_000: 63160 facets, shells 1, vol 31454.0 (solid 31467.0, -0.0415 %)
+    mesh wg_planet_b_120: 63140 facets, shells 1, vol 31455.4 (solid 31467.0, -0.0369 %)
+    mesh wg_planet_b_240: 63164 facets, shells 1, vol 31454.0 (solid 31467.0, -0.0414 %)
+  STL plate3_cage_rim_b.stl 10182384 bytes: read back 203646 facets, 5 shells (bodies 5), vol 362435.8 (solids 362515.5, -0.0220 %) OK
+  plate3_cage_rim_b time 19.5 s
+ALL PASS
+SENTINEL_DONE 200.9 s
