@@ -34,12 +34,13 @@ def colour(k):
     if k == 'wg_cage_output_plate': return (0.85, 0.25, 0.55)
     return (0.78, 0.78, 0.80)
 
+def BB(s): return s.optimalBoundingBox(False, False)   # 25.10: tight box (the default box of the thread faces is loose)
 def oriented(s, rot):
     c = s.copy(); c.Placement = App.Placement(V(0, 0, 0), rot).multiply(c.Placement); return c
 def move(s, dx, dy, dz):
     c = s.copy(); c.translate(V(dx, dy, dz)); return c
 def to_xy(s, cx, cy):                                   # bounding-box centre to (cx, cy), lowest face to z 0
-    b = s.BoundBox; return move(s, cx - b.Center.x, cy - b.Center.y, -b.ZMin)
+    b = BB(s); return move(s, cx - b.Center.x, cy - b.Center.y, -b.ZMin)
 
 def layout(name, S):
     P = {}
@@ -47,23 +48,23 @@ def layout(name, S):
         for k in S: P[k] = oriented(S[k], FLIP)
     elif name == 'plate2_ring_flange':                  # the two discs on the bed diagonal
         F, R = oriented(S['wg_output_flange'], FLIP), oriented(S['wg_output_ring'], FLIP)
-        rf, rr = F.BoundBox.XLength / 2, R.BoundBox.XLength / 2
+        rf, rr = BB(F).XLength / 2, BB(R).XLength / 2
         d = (rf + rr + GAP + 4.0) / math.sqrt(2)        # centre offset along x and y: 4.0 over the 5.0 gap
         P['wg_output_flange'] = to_xy(F, 0, 0); P['wg_output_ring'] = to_xy(R, d, d)
     else:                                               # top plate and output plate side by side, rim B row in front
         T, C = oriented(S['wg_cage_top_plate'], FLIP), oriented(S['wg_cage_output_plate'], KEEP)
-        rt, rc = T.BoundBox.XLength / 2, C.BoundBox.XLength / 2
+        rt, rc = BB(T).XLength / 2, BB(C).XLength / 2
         P['wg_cage_top_plate'] = to_xy(T, rt, 0); P['wg_cage_output_plate'] = to_xy(C, 2 * rt + GAP + rc, 0)
-        B = [oriented(S[k], KEEP) for k in PB]; wb = B[0].BoundBox.XLength
+        B = [oriented(S[k], KEEP) for k in PB]; wb = BB(B[0]).XLength
         yb = -rt - GAP - 2.0 - wb / 2
         for i, k in enumerate(PB): P[k] = to_xy(B[i], rt + (i - 1) * (wb + GAP + 2.0), yb)
     bb = None
-    for k in P: bb = P[k].BoundBox if bb is None else bb.united(P[k].BoundBox)
+    for k in P: bb = BB(P[k]) if bb is None else bb.united(BB(P[k]))
     for k in P: P[k] = move(P[k], BED / 2 - bb.Center.x, BED / 2 - bb.Center.y, -bb.ZMin)
     return P
 
 def common(a, b):
-    if not a.BoundBox.intersect(b.BoundBox): return 0.0
+    if not BB(a).intersect(BB(b)): return 0.0
     c = a.common(b); return 0.0 if c.isNull() else c.Volume
 
 def downward(k, s):                                     # faces whose outward normal points down at under 45 deg from the bed plane
@@ -104,30 +105,30 @@ def build():
     App.closeDocument(doc.Name)
     vol0 = {k: S[k].Volume for k in S}
     allok = True
-    for name, keys, _, face in PLATES:
+    for name, keys, _, face in PLATES[::-1]:           # 25.10: plate 3, then 2, then 1
         t1 = time.time()
         P = layout(name, {k: S[k] for k in keys})
         log('== %s: %d bodies; bed face: %s' % (name, len(keys), face))
         bb = None
-        for k in keys: bb = P[k].BoundBox if bb is None else bb.united(P[k].BoundBox)
+        for k in keys: bb = BB(P[k]) if bb is None else bb.united(BB(P[k]))
         okbed = bb.XMin >= -1e-6 and bb.YMin >= -1e-6 and bb.XMax <= BED + 1e-6 and bb.YMax <= BED + 1e-6 and bb.ZMax < ZMAX
         log('  footprint x %.3f..%.3f y %.3f..%.3f (%.1f x %.1f), z %.3f..%.3f: inside the bed %s, height under %.0f %s' % (
             bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.XLength, bb.YLength, bb.ZMin, bb.ZMax, okbed, ZMAX, bb.ZMax < ZMAX))
         allok &= okbed
         for k in keys:
-            s, b = P[k], P[k].BoundBox
+            s, b = P[k], BB(P[k])
             dv = abs(s.Volume - vol0[k])
             ok = s.isValid() and len(s.Solids) == 1 and dv < 1e-3
             log('  %s valid %s solids %d vol %.1f (model %.1f) lowest z %.3f top z %.3f footprint %.2f x %.2f centre %.2f, %.2f' % (
                 k, s.isValid(), len(s.Solids), s.Volume, vol0[k], b.ZMin, b.ZMax, b.XLength, b.YLength, b.Center.x, b.Center.y))
             allok &= ok
-        zl = min(P[k].BoundBox.ZMin for k in keys); log('  plate lowest z %.3f' % zl); allok &= abs(zl) < 1e-6
+        zl = min(BB(P[k]).ZMin for k in keys); log('  plate lowest z %.3f' % zl); allok &= abs(zl) < 1e-6
         # gaps and common volume between bodies on the plate
         gmin, vmax = 1e9, 0.0
         for i in range(len(keys)):
             for j in range(i + 1, len(keys)):
                 a, b = P[keys[i]], P[keys[j]]
-                ea, eb = a.BoundBox, b.BoundBox
+                ea, eb = BB(a), BB(b)
                 ea.enlarge(GAP); boxgap = not ea.intersect(eb)
                 if boxgap and name != 'plate1_input_stage':
                     d = None
@@ -177,7 +178,7 @@ def build():
 def images():
     import FreeCADGui as Gui
     t0 = time.time()
-    for name, keys, _, _ in PLATES:
+    for name, keys, _, _ in PLATES[::-1]:
         sh = Part.read(OUT + name + '.step')
         d = App.newDocument('img')
         for i, s in enumerate(sh.Solids):

@@ -2,6 +2,8 @@
 
 Each plate has one STL (linear deflection 0.01, angular 0.1 rad), one STEP and one top-view PNG with the bed outline. Plates are centred on the bed, origin at the bed corner.
 
+Threads: all 21 M6 holes carry a modelled M6 x 1.0 female thread, form copied from the root `CD Bearing Outer Race.step` (minor D4.933, major D6.119, pitch 1.0, right hand): 6 in the 80-tooth ring (22 deep), 3 in the cage post ends (35 deep), 6 radial in the housing wall, 6 radial in the flange spigot. Section through a ring thread: `thread_section.png`.
+
 | File | Bodies | Count | Footprint | Height | Face on the bed |
 |---|---|---|---|---|---|
 | plate1_input_stage | housing with 100 teeth, sun, rim A planet halves (print in place) | 5 | 220.0 x 220.0 | 86.8 | flush face of housing, sun and rim A; sun hub and rim A prongs up |
@@ -15,14 +17,16 @@ Cage top plate: the countersink face is on the bed so that the planet thrust fac
 - 12 bodies valid, 1 solid each, volume equal to the model. Lowest z 0.000 on each plate. Each plate is inside the bed. Highest part 86.8.
 - Plate 1: smallest gap between bodies 0.136 (tooth flanks). Common volume 0.000000 mm3 on all 10 pairs.
 - Plates 2 and 3: smallest gap between parts 9.0 and 5.0.
-- STL read back: 5 / 2 / 5 shells, one per body. Volume -0.011 / +0.0004 / -0.022 % against the solids.
+- STL read back: 5 / 2 / 5 shells, one per body. Volume -0.009 / +0.005 / -0.022 % against the solids.
 - STEP read back: 5 / 2 / 5 solids.
 
 ## Faces down at under 45 deg from the bed plane
 | Plate | Body | Face | Size | Height above bed |
 |---|---|---|---|---|
-| 1 | housing | roofs of the 6 radial M6 tap holes | D4.93, 27 mm2 each | 32.7 to 37.7 |
+| 1 | housing | roofs and thread faces of the 6 radial M6 threads | 11 mm2 each | 32.7 to 38.3 |
 | 1 | housing | outer edge chamfer on the bed (45 deg, tessellation reads 44.3) | D220 x 1.0, 488 mm2 | 0 to 1.0 |
 | 2 | flange | ring seat face inside the register lip | D200, 21377 mm2 | 2.0 (needs support) |
-| 2 | flange | roofs of the 6 radial M6 tap holes in the spigot | D4.93, 41 mm2 each | 21.2 to 26.2 |
+| 2 | flange | roofs and thread faces of the 6 radial M6 threads in the spigot | 16 mm2 each | 21.2 to 26.8 |
+| 2 | ring | lower thread flanks of the 6 M6 threads (29 deg from the bed plane) | 247 mm2 each | 18.2 to 39.6 |
 | 3 | top plate | 3 countersinks, 90 deg (tessellation reads 44.8) | D12.6, 20 mm2 each | 0 to 3.2 |
+| 3 | cage output plate | lower thread flanks of the 3 M6 threads in the post ends (29 deg from the bed plane) | 398 mm2 each | 39.7 to 74.1 |

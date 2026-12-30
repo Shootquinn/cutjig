@@ -1,0 +1,34 @@
+# Step 25.10 Engineer: section through one M6 thread of the 80-tooth output ring (hole at 0 deg, r 91.5), plane y = 0. Output wolfrom_prints/thread_section.png.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" thread_section_wolfrom_16.FCMacro   (log: thread_section_wolfrom_16.log)
+import os, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+LOG = open(HERE + 'thread_section_wolfrom_16.log', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+try:
+    d = App.openDocument(ROOT + 'wolfrom_gearbox_16to1.FCStd')
+    ring = [o for o in d.Objects if o.Label == 'wg_output_ring'][0].Shape.copy()
+    App.closeDocument(d.Name)
+    cut = ring.common(Part.makeBox(16, 10, 26, V(83.5, 0, 1729.09)))           # ring slab behind the plane y = 0, around the hole at x 91.5
+    doc = App.newDocument('thread_section')
+    o = doc.addObject('Part::Feature', 'ring_section'); o.Shape = cut
+    o.ViewObject.ShapeColor = (0.25, 0.70, 0.35)
+    doc.recompute()
+    v = Gui.getDocument(doc.Name).ActiveView
+    v.setCameraType('Orthographic'); v.viewFront()
+    for _ in range(30): Gui.updateGui(); time.sleep(0.03)
+    v.fitAll()
+    for _ in range(30): Gui.updateGui(); time.sleep(0.03)
+    fn = ROOT + 'wolfrom_prints/thread_section.png'
+    v.saveImage(fn, 1600, 2400, 'White')
+    log('IMAGE thread_section.png %d bytes; section solid valid %s vol %.1f' % (os.path.getsize(fn), cut.isValid(), cut.Volume))
+    App.closeDocument(doc.Name)
+    log('SENTINEL_DONE')
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for dd in list(App.listDocuments()): App.closeDocument(dd)
+    os._exit(0)

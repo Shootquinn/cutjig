@@ -168,9 +168,9 @@ try:
          'flange plate to washer': Z_PLATE0 - S['wg_ptfe_washer_bottom'].BoundBox.ZMax,
          'flange screw head below the thrust face': S['wg_screw_m6_flange_a'].BoundBox.ZMin - Z_PLATE0,
          'spigot to inner barrel bore (radial)': flange.common(slab(1700, 1715)).distToShape(barrel)[0],
-         'housing M6 hole top to the fixed ring teeth': (Z_A[0] - 0.50) - (1767.49 + 2.467),
          'cage top plate to drill bevel underside (axial at the axis, z 1820.39)': 1820.39 - cgt.BoundBox.ZMax}
     for k, v in g.items(): log('  gap %s: %.3f' % (k, v))
+    log('  housing M6 thread: major r 3.0597 top at z %.3f, %.3f above the 100-tooth band start z %.2f; thread starts at r 102.6, outside the tooth root r 102.415' % (1767.49 + 3.0597, 1767.49 + 3.0597 - (Z_A[0] - 0.50), Z_A[0] - 0.50))
     # fork: lash at the seated position and the flank gap with the halves 1.0 apart
     a0, b0 = S[PA[0]], S[PB[0]]; c0 = pol(A_C, 0.0)
     lash = [common(a0, rot(b0, dd, c0)) for dd in (-0.2, 0.2)]
@@ -183,7 +183,7 @@ try:
     log('C3 time %.1f s' % (time.time() - t1))
 
     # ---- C4 envelope
-    rmax = max(max(s.BoundBox.XMax, -s.BoundBox.XMin, s.BoundBox.YMax, -s.BoundBox.YMin) for s in S.values())
+    rmax = max(max(b.XMax, -b.XMin, b.YMax, -b.YMin) for b in (s.optimalBoundingBox(False, False) for s in S.values()))   # tight box (thread faces)
     od = 2 * max(f.Surface.Radius for f in hous.Faces if f.Surface.__class__.__name__ == 'Cylinder' and abs(abs(f.Surface.Axis.z) - 1) < 1e-9)
     ztop = max(s.BoundBox.ZMax for s in S.values()); zbot = min(s.BoundBox.ZMin for s in S.values())
     stack = ztop - 1717.89
@@ -256,11 +256,11 @@ try:
                 bb = rot(f, -ang).BoundBox                               # box in the face's own radial frame
                 prism = rot(Part.makeBox(max(bb.XLength, 0.2), max(bb.YLength, 0.2), Z_TOP - bb.ZMin, V(bb.XMin, bb.YMin, bb.ZMin)), ang)
                 under = [o for o in PRINTED if o != k and common(S[o], prism) > TOL]
-                kind = 'roof of a radial D%.2f hole' % (2 * f.Surface.Radius) if f.Surface.__class__.__name__ == 'Cylinder' else 'flat'
+                kind = 'roof of a radial D%.2f hole' % (2 * f.Surface.Radius) if f.Surface.__class__.__name__ == 'Cylinder' else ('flat' if f.Surface.__class__.__name__ == 'Plane' else 'thread flank (%s)' % f.Surface.__class__.__name__)
                 flagged.append((k, i, bb.ZMin, bb.ZMax, f.Area, kind, math.hypot(cm.x, cm.y) - bb.XLength / 2, under))
     for fl in flagged: log('  face under 45 deg: %s face %d z %.2f..%.2f area %.1f, %s, from r %.2f outward, printed bodies between it and the bed %s' % fl)
     over = [fl for fl in flagged if fl[7]]
-    result('C7', min(gaps.values()) > 0.1 and not over, 'smallest gap between bodies printed together %.3f mm (tooth flanks); faces under 45 deg off the bed face: %d (roofs of the six radial M6 tap holes, D4.93 bridge); of these over another printed body: %d; tooth flanks stand %.0f deg from the bed plane' % (
+    result('C7', min(gaps.values()) > 0.1 and not over, 'smallest gap between bodies printed together %.3f mm (tooth flanks); faces under 45 deg off the bed face (normal at the face centre): %d; of these over another printed body: %d; tooth flanks stand %.0f deg from the bed plane' % (
         min(gaps.values()), len(flagged), len(over), 90 - BETA))
     log('C7 time %.1f s' % (time.time() - t1))
 

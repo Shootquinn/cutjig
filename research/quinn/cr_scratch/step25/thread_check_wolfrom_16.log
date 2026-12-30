@@ -1,0 +1,10 @@
+REFERENCE CD Bearing Outer Race radial hole: minor r 2.4666, major r 3.0597, pitch 0.9992..1.0008 over 5 turns, crest flat 0.197, root flat 0.145, +90 deg crest shift 0.250 (right hand)
+BODY wg_ring_housing valid True solids 1 shells 1 closed True faces 1378 vol 461144.2
+BODY wg_output_ring valid True solids 1 shells 1 closed True faces 2360 vol 440630.3
+BODY wg_output_flange valid True solids 1 shells 1 closed True faces 894 vol 347771.0
+BODY wg_cage_output_plate valid True solids 1 shells 1 closed True faces 1380 vol 152116.5
+wg_output_ring hole at 0 deg (axis z, r 91.5): minor r 2.4666, major r 3.0597, pitch 1.0000..1.0000 over 17 turns, crest flat 0.197, root flat 0.145, +90 deg crest shift 0.250 (right hand)
+wg_cage_output_plate post at 0 deg (axis z, r 60.0): minor r 2.4666, major r 3.0597, pitch 1.0000..1.0000 over 30 turns, crest flat 0.197, root flat 0.145, +90 deg crest shift 0.250 (right hand)
+wg_ring_housing hole at 0 deg (axis x, z 1767.49): minor r 2.4666, major r 3.0597, pitch 1.0000..1.0000 over 3 turns, crest flat 0.197, root flat 0.145, +90 deg crest shift 0.250 (right hand)
+wg_output_flange hole at 30 deg (radial, z 1708.39): minor r 2.4666, major r 3.0597, pitch 1.0000..1.0000 over 7 turns, crest flat 0.197, root flat 0.145, +90 deg crest shift 0.250 (right hand)
+SENTINEL_DONE 30.0 s

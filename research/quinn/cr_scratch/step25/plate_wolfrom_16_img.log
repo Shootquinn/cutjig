@@ -1,4 +1,4 @@
-IMAGE plate1_input_stage.png 106443 bytes, 5 solids
-IMAGE plate2_ring_flange.png 82120 bytes, 2 solids
-IMAGE plate3_cage_rim_b.png 52651 bytes, 5 solids
-SENTINEL_DONE images 16.4 s
+IMAGE plate3_cage_rim_b.png 59551 bytes, 5 solids
+IMAGE plate2_ring_flange.png 82742 bytes, 2 solids
+IMAGE plate1_input_stage.png 106456 bytes, 5 solids
+SENTINEL_DONE images 19.1 s

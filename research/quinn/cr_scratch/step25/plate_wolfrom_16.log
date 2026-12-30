@@ -1,65 +1,10 @@
-== plate1_input_stage: 5 bodies; bed face: flush face z 1802.690 (100 teeth, sun and rim A tops); sun hub and rim A prongs up
-  footprint x 70.000..290.000 y 70.000..290.000 (220.0 x 220.0), z 0.000..86.800: inside the bed True, height under 360 True
-  wg_ring_housing valid True solids 1 vol 461344.4 (model 461344.4) lowest z 0.000 top z 86.800 footprint 220.00 x 220.00 centre 180.00, 180.00
-  wg_sun valid True solids 1 vol 58990.0 (model 58990.0) lowest z 0.000 top z 71.600 footprint 43.91 x 43.91 centre 180.00, 180.00
-  wg_planet_a_000 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.90 x 83.90 centre 240.00, 180.00
-  wg_planet_a_120 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.90 x 83.90 centre 150.00, 128.04
-  wg_planet_a_240 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.90 x 83.90 centre 150.00, 231.96
-  plate lowest z 0.000
-    wg_ring_housing | wg_sun: gap 76.1363, common 0.000000 mm3
-    wg_ring_housing | wg_planet_a_000: gap 0.1361, common 0.000000 mm3
-    wg_ring_housing | wg_planet_a_120: gap 0.1361, common 0.000000 mm3
-    wg_ring_housing | wg_planet_a_240: gap 0.1361, common 0.000000 mm3
-    wg_sun | wg_planet_a_000: gap 0.1360, common 0.000000 mm3
-    wg_sun | wg_planet_a_120: gap 0.1360, common 0.000000 mm3
-    wg_sun | wg_planet_a_240: gap 0.1360, common 0.000000 mm3
-    wg_planet_a_000 | wg_planet_a_120: gap 20.0707, common 0.000000 mm3
-    wg_planet_a_000 | wg_planet_a_240: gap 20.0593, common 0.000000 mm3
-    wg_planet_a_120 | wg_planet_a_240: gap 20.0593, common 0.000000 mm3
-  print-in-place: smallest gap 0.1360 mm, largest common volume 0.000000 mm3
-  faces down at under 45 deg from the bed plane: 7
-    wg_ring_housing face 6 Cylinder D4.93 area 27.2 mm2 z 32.73..37.67, flattest part 1.2 deg from the bed plane
-    wg_ring_housing face 7 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
-    wg_ring_housing face 8 Cylinder D4.93 area 27.4 mm2 z 32.73..37.67, flattest part 0.8 deg from the bed plane
-    wg_ring_housing face 9 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
-    wg_ring_housing face 10 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
-    wg_ring_housing face 11 Cylinder D4.93 area 27.5 mm2 z 32.73..37.67, flattest part 0.6 deg from the bed plane
-    wg_ring_housing face 12 Cone 220.00 x 220.00 area 488.3 mm2 z 0.00..1.00, flattest part 44.3 deg from the bed plane
-  STEP plate1_input_stage.step 15333899 bytes: 5 solids read back, vol 969101.7 (solids 969138.6)
-    mesh wg_ring_housing: 63314 facets, shells 1, vol 461363.2 (solid 461344.4, 0.0041 %)
-    mesh wg_sun: 62516 facets, shells 1, vol 58960.5 (solid 58990.0, -0.0500 %)
-    mesh wg_planet_a_000: 70526 facets, shells 1, vol 149565.1 (solid 149601.4, -0.0243 %)
-    mesh wg_planet_a_120: 70760 facets, shells 1, vol 149566.6 (solid 149601.4, -0.0233 %)
-    mesh wg_planet_a_240: 70554 facets, shells 1, vol 149565.9 (solid 149601.4, -0.0237 %)
-  STL plate1_input_stage.stl 16883584 bytes: read back 337670 facets, 5 shells (bodies 5), vol 969037.1 (solids 969138.6, -0.0105 %) OK
-  plate1_input_stage time 164.9 s
-== plate2_ring_flange: 2 bodies; bed face: flange: register lip face; ring: seat face (z 1730.09)
-  footprint x 4.400..355.600 y 4.400..355.600 (351.2 x 351.2), z -0.000..39.600: inside the bed True, height under 360 True
-  wg_output_flange valid True solids 1 vol 348070.1 (model 348070.1) lowest z -0.000 top z 32.700 footprint 204.00 x 204.00 centre 106.40, 106.40
-  wg_output_ring valid True solids 1 vol 441243.1 (model 441243.1) lowest z 0.000 top z 39.600 footprint 200.00 x 200.00 centre 255.60, 255.60
-  plate lowest z -0.000
-    wg_output_flange | wg_output_ring: gap 9.0000
-  separate parts: smallest gap 9.0000 mm (5.0 required)
-  faces down at under 45 deg from the bed plane: 7
-    wg_output_flange face 3 Plane 200.00 x 200.00 area 21376.5 mm2 z 2.00..2.00, flattest part 0.0 deg from the bed plane
-    wg_output_flange face 4 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
-    wg_output_flange face 5 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
-    wg_output_flange face 6 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
-    wg_output_flange face 7 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
-    wg_output_flange face 8 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
-    wg_output_flange face 9 Cylinder D4.93 area 40.6 mm2 z 21.23..26.17, flattest part 0.7 deg from the bed plane
-  STEP plate2_ring_flange.step 3955698 bytes: 2 solids read back, vol 789295.4 (solids 789313.2)
-    mesh wg_output_flange: 18032 facets, shells 1, vol 348060.5 (solid 348070.1, -0.0027 %)
-    mesh wg_output_ring: 52612 facets, shells 1, vol 441260.9 (solid 441243.1, 0.0040 %)
-  STL plate2_ring_flange.stl 3532284 bytes: read back 70644 facets, 2 shells (bodies 2), vol 789316.7 (solids 789313.2, 0.0004 %) OK
-  plate2_ring_flange time 15.1 s
 == plate3_cage_rim_b: 5 bodies; bed face: top plate: countersink face; output plate: plate face, posts up; rim B: tooth end, prongs up
-  footprint x 21.500..338.500 y 74.526..285.474 (317.0 x 210.9), z -0.000..74.100: inside the bed True, height under 360 True
-  wg_cage_top_plate valid True solids 1 vol 115506.2 (model 115506.2) lowest z -0.000 top z 6.000 footprint 160.00 x 160.00 centre 101.50, 205.47
-  wg_cage_output_plate valid True solids 1 vol 152608.3 (model 152608.3) lowest z 0.000 top z 74.100 footprint 152.00 x 152.00 centre 262.50, 205.47
-  wg_planet_b_000 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.95 x 43.95 centre 50.55, 96.50
-  wg_planet_b_120 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.95 x 43.95 centre 101.50, 96.50
-  wg_planet_b_240 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.95 x 43.95 centre 152.45, 96.50
+  footprint x 21.500..338.500 y 74.568..285.432 (317.0 x 210.9), z -0.000..74.100: inside the bed True, height under 360 True
+  wg_cage_top_plate valid True solids 1 vol 115506.2 (model 115506.2) lowest z -0.000 top z 6.000 footprint 160.00 x 160.00 centre 101.50, 205.43
+  wg_cage_output_plate valid True solids 1 vol 152116.5 (model 152116.5) lowest z 0.000 top z 74.100 footprint 152.00 x 152.00 centre 262.50, 205.43
+  wg_planet_b_000 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.86 x 43.86 centre 50.64, 96.50
+  wg_planet_b_120 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.86 x 43.86 centre 101.50, 96.50
+  wg_planet_b_240 valid True solids 1 vol 31467.0 (model 31467.0) lowest z 0.000 top z 65.500 footprint 43.86 x 43.86 centre 152.36, 96.50
   plate lowest z -0.000
     wg_cage_top_plate | wg_cage_output_plate: gap 5.0000
     wg_cage_top_plate | wg_planet_b_000: gap over 5.0 (boxes apart)
@@ -72,17 +17,1326 @@
     wg_planet_b_000 | wg_planet_b_240: gap over 5.0 (boxes apart)
     wg_planet_b_120 | wg_planet_b_240: gap over 5.0 (boxes apart)
   separate parts: smallest gap 5.0000 mm (5.0 required)
-  faces down at under 45 deg from the bed plane: 3
+  faces down at under 45 deg from the bed plane: 417
     wg_cage_top_plate face 14 Cone 12.60 x 12.60 area 19.6 mm2 z -0.00..3.20, flattest part 44.8 deg from the bed plane
     wg_cage_top_plate face 15 Cone 12.60 x 12.60 area 19.6 mm2 z -0.00..3.20, flattest part 44.8 deg from the bed plane
     wg_cage_top_plate face 16 Cone 12.60 x 12.60 area 19.6 mm2 z -0.00..3.20, flattest part 44.8 deg from the bed plane
-  STEP plate3_cage_rim_b.step 5667217 bytes: 5 solids read back, vol 362515.5 (solids 362515.5)
-    mesh wg_cage_top_plate: 7678 facets, shells 1, vol 115496.6 (solid 115506.2, -0.0083 %)
-    mesh wg_cage_output_plate: 6504 facets, shells 1, vol 152575.4 (solid 152608.3, -0.0215 %)
-    mesh wg_planet_b_000: 63160 facets, shells 1, vol 31454.0 (solid 31467.0, -0.0415 %)
-    mesh wg_planet_b_120: 63140 facets, shells 1, vol 31455.4 (solid 31467.0, -0.0369 %)
-    mesh wg_planet_b_240: 63164 facets, shells 1, vol 31454.0 (solid 31467.0, -0.0414 %)
-  STL plate3_cage_rim_b.stl 10182384 bytes: read back 203646 facets, 5 shells (bodies 5), vol 362435.8 (solids 362515.5, -0.0220 %) OK
-  plate3_cage_rim_b time 19.5 s
+    wg_cage_output_plate face 17 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 73.67..74.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 18 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 73.92..74.56, flattest part 28.9 deg from the bed plane
+    wg_cage_output_plate face 25 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 73.67..74.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 26 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 73.92..74.56, flattest part 28.9 deg from the bed plane
+    wg_cage_output_plate face 33 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 73.67..74.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 34 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 73.92..74.56, flattest part 28.9 deg from the bed plane
+    wg_cage_output_plate face 39 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 73.42..74.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 40 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 73.17..73.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 41 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.92..73.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 42 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.67..73.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 47 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 73.42..74.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 48 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 73.17..73.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 49 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.92..73.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 50 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.67..73.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 55 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 73.42..74.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 56 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 73.17..73.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 57 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.92..73.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 58 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.67..73.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 66 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.42..73.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 68 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.17..72.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 69 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.92..72.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 70 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.67..72.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 79 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.42..73.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 81 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.17..72.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 82 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.92..72.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 83 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.67..72.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 92 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.42..73.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 94 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 72.17..72.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 95 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.92..72.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 96 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.67..72.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 105 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.42..72.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 107 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.17..71.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 108 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.92..71.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 109 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.67..71.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 118 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.42..72.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 120 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.17..71.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 121 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.92..71.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 122 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.67..71.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 131 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.42..72.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 133 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 71.17..71.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 134 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.92..71.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 135 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.67..71.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 144 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.42..71.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 146 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.17..70.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 147 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.92..70.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 148 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.67..70.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 157 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.42..71.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 159 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.17..70.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 160 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.92..70.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 161 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.67..70.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 170 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.42..71.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 172 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 70.17..70.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 173 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.92..70.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 174 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.67..70.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 183 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.42..70.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 185 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.17..69.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 186 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.92..69.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 187 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.67..69.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 196 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.42..70.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 198 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.17..69.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 199 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.92..69.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 200 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.67..69.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 209 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.42..70.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 211 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 69.17..69.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 212 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.92..69.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 213 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.67..69.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 222 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.42..69.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 224 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.17..68.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 225 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.92..68.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 226 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.67..68.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 235 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.42..69.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 237 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.17..68.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 238 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.92..68.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 239 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.67..68.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 248 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.42..69.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 250 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 68.17..68.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 251 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.92..68.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 252 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.67..68.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 261 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.42..68.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 263 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.17..67.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 264 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.92..67.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 265 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.67..67.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 274 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.42..68.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 276 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.17..67.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 277 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.92..67.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 278 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.67..67.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 287 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.42..68.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 289 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 67.17..67.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 290 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.92..67.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 291 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.67..67.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 300 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.42..67.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 302 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.17..66.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 303 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.92..66.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 304 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.67..66.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 313 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.42..67.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 315 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.17..66.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 316 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.92..66.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 317 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.67..66.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 326 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.42..67.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 328 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 66.17..66.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 329 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.92..66.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 330 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.67..66.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 339 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.42..66.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 341 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.17..65.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 342 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.92..65.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 343 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.67..65.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 352 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.42..66.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 354 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.17..65.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 355 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.92..65.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 356 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.67..65.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 365 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.42..66.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 367 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 65.17..65.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 368 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.92..65.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 369 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.67..65.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 378 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.42..65.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 380 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.17..64.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 381 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.92..64.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 382 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.67..64.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 391 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.42..65.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 393 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.17..64.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 394 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.92..64.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 395 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.67..64.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 404 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.42..65.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 406 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 64.17..64.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 407 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.92..64.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 408 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.67..64.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 417 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.42..64.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 419 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.17..63.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 420 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.92..63.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 421 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.67..63.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 430 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.42..64.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 432 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.17..63.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 433 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.92..63.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 434 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.67..63.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 443 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.42..64.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 445 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 63.17..63.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 446 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.92..63.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 447 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.67..63.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 456 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.42..63.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 458 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.17..62.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 459 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.92..62.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 460 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.67..62.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 469 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.42..63.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 471 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.17..62.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 472 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.92..62.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 473 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.67..62.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 482 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.42..63.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 484 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 62.17..62.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 485 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.92..62.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 486 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.67..62.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 495 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.42..62.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 497 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.17..61.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 498 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.92..61.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 499 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.67..61.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 508 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.42..62.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 510 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.17..61.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 511 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.92..61.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 512 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.67..61.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 521 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.42..62.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 523 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 61.17..61.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 524 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.92..61.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 525 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.67..61.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 534 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.42..61.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 536 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.17..60.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 537 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.92..60.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 538 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.67..60.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 547 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.42..61.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 549 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.17..60.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 550 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.92..60.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 551 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.67..60.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 560 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.42..61.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 562 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 60.17..60.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 563 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.92..60.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 564 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.67..60.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 573 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.42..60.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 575 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.17..59.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 576 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.92..59.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 577 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.67..59.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 586 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.42..60.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 588 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.17..59.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 589 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.92..59.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 590 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.67..59.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 599 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.42..60.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 601 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 59.17..59.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 602 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.92..59.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 603 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.67..59.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 612 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.42..59.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 614 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.17..58.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 615 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.92..58.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 616 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.67..58.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 625 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.42..59.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 627 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.17..58.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 628 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.92..58.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 629 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.67..58.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 638 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.42..59.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 640 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 58.17..58.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 641 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.92..58.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 642 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.67..58.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 651 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.42..58.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 653 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.17..57.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 654 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.92..57.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 655 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.67..57.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 664 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.42..58.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 666 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.17..57.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 667 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.92..57.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 668 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.67..57.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 677 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.42..58.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 679 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 57.17..57.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 680 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.92..57.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 681 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.67..57.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 690 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.42..57.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 692 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.17..56.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 693 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.92..56.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 694 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.67..56.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 703 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.42..57.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 705 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.17..56.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 706 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.92..56.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 707 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.67..56.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 716 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.42..57.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 718 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 56.17..56.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 719 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.92..56.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 720 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.67..56.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 729 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.42..56.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 731 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.17..55.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 732 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.92..55.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 733 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.67..55.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 742 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.42..56.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 744 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.17..55.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 745 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.92..55.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 746 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.67..55.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 755 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.42..56.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 757 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 55.17..55.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 758 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.92..55.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 759 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.67..55.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 768 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.42..55.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 770 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.17..54.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 771 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.92..54.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 772 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.67..54.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 781 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.42..55.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 783 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.17..54.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 784 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.92..54.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 785 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.67..54.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 794 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.42..55.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 796 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 54.17..54.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 797 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.92..54.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 798 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.67..54.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 807 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.42..54.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 809 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.17..53.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 810 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.92..53.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 811 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.67..53.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 820 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.42..54.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 822 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.17..53.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 823 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.92..53.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 824 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.67..53.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 833 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.42..54.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 835 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 53.17..53.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 836 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.92..53.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 837 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.67..53.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 846 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.42..53.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 848 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.17..52.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 849 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.92..52.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 850 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.67..52.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 859 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.42..53.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 861 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.17..52.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 862 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.92..52.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 863 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.67..52.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 872 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.42..53.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 874 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 52.17..52.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 875 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.92..52.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 876 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.67..52.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 885 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.42..52.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 887 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.17..51.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 888 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.92..51.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 889 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.67..51.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 898 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.42..52.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 900 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.17..51.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 901 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.92..51.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 902 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.67..51.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 911 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.42..52.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 913 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 51.17..51.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 914 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.92..51.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 915 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.67..51.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 924 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.42..51.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 926 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.17..50.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 927 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.92..50.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 928 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.67..50.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 937 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.42..51.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 939 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.17..50.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 940 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.92..50.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 941 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.67..50.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 950 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.42..51.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 952 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 50.17..50.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 953 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.92..50.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 954 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.67..50.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 963 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.42..50.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 965 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.17..49.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 966 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.92..49.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 967 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.67..49.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 976 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.42..50.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 978 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.17..49.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 979 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.92..49.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 980 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.67..49.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 989 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.42..50.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 991 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 49.17..49.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 992 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.92..49.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 993 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.67..49.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1002 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.42..49.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1004 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.17..48.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1005 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.92..48.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1006 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.67..48.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1015 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.42..49.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1017 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.17..48.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1018 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.92..48.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1019 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.67..48.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1028 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.42..49.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1030 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 48.17..48.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1031 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.92..48.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1032 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.67..48.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1041 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.42..48.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1043 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.17..47.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1044 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.92..47.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1045 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.67..47.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1054 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.42..48.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1056 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.17..47.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1057 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.92..47.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1058 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.67..47.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1067 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.42..48.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1069 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 47.17..47.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1070 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.92..47.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1071 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.67..47.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1080 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.42..47.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1082 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.17..46.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1083 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.92..46.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1084 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.67..46.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1093 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.42..47.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1095 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.17..46.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1096 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.92..46.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1097 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.67..46.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1106 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.42..47.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1108 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 46.17..46.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1109 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.92..46.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1110 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.67..46.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1119 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.42..46.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1121 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.17..45.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1122 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.92..45.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1123 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.67..45.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1132 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.42..46.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1134 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.17..45.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1135 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.92..45.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1136 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.67..45.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1145 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.42..46.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1147 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 45.17..45.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1148 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.92..45.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1149 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.67..45.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1158 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.42..45.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1160 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.17..44.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1161 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.92..44.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1162 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.67..44.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1171 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.42..45.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1173 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.17..44.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1174 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.92..44.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1175 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.67..44.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1184 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.42..45.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1186 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 44.17..44.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1187 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.92..44.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1188 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.67..44.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1197 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.42..44.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1199 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.17..43.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1200 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.92..43.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1201 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.67..43.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1210 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.42..44.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1212 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.17..43.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1213 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.92..43.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1214 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.67..43.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1223 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.42..44.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1225 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 43.17..43.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1226 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.92..43.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1227 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.67..43.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1236 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.42..43.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1238 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.17..42.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1239 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.92..42.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1240 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.67..42.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1249 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.42..43.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1251 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.17..42.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1252 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.92..42.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1253 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.67..42.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1262 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.42..43.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1264 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 42.17..42.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1265 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.92..42.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1266 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.67..42.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1275 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.42..42.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1277 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.17..41.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1278 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.92..41.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1279 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.67..41.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1288 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.42..42.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1290 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.17..41.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1291 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.92..41.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1292 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.67..41.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1301 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.42..42.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1303 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 41.17..41.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1304 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.92..41.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1305 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.67..41.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1314 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.42..41.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1316 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.17..40.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1317 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 39.92..40.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1318 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 39.67..40.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1327 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.42..41.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1329 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.17..40.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1330 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 39.92..40.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1331 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 39.67..40.31, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1340 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.42..41.06, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1342 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 40.17..40.81, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1343 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 39.92..40.56, flattest part 29.1 deg from the bed plane
+    wg_cage_output_plate face 1344 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 39.67..40.31, flattest part 29.1 deg from the bed plane
+  STEP plate3_cage_rim_b.step 11499742 bytes: 5 solids read back, vol 362023.8 (solids 362023.8)
+    mesh wg_cage_top_plate: 7678 facets, shells 1, vol 115496.8 (solid 115506.2, -0.0082 %)
+    mesh wg_cage_output_plate: 119214 facets, shells 1, vol 152077.6 (solid 152116.5, -0.0256 %)
+    mesh wg_planet_b_000: 63158 facets, shells 1, vol 31454.6 (solid 31467.0, -0.0396 %)
+    mesh wg_planet_b_120: 63140 facets, shells 1, vol 31455.5 (solid 31467.0, -0.0366 %)
+    mesh wg_planet_b_240: 63164 facets, shells 1, vol 31455.5 (solid 31467.0, -0.0365 %)
+  STL plate3_cage_rim_b.stl 15817784 bytes: read back 316354 facets, 5 shells (bodies 5), vol 361945.7 (solids 362023.8, -0.0216 %) OK
+  plate3_cage_rim_b time 29.9 s
+== plate2_ring_flange: 2 bodies; bed face: flange: register lip face; ring: seat face (z 1730.09)
+  footprint x 4.400..355.600 y 4.400..355.600 (351.2 x 351.2), z -0.000..39.600: inside the bed True, height under 360 True
+  wg_output_flange valid True solids 1 vol 347771.0 (model 347771.0) lowest z -0.000 top z 32.700 footprint 204.00 x 204.00 centre 106.40, 106.40
+  wg_output_ring valid True solids 1 vol 440630.3 (model 440630.3) lowest z 0.000 top z 39.600 footprint 200.00 x 200.00 centre 255.60, 255.60
+  plate lowest z -0.000
+    wg_output_flange | wg_output_ring: gap 9.0000
+  separate parts: smallest gap 9.0000 mm (5.0 required)
+  faces down at under 45 deg from the bed plane: 721
+    wg_output_flange face 3 Plane 200.00 x 200.00 area 21376.5 mm2 z 2.00..2.00, flattest part 0.0 deg from the bed plane
+    wg_output_flange face 10 Cylinder D4.93 area 0.7 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 11 Cylinder D4.93 area 0.1 mm2 z 25.43..26.17, flattest part 1.2 deg from the bed plane
+    wg_output_flange face 18 Cylinder D4.93 area 0.7 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 19 Cylinder D4.93 area 0.1 mm2 z 25.43..26.17, flattest part 1.2 deg from the bed plane
+    wg_output_flange face 26 Cylinder D4.93 area 0.7 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 27 Cylinder D4.93 area 0.1 mm2 z 25.43..26.17, flattest part 1.2 deg from the bed plane
+    wg_output_flange face 34 Cylinder D4.93 area 0.7 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 35 Cylinder D4.93 area 0.1 mm2 z 25.43..26.17, flattest part 1.2 deg from the bed plane
+    wg_output_flange face 42 Cylinder D4.93 area 0.7 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 43 Cylinder D4.93 area 0.1 mm2 z 25.43..26.17, flattest part 1.2 deg from the bed plane
+    wg_output_flange face 50 Cylinder D4.93 area 0.7 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 51 Cylinder D4.93 area 0.1 mm2 z 25.43..26.17, flattest part 1.2 deg from the bed plane
+    wg_output_flange face 60 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 66 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 68 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 74 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 76 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 82 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 84 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 90 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 92 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 98 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 100 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 106 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 109 Cylinder D4.93 area 0.4 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 113 BSplineSurface 1.48 x 2.85 area 0.2 mm2 z 23.70..26.76, flattest part 0.4 deg from the bed plane
+    wg_output_flange face 116 Cylinder D4.93 area 0.4 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 120 BSplineSurface 3.06 x 0.39 area 0.2 mm2 z 23.70..26.76, flattest part 0.4 deg from the bed plane
+    wg_output_flange face 123 Cylinder D4.93 area 0.4 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 127 BSplineSurface 1.48 x 2.85 area 0.2 mm2 z 23.70..26.76, flattest part 0.4 deg from the bed plane
+    wg_output_flange face 130 Cylinder D4.93 area 0.4 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 134 BSplineSurface 3.06 x 0.39 area 0.2 mm2 z 23.70..26.76, flattest part 0.4 deg from the bed plane
+    wg_output_flange face 137 Cylinder D4.93 area 0.4 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 141 BSplineSurface 1.87 x 2.62 area 0.2 mm2 z 23.70..26.76, flattest part 0.4 deg from the bed plane
+    wg_output_flange face 144 Cylinder D4.93 area 0.4 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 148 BSplineSurface 1.87 x 2.62 area 0.2 mm2 z 23.70..26.76, flattest part 0.4 deg from the bed plane
+    wg_output_flange face 158 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 161 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 166 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 171 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 174 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 179 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 184 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 187 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 192 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 197 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 200 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 205 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 210 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 213 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 218 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 223 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 226 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 231 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 237 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 241 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 243 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 247 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 249 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 253 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 255 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 259 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 261 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 265 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 267 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 271 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 274 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 277 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 282 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 287 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 290 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 295 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 300 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 303 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 308 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 313 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 316 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 321 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 326 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 329 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 334 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 339 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 342 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 347 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 353 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 362 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 363 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 372 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 373 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 382 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 383 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 392 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 393 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 402 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 403 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 412 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 414 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 417 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 422 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 427 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 430 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 435 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 440 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 443 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 448 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 453 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 456 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 461 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 466 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 469 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 474 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 479 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 482 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 487 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 492 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 501 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 504 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 505 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 514 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 517 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 518 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 527 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 530 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 531 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 540 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 543 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 544 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 553 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 556 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 557 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 566 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 569 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 570 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 573 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 578 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 583 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 586 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 591 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 596 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 599 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 604 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 609 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 612 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 617 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 622 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 625 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 630 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 635 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 638 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 643 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 648 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 657 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 660 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 661 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 670 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 673 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 674 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 683 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 686 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 687 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 696 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 699 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 700 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 709 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 712 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 713 Cylinder D4.93 area 0.8 mm2 z 21.23..26.17, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 722 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 725 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 726 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 729 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 738 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 741 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 750 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 753 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 762 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 765 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 774 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 777 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 786 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 789 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 806 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 809 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 818 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 821 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 830 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 833 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 842 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 845 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 854 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 857 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 866 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 869 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 870 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 873 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 874 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 877 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 878 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 881 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 882 BSplineSurface 1.48 x 2.85 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 885 BSplineSurface 1.48 x 2.85 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 886 BSplineSurface 3.06 x 0.39 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 889 BSplineSurface 3.06 x 0.39 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_flange face 890 BSplineSurface 1.87 x 2.62 area 0.4 mm2 z 23.70..26.76, flattest part 1.3 deg from the bed plane
+    wg_output_flange face 893 BSplineSurface 1.87 x 2.62 area 0.3 mm2 z 23.70..26.76, flattest part 1.1 deg from the bed plane
+    wg_output_ring face 2 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 39.17..39.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 3 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 39.42..40.06, flattest part 28.8 deg from the bed plane
+    wg_output_ring face 10 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 39.17..39.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 11 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 39.42..40.06, flattest part 28.8 deg from the bed plane
+    wg_output_ring face 18 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 39.17..39.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 19 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 39.42..40.06, flattest part 28.8 deg from the bed plane
+    wg_output_ring face 26 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 39.17..39.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 27 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 39.42..40.06, flattest part 28.8 deg from the bed plane
+    wg_output_ring face 354 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 39.17..39.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 355 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 39.42..40.06, flattest part 28.8 deg from the bed plane
+    wg_output_ring face 362 BSplineSurface 3.06 x 3.06 area 2.6 mm2 z 39.17..39.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 363 BSplineSurface 3.06 x 3.06 area 0.6 mm2 z 39.42..40.06, flattest part 28.8 deg from the bed plane
+    wg_output_ring face 372 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.92..39.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 375 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.67..39.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 376 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.42..39.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 377 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.17..38.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 380 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.92..39.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 383 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.67..39.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 384 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.42..39.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 385 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.17..38.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 388 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.92..39.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 391 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.67..39.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 392 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.42..39.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 393 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.17..38.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 396 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.92..39.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 399 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.67..39.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 400 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.42..39.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 401 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.17..38.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 724 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.92..39.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 727 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.67..39.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 728 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.42..39.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 729 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.17..38.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 732 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.92..39.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 735 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.67..39.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 736 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.42..39.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 737 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 38.17..38.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 745 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.92..38.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 750 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.67..38.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 751 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.42..38.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 752 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.17..37.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 758 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.92..38.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 763 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.67..38.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 764 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.42..38.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 765 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.17..37.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 771 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.92..38.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 776 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.67..38.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 777 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.42..38.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 778 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.17..37.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 784 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.92..38.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 789 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.67..38.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 790 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.42..38.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 791 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.17..37.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 797 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.92..38.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 802 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.67..38.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 803 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.42..38.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 804 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.17..37.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 810 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.92..38.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 815 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.67..38.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 816 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.42..38.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 817 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 37.17..37.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 824 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.92..37.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 825 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.67..37.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 826 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.42..37.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 827 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.17..36.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 837 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.92..37.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 838 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.67..37.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 839 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.42..37.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 840 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.17..36.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 850 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.92..37.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 851 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.67..37.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 852 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.42..37.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 853 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.17..36.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 863 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.92..37.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 864 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.67..37.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 865 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.42..37.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 866 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.17..36.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 876 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.92..37.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 877 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.67..37.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 878 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.42..37.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 879 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.17..36.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 889 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.92..37.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 890 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.67..37.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 891 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.42..37.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 892 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 36.17..36.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 901 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.92..36.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 902 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.67..36.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 903 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.42..36.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 904 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.17..35.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 914 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.92..36.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 915 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.67..36.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 916 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.42..36.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 917 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.17..35.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 927 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.92..36.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 928 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.67..36.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 929 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.42..36.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 930 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.17..35.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 940 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.92..36.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 941 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.67..36.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 942 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.42..36.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 943 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.17..35.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 953 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.92..36.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 954 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.67..36.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 955 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.42..36.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 956 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.17..35.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 966 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.92..36.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 967 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.67..36.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 968 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.42..36.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 969 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 35.17..35.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 979 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.92..35.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 980 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.67..35.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 981 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.42..35.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 982 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.17..34.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 992 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.92..35.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 993 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.67..35.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 994 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.42..35.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 995 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.17..34.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1005 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.92..35.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1006 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.67..35.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1007 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.42..35.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1008 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.17..34.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1018 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.92..35.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1019 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.67..35.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1020 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.42..35.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1021 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.17..34.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1031 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.92..35.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1032 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.67..35.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1033 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.42..35.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1034 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.17..34.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1044 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.92..35.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1045 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.67..35.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1046 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.42..35.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1047 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 34.17..34.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1057 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.92..34.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1058 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.67..34.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1059 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.42..34.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1060 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.17..33.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1070 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.92..34.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1071 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.67..34.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1072 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.42..34.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1073 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.17..33.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1083 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.92..34.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1084 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.67..34.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1085 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.42..34.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1086 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.17..33.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1096 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.92..34.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1097 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.67..34.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1098 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.42..34.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1099 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.17..33.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1109 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.92..34.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1110 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.67..34.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1111 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.42..34.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1112 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.17..33.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1122 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.92..34.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1123 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.67..34.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1124 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.42..34.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1125 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 33.17..33.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1135 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.92..33.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1136 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.67..33.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1137 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.42..33.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1138 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.17..32.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1148 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.92..33.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1149 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.67..33.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1150 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.42..33.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1151 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.17..32.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1161 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.92..33.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1162 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.67..33.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1163 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.42..33.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1164 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.17..32.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1174 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.92..33.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1175 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.67..33.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1176 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.42..33.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1177 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.17..32.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1187 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.92..33.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1188 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.67..33.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1189 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.42..33.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1190 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.17..32.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1200 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.92..33.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1201 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.67..33.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1202 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.42..33.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1203 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 32.17..32.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1213 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.92..32.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1214 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.67..32.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1215 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.42..32.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1216 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.17..31.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1226 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.92..32.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1227 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.67..32.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1228 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.42..32.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1229 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.17..31.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1239 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.92..32.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1240 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.67..32.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1241 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.42..32.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1242 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.17..31.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1252 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.92..32.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1253 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.67..32.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1254 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.42..32.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1255 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.17..31.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1265 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.92..32.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1266 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.67..32.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1267 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.42..32.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1268 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.17..31.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1278 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.92..32.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1279 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.67..32.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1280 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.42..32.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1281 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 31.17..31.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1291 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.92..31.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1292 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.67..31.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1293 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.42..31.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1294 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.17..30.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1304 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.92..31.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1305 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.67..31.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1306 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.42..31.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1307 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.17..30.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1317 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.92..31.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1318 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.67..31.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1319 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.42..31.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1320 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.17..30.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1330 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.92..31.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1331 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.67..31.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1332 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.42..31.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1333 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.17..30.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1343 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.92..31.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1344 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.67..31.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1345 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.42..31.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1346 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.17..30.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1356 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.92..31.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1357 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.67..31.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1358 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.42..31.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1359 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 30.17..30.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1369 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.92..30.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1370 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.67..30.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1371 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.42..30.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1372 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.17..29.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1382 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.92..30.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1383 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.67..30.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1384 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.42..30.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1385 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.17..29.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1395 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.92..30.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1396 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.67..30.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1397 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.42..30.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1398 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.17..29.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1408 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.92..30.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1409 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.67..30.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1410 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.42..30.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1411 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.17..29.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1421 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.92..30.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1422 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.67..30.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1423 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.42..30.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1424 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.17..29.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1434 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.92..30.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1435 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.67..30.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1436 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.42..30.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1437 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 29.17..29.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1447 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.92..29.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1448 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.67..29.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1449 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.42..29.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1450 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.17..28.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1460 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.92..29.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1461 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.67..29.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1462 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.42..29.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1463 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.17..28.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1473 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.92..29.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1474 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.67..29.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1475 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.42..29.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1476 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.17..28.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1486 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.92..29.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1487 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.67..29.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1488 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.42..29.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1489 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.17..28.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1499 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.92..29.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1500 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.67..29.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1501 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.42..29.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1502 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.17..28.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1512 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.92..29.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1513 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.67..29.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1514 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.42..29.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1515 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 28.17..28.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1525 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.92..28.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1526 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.67..28.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1527 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.42..28.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1528 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.17..27.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1538 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.92..28.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1539 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.67..28.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1540 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.42..28.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1541 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.17..27.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1551 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.92..28.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1552 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.67..28.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1553 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.42..28.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1554 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.17..27.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1564 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.92..28.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1565 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.67..28.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1566 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.42..28.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1567 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.17..27.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1577 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.92..28.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1578 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.67..28.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1579 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.42..28.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1580 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.17..27.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1590 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.92..28.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1591 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.67..28.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1592 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.42..28.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1593 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 27.17..27.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1603 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.92..27.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1604 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.67..27.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1605 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.42..27.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1606 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.17..26.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1616 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.92..27.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1617 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.67..27.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1618 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.42..27.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1619 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.17..26.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1629 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.92..27.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1630 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.67..27.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1631 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.42..27.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1632 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.17..26.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1642 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.92..27.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1643 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.67..27.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1644 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.42..27.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1645 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.17..26.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1655 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.92..27.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1656 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.67..27.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1657 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.42..27.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1658 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.17..26.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1668 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.92..27.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1669 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.67..27.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1670 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.42..27.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1671 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 26.17..26.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1681 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.92..26.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1682 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.67..26.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1683 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.42..26.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1684 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.17..25.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1694 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.92..26.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1695 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.67..26.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1696 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.42..26.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1697 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.17..25.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1707 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.92..26.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1708 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.67..26.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1709 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.42..26.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1710 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.17..25.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1720 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.92..26.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1721 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.67..26.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1722 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.42..26.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1723 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.17..25.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1733 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.92..26.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1734 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.67..26.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1735 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.42..26.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1736 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.17..25.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1746 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.92..26.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1747 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.67..26.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1748 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.42..26.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1749 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 25.17..25.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1759 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.92..25.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1760 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.67..25.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1761 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.42..25.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1762 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.17..24.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1772 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.92..25.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1773 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.67..25.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1774 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.42..25.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1775 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.17..24.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1785 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.92..25.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1786 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.67..25.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1787 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.42..25.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1788 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.17..24.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1798 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.92..25.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1799 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.67..25.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1800 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.42..25.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1801 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.17..24.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1811 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.92..25.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1812 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.67..25.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1813 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.42..25.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1814 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.17..24.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1824 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.92..25.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1825 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.67..25.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1826 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.42..25.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1827 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 24.17..24.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1836 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.92..24.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1837 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.67..24.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1838 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.42..24.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1839 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.17..23.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1849 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.92..24.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1850 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.67..24.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1851 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.42..24.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1852 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.17..23.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1862 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.92..24.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1863 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.67..24.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1864 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.42..24.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1865 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.17..23.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1875 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.92..24.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1876 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.67..24.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1877 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.42..24.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1878 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.17..23.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1888 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.92..24.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1889 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.67..24.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1890 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.42..24.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1891 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.17..23.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1901 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.92..24.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1902 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.67..24.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1903 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.42..24.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1904 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 23.17..23.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1915 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.92..23.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1920 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.67..23.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1921 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.42..23.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1922 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.17..22.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1928 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.92..23.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1933 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.67..23.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1934 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.42..23.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1935 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.17..22.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1941 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.92..23.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1946 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.67..23.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1947 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.42..23.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1948 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.17..22.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1954 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.92..23.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1959 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.67..23.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1960 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.42..23.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1961 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.17..22.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1967 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.92..23.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1972 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.67..23.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1973 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.42..23.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1974 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.17..22.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1980 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.92..23.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1985 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.67..23.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1986 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.42..23.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1987 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 22.17..22.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1994 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.92..22.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1995 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.67..22.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1996 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.42..22.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 1997 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.17..21.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2007 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.92..22.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2008 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.67..22.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2009 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.42..22.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2010 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.17..21.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2020 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.92..22.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2021 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.67..22.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2022 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.42..22.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2023 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.17..21.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2033 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.92..22.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2034 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.67..22.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2035 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.42..22.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2036 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.17..21.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2046 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.92..22.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2047 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.67..22.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2048 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.42..22.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2049 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.17..21.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2059 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.92..22.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2060 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.67..22.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2061 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.42..22.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2062 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 21.17..21.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2071 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.92..21.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2072 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.67..21.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2073 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.42..21.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2074 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.17..20.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2084 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.92..21.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2085 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.67..21.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2086 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.42..21.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2087 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.17..20.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2097 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.92..21.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2098 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.67..21.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2099 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.42..21.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2100 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.17..20.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2110 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.92..21.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2111 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.67..21.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2112 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.42..21.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2113 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.17..20.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2123 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.92..21.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2124 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.67..21.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2125 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.42..21.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2126 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.17..20.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2136 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.92..21.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2137 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.67..21.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2138 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.42..21.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2139 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 20.17..20.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2148 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.92..20.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2149 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.67..20.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2150 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.42..20.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2151 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.17..19.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2161 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.92..20.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2162 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.67..20.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2163 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.42..20.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2164 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.17..19.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2174 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.92..20.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2175 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.67..20.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2176 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.42..20.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2177 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.17..19.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2187 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.92..20.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2188 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.67..20.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2189 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.42..20.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2190 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.17..19.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2200 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.92..20.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2201 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.67..20.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2202 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.42..20.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2203 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.17..19.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2213 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.92..20.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2214 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.67..20.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2215 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.42..20.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2216 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 19.17..19.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2227 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.92..19.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2232 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.67..19.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2233 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.42..19.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2234 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.17..18.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2240 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.92..19.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2245 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.67..19.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2246 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.42..19.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2247 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.17..18.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2253 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.92..19.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2258 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.67..19.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2259 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.42..19.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2260 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.17..18.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2266 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.92..19.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2271 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.67..19.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2272 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.42..19.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2273 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.17..18.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2279 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.92..19.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2284 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.67..19.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2285 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.42..19.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2286 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.17..18.81, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2292 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.92..19.56, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2297 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.67..19.31, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2298 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.42..19.06, flattest part 29.1 deg from the bed plane
+    wg_output_ring face 2299 BSplineSurface 3.06 x 3.06 area 2.9 mm2 z 18.17..18.81, flattest part 29.1 deg from the bed plane
+  STEP plate2_ring_flange.step 15148129 bytes: 2 solids read back, vol 788401.2 (solids 788401.3)
+    mesh wg_output_flange: 87080 facets, shells 1, vol 347758.2 (solid 347771.0, -0.0037 %)
+    mesh wg_output_ring: 193196 facets, shells 1, vol 440629.8 (solid 440630.3, -0.0001 %)
+  STL plate2_ring_flange.stl 14013884 bytes: read back 280276 facets, 2 shells (bodies 2), vol 788438.4 (solids 788401.3, 0.0047 %) OK
+  plate2_ring_flange time 31.3 s
+== plate1_input_stage: 5 bodies; bed face: flush face z 1802.690 (100 teeth, sun and rim A tops); sun hub and rim A prongs up
+  footprint x 70.000..290.000 y 70.000..290.000 (220.0 x 220.0), z 0.000..86.800: inside the bed True, height under 360 True
+  wg_ring_housing valid True solids 1 vol 461144.2 (model 461144.2) lowest z 0.000 top z 86.800 footprint 220.00 x 220.00 centre 180.00, 180.00
+  wg_sun valid True solids 1 vol 58990.0 (model 58990.0) lowest z 0.000 top z 71.600 footprint 43.86 x 43.86 centre 180.00, 180.00
+  wg_planet_a_000 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.86 x 83.86 centre 240.00, 180.00
+  wg_planet_a_120 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.86 x 83.86 centre 150.00, 128.04
+  wg_planet_a_240 valid True solids 1 vol 149601.4 (model 149601.4) lowest z 0.000 top z 65.500 footprint 83.86 x 83.86 centre 150.00, 231.96
+  plate lowest z 0.000
+    wg_ring_housing | wg_sun: gap 76.1363, common 0.000000 mm3
+    wg_ring_housing | wg_planet_a_000: gap 0.1361, common 0.000000 mm3
+    wg_ring_housing | wg_planet_a_120: gap 0.1361, common 0.000000 mm3
+    wg_ring_housing | wg_planet_a_240: gap 0.1361, common 0.000000 mm3
+    wg_sun | wg_planet_a_000: gap 0.1360, common 0.000000 mm3
+    wg_sun | wg_planet_a_120: gap 0.1360, common 0.000000 mm3
+    wg_sun | wg_planet_a_240: gap 0.1360, common 0.000000 mm3
+    wg_planet_a_000 | wg_planet_a_120: gap 20.0707, common 0.000000 mm3
+    wg_planet_a_000 | wg_planet_a_240: gap 20.0593, common 0.000000 mm3
+    wg_planet_a_120 | wg_planet_a_240: gap 20.0593, common 0.000000 mm3
+  print-in-place: smallest gap 0.1360 mm, largest common volume 0.000000 mm3
+  faces down at under 45 deg from the bed plane: 133
+    wg_ring_housing face 5 Cylinder D4.93 area 1.3 mm2 z 32.73..37.67, flattest part 1.2 deg from the bed plane
+    wg_ring_housing face 12 Cylinder D4.93 area 1.2 mm2 z 32.73..37.67, flattest part 0.9 deg from the bed plane
+    wg_ring_housing face 16 Cylinder D4.93 area 1.2 mm2 z 32.73..37.67, flattest part 0.9 deg from the bed plane
+    wg_ring_housing face 20 Cylinder D4.93 area 1.2 mm2 z 32.73..37.67, flattest part 0.9 deg from the bed plane
+    wg_ring_housing face 24 Cylinder D4.93 area 1.2 mm2 z 32.73..37.67, flattest part 1.0 deg from the bed plane
+    wg_ring_housing face 28 Cylinder D4.93 area 1.2 mm2 z 32.73..37.67, flattest part 0.9 deg from the bed plane
+    wg_ring_housing face 32 Cylinder D4.93 area 0.4 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 34 Cone 220.00 x 220.00 area 488.3 mm2 z 0.00..1.00, flattest part 44.3 deg from the bed plane
+    wg_ring_housing face 37 BSplineSurface 0.39 x 3.06 area 0.1 mm2 z 35.20..38.26, flattest part 12.0 deg from the bed plane
+    wg_ring_housing face 41 Cylinder D4.93 area 0.4 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 45 BSplineSurface 2.62 x 1.87 area 0.1 mm2 z 35.20..38.26, flattest part 12.0 deg from the bed plane
+    wg_ring_housing face 49 Cylinder D4.93 area 0.4 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 53 BSplineSurface 2.85 x 1.48 area 0.1 mm2 z 35.20..38.26, flattest part 12.0 deg from the bed plane
+    wg_ring_housing face 57 Cylinder D4.93 area 0.4 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 61 BSplineSurface 0.40 x 3.06 area 0.1 mm2 z 35.20..38.26, flattest part 12.0 deg from the bed plane
+    wg_ring_housing face 65 Cylinder D4.93 area 0.4 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 69 BSplineSurface 2.85 x 1.48 area 0.1 mm2 z 35.20..38.26, flattest part 12.0 deg from the bed plane
+    wg_ring_housing face 73 Cylinder D4.93 area 0.4 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 77 BSplineSurface 2.62 x 1.87 area 0.1 mm2 z 35.20..38.26, flattest part 12.0 deg from the bed plane
+    wg_ring_housing face 81 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 83 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 485 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 489 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 491 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 495 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 497 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 501 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 503 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 507 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 509 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 513 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 516 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 522 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 527 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 532 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 537 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 542 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 547 BSplineSurface 0.39 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 549 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 958 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 960 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 968 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 970 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 978 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 980 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 988 BSplineSurface 0.40 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 990 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 998 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1000 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1007 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1011 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1015 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1019 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1023 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1027 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1031 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1035 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1039 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1043 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1047 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1051 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1054 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1055 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1066 BSplineSurface 0.39 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1067 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1068 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1079 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1080 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1081 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1092 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1093 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1094 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1105 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1106 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1107 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1118 BSplineSurface 0.40 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1119 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1120 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1131 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1132 BSplineSurface 0.39 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1136 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1140 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1145 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1149 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1153 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1158 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1162 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1166 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1171 BSplineSurface 0.40 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1175 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1179 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1184 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1188 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1192 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1197 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1201 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1205 Cylinder D4.93 area 0.8 mm2 z 32.73..37.67, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1218 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1221 BSplineSurface 0.39 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1230 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1233 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1242 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1245 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1254 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1257 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1266 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1269 BSplineSurface 0.40 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1278 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1281 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1282 BSplineSurface 0.39 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1286 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1294 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1298 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1306 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1310 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1318 BSplineSurface 0.40 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1322 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1330 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1334 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1342 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1346 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1354 BSplineSurface 0.39 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1357 BSplineSurface 0.39 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1358 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1361 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1362 BSplineSurface 2.62 x 1.87 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1365 BSplineSurface 2.62 x 1.87 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1366 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1369 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1370 BSplineSurface 0.40 x 3.06 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1373 BSplineSurface 0.40 x 3.06 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+    wg_ring_housing face 1374 BSplineSurface 2.85 x 1.48 area 0.4 mm2 z 35.20..38.26, flattest part 1.3 deg from the bed plane
+    wg_ring_housing face 1377 BSplineSurface 2.85 x 1.48 area 0.3 mm2 z 35.20..38.26, flattest part 1.1 deg from the bed plane
+  STEP plate1_input_stage.step 17855778 bytes: 5 solids read back, vol 968942.1 (solids 968938.3)
+    mesh wg_ring_housing: 107670 facets, shells 1, vol 461174.6 (solid 461144.2, 0.0066 %)
+    mesh wg_sun: 62516 facets, shells 1, vol 58960.8 (solid 58990.0, -0.0495 %)
+    mesh wg_planet_a_000: 70526 facets, shells 1, vol 149564.8 (solid 149601.4, -0.0245 %)
+    mesh wg_planet_a_120: 70760 facets, shells 1, vol 149566.8 (solid 149601.4, -0.0231 %)
+    mesh wg_planet_a_240: 70554 facets, shells 1, vol 149564.5 (solid 149601.4, -0.0246 %)
+  STL plate1_input_stage.stl 19101384 bytes: read back 382026 facets, 5 shells (bodies 5), vol 968848.2 (solids 968938.3, -0.0093 %) OK
+  plate1_input_stage time 227.2 s
 ALL PASS
-SENTINEL_DONE 200.9 s
+SENTINEL_DONE 292.4 s

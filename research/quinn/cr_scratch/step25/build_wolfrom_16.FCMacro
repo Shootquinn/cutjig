@@ -1,5 +1,6 @@
 # Step 25.5b / 25.5c / 25.5e Engineer: 16 to 1 Wolfrom gearbox, herringbone, row B01311 (20/40/20/100/80, three planets).
 # 25.5e: print-in-place input stage with a flush top face, one-piece sun, two-piece fork planets on the cage posts, separate output flange.
+# 25.10: M6 x 1.0 female threads modelled in the 21 tapped holes, form copied from the root CD Bearing Outer Race.step.
 # Global QMOD coordinates, mm: drill axis = Z through x 0, y 0. Outputs in the project root: wolfrom_gearbox_16to1.FCStd and .step.
 # Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecadcmd.exe" build_wolfrom_16.FCMacro   (log: build_wolfrom_16.log)
 import os, math, time, traceback
@@ -24,6 +25,39 @@ def rev(pts, x=0.0, y=0.0):                      # closed (r, z) polygon revolve
     return Part.Face(w).revolve(V(x, y, 0), V(0, 0, 1), 360)
 def radial(r, r0, r1, z, a):                      # cylinder on a radial axis at angle a, from radius r0 to r1
     c = Part.makeCylinder(r, r1 - r0, V(r0, 0, z), V(1, 0, 0)); c.rotate(V(0, 0, 0), V(0, 0, 1), a); return c
+
+# ---- M6 x 1.0 female thread (25.10), measured on the root CD Bearing Outer Race.step: minor r 2.4666 (crest flat 0.197), major r 3.0597
+# (root flat 0.145), pitch 1.000, flank 29.0 deg from the radial line, right hand, no lead-in chamfer. Built as a male stud (D4.933 core plus the
+# helical ridge) and subtracted (gameplan Design Note 19): quarter-turn ruled-helicoid ridge segments fused into one stud.
+R_MIN6, R_MAJ6, P6, ROOT6, FLANK6 = 2.4666, 3.0597, 1.0, 0.145, 29.0
+def fuse_all(sh):
+    sh = list(sh)
+    while len(sh) > 1: sh = [sh[i].fuse(sh[i + 1]) if i + 1 < len(sh) else sh[i] for i in range(0, len(sh), 2)]
+    return sh[0]
+def ridge_seg(pts, z0, z1):
+    hel = []
+    for r, dz in pts:
+        h = Part.makeHelix(P6, z1 - z0, r, 0, False); h.translate(V(0, 0, z0 + dz)); hel.append(h)
+    f = [Part.makeRuledSurface(hel[i].Edges[0], hel[(i + 1) % 4].Edges[0]) for i in range(4)]
+    for e in (0, -1):
+        p = [h.Vertexes[e].Point for h in hel]; f.append(Part.Face(Part.makePolygon(p + [p[0]])))
+    sh = Part.Shell(f); sh.sewShape(); s = Part.Solid(sh)
+    if s.Volume < 0: s.reverse()
+    return s
+def m6_stud(L):
+    """Thread void on the z axis from z 0 to L: core r R_MIN6 over the full length, ridge from z 0.5 to L - 0.5."""
+    t = math.tan(math.radians(FLANK6)); rb = R_MIN6 - 0.1
+    pts = [(rb, -(ROOT6 / 2 + (R_MAJ6 - rb) * t)), (R_MAJ6, -ROOT6 / 2), (R_MAJ6, ROOT6 / 2), (rb, ROOT6 / 2 + (R_MAJ6 - rb) * t)]
+    segs, z = [], 0.5
+    while z < L - 0.5 - 1e-9:
+        h = min(P6 / 4, L - 0.5 - z); sg = ridge_seg(pts, z, z + h); sg.rotate(V(0, 0, 0), V(0, 0, 1), 360.0 * (z - 0.5) / P6); segs.append(sg); z += h
+    s = fuse_all(segs + [Part.makeCylinder(R_MIN6, L)])
+    if not s.isValid() or len(s.Solids) != 1: raise RuntimeError('M6 stud L %.2f invalid' % L)
+    return s
+def stud_axial(st, x, y, z0):                    # stud copy, axis vertical, from z0 upward
+    c = st.copy(); c.translate(V(x, y, z0)); return c
+def stud_radial(st, r0, z, a):                   # stud copy on a radial axis at angle a, from radius r0 outward
+    c = st.copy(); c.rotate(V(0, 0, 0), V(0, 1, 0), 90); c.translate(V(r0, 0, z)); c.rotate(V(0, 0, 0), V(0, 0, 1), a); return c
 
 # ---- teeth (params.yaml te_psru m_t, alpha_n; backlash as build_parts/te_geo_psru.py)
 M_T, ALPHA_N, BACKLASH = 2.0, 20.0, 0.30
@@ -116,7 +150,7 @@ V_DEG, TAPER_DEG = 30.0, 2.0                     # V flank face angle from the r
 R_CU, R_CL = 80.0, 76.0                          # cage plates
 R_CL_BORE, R_CU_BORE = 18.0, 12.0                # output-side plate hole over the sun hub; top plate hole for the rod
 RECESS = 2.0                                     # post recess in the cage top plate, line to line on D18
-R_TAP6, R_CLR6, CSK6 = 2.467, 3.1, 6.3           # M6 minor radius (as the QMOD threads), D6.2 clearance, 90 deg countersink D12.6
+R_TAP6, R_CLR6, CSK6 = R_MIN6, 3.1, 6.3          # M6 minor radius (thread above), D6.2 clearance, 90 deg countersink D12.6
 TAP6_DEPTH, M6_LEN = 35.0, 30.0                  # cage posts
 FL_ORB, FL_ANG, FL_TAP, FL_SINK = 91.5, [0, 60, 120, 180, 240, 300], 22.0, 0.30    # flange to ring: six M6 x 30 countersunk from the underside
 R_HUB = 17.0                                     # sun hub
@@ -197,7 +231,13 @@ try:
               (97.4, Z_TOP), (97.4, Z_FIX0), (R_HOUS_BORE, Z_FIX0), (R_HOUS_BORE, Z_FLOOR + 0.5)])
     hb = hb.cut(helix_half(ring_wire, Z_FIX, fix[0], Z_FIX0, ZV_A, ZV_A, -SUN_SENSE))
     hb = hb.cut(helix_half(ring_wire, Z_FIX, fix[0], ZV_A, Z_FIX1, ZV_A, -SUN_SENSE))
-    for a in M6_HOUS_ANG: hb = hb.cut(radial(R_TAP6, R_HOUS_BORE - 1, R_HOUS + 1, Z_M6_HOUS, a))
+    t1s = time.time()
+    R0_HOUS6 = 102.6                                 # housing thread starts 0.185 outside the 100-tooth root r 102.415 (thread major reaches z 1770.55)
+    ST = {'hous': m6_stud(R_HOUS + 1 - R0_HOUS6), 'spig': m6_stud(R_SPIG + 1 - (R_SPIG_BORE - 1)), 'ring': m6_stud(FL_TAP + 1), 'post': m6_stud(TAP6_DEPTH + 1)}
+    log('BUILT M6 studs %.1f s: %s' % (time.time() - t1s, ', '.join('%s L %.3f vol %.2f faces %d' % (k, v.BoundBox.ZLength, v.Volume, len(v.Faces)) for k, v in ST.items())))
+    t1s = time.time()
+    hb = hb.cut(Part.Compound([stud_radial(ST['hous'], R0_HOUS6, Z_M6_HOUS, a) for a in M6_HOUS_ANG]))
+    log('CUT housing threads %.1f s' % (time.time() - t1s))
     P['wg_ring_housing'] = hb
     log('BUILT fixed ring housing %.1f s' % (time.time() - t1))
 
@@ -206,7 +246,9 @@ try:
     ob = rev([(77.0, Z_PLATE1), (R_OUT_OD, Z_PLATE1), (R_OUT_OD, Z_OUT_TOP - 0.5), (R_OUT_OD - 0.5, Z_OUT_TOP), (77.0, Z_OUT_TOP)])
     ob = ob.cut(helix_half(ring_wire, Z_OUT, out[0], Z_PLATE1, ZV_B, ZV_B, -SUN_SENSE))
     ob = ob.cut(helix_half(ring_wire, Z_OUT, out[0], ZV_B, Z_OUT_TOP, ZV_B, -SUN_SENSE))
-    for a in FL_ANG: ob = ob.cut(cyl(R_TAP6, Z_PLATE1 - 1, Z_PLATE1 + FL_TAP, *pol(FL_ORB, a)))
+    t1s = time.time()
+    ob = ob.cut(Part.Compound([stud_axial(ST['ring'], *pol(FL_ORB, a), Z_PLATE1 - 1) for a in FL_ANG]))
+    log('CUT output ring threads %.1f s' % (time.time() - t1s))
     P['wg_output_ring'] = ob
     log('BUILT output ring %.1f s' % (time.time() - t1))
 
@@ -214,7 +256,7 @@ try:
     fl = rev([(R_SPIG_BORE, Z_SPIG0), (R_SPIG - 0.5, Z_SPIG0), (R_SPIG, Z_SPIG0 + 0.5), (R_SPIG, Z_SPIG1), (R_SPIG + 1.0, Z_PLATE0),
               (R_PLATE - 1.0, Z_PLATE0), (R_PLATE, Z_PLATE0 + 1.0), (R_PLATE, Z_PLATE1 + LIP_H - 0.5), (R_PLATE - 0.5, Z_PLATE1 + LIP_H),
               (R_OUT_OD, Z_PLATE1 + LIP_H), (R_OUT_OD, Z_PLATE1), (R_SPIG_BORE, Z_PLATE1)])
-    for a in M6_SPIG_ANG: fl = fl.cut(radial(R_TAP6, R_SPIG_BORE - 1, R_SPIG + 1, Z_M6_SPIG, a))
+    fl = fl.cut(Part.Compound([stud_radial(ST['spig'], R_SPIG_BORE - 1, Z_M6_SPIG, a) for a in M6_SPIG_ANG]))
     sink = CSK6 - R_CLR6 + FL_SINK                                        # countersink depth; screw head FL_SINK below the thrust face
     for i, a in enumerate(FL_ANG):
         x, y = pol(FL_ORB, a)
@@ -228,7 +270,7 @@ try:
     for a in THETA:
         cl = cl.fuse(rev([(0, Z_CL1 - 1.0), (R_POST, Z_CL1 - 1.0), (R_POST, zpt - 0.5), (R_POST - 0.5, zpt), (0, zpt)], *pol(A_C, a)))
     cl = cl.removeSplitter()
-    for a in THETA: cl = cl.cut(cyl(R_TAP6, zpt - TAP6_DEPTH, zpt + 1, *pol(A_C, a)))
+    cl = cl.cut(Part.Compound([stud_axial(ST['post'], *pol(A_C, a), zpt - TAP6_DEPTH) for a in THETA]))
     P['wg_cage_output_plate'] = cl
 
     # ---- cage top plate above the flush plane: post recesses, D6.2 holes, countersinks, three countersunk M6 x 30
