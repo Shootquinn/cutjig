@@ -10,6 +10,9 @@ Threads: all 21 M6 holes carry a modelled M6 x 1.0 female thread, form copied fr
 | plate2_ring_flange | output flange, 80-tooth ring | 2 | 351.2 x 351.2 | 39.6 | flange: register lip face; ring: seat face (tapped holes open up) |
 | plate3_cage_rim_b | cage top plate, cage output plate, rim B planet halves | 5 | 317.0 x 210.9 | 74.1 | top plate: countersink face; output plate: plate face, posts up; rim B: tooth end, prongs up |
 | plate2_ring_rim_b (Quinn's plate 2) | 80-tooth ring, rim B planet halves inside its bore | 4 | 200.0 x 200.0 | 65.5 | ring: seat face (thread holes open up); rim B: tooth end, prongs up |
+| individual/output_flange | output flange | 1 | 204.0 x 204.0 | 32.7 | register lip face |
+| individual/cage_output_plate_posts | cage output plate with three posts | 1 | 152.0 x 152.0 | 74.1 | plate face, posts up |
+| individual/cage_top_plate | cage top plate | 1 | 160.0 x 160.0 | 6.0 | countersink face |
 
 Output flange: the lip face is on the bed so that the thrust face on the PTFE washer prints as a top surface; support under the ring seat is 2.0 high, compared with 18.7 under the thrust face with the spigot down.
 Cage top plate: the countersink face is on the bed so that the planet thrust face prints as a top surface and the D18 post recesses open up.
