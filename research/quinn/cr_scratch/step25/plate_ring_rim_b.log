@@ -1,0 +1,16 @@
+wg_output_ring valid True solids 1 vol 440630.3 z 0.000..39.600 footprint 200.00 x 200.00 OK
+wg_planet_b_000 valid True solids 1 vol 31467.0 z 0.000..65.500 footprint 43.86 x 43.86 OK
+wg_planet_b_120 valid True solids 1 vol 31467.0 z 0.000..65.500 footprint 43.86 x 43.86 OK
+wg_planet_b_240 valid True solids 1 vol 31467.0 z 0.000..65.500 footprint 43.86 x 43.86 OK
+footprint 200.0 x 200.0, height 65.5, inside the bed True
+  wg_output_ring | wg_planet_b_000 gap 22.142
+  wg_output_ring | wg_planet_b_120 gap 22.136
+  wg_output_ring | wg_planet_b_240 gap 22.136
+  wg_planet_b_000 | wg_planet_b_120 gap 15.026
+  wg_planet_b_000 | wg_planet_b_240 gap 15.026
+  wg_planet_b_120 | wg_planet_b_240 gap 15.026
+smallest gap 15.026 (5.0 required)
+STEP read back 4 solids
+STL read back 382614 facets, 4 shells, vol 0.0010 % against the solids OK
+ALL PASS
+SENTINEL_DONE 75.0 s

@@ -1,0 +1,86 @@
+# Step 25.11: one plate with the 80-tooth ring and the three rim B planet halves (Quinn's plate 2).
+# Run 1: freecadcmd plate_ring_rim_b.FCMacro (STL, STEP, checks). Run 2: freecad.exe plate_ring_rim_b.FCMacro (PNG).
+import os, math, time, traceback
+import FreeCAD as App, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+OUT = ROOT + 'wolfrom_prints/'
+NAME = 'plate2_ring_rim_b'
+BED, GAP, LIN, ANG = 360.0, 5.0, 0.01, 0.1
+GUI = App.GuiUp
+LOG = open(HERE + ('plate_ring_rim_b_img.log' if GUI else 'plate_ring_rim_b.log'), 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+PB = ['wg_planet_b_%03d' % a for a in (0, 120, 240)]
+KEYS = ['wg_output_ring'] + PB
+def BB(s): return s.optimalBoundingBox(False, False)
+def oriented(s, rot):
+    c = s.copy(); c.Placement = App.Placement(V(0, 0, 0), rot).multiply(c.Placement); return c
+def to_xy(s, cx, cy):
+    b = BB(s); c = s.copy(); c.translate(V(cx - b.Center.x, cy - b.Center.y, -b.ZMin)); return c
+def build():
+    import Mesh, MeshPart, Import
+    t0 = time.time()
+    doc = App.openDocument(ROOT + 'wolfrom_gearbox_16to1.FCStd')
+    S = {o.Label: o.Shape.copy() for o in doc.Objects if o.TypeId == 'Part::Feature' and o.Label in KEYS}
+    App.closeDocument(doc.Name)
+    P = {}
+    c = BED / 2
+    P['wg_output_ring'] = to_xy(oriented(S['wg_output_ring'], App.Rotation(V(1, 0, 0), 180)), c, c)   # seat face on the bed, thread holes open up
+    R_IN = 34.0                                                                                        # rim B centres inside the ring bore
+    for i, k in enumerate(PB):
+        a = math.radians(90 + 120 * i)
+        P[k] = to_xy(oriented(S[k], App.Rotation()), c + R_IN * math.cos(a), c + R_IN * math.sin(a))   # tooth end on the bed, prongs up
+    ok = True; bb = None
+    for k in KEYS:
+        s, b = P[k], BB(P[k]); bb = b if bb is None else bb.united(b)
+        good = s.isValid() and len(s.Solids) == 1 and abs(s.Volume - S[k].Volume) < 1e-3 and abs(b.ZMin) < 1e-6
+        ok &= good
+        log('%s valid %s solids %d vol %.1f z %.3f..%.3f footprint %.2f x %.2f %s' % (k, s.isValid(), len(s.Solids), s.Volume, b.ZMin, b.ZMax, b.XLength, b.YLength, 'OK' if good else 'CHECK'))
+    log('footprint %.1f x %.1f, height %.1f, inside the bed %s' % (bb.XLength, bb.YLength, bb.ZMax, bb.XMin >= 0 and bb.YMin >= 0 and bb.XMax <= BED and bb.YMax <= BED))
+    gmin = 1e9
+    for i in range(len(KEYS)):
+        for j in range(i + 1, len(KEYS)):
+            d = P[KEYS[i]].distToShape(P[KEYS[j]])[0]; gmin = min(gmin, d)
+            log('  %s | %s gap %.3f' % (KEYS[i], KEYS[j], d))
+    log('smallest gap %.3f (5.0 required)' % gmin); ok &= gmin >= GAP
+    d = App.newDocument('p')
+    for k in KEYS:
+        o = d.addObject('Part::Feature', k); o.Label = k; o.Shape = P[k]
+    d.recompute(); Import.export(d.Objects, OUT + NAME + '.step'); App.closeDocument(d.Name)
+    rb = Part.read(OUT + NAME + '.step'); log('STEP read back %d solids' % len(rb.Solids)); ok &= len(rb.Solids) == 4
+    m = Mesh.Mesh(); vs = 0.0
+    for k in KEYS:
+        m.addMesh(MeshPart.meshFromShape(Shape=P[k], LinearDeflection=LIN, AngularDeflection=ANG, Relative=False)); vs += P[k].Volume
+    m.write(OUT + NAME + '.stl')
+    r = Mesh.Mesh(OUT + NAME + '.stl')
+    okm = r.countComponents() == 4 and abs(r.Volume - vs) / vs < 1e-3
+    log('STL read back %d facets, %d shells, vol %.4f %% against the solids %s' % (r.CountFacets, r.countComponents(), 100 * (r.Volume - vs) / vs, 'OK' if okm else 'CHECK'))
+    ok &= okm
+    log('ALL %s' % ('PASS' if ok else 'FAIL')); log('SENTINEL_DONE %.1f s' % (time.time() - t0))
+def images():
+    import FreeCADGui as Gui
+    sh = Part.read(OUT + NAME + '.step')
+    d = App.newDocument('img')
+    for i, s in enumerate(sh.Solids):
+        o = d.addObject('Part::Feature', 'b%d' % i); o.Shape = s
+        o.ViewObject.ShapeColor = (0.25, 0.70, 0.35) if i == 0 else (0.25, 0.80, 0.85)
+    bed = d.addObject('Part::Feature', 'bed')
+    bed.Shape = Part.makePolygon([V(0, 0, 0), V(BED, 0, 0), V(BED, BED, 0), V(0, BED, 0), V(0, 0, 0)])
+    bed.ViewObject.LineColor = (0.0, 0.0, 0.0); bed.ViewObject.LineWidth = 4
+    d.recompute()
+    v = Gui.getDocument(d.Name).ActiveView
+    v.setCameraType('Orthographic'); v.viewTop()
+    for _ in range(30): Gui.updateGui(); time.sleep(0.03)
+    v.fitAll()
+    for _ in range(30): Gui.updateGui(); time.sleep(0.03)
+    v.saveImage(OUT + NAME + '.png', 2000, 2000, 'White')
+    log('IMAGE %d bytes' % os.path.getsize(OUT + NAME + '.png')); log('SENTINEL_DONE images')
+try:
+    images() if GUI else build()
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for dd in list(App.listDocuments()): App.closeDocument(dd)
+    os._exit(0)
