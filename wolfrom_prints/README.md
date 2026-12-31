@@ -17,6 +17,8 @@ Threads: all 21 M6 holes carry a modelled M6 x 1.0 female thread, form copied fr
 Output flange: the lip face is on the bed so that the thrust face on the PTFE washer prints as a top surface; support under the ring seat is 2.0 high, compared with 18.7 under the thrust face with the spigot down.
 Cage top plate: the countersink face is on the bed so that the planet thrust face prints as a top surface and the D18 post recesses open up.
 
+Print set (Quinn 2026-12-30): two plates in `plates/` and three parts in `individual/`. `plates/plate1_input_stage.stl` is plate 1. Plate 2 is Quinn's slicer project `plates/plate2 planets and output ring.3mf` with its MK4 gcode (local files). `plate2_ring_flange` and `plate3_cage_rim_b` are superseded.
+
 ## Checks (log: research/quinn/cr_scratch/step25/plate_wolfrom_16.log, all pass)
 - 12 bodies valid, 1 solid each, volume equal to the model. Lowest z 0.000 on each plate. Each plate is inside the bed. Highest part 86.8.
 - Plate 1: smallest gap between bodies 0.136 (tooth flanks). Common volume 0.000000 mm3 on all 10 pairs.
