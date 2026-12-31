@@ -266,7 +266,7 @@ try:
 
     # ---- cage output-side plate: three integral D18 posts up through rim B and rim A of each planet, M6 tapped in the post ends
     zpt = Z_CU0 + RECESS
-    cl = rev([(R_CL_BORE, Z_CL0), (R_CL - 0.5, Z_CL0), (R_CL, Z_CL0 + 0.5), (R_CL, Z_CL1 - 0.5), (R_CL - 0.5, Z_CL1), (R_CL_BORE, Z_CL1)])
+    cl = rev([(R_CL_BORE, Z_CL0), (R_CL, Z_CL0), (R_CL, Z_CL1 - 0.5), (R_CL - 0.5, Z_CL1), (R_CL_BORE, Z_CL1)])    # 25.13: bed-face edge square (Quinn, skirt attachment)
     for a in THETA:
         cl = cl.fuse(rev([(0, Z_CL1 - 1.0), (R_POST, Z_CL1 - 1.0), (R_POST, zpt - 0.5), (R_POST - 0.5, zpt), (0, zpt)], *pol(A_C, a)))
     cl = cl.removeSplitter()

@@ -1,4 +1,4 @@
 output_flange: 204.0 x 204.0 x 32.7, valid True, STL shells 1 vol -0.0042 %, STEP solids 1 OK
-cage_output_plate_posts: 152.0 x 152.0 x 74.1, valid True, STL shells 1 vol -0.0097 %, STEP solids 1 OK
+cage_output_plate_posts: 152.0 x 152.0 x 74.1, valid True, STL shells 1 vol -0.0099 %, STEP solids 1 OK
 cage_top_plate: 160.0 x 160.0 x 6.0, valid True, STL shells 1 vol -0.0072 %, STEP solids 1 OK
 ALL PASS

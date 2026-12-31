@@ -11,7 +11,7 @@ Teeth: 20 / 40 / 20 / 100 / 80, three planets, width 32.0 per band (two halves o
 | `wg_planet_b_000/120/240` | 3 | rim B, 20 teeth z 1737.19 to 1769.19, two prongs up to z 1802.69 |
 | `wg_output_ring` | 1 | plain ring: 80 teeth over the full height z 1730.09 to 1769.69, OD 200.0 (wall 17.59 at the tooth root), 6 M6 x 1.0 threads 22 deep from the underside at r 91.5 |
 | `wg_output_flange` | 1 | plate D204 z 1718.09 to 1730.09, register lip 2.0 high around the ring OD, spigot OD 133.15, bore 112.0, 6 radial M6 x 1.0 threads through the spigot wall at z 1708.39, 6 countersunk D6.2 holes at r 91.5 |
-| `wg_cage_output_plate` | 1 | plate D152 z 1730.89 to 1736.89, centre hole D36, three integral D18 posts at r 60.0 up to z 1804.99, M6 x 1.0 thread 35 deep in each post end |
+| `wg_cage_output_plate` | 1 | plate D152 z 1730.89 to 1736.89, centre hole D36, three integral D18 posts at r 60.0 up to z 1804.99, M6 x 1.0 thread 35 deep in each post end; outer edge of the bed face (z 1730.89) square, no chamfer (25.13) |
 | `wg_cage_top_plate` | 1 | plate D160 z 1802.99 to 1808.99, centre hole D24, three D18 recesses 2.0 deep over the post ends, three countersunk D6.2 holes |
 | `wg_screw_m6_cage_a/b/c` | 3 | M6 x 30 countersunk, top plate to post ends |
 | `wg_screw_m6_flange_a..f` | 6 | M6 x 30 countersunk, flange to ring, heads 0.30 below the thrust face |
