@@ -154,7 +154,8 @@ R_TAP6, R_CLR6, CSK6 = R_MIN6, 3.1, 6.3          # M6 minor radius (thread above
 TAP6_DEPTH, M6_LEN = 35.0, 30.0                  # cage posts
 FL_ORB, FL_ANG, FL_TAP, FL_SINK = 91.5, [0, 60, 120, 180, 240, 300], 22.0, 0.30    # flange to ring: six M6 x 30 countersunk from the underside
 R_HUB = 17.0                                     # sun hub
-AF = 16.0                                        # I: hex socket
+AF = 16.0                                        # I: hex bar, across flats
+AF_CLR = 0.10                                    # 25.14: socket clearance per flat (socket 16.20 across flats)
 M6_HOUS_ANG = [0, 60, 120, 180, 240, 300]        # I: six D6.6 holes in the cap wall
 M6_SPIG_ANG = [30, 90, 150, 210, 270, 330]       # I: six D6.4 holes in the inner barrel
 R_IN_WASH, R_OUT_WASH = 81.0, 102.0              # I: PTFE washer D204/162 x 2.0
@@ -198,7 +199,7 @@ try:
     # ---- sun: one piece, tooth top on the flush plane, hub on the output side only, 16.000 A/F socket through
     t1 = time.time()
     sun = helix_half(ext_wire, Z_SUN, phi_s, Z_A0, ZV_A, ZV_A, SUN_SENSE).fuse(helix_half(ext_wire, Z_SUN, phi_s, ZV_A, Z_A1, ZV_A, SUN_SENSE))
-    P['wg_sun'] = sun.fuse(cyl(R_HUB, Z_SUN_BOT, Z_A0)).cut(hexprism(AF, Z_SUN_BOT - 1, Z_TOP + 1))
+    P['wg_sun'] = sun.fuse(cyl(R_HUB, Z_SUN_BOT, Z_A0)).cut(hexprism(AF + 2 * AF_CLR, Z_SUN_BOT - 1, Z_TOP + 1))
     log('BUILT sun %.1f s' % (time.time() - t1))
 
     # ---- planet, two pieces: rim A (40 teeth) and rim B (20 teeth), each with two prongs over the full planet length.

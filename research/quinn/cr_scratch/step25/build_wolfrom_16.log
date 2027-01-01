@@ -7,15 +7,15 @@ TEETH rim A z 40 pitch r 40.000 base r 37.431 tip r 41.932 root r 37.585
 TEETH rim B z 20 pitch r 20.000 base r 18.715 tip r 21.932 root r 17.585
 TEETH fixed ring z 100 pitch r 100.000 base r 93.577 tip r 98.068 root r 102.415
 TEETH output ring z 80 pitch r 80.000 base r 74.862 tip r 78.068 root r 82.415
-BUILT sun 4.1 s
-BUILT planet halves 20.5 s: rim A valid True solids 1 vol 149601.4; rim B valid True solids 1 vol 31467.0; common 0.000000 mm3
+BUILT sun 4.2 s
+BUILT planet halves 19.8 s: rim A valid True solids 1 vol 149601.4; rim B valid True solids 1 vol 31467.0; common 0.000000 mm3
 PRONG bore r 9.150, prong outer r 13.900, slot r 14.000, V face 30.0 deg, V depth 1.371, taper 2.0 deg; rim A prong half width 50.686 deg at its root, 39.314 deg at its tip; rim B wall under the tooth root 3.585
-BUILT M6 studs 48.2 s: hous L 8.400 vol 195.76 faces 102, spig L 12.575 vol 295.42 faces 157, ring L 23.000 vol 544.28 faces 291, post L 36.000 vol 854.60 faces 460
-CUT housing threads 4.3 s
-BUILT fixed ring housing 84.7 s
-CUT output ring threads 4.9 s
-BUILT output ring 31.1 s
-BUILD_DONE 160.7 s
+BUILT M6 studs 21.7 s: hous L 8.400 vol 195.76 faces 102, spig L 12.575 vol 295.42 faces 157, ring L 23.000 vol 544.28 faces 291, post L 36.000 vol 854.60 faces 460
+CUT housing threads 1.6 s
+BUILT fixed ring housing 52.3 s
+CUT output ring threads 1.7 s
+BUILT output ring 13.2 s
+BUILD_DONE 97.3 s
 ROD socket z 1731.09 to 1802.69 (71.60 long); rod top z 1884.30; 46.00 engagement needs the rod bottom at z 1756.69, rod length 127.61 (present rod 101.24, bottom z 1783.06, engagement 19.63)
 PART wg_cage_output_plate vol 152176.1 z 1730.890..1805.447 r_max 76.000 valid True solids 1 faces 1379
 PART wg_cage_top_plate vol 115506.2 z 1802.990..1808.990 r_max 80.000 valid True solids 1 faces 18
@@ -38,7 +38,7 @@ PART wg_screw_m6_flange_c vol 961.3 z 1718.390..1748.390 r_max 85.241 valid True
 PART wg_screw_m6_flange_d vol 961.3 z 1718.390..1748.390 r_max 97.500 valid True solids 1 faces 4
 PART wg_screw_m6_flange_e vol 961.3 z 1718.390..1748.390 r_max 85.241 valid True solids 1 faces 4
 PART wg_screw_m6_flange_f vol 961.3 z 1718.390..1748.390 r_max 85.241 valid True solids 1 faces 4
-PART wg_sun vol 58990.0 z 1731.090..1802.690 r_max 21.957 valid True solids 1 faces 250
+PART wg_sun vol 58590.7 z 1731.090..1802.690 r_max 21.957 valid True solids 1 faces 250
 STACK bore floor datum 1717.89 to top 1808.99 = 91.10; present gearbox 102.50; z saved 11.40
-SENTINEL wolfrom_gearbox_16to1 OK: 22 bodies, FCStd 6821337 bytes, STEP 45194845 bytes, bad []
-ALL_DONE 205.6 s
+SENTINEL wolfrom_gearbox_16to1 OK: 22 bodies, FCStd 6821479 bytes, STEP 45194882 bytes, bad []
+ALL_DONE 114.7 s
