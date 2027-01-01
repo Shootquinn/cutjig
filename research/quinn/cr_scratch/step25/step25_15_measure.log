@@ -1,0 +1,31 @@
+MODEL 22 bodies
+T1 FCStd wg_sun z 1735.00: socket centre (-0.0000, -0.0000), 6 flats, apothems ['8.1000', '8.1000', '8.1000', '8.1000', '8.1000', '8.1000'], across flats 16.2000 (min 16.2000, max 16.2000)
+T1 FCStd wg_sun z 1786.00: socket centre (-0.0000, -0.0000), 6 flats, apothems ['8.1000', '8.1000', '8.1000', '8.1000', '8.1000', '8.1000'], across flats 16.2000 (min 16.2000, max 16.2000)
+T2 FCStd plate optimal box z 1730.390 to 1804.990; planar z faces at [1730.39, 1730.89, 1736.89, 1769.99, 1804.99]
+T2 FCStd plate underside z 1730.390, plate top face z 1736.890 present True, thickness 6.500
+T3 FCStd axial cylinder on the axis: D 152.0000, z 1730.390 to 1736.390 (6.000 deep)
+T3 FCStd axial cylinder on the axis: D 34.3000, z 1730.890 to 1736.890 (6.000 deep)
+T3 FCStd section z 1733.89: hole on the axis D 34.3000
+T3 FCStd axis line z 1729.0 to 1740.0 inside the plate: ['1730.390..1730.890'], length 0.5000
+T3 FCStd points on the axis inside: z 1730.40 True, z 1730.64 True, z 1730.88 True, z 1730.90 False
+T1 plate1 STL: 382026 facets, box x 70.000..290.000 y 70.005..289.995 z 0.000..86.800
+T1 plate1 STL z 16.00: hex centre (180.000, 180.000), 13 points, corner r 9.3531, across flats 16.2000 at 0.00 deg, corner to corner 18.7062
+T1 plate1 STL z 50.00: hex centre (160.104, 231.153), 151 points, corner r 9.3367, across flats 7.5860 at 0.00 deg, corner to corner 16.8253
+T4 post 000: top z 1804.990 (planar face True), length above the plate top 68.100; distance to the cage top plate 0.0000
+T4 post 120: top z 1804.990 (planar face True), length above the plate top 68.100; distance to the cage top plate 0.0000
+T4 post 240: top z 1804.990 (planar face True), length above the plate top 68.100; distance to the cage top plate 0.0000
+T4 cage top plate recess floor z [1804.99]; recess cylinders D [18.0]
+T4 plate optimal box z max 1804.9900 (BoundBox z max 1805.4467)
+T5 flange planar z faces over 150 wide: [1718.09, 1730.09, 1732.09]
+T5 sun hub r 17.0000, hub end z 1731.0900; counterbore r 17.1500; flange plate top z 1730.0900; rim B 000 underside z 1737.1900
+T5 gap sun hub end to floor: 0.2000
+T5 gap sun hub end to floor (distToShape, hub slab vs floor): 0.2000
+T5 gap plate underside to flange plate top: 0.3000
+T5 gap plate top to rim B underside: 0.3000
+T5 gap hub OD to counterbore (radial): 0.1500
+T5 gap plate underside to flange (distToShape, plate slab vs flange): 0.3000
+T5 gap hub OD to counterbore (distToShape, hub vs plate near the axis): 0.1500
+T5 hub engagement in the counterbore z 1731.090 to 1736.890: 5.800; tilt at two-point contact (L sin t + d cos t = D): 3.646 deg; small-angle (D - d)/L: 2.961 deg
+T6 wg_cage_output_plate | wg_sun: common 0.0000 mm3, smallest gap 0.1500 (1.7 s)
+T6 wg_cage_output_plate | wg_output_flange: common 0.0000 mm3, smallest gap 0.3000 (1.7 s)
+STOPPED 2026-12-31 by the Engineer: distToShape wg_cage_output_plate | wg_output_ring over 5 min (check budget). T6 rest, T7, T8 in step25_15_measure2.log.

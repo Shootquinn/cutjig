@@ -1,4 +1,7 @@
+output_flange: STEP read back box x 78.000..282.000 y 78.000..282.000 z -0.000..32.700, largest difference to the STL box 0.0050
 output_flange: 204.0 x 204.0 x 32.7, valid True, STL shells 1 vol -0.0042 %, STEP solids 1 OK
-cage_output_plate_posts: 152.0 x 152.0 x 74.1, valid True, STL shells 1 vol -0.0099 %, STEP solids 1 OK
+cage_output_plate_posts: STEP read back box x 104.000..256.000 y 104.000..256.000 z 0.000..74.600, largest difference to the STL box 0.0050
+cage_output_plate_posts: 152.0 x 152.0 x 74.6, valid True, STL shells 1 vol -0.0144 %, STEP solids 1 OK
+cage_top_plate: STEP read back box x 100.000..260.000 y 100.000..260.000 z -0.000..6.000, largest difference to the STL box 0.0050
 cage_top_plate: 160.0 x 160.0 x 6.0, valid True, STL shells 1 vol -0.0072 %, STEP solids 1 OK
 ALL PASS

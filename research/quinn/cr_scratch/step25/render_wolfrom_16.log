@@ -1,6 +1,6 @@
-removed wolfrom_gearbox_16to1.20261229-234410.FCBak
-COLOURS saved, 22 bodies, 6835043 bytes
-SECTION wg_cage_output_plate vol 76057.4 of 152116.5, plane y 0.00
+removed wolfrom_gearbox_16to1.20261231-234017.FCBak
+COLOURS saved, 22 bodies, 6835262 bytes
+SECTION wg_cage_output_plate vol 80905.2 of 161812.2, plane y 0.00
 SECTION wg_cage_top_plate vol 57753.1 of 115506.2, plane y 0.00
 SECTION wg_output_flange vol 173885.5 of 347771.0, plane y 0.00
 SECTION wg_output_ring vol 220316.9 of 440630.3, plane y 0.00
@@ -21,11 +21,11 @@ SECTION wg_screw_m6_flange_c vol 961.3 of 961.3, plane y 0.00
 SECTION wg_screw_m6_flange_d vol 480.7 of 961.3, plane y 0.00
 SECTION no half for wg_screw_m6_flange_e
 SECTION no half for wg_screw_m6_flange_f
-SECTION wg_sun vol 29495.5 of 58990.0, plane y 0.00
+SECTION wg_sun vol 29295.8 of 58590.7, plane y 0.00
 SECTION INNER BARREL vol 18002.6 of 36005.2, plane y 0.00
 SECTION SOLID007 vol 760821.7 of 1521643.7, plane y 0.00
 SECTION te_backcap vol 607469.2 of 1214931.6, plane y 0.00
-IMAGE wolfrom_gearbox_16to1_section.png 138904 bytes, 20 solids
-IMAGE wolfrom_gearbox_16to1_iso.png 392183 bytes, 20 solids
-IMAGE wolfrom_gearbox_16to1_planet_fork.png 345001 bytes, 4 solids
-IMAGES_DONE 35.2 s
+IMAGE wolfrom_gearbox_16to1_section.png 137291 bytes, 20 solids
+IMAGE wolfrom_gearbox_16to1_iso.png 392489 bytes, 20 solids
+IMAGE wolfrom_gearbox_16to1_planet_fork.png 345002 bytes, 4 solids
+IMAGES_DONE 53.6 s

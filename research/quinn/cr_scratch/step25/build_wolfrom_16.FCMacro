@@ -148,7 +148,8 @@ R_POST, R_PL_BORE = 9.0, 9.15                    # D18 cage post = planet journa
 R_PRONG, R_SLOT = 13.9, 14.0                     # prong outer radius; slot radius in the other half (0.10 radial)
 V_DEG, TAPER_DEG = 30.0, 2.0                     # V flank face angle from the radial plane; flank taper along the axis
 R_CU, R_CL = 80.0, 76.0                          # cage plates
-R_CL_BORE, R_CU_BORE = 18.0, 12.0                # output-side plate hole over the sun hub; top plate hole for the rod
+R_CL_BORE, R_CU_BORE = 17.15, 12.0               # 25.15: counterbore D34.3 over the D34 sun hub (0.15 radial); top plate hole for the rod
+CL_FLOOR = 0.50                                  # 25.15 (Quinn): plate 0.50 thicker on the bed side; that 0.50 is a solid floor under the sun hub
 RECESS = 2.0                                     # post recess in the cage top plate, line to line on D18
 R_TAP6, R_CLR6, CSK6 = R_MIN6, 3.1, 6.3          # M6 minor radius (thread above), D6.2 clearance, 90 deg countersink D12.6
 TAP6_DEPTH, M6_LEN = 35.0, 30.0                  # cage posts
@@ -267,7 +268,7 @@ try:
 
     # ---- cage output-side plate: three integral D18 posts up through rim B and rim A of each planet, M6 tapped in the post ends
     zpt = Z_CU0 + RECESS
-    cl = rev([(R_CL_BORE, Z_CL0), (R_CL, Z_CL0), (R_CL, Z_CL1 - 0.5), (R_CL - 0.5, Z_CL1), (R_CL_BORE, Z_CL1)])    # 25.13: bed-face edge square (Quinn, skirt attachment)
+    cl = rev([(0, Z_CL0 - CL_FLOOR), (R_CL, Z_CL0 - CL_FLOOR), (R_CL, Z_CL1 - 0.5), (R_CL - 0.5, Z_CL1), (R_CL_BORE, Z_CL1), (R_CL_BORE, Z_CL0), (0, Z_CL0)])    # 25.13: bed-face edge square (Quinn, skirt attachment)
     for a in THETA:
         cl = cl.fuse(rev([(0, Z_CL1 - 1.0), (R_POST, Z_CL1 - 1.0), (R_POST, zpt - 0.5), (R_POST - 0.5, zpt), (0, zpt)], *pol(A_C, a)))
     cl = cl.removeSplitter()

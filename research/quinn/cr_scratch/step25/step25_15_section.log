@@ -1,0 +1,8 @@
+SECTION wg_cage_output_plate vol 1019.41
+SECTION wg_output_flange vol 148.39
+SECTION wg_output_ring vol 25.62
+SECTION wg_planet_b_000 vol 98.24
+SECTION wg_sun vol 386.68
+AXIS 12 segments
+CAMERA #Inventor V2.1 ascii   OrthographicCamera {   viewportMapping ADJUST_CAMERA   position 30 -400 1734.5   orientation 1 0 0  1.5707963   nearDistance 1   farDistance 1000   aspectRatio 1   focalDistance 400   height 20.833332  } 
+IMAGE sun_counterbore_section.png 55626 bytes

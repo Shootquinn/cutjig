@@ -1,4 +1,4 @@
-# Step 25.12: the three printed parts not on plate 1 or plate2_ring_rim_b, one STL and one STEP each, print orientation, centred on the bed.
+# Step 25.12 (25.15: STEP written from the placed shape): the three printed parts not on plate 1 or plate2_ring_rim_b, one STL and one STEP each, print orientation, centred on the bed.
 import os, time, traceback
 import FreeCAD as App, Part
 V = App.Vector
@@ -19,11 +19,13 @@ try:
         s = S[k].copy(); s.Placement = App.Placement(V(0, 0, 0), rot).multiply(s.Placement)
         b = s.optimalBoundingBox(False, False); s.translate(V(180 - b.Center.x, 180 - b.Center.y, -b.ZMin))
         b = s.optimalBoundingBox(False, False)
-        d = App.newDocument('p'); o = d.addObject('Part::Feature', k); o.Shape = s; d.recompute()
-        Import.export([o], OUT + name + '.step'); App.closeDocument(d.Name)
+        s.exportStep(OUT + name + '.step')          # 25.15: STEP from the placed shape (Import.export of a Part::Feature wrote the model position)
         m = MeshPart.meshFromShape(Shape=s, LinearDeflection=0.01, AngularDeflection=0.1, Relative=False); m.write(OUT + name + '.stl')
         r = Mesh.Mesh(OUT + name + '.stl'); rb = Part.read(OUT + name + '.step')
-        good = s.isValid() and abs(s.Volume - S[k].Volume) < 1e-3 and r.countComponents() == 1 and abs(r.Volume - s.Volume) / s.Volume < 1e-3 and len(rb.Solids) == 1
+        sb, mb = rb.optimalBoundingBox(False, False), r.BoundBox
+        box_d = max(abs(getattr(sb, q) - getattr(mb, q)) for q in ('XMin', 'XMax', 'YMin', 'YMax', 'ZMin', 'ZMax'))
+        good = s.isValid() and abs(s.Volume - S[k].Volume) < 1e-3 and r.countComponents() == 1 and abs(r.Volume - s.Volume) / s.Volume < 1e-3 and len(rb.Solids) == 1 and abs(sb.ZMin) < 1e-3 and box_d < 0.02
+        log('%s: STEP read back box x %.3f..%.3f y %.3f..%.3f z %.3f..%.3f, largest difference to the STL box %.4f' % (name, sb.XMin, sb.XMax, sb.YMin, sb.YMax, sb.ZMin, sb.ZMax, box_d))
         ok &= good
         log('%s: %.1f x %.1f x %.1f, valid %s, STL shells %d vol %.4f %%, STEP solids %d %s' % (name, b.XLength, b.YLength, b.ZMax, s.isValid(), r.countComponents(), 100 * (r.Volume - s.Volume) / s.Volume, len(rb.Solids), 'OK' if good else 'CHECK'))
     log('ALL %s' % ('PASS' if ok else 'FAIL'))

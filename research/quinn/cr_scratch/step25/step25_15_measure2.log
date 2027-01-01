@@ -1,0 +1,32 @@
+T6 part 2: pairs not done in step25_15_measure run 1; both bodies cut to the z slab given, common volume on the full bodies
+T6 wg_cage_output_plate | wg_ring_housing: common 0.0000 mm3, smallest gap in z 1729.0 to 1738.0: 27.0000 (3.9 s)
+T6 wg_cage_output_plate | wg_planet_a_000: common 0.0000 mm3, smallest gap in z 1735.0 to 1745.0: 0.1500 (3.0 s)
+T6 wg_cage_output_plate | wg_planet_a_120: common 0.0000 mm3, smallest gap in z 1735.0 to 1745.0: 0.1500 (3.1 s)
+T6 wg_cage_output_plate | wg_planet_a_240: common 0.0000 mm3, smallest gap in z 1735.0 to 1745.0: 0.1500 (3.1 s)
+T6 wg_cage_output_plate | wg_planet_b_000: common 0.0000 mm3, smallest gap in z 1735.0 to 1745.0: 0.1500 (3.6 s)
+T6 wg_cage_output_plate | wg_planet_b_120: common 0.0000 mm3, smallest gap in z 1735.0 to 1745.0: 0.1500 (4.0 s)
+T6 wg_cage_output_plate | wg_planet_b_240: common 0.0000 mm3, smallest gap in z 1735.0 to 1745.0: 0.1500 (3.9 s)
+T6 wg_sun | wg_planet_a_000: common 0.0000 mm3, smallest gap in z 1770.0 to 1776.0: 0.1361 (4.0 s)
+T6 wg_sun | wg_planet_a_120: common 0.0000 mm3, smallest gap in z 1770.0 to 1776.0: 0.1360 (4.7 s)
+T6 wg_sun | wg_planet_a_240: common 0.0000 mm3, smallest gap in z 1770.0 to 1776.0: 0.1361 (4.7 s)
+T6 wg_sun | wg_planet_b_000: common 0.0000 mm3, smallest gap in z 1736.0 to 1745.0: 21.0683 (1.7 s)
+T6 wg_sun | wg_planet_b_120: common 0.0000 mm3, smallest gap in z 1736.0 to 1745.0: 21.0681 (1.8 s)
+T6 wg_sun | wg_planet_b_240: common 0.0000 mm3, smallest gap in z 1736.0 to 1745.0: 21.1030 (1.6 s)
+T6 wg_sun | wg_ring_housing: common 0.0000 mm3, smallest gap in z 1740.0 to 1744.0: 86.0000 (5.1 s)
+T6 wg_sun | wg_output_ring: common 0.0000 mm3, smallest gap in z 1755.0 to 1758.0: 61.0681 (34.5 s)
+T6 wg_sun | wg_cage_top_plate: common 0.0000 mm3, smallest gap in z 1800.0 to 1806.0: 0.3000 (4.7 s)
+T6 wg_sun | wg_output_flange: common 0.0000 mm3, smallest gap in z 1725.0 to 1740.0: 39.0128 (2.1 s)
+T7 STEP read back 27.3 s: 22 solids
+T7 matched sun vol 58590.66 (model 58590.66), plate vol 161812.20 (model 161812.20)
+T1 STEP wg_sun z 1735.00: socket centre (0.0000, 0.0000), 6 flats, apothems ['8.1000', '8.1000', '8.1000', '8.1000', '8.1000', '8.1000'], across flats 16.2000 (min 16.2000, max 16.2000)
+T1 STEP wg_sun z 1786.00: socket centre (0.0000, 0.0000), 6 flats, apothems ['8.1000', '8.1000', '8.1000', '8.1000', '8.1000', '8.1000'], across flats 16.2000 (min 16.2000, max 16.2000)
+T2 STEP plate optimal box z 1730.390 to 1804.990; planar z faces at [1730.39, 1730.89, 1736.89, 1769.99, 1804.99]
+T2 STEP plate underside z 1730.390, plate top face z 1736.890 present True, thickness 6.500
+T3 STEP axial cylinder on the axis: D 152.0000, z 1730.390 to 1736.390 (6.000 deep)
+T3 STEP axial cylinder on the axis: D 34.3000, z 1730.890 to 1736.890 (6.000 deep)
+T3 STEP section z 1733.89: hole on the axis D 34.3000
+T3 STEP axis line z 1729.0 to 1740.0 inside the plate: ['1730.390..1730.890'], length 0.5000
+T3 STEP points on the axis inside: z 1730.40 True, z 1730.64 True, z 1730.88 True, z 1730.90 False
+T8 STL: shells 1, box z 0.0000..74.6000 (height 74.6000), x 104.000..256.000, y 104.005..255.995; section z 0.25 loops 1, half widths ['76.000']
+T8 STEP: solids 1, shells 1, valid True, box z 1730.3900..1804.9900 (height 74.6000); faces at z min: 1, area 18145.8 (full D152 disk 18145.8), holes in it 0; centre (0.000, 0.000, 0.25) inside False
+DONE 169.8 s

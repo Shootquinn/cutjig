@@ -2,7 +2,7 @@ MODEL 22 bodies: wg_cage_output_plate, wg_cage_top_plate, wg_output_flange, wg_o
 C1 PASS teeth counted on sections: sun 20 (both halves of the vee), rim A [40.0, 40.0, 40.0], rim B [20.0, 20.0, 20.0], fixed ring 100, output ring 80
 C1 PASS ratio from the counts 16.000000
 C1 PASS rim A axis to sun axis and to fixed ring axis, rim B axis to output ring axis: ['60.0000 / 60.0000 / 60.0000', '60.0000 / 60.0000 / 60.0000', '60.0000 / 60.0000 / 60.0000']; planet angles ['0.000', '120.000', '240.000']; rim A to rim B axis offset 0.000000
-C1 time 23.9 s
+C1 time 10.3 s
   start pose mesh planet 000 rim A / sun: common 0.000000 mm3, flank gap 0.1360 mm
   start pose mesh planet 000 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
   start pose mesh planet 000 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
@@ -13,7 +13,7 @@ C1 time 23.9 s
   start pose mesh planet 240 rim A / fixed ring: common 0.000000 mm3, flank gap 0.1361 mm
   start pose mesh planet 240 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
 C2 PASS start pose: 9 meshes, largest common volume 0.000000 mm3, smallest flank gap 0.1360 mm
-C2 time 39.3 s
+C2 time 17.3 s
   wg_planet_a_000 | wg_planet_b_000: common 0.0000 mm3 (line to line: fork flanks)
   wg_planet_a_000 | wg_cage_output_plate: common 0.0000 mm3 (clear)
   wg_planet_b_000 | wg_cage_output_plate: common 0.0000 mm3 (clear)
@@ -90,7 +90,7 @@ C2 time 39.3 s
   gap planet to planet (rim A tips): 20.080
   gap planet underside to cage output plate: 0.300
   gap cage top plate to the flush face: 0.300
-  gap cage output plate to flange plate: 0.800
+  gap cage output plate to flange plate: 0.300
   gap cage output plate rim to output ring tooth tips (radial): 2.068
   gap sun hub in cage output plate hole (radial): 1.000
   gap sun hub underside to flange plate top: 1.000
@@ -105,7 +105,7 @@ C2 time 39.3 s
   fork: rim B turned -0.2 / +0.2 deg on its axis against rim A: common 25.033 / 25.033 mm3 (0 lash at the seated position when both are over 0)
   fork: flank gap with rim B 1.0 short of its seat: 0.0241 mm; rim A prong pocket radius in rim B 14.000, wall under the tooth root 3.585
 C3 PASS 70 neighbour pairs, 0 fail; smallest running gap 0.100 mm; fork lash 0 at the seat
-C3 time 130.1 s
+C3 time 44.1 s
 C4 PASS housing OD 220.000, largest body radius 110.000
 C4 PASS axial stack, bore floor datum z 1717.89 to the cage top plate z 1808.99: 91.10; present gearbox 102.50; margin to the drill bevel underside z 1820.39: 11.40; spigot underside z 1699.39
 C4 PASS flush plane: housing, sun and three rim A tops at z 1802.690 (spread 0.000000)
@@ -121,7 +121,7 @@ C4 PASS flush plane: housing, sun and three rim A tops at z 1802.690 (spread 0.0
   sun turned 137 deg mesh planet 240 rim B / output ring: common 0.000000 mm3, flank gap 0.1360 mm
 C5 PASS sun turned 137 deg: 9 meshes, largest common volume 0.000000 mm3, smallest flank gap 0.1360 mm
 C5 PASS output ring angle = sun angle / 16.0000; planet halves on the cage posts at the pose, common 0.000000 mm3; rim A against rim B 0.000000 mm3
-C5 time 56.4 s
+C5 time 22.5 s
   rim B 000 at centre radius 55.5 in the output ring: common 0.000000 mm3
   rim B 000 at centre radius 57.0 in the output ring: common 0.000000 mm3
   rim B 000 at centre radius 58.5 in the output ring: common 0.000000 mm3
@@ -145,7 +145,7 @@ C5 time 56.4 s
   step 6 output flange onto the ring (register lip r 100.0), six countersunk M6 x 30 from the underside: largest common volume on the path 0.000000 mm3
   step 7 washer on the cap floor; gearbox into the D220 bore, spigot into the inner barrel; six radial M6 in the housing, six in the spigot: largest common volume on the path 0.000000 mm3
 C6 PASS 7 steps, largest common volume on any path 0.000000 mm3
-C6 time 237.1 s
+C6 time 86.3 s
   printed-together gap sun to rim A (flank): 0.1360
   printed-together gap rim A tooth tip to fixed ring tooth root (radial): 0.4830
   printed-together gap sun tooth tip to rim A tooth root (radial): 0.4830
@@ -153,6 +153,6 @@ C6 time 237.1 s
   printed-together gap sun hub to rim A prong tube: 29.1000
   printed-together gap rim A prong tube to housing bore: 29.1000
 C7 PASS smallest gap between bodies printed together 0.136 mm (tooth flanks); faces under 45 deg off the bed face (normal at the face centre): 0; of these over another printed body: 0; tooth flanks stand 75 deg from the bed plane
-C7 time 11.1 s
+C7 time 4.0 s
 SUMMARY C1 PASS, C2 PASS, C3 PASS, C4 PASS, C5 PASS, C6 PASS, C7 PASS
-SENTINEL_DONE 506.8 s
+SENTINEL_DONE 187.1 s

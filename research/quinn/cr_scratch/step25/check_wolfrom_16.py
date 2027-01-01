@@ -56,6 +56,13 @@ def axis_of(shape, radius):
             return V(f.Surface.Center.x, f.Surface.Center.y, 0)
     raise RuntimeError('no cylinder r %.3f' % radius)
 
+def axial_r(shape, rmax, z0=None, z1=None):
+    """Largest radius under rmax of a cylinder face on the z axis (optionally inside z0..z1)."""
+    if z0 is not None: shape = shape.common(Part.makeBox(300, 300, z1 - z0, V(-150, -150, z0)))
+    rr = [f.Surface.Radius for f in shape.Faces if f.Surface.__class__.__name__ == 'Cylinder' and abs(f.Surface.Center.x) < 1e-6
+          and abs(f.Surface.Center.y) < 1e-6 and abs(abs(f.Surface.Axis.z) - 1) < 1e-9 and f.Surface.Radius < rmax]
+    return max(rr)
+
 def pose(S, d_sun):
     """Bodies with the sun turned d_sun deg: cage d_sun/6, planet spin -d_sun/4 absolute, output ring and flange d_sun/16."""
     dc, do = d_sun * 20.0 / 120.0, d_sun / 16.0
@@ -160,7 +167,7 @@ try:
          'cage top plate to the flush face': Z_CU0 - max(S[PA[0]].BoundBox.ZMax, sun.BoundBox.ZMax, hous.BoundBox.ZMax),
          'cage output plate to flange plate': cgo.BoundBox.ZMin - Z_PLATE1,
          'cage output plate rim to output ring tooth tips (radial)': TIP_OUT - cgo.BoundBox.XMax,
-         'sun hub in cage output plate hole (radial)': 18.0 - 17.0,
+         'sun hub in cage output plate hole (radial)': axial_r(cgo, 17.6) - axial_r(sun, 17.6, 1729.0, 1737.0),    # 25.15: counterbore radius minus hub radius, from the shapes
          'sun hub underside to flange plate top': sun.BoundBox.ZMin - Z_PLATE1,
          'output ring wall to housing bore (radial)': 103.0 - outr.BoundBox.XMax,
          'flange rim to housing bore (radial)': 103.0 - flange.BoundBox.XMax,

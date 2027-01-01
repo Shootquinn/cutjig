@@ -1,0 +1,70 @@
+# Step 25.15 Engineer: section through the axis and the post at 0 deg (plane y = 0), zoomed on the sun hub in the counterbore. GUI saveImage.
+# Run: "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" step25_15_section.FCMacro     Log: step25_15_section.log
+import os, time, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V = App.Vector
+ROOT = 'C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/'
+HERE = ROOT + 'research/quinn/cr_scratch/step25/'
+OUT = ROOT + 'wolfrom_prints/sun_counterbore_section.png'
+LOG = open(HERE + 'step25_15_section.log', 'w')
+def log(s): LOG.write(s + '\n'); LOG.flush()
+COL = {'wg_sun': (0.95, 0.60, 0.10), 'wg_cage_output_plate': (0.85, 0.25, 0.55), 'wg_output_flange': (0.60, 0.80, 0.30),
+       'wg_planet_b_000': (0.25, 0.80, 0.85), 'wg_output_ring': (0.25, 0.70, 0.35)}
+X0, X1, Z0, Z1 = -20.0, 80.0, 1727.0, 1742.0          # 25.15 gate D2: view from r -20
+try:
+    src = App.openDocument(ROOT + 'wolfrom_gearbox_16to1.FCStd')
+    S = {o.Label: o.Shape.copy() for o in src.Objects if o.Label in COL}
+    App.closeDocument(src.Name)
+    d = App.newDocument('sec')
+    clip = Part.makeBox(X1 - X0, 2.0, Z1 - Z0, V(X0, 0, Z0))          # 2.0 thick slab behind the plane y = 0: section only
+    for k, sh in S.items():
+        c = sh.common(clip)
+        if c.isNull() or c.Volume < 1e-6: log('SECTION %s empty' % k); continue
+        o = d.addObject('Part::Feature', k); o.Shape = c
+        o.ViewObject.ShapeColor = COL[k]; o.ViewObject.LineWidth = 1.0
+        log('SECTION %s vol %.2f' % (k, c.Volume))
+    CW = 0.36                   # text width per character at FontSize 30 in this view (mm)
+    labels = [  # text, text position (x, z) at the baseline left, leader start 'end' (after the text) or 'below' (under the baseline), leader end (x, z)
+        ('floor 0.50', (-19.0, 1728.6), 'end', (-12.0, 1730.64)),
+        ('sun hub end to floor 0.20', (2.0, 1727.4), 'end', (12.0, 1730.99)),
+        ('plate underside to flange plate top 0.30', (36.0, 1728.9), 'end', (57.0, 1730.24)),
+        ('hub OD to counterbore 0.15 radial', (18.5, 1740.8), 'below', (17.075, 1735.5)),
+        ('plate top to rim B underside 0.30', (19.5, 1738.8), 'below', (44.0, 1737.04)),
+        ('axis', (0.4, 1741.2), None, None), ('sun', (9.5, 1740.5), None, None), ('cage output plate', (26.0, 1733.2), None, None),
+        ('output flange', (62.0, 1727.8), None, None), ('post (cage output plate)', (55.2, 1740.5), None, None),
+        ('rim B', (39.0, 1740.5), None, None), ('rim B', (71.5, 1740.5), None, None)]
+    for i, (txt, (x, z), mode, end) in enumerate(labels):
+        a = d.addObject('App::Annotation', 'lab%d' % i); a.LabelText = [txt]; a.Position = V(x, -20, z)
+        a.ViewObject.FontSize = 30; a.ViewObject.TextColor = (0.0, 0.0, 0.0)
+        if end:
+            p0 = V(x + len(txt) * CW + 0.3, -10, z + 0.2) if mode == 'end' else V(x + 0.5, -10, z - 0.35)
+            ln = d.addObject('Part::Feature', 'lead%d' % i)
+            ln.Shape = Part.LineSegment(p0, V(end[0], -10, end[1])).toShape()
+            ln.ViewObject.LineColor = (0.0, 0.0, 0.0); ln.ViewObject.LineWidth = 2.0
+    # centreline on r 0, dash-dot (dash 1.5, gap 0.4, dot 0.2, gap 0.4)
+    segs, zz = [], Z0
+    while zz < Z1:
+        for L in (1.5, 0.2):
+            z2 = min(zz + L, Z1)
+            if z2 > zz: segs.append(Part.LineSegment(V(0, -10, zz), V(0, -10, z2)).toShape())
+            zz = z2 + 0.4
+    cl = d.addObject('Part::Feature', 'axis'); cl.Shape = Part.Compound(segs)
+    cl.ViewObject.LineColor = (0.0, 0.0, 0.0); cl.ViewObject.LineWidth = 1.5
+    log('AXIS %d segments' % len(segs))
+    d.recompute()
+    v = Gui.getDocument(d.Name).ActiveView
+    v.setCameraType('Orthographic'); v.viewFront()
+    for _ in range(40): Gui.updateGui(); time.sleep(0.03)
+    v.setCamera('#Inventor V2.1 ascii\nOrthographicCamera {\n viewportMapping ADJUST_CAMERA\n position %f -400 %f\n orientation 1 0 0 1.5707963\n nearDistance 1\n farDistance 1000\n aspectRatio 1\n focalDistance 400\n height %f\n}\n' % ((X0 + X1) / 2, (Z0 + Z1) / 2, (X1 - X0) / 4.8))
+    log('CAMERA ' + v.getCamera().replace('\n', ' '))
+    for _ in range(40): Gui.updateGui(); time.sleep(0.03)
+    for _ in range(20): Gui.updateGui(); v.redraw()
+    v.saveImage(OUT, 4800, 1000, 'White')
+    log('IMAGE %s %d bytes' % (os.path.basename(OUT), os.path.getsize(OUT)))
+    App.closeDocument(d.Name)
+except Exception:
+    log('ERROR\n' + traceback.format_exc())
+finally:
+    LOG.close()
+    for dn in list(App.listDocuments()): App.closeDocument(dn)
+    os._exit(0)
